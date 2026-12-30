@@ -1,0 +1,10 @@
+# PODREG — directorul aplicației. NU trebuie să fie rădăcina web: document root = public/ (sau public_html separat).
+# Dacă totuși ajunge servit direct, tot ce nu este în public/ primește 403.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^public(/|$) - [L]
+    RewriteRule ^ - [F,L]
+</IfModule>
+<FilesMatch "^(\.env.*|artisan|VERSION|composer\.(json|lock)|manifest\.json(\.sig)?)$">
+    Require all denied
+</FilesMatch>

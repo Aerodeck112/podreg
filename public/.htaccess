@@ -1,3 +1,19 @@
+# PODREG — rădăcina web (document root). Restul aplicației stă în afara acestui director.
+Options -Indexes
+
+# Fișiere care nu au ce căuta în public: ascunse, configurări, arhive, dump-uri, loguri, chei.
+<FilesMatch "(^\.|\.(env|log|sql|sqlite|bak|old|orig|swp|zip|gz|tgz|tar|7z|rar|key|pem|lock|md|sh|ini|yml|yaml|example)$|^(composer\.json|package\.json|package-lock\.json|artisan|podreg-path\.php)$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    # Asseturile compilate au hash în nume: pot fi ținute în cache un an.
+    <FilesMatch "\.(css|js|woff2|woff|svg|png|jpg|jpeg|webp|avif|ico)$">
+        Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} =~ m#^/(build|fonts|css/filament|js/filament|fonts/filament)/#"
+    </FilesMatch>
+</IfModule>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
@@ -13,10 +29,8 @@
     RewriteCond %{HTTP:x-xsrf-token} .
     RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
 
-    # Redirect Trailing Slashes If Not A Folder...
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_URI} (.+)/$
-    RewriteRule ^ %1 [L,R=301]
+    # Niciun PHP executat direct din directoarele de fișiere încărcate / asseturi.
+    RewriteRule ^(storage|build|fonts|css|js|media|uploads)/.*\.(php|phtml|phar|pl|py|cgi)$ - [F,L,NC]
 
     # Send Requests To Front Controller...
     RewriteCond %{REQUEST_FILENAME} !-d

@@ -5,6 +5,22 @@ return [
         'client_confirmation' => ['subject' => 'Am înregistrat solicitarea ta PODREG – :reference'],
         'internal_notification' => ['subject' => 'Cerere nouă :reference'],
     ],
+    'offer' => [
+        'sent' => ['subject' => 'Oferta PODREG :reference'],
+    ],
+    'order' => [
+        'placed_client' => ['subject' => 'Comanda ta PODREG :reference – instrucțiuni de plată'],
+        'placed_internal' => ['subject' => 'Comandă nouă :reference (în așteptarea plății)'],
+        'proof_received_internal' => ['subject' => 'Dovadă de transfer încărcată – :reference (de verificat în extras)'],
+        'payment_confirmed' => ['subject' => 'Am confirmat încasarea pentru comanda :reference'],
+        'reservation_expired' => ['subject' => 'Rezervarea pentru comanda :reference a expirat'],
+        'reservation_expired_internal' => ['subject' => 'Rezervare expirată – :reference (stoc eliberat)'],
+        'cancelled' => ['subject' => 'Comanda :reference a fost anulată'],
+        'status_changed' => ['subject' => 'Noutăți despre comanda :reference'],
+        'logistics_quoted' => ['subject' => 'Costul livrării este confirmat – poți relua comanda (:reference)'],
+        'exception_internal' => ['subject' => 'ATENȚIE: plată după expirarea rezervării – :reference'],
+        'bank_account_changed' => ['subject' => 'ALERTĂ: contul bancar pentru încasări a fost modificat (:reference)'],
+    ],
     'common' => [
         'greeting' => 'Bună ziua, :name.',
         'reference' => 'Referința solicitării',

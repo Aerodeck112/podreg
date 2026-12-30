@@ -1,0 +1,88 @@
+/*
+ | PODREG design tokens. Sursa: tema live podreg.ro (Plank, schema „default”) + logo + pluginul configurator v1.0.2.
+ | Vezi docs/DESIGN.md pentru proveniența fiecărei valori și tabelele de contrast (/_styleguide).
+ */
+:root {
+    /* culoare: suprafețe */
+    --c-mist: #ebf0ed; /* live: --theme-color-bg_color */
+    --c-paper: #ffffff; /* live: alter_bg_color */
+    --c-cream: #f4f0e7; /* plugin configurator */
+    --c-sage: #dce5dd; /* plugin configurator */
+    --c-line: #d0d5d1; /* live: bd_color (doar decorativ) */
+    --c-line-strong: #727d75; /* borduri de control, ≥ 3:1 */
+    /* culoare: text și acțiune */
+    --c-ink: #1c1f1b; /* live: text_dark */
+    --c-muted: #56615a; /* închis față de #797C7F (live, 3.6:1) și #68746B (plugin, 4.2:1) pentru AA */
+    --c-forest: #173f2d; /* plugin: acțiune principală; aceeași familie cu verdele din logo (#006633 / #0E4C1E) */
+    --c-fir: #2d6548; /* plugin: hover */
+    --c-night: #1c1e1d; /* live: schema dark */
+    --c-lime: #afbb42; /* live: text_link — accent DOAR pe fundal închis sau ca fundal de buton */
+    --c-lime-deep: #a5b130; /* live: text_hover */
+    --c-amber: #dfb45f; /* live: text_link2 */
+    --c-danger: #a32a1e;
+    --c-on-dark: #f4f0e7;
+    --c-on-dark-muted: #c3ccc5;
+
+    /* tipografie: DM Sans (ca pe site-ul live), găzduit local */
+    --font: 'DM Sans Variable', 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --fs-xs: 0.8125rem;
+    --fs-sm: 0.9375rem;
+    --fs-base: 1.0625rem;
+    --fs-md: 1.25rem;
+    --fs-lg: 1.5rem;
+    --fs-xl: clamp(1.75rem, 1.35rem + 1.7vw, 2.5rem);
+    --fs-2xl: clamp(2.125rem, 1.2rem + 4.4vw, 4.25rem);
+    --lh-tight: 1.04;
+    --lh-snug: 1.25;
+    --lh-body: 1.6;
+    --track-display: -0.035em;
+    --track-heading: -0.02em;
+
+    /* spațiere (bază 4 px) */
+    --s-1: 0.25rem;
+    --s-2: 0.5rem;
+    --s-3: 0.75rem;
+    --s-4: 1rem;
+    --s-5: 1.5rem;
+    --s-6: 2rem;
+    --s-7: 3rem;
+    --s-8: 4.5rem;
+    --s-9: 7rem;
+    --page: 76rem;
+    --gutter: clamp(1rem, 0.4rem + 2.6vw, 2.5rem);
+    --measure: 68ch;
+
+    /* raze: lemn debitat drept — colțuri abia teșite */
+    --r-1: 3px;
+    --r-2: 6px;
+    --r-3: 12px;
+
+    /* umbre */
+    --sh-1: 0 1px 0 rgb(23 63 45 / 0.1);
+    --sh-2: 0 14px 34px -16px rgb(23 63 45 / 0.35);
+    --sh-up: 0 -8px 24px -12px rgb(28 31 27 / 0.28);
+
+    /* mișcare */
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --dur-1: 140ms;
+    --dur-2: 260ms;
+    --dur-3: 520ms;
+
+    /* straturi (manager: window.PodregSurfaces) */
+    --z-header: 40;
+    --z-bar: 50;
+    --z-floating: 60; /* chat */
+    --z-banner: 70; /* cookies */
+    --z-overlay: 80;
+    --z-dialog: 90;
+    --surface-bottom: 0px; /* înălțimea ocupată jos de bară/banner; setată din JS */
+    --tap: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --dur-1: 1ms;
+        --dur-2: 1ms;
+        --dur-3: 1ms;
+    }
+}

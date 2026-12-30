@@ -1,0 +1,14 @@
+PODREG — pachet de instalare / actualizare
+==========================================
+
+Pachet COMPLET (podreg-X.Y.Z-full.zip): instalare nouă. Pașii sunt în docs/INSTALARE-CPANEL.md:
+  1. Dezarhivează în afara rădăcinii web (ex. /home/UTILIZATOR/podreg-app).
+  2. Document root → podreg-app/public  SAU mută conținutul public/ în public_html și creează podreg-path.php.
+  3. Creează privat storage/install.secret (minim 24 de caractere).
+  4. Deschide https://domeniu/install.php și urmează pașii.
+
+Pachet de ACTUALIZARE (podreg-X.Y.Z-update.zip): NU se dezarhivează manual.
+  Admin → Sistem → Actualizări → „Încarcă pachet ZIP”. Detalii: docs/UPDATE-ROLLBACK.md.
+
+Verificarea integrității: compară SHA-256 al arhivei cu valoarea din SHA256SUMS primită de la VITIM.
+Pachetele sunt semnate (manifest.json + manifest.json.sig, Ed25519); aplicația refuză orice pachet modificat.

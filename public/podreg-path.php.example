@@ -1,0 +1,5 @@
+<?php
+
+// Doar pentru varianta „public_html” (aplicația în afara rădăcinii web).
+// Copiază acest fișier ca  podreg-path.php  lângă index.php și pune calea ABSOLUTĂ a directorului aplicației:
+return '/home/UTILIZATOR/podreg-app';
