@@ -1,0 +1,398 @@
+{
+  "meta": {
+    "stare": "propunere pentru validare",
+    "actualizat": "2026-12-30",
+    "nota": "ID-urile de măsurare GA4, ID-ul Pixel și tokenul CAPI nu sunt în acest fișier și nu se pun în repository."
+  },
+  "parametri_comuni": [
+    "event_id",
+    "page_type",
+    "locale",
+    "delivery_country",
+    "item_id",
+    "item_name",
+    "item_category",
+    "delivery_stage",
+    "source_bucket",
+    "ab_variant"
+  ],
+  "parametri_interzisi": [
+    "nume",
+    "e-mail",
+    "telefon",
+    "adresă",
+    "localitate",
+    "cod poștal",
+    "mesaj liber",
+    "numele fișierelor încărcate",
+    "IBAN",
+    "referința bancară",
+    "numărul lizibil al comenzii/ofertei în URL-uri sau titluri de pagină",
+    "token-uri de link privat",
+    "suprafața exactă + totalul în modul privat (ar divulga tariful)",
+    "tariful pe m²",
+    "costul intern și marja"
+  ],
+  "acord": {
+    "necesare": "fără analytics extern; jurnalul intern (ShopEvent/CRM) funcționează fără date personale",
+    "analytics": "GA4",
+    "marketing": "Meta Pixel și Conversions API",
+    "regula": "Fără acord nu se încarcă scriptul și nu se trimite evenimentul nici de pe server. Retragerea acordului oprește trimiterile viitoare."
+  },
+  "deduplicare": {
+    "regula": "Același event_id (UUID generat pe server) e trimis și de browser (Pixel: eventID; GA4: parametru event_id), și de server (CAPI: event_id). Pentru «purchase», cheia este transaction_id = hash-ul stabil al comenzii/contractului.",
+    "fereastra": "Meta deduplică pe event_name + event_id; ambele trebuie să fie identice pe cele două canale."
+  },
+  "reguli_venit": [
+    "order_placed nu este venit.",
+    "Avansul și plata integrală ale aceleiași comenzi sunt o singură vânzare: un singur «purchase», la prima încasare confirmată, cu valoarea totală a comenzii.",
+    "Încasările ulterioare se văd doar în raportul de încasări (payment_received), nu ca vânzări noi.",
+    "Dovada de plată încărcată de client nu schimbă suma încasată.",
+    "Monede diferite nu se adună; raportul se face pe monedă.",
+    "Restituirile se înregistrează cu «refund» pe același transaction_id."
+  ],
+  "evenimente": [
+    {
+      "nume": "view_model",
+      "cand_se_emite": "Pagina unui model/produs e afișată (o dată pe încărcare).",
+      "emis_de": "browser",
+      "ga4": "view_item",
+      "meta": "ViewContent",
+      "parametri": [
+        "item_id",
+        "item_name",
+        "item_category",
+        "delivery_stage",
+        "price_shown (bool)",
+        "value/currency doar dacă prețul e public și aprobat"
+      ],
+      "acord_necesar": "analytics pentru GA4; marketing pentru Meta",
+      "deduplicare_event_id": true,
+      "valoare": "prețul public afișat sau lipsă",
+      "este_venit": false,
+      "canal_meta": "Pixel + CAPI",
+      "note": ""
+    },
+    {
+      "nume": "configurator_start",
+      "cand_se_emite": "Vizitatorul deschide devizul rapid sau schimbă prima opțiune / suprafața în configuratorul generic.",
+      "emis_de": "browser",
+      "ga4": "configurator_start (personalizat)",
+      "meta": "CustomizeProduct",
+      "parametri": [
+        "item_id",
+        "configurator_type (inline|generic)",
+        "area_bucket (10-39|40-79|80-149|150-300)"
+      ],
+      "acord_necesar": "analytics pentru GA4; marketing pentru Meta",
+      "deduplicare_event_id": true,
+      "valoare": null,
+      "este_venit": false,
+      "canal_meta": "Pixel + CAPI",
+      "note": "O dată pe sesiune și model. Nu se trimite suprafața exactă în modul privat dacă ar permite deducerea tarifului; se trimite intervalul."
+    },
+    {
+      "nume": "configurator_complete",
+      "cand_se_emite": "Configurația ajunge la rezumat (toți pașii parcurși).",
+      "emis_de": "browser",
+      "ga4": "configurator_complete (personalizat)",
+      "meta": "— (nu se trimite)",
+      "parametri": [
+        "item_id",
+        "configurator_type",
+        "options_count",
+        "needs_quote (bool)"
+      ],
+      "acord_necesar": "analytics",
+      "deduplicare_event_id": false,
+      "valoare": null,
+      "este_venit": false,
+      "canal_meta": "—",
+      "note": ""
+    },
+    {
+      "nume": "quote_viewed",
+      "cand_se_emite": "Devizul orientativ cu sumă publică e afișat în pagină (răspuns de la server).",
+      "emis_de": "server + browser",
+      "ga4": "quote_viewed (personalizat)",
+      "meta": "— (nu se trimite)",
+      "parametri": [
+        "item_id",
+        "quote_kind (model|generic)",
+        "vat_mode",
+        "needs_quote (bool)",
+        "value/currency numai pentru prețuri publice"
+      ],
+      "acord_necesar": "analytics",
+      "deduplicare_event_id": false,
+      "valoare": "totalul orientativ public",
+      "este_venit": false,
+      "canal_meta": "—",
+      "note": "Niciodată în modul «doar e-mail»: acolo nu există sumă în browser, deci nici în analytics."
+    },
+    {
+      "nume": "lead_saved",
+      "cand_se_emite": "Cererea a fost salvată în CRM (tranzacția LeadIntake a reușit).",
+      "emis_de": "server (confirmat) + browser (pe pagina de confirmare)",
+      "ga4": "generate_lead",
+      "meta": "Lead",
+      "parametri": [
+        "lead_type (contact|model|configurator|chat|logistics|multi_unit)",
+        "item_id",
+        "project_stage",
+        "has_attachment (bool)",
+        "lead_ref_hash (opțional, nereversibil)"
+      ],
+      "acord_necesar": "analytics pentru GA4; marketing pentru Meta",
+      "deduplicare_event_id": true,
+      "valoare": null,
+      "este_venit": false,
+      "canal_meta": "Pixel + CAPI",
+      "note": "Se emite la salvare, nu la click pe «Trimite» și nu la trimiterea e-mailului. Cererea repetată (aceeași cheie de idempotență) nu emite din nou."
+    },
+    {
+      "nume": "analysis_requested",
+      "cand_se_emite": "Clientul cere studiul tehnico-financiar (pasul plătit din /proces/).",
+      "emis_de": "server",
+      "ga4": "analysis_requested (personalizat)",
+      "meta": "SubmitApplication",
+      "parametri": [
+        "lead_type=analysis",
+        "item_id (dacă pornește de la un model)"
+      ],
+      "acord_necesar": "analytics pentru GA4; marketing pentru Meta",
+      "deduplicare_event_id": true,
+      "valoare": null,
+      "este_venit": false,
+      "canal_meta": "Pixel + CAPI",
+      "note": "Fără valoare monetară până la confirmarea politicii de 500–1.000 RON."
+    },
+    {
+      "nume": "delivery_check",
+      "cand_se_emite": "Verificarea de livrare e finalizată (cu orice rezultat).",
+      "emis_de": "server + browser",
+      "ga4": "delivery_check (personalizat)",
+      "meta": "FindLocation",
+      "parametri": [
+        "item_id",
+        "delivery_country",
+        "result (calculable|needs_confirmation|not_eligible)",
+        "access_known (yes|no|unknown)",
+        "land_state (ready|not_ready|unknown)"
+      ],
+      "acord_necesar": "analytics pentru GA4; marketing pentru Meta",
+      "deduplicare_event_id": true,
+      "valoare": null,
+      "este_venit": false,
+      "canal_meta": "Pixel + CAPI",
+      "note": "Fără localitate, cod poștal sau adresă. Țara este singurul nivel geografic trimis."
+    },
+    {
+      "nume": "add_to_cart",
+      "cand_se_emite": "Produs finit adăugat în coș.",
+      "emis_de": "server + browser",
+      "ga4": "add_to_cart",
+      "meta": "AddToCart",
+      "parametri": [
+        "item_id",
+        "item_name",
+        "quantity",
+        "value",
+        "currency"
+      ],
+      "acord_necesar": "analytics pentru GA4; marketing pentru Meta",
+      "deduplicare_event_id": true,
+      "valoare": "prețul produsului (fără transport)",
+      "este_venit": false,
+      "canal_meta": "Pixel + CAPI",
+      "note": ""
+    },
+    {
+      "nume": "begin_checkout",
+      "cand_se_emite": "Primul pas de checkout afișat.",
+      "emis_de": "server + browser",
+      "ga4": "begin_checkout",
+      "meta": "InitiateCheckout",
+      "parametri": [
+        "item_id",
+        "value",
+        "currency",
+        "customer_type (pf|pj)",
+        "total_complete (bool)"
+      ],
+      "acord_necesar": "analytics pentru GA4; marketing pentru Meta",
+      "deduplicare_event_id": true,
+      "valoare": "totalul cunoscut al coșului",
+      "este_venit": false,
+      "canal_meta": "Pixel + CAPI",
+      "note": ""
+    },
+    {
+      "nume": "order_placed",
+      "cand_se_emite": "Comanda e creată (număr unic, snapshot), ÎN AȘTEPTAREA PLĂȚII.",
+      "emis_de": "server + browser (pagina privată a comenzii)",
+      "ga4": "order_placed (personalizat) — NU «purchase»",
+      "meta": "AddPaymentInfo sau eveniment personalizat OrderPlaced — NU «Purchase»",
+      "parametri": [
+        "order_ref_hash",
+        "item_id",
+        "value",
+        "currency",
+        "payment_choice (deposit|full)",
+        "deposit_value"
+      ],
+      "acord_necesar": "analytics pentru GA4; marketing pentru Meta",
+      "deduplicare_event_id": true,
+      "valoare": "totalul comenzii, cu rol informativ",
+      "este_venit": false,
+      "canal_meta": "Pixel + CAPI",
+      "note": "Nu este venit. Nu intră în rapoartele de încasări și nu se optimizează reclamele pe el ca pe o achiziție."
+    },
+    {
+      "nume": "deposit_verified",
+      "cand_se_emite": "Financiarul confirmă din extras PRIMA încasare a comenzii (avans sau integral).",
+      "emis_de": "doar server",
+      "ga4": "purchase (Measurement Protocol), transaction_id = numărul comenzii",
+      "meta": "Purchase (doar Conversions API), event_id = «purchase:{order_ref_hash}»",
+      "parametri": [
+        "transaction_id (order_ref_hash)",
+        "item_id",
+        "value = totalul comenzii",
+        "currency",
+        "amount_received",
+        "payment_stage (deposit|full)"
+      ],
+      "acord_necesar": "se trimite către GA4/Meta doar dacă vizitatorul și-a dat acordul la momentul comenzii (starea acordului se păstrează pe comandă); în CRM se înregistrează oricum",
+      "deduplicare_event_id": true,
+      "valoare": "totalul comenzii, o singură dată",
+      "este_venit": true,
+      "canal_meta": "doar CAPI",
+      "note": "Aceasta este «vânzarea» pentru produsul finit. Plățile următoare ale aceleiași comenzi NU mai emit «purchase»."
+    },
+    {
+      "nume": "offer_accepted",
+      "cand_se_emite": "Clientul confirmă interesul / acceptă oferta din linkul privat (nu e semnarea contractului).",
+      "emis_de": "server",
+      "ga4": "offer_accepted (personalizat)",
+      "meta": "— (nu se trimite)",
+      "parametri": [
+        "offer_ref_hash",
+        "item_id",
+        "currency",
+        "value (totalul ofertei)",
+        "offer_version"
+      ],
+      "acord_necesar": "analytics (prin Measurement Protocol, doar cu acordul păstrat pe lead)",
+      "deduplicare_event_id": false,
+      "valoare": "totalul ofertei, informativ",
+      "este_venit": false,
+      "canal_meta": "—",
+      "note": "Nu este venit."
+    },
+    {
+      "nume": "sale",
+      "cand_se_emite": "Lead trecut în «won»: contract semnat ȘI prima încasare confirmată (proiecte pe ofertă).",
+      "emis_de": "doar server",
+      "ga4": "purchase (Measurement Protocol), transaction_id = numărul contractului/ofertei",
+      "meta": "Purchase (doar CAPI), event_id = «purchase:{ref_hash}»",
+      "parametri": [
+        "transaction_id",
+        "item_id",
+        "value = valoarea contractului",
+        "currency",
+        "sale_type (project|finished_product)"
+      ],
+      "acord_necesar": "ca la deposit_verified",
+      "deduplicare_event_id": true,
+      "valoare": "valoarea contractului, o singură dată",
+      "este_venit": true,
+      "canal_meta": "doar CAPI",
+      "note": "Pentru produsul finit, «sale» = «deposit_verified» (același transaction_id, deci un singur «purchase»). Pentru proiecte, «sale» e singurul «purchase»."
+    }
+  ],
+  "evenimente_auxiliare": [
+    {
+      "nume": "campaign_impression",
+      "note": "Afișarea cardului/pop-up-ului de campanie; parametru ab_variant."
+    },
+    {
+      "nume": "campaign_click",
+      "note": "Click pe card/pop-up."
+    },
+    {
+      "nume": "campaign_close",
+      "note": "Închiderea pop-up-ului."
+    },
+    {
+      "nume": "payment_proof_uploaded",
+      "note": "«Am făcut transferul»: dovadă încărcată. Nu este încasare."
+    },
+    {
+      "nume": "payment_received",
+      "note": "Orice încasare confirmată ulterioară primei (sold). Doar intern, pentru raportul de încasări; nu se trimite ca «purchase»."
+    },
+    {
+      "nume": "order_cancelled / refund_recorded",
+      "note": "Anulare sau restituire; în GA4 «refund» cu același transaction_id."
+    },
+    {
+      "nume": "chat_opened / chat_handoff",
+      "note": "Deschiderea asistentului; transfer către echipă (lead_saved cu lead_type=chat se emite separat)."
+    }
+  ],
+  "raport": {
+    "dimensiuni": [
+      "sursă (utm_source/utm_medium/utm_campaign/utm_content)",
+      "limbă",
+      "țară de livrare",
+      "model"
+    ],
+    "indicatori": [
+      {
+        "nume": "Cereri",
+        "sursa": "CRM",
+        "definitie": "lead-uri salvate"
+      },
+      {
+        "nume": "Cereri calificate",
+        "sursa": "CRM",
+        "definitie": "lead-uri ajunse în «qualified» sau cu scor ≥ 6; pentru Tiny în mod informare: teren + țară + acces cunoscut"
+      },
+      {
+        "nume": "Timp până la răspuns",
+        "sursa": "CRM",
+        "definitie": "de la salvarea cererii până la primul contact consemnat de un om; mediană și percentila 90, în ore lucrătoare"
+      },
+      {
+        "nume": "Ore de ofertare",
+        "sursa": "CRM",
+        "definitie": "timp consemnat pe sarcinile de deviz/ofertă per lead (necesită pontaj pe sarcină — DE CONFIRMAT dacă echipa îl va completa)"
+      },
+      {
+        "nume": "Rată ofertă–contract",
+        "sursa": "CRM",
+        "definitie": "contracte semnate / oferte trimise, pe cohorta lunii în care a fost trimisă oferta"
+      },
+      {
+        "nume": "Comenzi plasate",
+        "sursa": "CRM",
+        "definitie": "order_placed (în așteptare)"
+      },
+      {
+        "nume": "Comenzi confirmate",
+        "sursa": "registru de încasări",
+        "definitie": "comenzi cu deposit_verified"
+      },
+      {
+        "nume": "Încasări",
+        "sursa": "registru de încasări",
+        "definitie": "sume confirmate din extras, pe monedă, la data încasării"
+      },
+      {
+        "nume": "Abandon",
+        "sursa": "GA4 + jurnal intern",
+        "definitie": "begin_checkout fără order_placed; delivery_check fără pas următor"
+      }
+    ]
+  }
+}

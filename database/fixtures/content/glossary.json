@@ -1,0 +1,1359 @@
+{
+  "meta": {
+    "stare": "propunere pentru validare",
+    "actualizat": "2026-12-30",
+    "nota": "EN, FR și BG sunt propuneri de lucru, nefăcute de traducători nativi. Niciun termen nu se publică în FR/BG fără revizie nativă de specialitate (construcții din lemn). Toponimele și numele de modele nu se traduc."
+  },
+  "reguli": [
+    "Numele de localități și de modele nu se traduc (Poiana Mărului rămâne Poiana Mărului, nu «Mărului Meadow»).",
+    "Un termen românesc = un singur echivalent pe limbă, în tot site-ul, în oferte, PDF și e-mailuri.",
+    "Suprafețele poartă mereu felul lor (construită / utilă / desfășurată).",
+    "«Timber frame / ossature bois» nu se folosește pentru casele din grindă masivă."
+  ],
+  "termeni": [
+    {
+      "categorie": "material și sistem",
+      "ro": "lemn masiv",
+      "en": "solid timber",
+      "fr": "bois massif",
+      "bg": "масивна дървесина",
+      "nota": "Material structural plin. La PODREG: perete din grindă plină de 100–150 mm.",
+      "de_evitat": [
+        "timber frame",
+        "log (dacă sugerează bușteni rotunzi)"
+      ],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "material și sistem",
+      "ro": "casă din lemn masiv",
+      "en": "solid timber house",
+      "fr": "maison en bois massif",
+      "bg": "къща от масивно дърво",
+      "nota": "Termenul-umbrelă al ofertei.",
+      "de_evitat": [
+        "wooden house (prea vag)",
+        "prefab"
+      ],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "material și sistem",
+      "ro": "lemn profilat",
+      "en": "profiled timber",
+      "fr": "bois profilé",
+      "bg": "профилирана дървесина",
+      "nota": "Lemn cu profil de îmbinare pe lungime. La căsuța de grădină: 40 mm — nu se numește «lemn masiv» în sensul caselor.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "material și sistem",
+      "ro": "grindă (dublu) profilată",
+      "en": "(double) tongue-and-groove wall beam",
+      "fr": "madrier (double rainure et languette)",
+      "bg": "профилирана греда (двоен шлиц)",
+      "nota": "Elementul de perete. FR: «madrier» este termenul uzual.",
+      "de_evitat": [
+        "poutre pentru element de perete (poutre = grindă de planșeu/acoperiș)"
+      ],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "material și sistem",
+      "ro": "bârnă / bârne",
+      "en": "wall log / square log",
+      "fr": "madrier · rondin (doar pentru bușteni rotunzi)",
+      "bg": "греда",
+      "nota": "Termen popular pentru grinda de perete. Pe site se folosește «grindă»; «bârnă» doar dacă proprietarul îl preferă — DE CONFIRMAT.",
+      "de_evitat": [
+        "fuste (FR) pentru grinzi profilate: înseamnă bușteni rotunzi"
+      ],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "material și sistem",
+      "ro": "grindă",
+      "en": "beam",
+      "fr": "poutre",
+      "bg": "греда",
+      "nota": "Element orizontal de structură (planșeu, acoperiș). În textele PODREG înseamnă și elementul de perete — de precizat din context.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "material și sistem",
+      "ro": "rășinoase (molid, brad)",
+      "en": "softwood (spruce, fir)",
+      "fr": "résineux (épicéa, sapin)",
+      "bg": "иглолистна дървесина (смърч, ела)",
+      "nota": "Esența de bază.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "material și sistem",
+      "ro": "stejar",
+      "en": "oak",
+      "fr": "chêne",
+      "bg": "дъб",
+      "nota": "Tălpi, trepte, dușumele.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "material și sistem",
+      "ro": "frasin",
+      "en": "ash",
+      "fr": "frêne",
+      "bg": "ясен",
+      "nota": "Scări.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "material și sistem",
+      "ro": "salcâm",
+      "en": "black locust (robinia)",
+      "fr": "robinier (faux acacia)",
+      "bg": "акация (бяла акация)",
+      "nota": "Cuiele de lemn dintre grinzi. EN/FR: nu «acacia».",
+      "de_evitat": [
+        "acacia"
+      ],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "material și sistem",
+      "ro": "îmbinare în coadă de rândunică",
+      "en": "dovetail corner joint",
+      "fr": "assemblage à queue d'aronde",
+      "bg": "сглобка «лястовича опашка»",
+      "nota": "Îmbinarea de colț specifică. Se menționează doar la modelele care o au.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "material și sistem",
+      "ro": "îmbinare tip «clește»",
+      "en": "cross-lap corner joint",
+      "fr": "assemblage à mi-bois croisé",
+      "bg": "сглобка «на кръст»",
+      "nota": "La căsuța de grădină. Traducerile sunt aproximări — de validat cu un tehnician.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "material și sistem",
+      "ro": "tasarea lemnului",
+      "en": "timber settling",
+      "fr": "tassement du bois",
+      "bg": "слягане на дървесината",
+      "nota": "Scăderea pe verticală a pereților prin uscare; «sisteme de compensare a tasării».",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "material și sistem",
+      "ro": "structură pe cadre de lemn",
+      "en": "timber frame",
+      "fr": "ossature bois",
+      "bg": "дървена скелетна конструкция",
+      "nota": "Sistem diferit de lemnul masiv. La PODREG: doar cabana pe piloni și unele anexe/dublaje.",
+      "de_evitat": [
+        "a numi astfel casele din grindă masivă"
+      ],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "material și sistem",
+      "ro": "lemn clasificat C24",
+      "en": "C24 graded structural timber",
+      "fr": "bois de structure classé C24",
+      "bg": "конструкционна дървесина клас C24",
+      "nota": "Clasă de rezistență; se menționează doar unde e folosită.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "material și sistem",
+      "ro": "dublaj interior cu izolație",
+      "en": "insulated interior lining",
+      "fr": "doublage intérieur isolé",
+      "bg": "вътрешна обшивка с изолация",
+      "nota": "Strat suplimentar pentru eficiență energetică; opțional, pe deviz.",
+      "de_evitat": [
+        "timberframe (cum apare azi la Cahute)"
+      ],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "material și sistem",
+      "ro": "vată bazaltică",
+      "en": "stone wool",
+      "fr": "laine de roche",
+      "bg": "каменна вата",
+      "nota": "Termoizolație.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "material și sistem",
+      "ro": "lambriu",
+      "en": "tongue-and-groove cladding / panelling",
+      "fr": "lambris",
+      "bg": "ламперия",
+      "nota": "Finisaj de 21 mm produs de PODREG.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "material și sistem",
+      "ro": "dușumea",
+      "en": "floorboards",
+      "fr": "plancher / lames de plancher",
+      "bg": "дюшеме",
+      "nota": "Pardoseală din lemn.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "material și sistem",
+      "ro": "deck / pardoseală de terasă",
+      "en": "decking",
+      "fr": "lames de terrasse",
+      "bg": "декинг",
+      "nota": "40 mm, profil antiderapant.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "material și sistem",
+      "ro": "lemn tratat în autoclavă, clasa de utilizare 4",
+      "en": "pressure-treated timber, use class 4",
+      "fr": "bois traité en autoclave, classe d'emploi 4",
+      "bg": "автоклавно импрегнирана дървесина, клас на употреба 4",
+      "nota": "Pe site apare greșit «clasa 4 biodegradabilitate».",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "proces",
+      "ro": "debitare",
+      "en": "sawing",
+      "fr": "sciage",
+      "bg": "бичене",
+      "nota": "Primul pas în atelier.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "proces",
+      "ro": "profilare",
+      "en": "profiling / moulding",
+      "fr": "profilage",
+      "bg": "профилиране",
+      "nota": "",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "proces",
+      "ro": "uscare (în uscător)",
+      "en": "kiln drying",
+      "fr": "séchage en séchoir",
+      "bg": "сушене в сушилня",
+      "nota": "«Umiditate 8–10 %» apare pe site pentru lambriu — de confirmat.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "proces",
+      "ro": "premontaj",
+      "en": "pre-assembly (at the workshop)",
+      "fr": "prémontage en atelier",
+      "bg": "предварителен монтаж (в цеха)",
+      "nota": "Casa se asamblează de probă în atelier, apoi se demontează și se numerotează. Inclus în prețul kitului.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "proces",
+      "ro": "automontaj",
+      "en": "self-assembly",
+      "fr": "auto-montage / à monter soi-même",
+      "bg": "самостоятелен монтаж",
+      "nota": "Clientul (sau echipa lui) montează pe teren.",
+      "de_evitat": [
+        "DIY în texte tehnice"
+      ],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "proces",
+      "ro": "montaj pe teren",
+      "en": "on-site assembly",
+      "fr": "montage sur site",
+      "bg": "монтаж на място",
+      "nota": "Se ofertează separat.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "proces",
+      "ro": "atelier / fabrică",
+      "en": "workshop",
+      "fr": "atelier",
+      "bg": "цех / работилница",
+      "nota": "Pe site apar ambele; propunem «atelier» consecvent («fabrică» doar în «curtea fabricii»).",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "proces",
+      "ro": "dulgher",
+      "en": "carpenter",
+      "fr": "charpentier",
+      "bg": "дърводелец (дюлгерин)",
+      "nota": "",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "proces",
+      "ro": "tâmplar",
+      "en": "joiner",
+      "fr": "menuisier",
+      "bg": "дограмаджия / мебелист",
+      "nota": "",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "comercial",
+      "ro": "kit",
+      "en": "kit",
+      "fr": "kit",
+      "bg": "комплект",
+      "nota": "Setul de elemente din lemn pregătite pentru automontaj. Nu este casa terminată.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "comercial",
+      "ro": "furnitură din lemn",
+      "en": "timber supply package",
+      "fr": "fourniture bois",
+      "bg": "доставка на дървен материал",
+      "nota": "Doar lemnul structurii (cabana pe piloni). Mai puțin decât un kit complet de pereți.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "comercial",
+      "ro": "deviz",
+      "en": "cost breakdown / itemised estimate",
+      "fr": "devis détaillé",
+      "bg": "количествено-стойностна сметка",
+      "nota": "Document pe capitole, cu cantități și prețuri.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "comercial",
+      "ro": "deviz orientativ / estimare",
+      "en": "indicative estimate",
+      "fr": "estimation indicative",
+      "bg": "ориентировъчна оценка",
+      "nota": "Calcul pe loc, fără valoare contractuală.",
+      "de_evitat": [
+        "quote / devis / оферта pentru estimare"
+      ],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "comercial",
+      "ro": "ofertă",
+      "en": "quotation / offer",
+      "fr": "offre / devis",
+      "bg": "оферта",
+      "nota": "Document comercial cu valabilitate. În FR, «devis» acoperă și oferta — de decis cu un nativ.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "comercial",
+      "ro": "necesită ofertă",
+      "en": "quote required",
+      "fr": "sur devis",
+      "bg": "по запитване",
+      "nota": "Eticheta pentru elemente fără preț fix.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "comercial",
+      "ro": "studiu tehnico-financiar",
+      "en": "technical and financial study",
+      "fr": "étude technique et financière",
+      "bg": "технико-финансово проучване",
+      "nota": "Pasul plătit din /proces/.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "comercial",
+      "ro": "avans",
+      "en": "deposit / advance payment",
+      "fr": "acompte",
+      "bg": "авансово плащане (капаро)",
+      "nota": "FR: «acompte» (nu «arrhes», care are alt regim juridic) — de validat juridic.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "comercial",
+      "ro": "sold",
+      "en": "balance",
+      "fr": "solde",
+      "bg": "остатък",
+      "nota": "",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "comercial",
+      "ro": "de la (preț de pornire)",
+      "en": "from",
+      "fr": "à partir de",
+      "bg": "от",
+      "nota": "Mereu urmat de bază și regimul de TVA.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "comercial",
+      "ro": "fără TVA / cu TVA inclus",
+      "en": "excl. VAT / incl. VAT",
+      "fr": "HT / TTC",
+      "bg": "без ДДС / с ДДС",
+      "nota": "Cota nu se presupune.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "comercial",
+      "ro": "EXW Răstolița",
+      "en": "EXW Răstolița (ex works)",
+      "fr": "EXW Răstolița (départ atelier)",
+      "bg": "EXW Ръстолица (франко завода)",
+      "nota": "Clientul preia marfa de la atelier. La prima apariție se explică pe scurt. Transliterarea BG a localității — de validat.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "comercial",
+      "ro": "contract",
+      "en": "contract",
+      "fr": "contrat",
+      "bg": "договор",
+      "nota": "Semnarea lui e distinctă de acceptarea ofertei.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "comercial",
+      "ro": "comandă",
+      "en": "order",
+      "fr": "commande",
+      "bg": "поръчка",
+      "nota": "Pentru produsul finit.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "comercial",
+      "ro": "proformă",
+      "en": "pro forma invoice",
+      "fr": "facture pro forma",
+      "bg": "проформа фактура",
+      "nota": "",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "comercial",
+      "ro": "transfer bancar",
+      "en": "bank transfer",
+      "fr": "virement bancaire",
+      "bg": "банков превод",
+      "nota": "",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "comercial",
+      "ro": "garanție",
+      "en": "warranty",
+      "fr": "garantie",
+      "bg": "гаранция",
+      "nota": "Fără durată până la confirmare.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "suprafețe",
+      "ro": "suprafață construită (la sol)",
+      "en": "built footprint area",
+      "fr": "emprise au sol",
+      "bg": "застроена площ",
+      "nota": "Amprenta clădirii pe teren. Echivalențele FR/BG au definiții legale proprii — de validat.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "suprafețe",
+      "ro": "suprafață utilă",
+      "en": "usable floor area",
+      "fr": "surface habitable / surface utile",
+      "bg": "полезна площ",
+      "nota": "Fără pereți. FR: «surface habitable» are definiție legală proprie.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "suprafețe",
+      "ro": "suprafață desfășurată",
+      "en": "gross floor area (all levels)",
+      "fr": "surface de plancher (tous niveaux)",
+      "bg": "разгъната застроена площ",
+      "nota": "Suma nivelurilor.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "suprafețe",
+      "ro": "amprentă la sol",
+      "en": "footprint",
+      "fr": "emprise au sol",
+      "bg": "застроено петно",
+      "nota": "Dimensiuni exterioare, ex. 10,00 × 8,40 m.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "suprafețe",
+      "ro": "mezanin",
+      "en": "mezzanine",
+      "fr": "mezzanine",
+      "bg": "мецанин (полуетаж)",
+      "nota": "",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "suprafețe",
+      "ro": "gol peste living (vide-séjour)",
+      "en": "double-height living room",
+      "fr": "séjour cathédrale / vide sur séjour",
+      "bg": "двойна височина на дневната",
+      "nota": "Pe site apare «vide sejour».",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "suprafețe",
+      "ro": "niveluri",
+      "en": "storeys",
+      "fr": "niveaux",
+      "bg": "нива / етажи",
+      "nota": "Pe site apare «nivele».",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "elemente",
+      "ro": "șarpantă",
+      "en": "roof structure / roof frame",
+      "fr": "charpente",
+      "bg": "покривна конструкция",
+      "nota": "",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "elemente",
+      "ro": "fermă",
+      "en": "roof truss",
+      "fr": "ferme",
+      "bg": "покривна ферма",
+      "nota": "Valea Doftanei: fermă aparentă.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "elemente",
+      "ro": "căprior (regional: corn)",
+      "en": "rafter",
+      "fr": "chevron",
+      "bg": "ребро (мертек)",
+      "nota": "Pe site apare «corni».",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "elemente",
+      "ro": "cosoroabă / pană (regional: cai)",
+      "en": "purlin / wall plate",
+      "fr": "panne / sablière",
+      "bg": "столица / мауерлат",
+      "nota": "Pe site apare «cai» — sensul exact DE CONFIRMAT cu atelierul.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "elemente",
+      "ro": "talpă",
+      "en": "sole plate",
+      "fr": "lisse basse",
+      "bg": "долен пояс (подложна греда)",
+      "nota": "Din stejar, la baza pereților.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "elemente",
+      "ro": "învelitoare",
+      "en": "roof covering",
+      "fr": "couverture",
+      "bg": "покривно покритие",
+      "nota": "De regulă NU e în kit (excepții: Cassine, Tiny House Caransebeș).",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "elemente",
+      "ro": "tâmplărie exterioară",
+      "en": "external joinery (windows and doors)",
+      "fr": "menuiseries extérieures",
+      "bg": "външна дограма",
+      "nota": "De regulă nu e în kit.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "elemente",
+      "ro": "tâmplărie interioară",
+      "en": "interior doors",
+      "fr": "menuiseries intérieures",
+      "bg": "вътрешни врати",
+      "nota": "Unele modele: uși de la terți.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "elemente",
+      "ro": "pazie",
+      "en": "fascia board",
+      "fr": "planche de rive",
+      "bg": "челна дъска",
+      "nota": "",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "elemente",
+      "ro": "balustradă / mână curentă",
+      "en": "balustrade / handrail",
+      "fr": "garde-corps / main courante",
+      "bg": "парапет / ръкохватка",
+      "nota": "",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "elemente",
+      "ro": "streașină",
+      "en": "eaves",
+      "fr": "débord de toit",
+      "bg": "стреха",
+      "nota": "",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "elemente",
+      "ro": "fundație",
+      "en": "foundation",
+      "fr": "fondations",
+      "bg": "фундамент",
+      "nota": "În sarcina beneficiarului.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "elemente",
+      "ro": "piloni",
+      "en": "stilts / piles",
+      "fr": "pilotis",
+      "bg": "пилоти",
+      "nota": "",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "elemente",
+      "ro": "instalații",
+      "en": "building services (plumbing, electrical)",
+      "fr": "réseaux (plomberie, électricité)",
+      "bg": "инсталации (ВиК, електро)",
+      "nota": "Nu sunt incluse.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "produse",
+      "ro": "cabană",
+      "en": "cabin",
+      "fr": "chalet",
+      "bg": "вила / хижа",
+      "nota": "FR «chalet» e termenul potrivit; «cabane» înseamnă adăpost rudimentar.",
+      "de_evitat": [
+        "cabane (FR) pentru case de locuit"
+      ],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "produse",
+      "ro": "căsuță de grădină",
+      "en": "garden cabin",
+      "fr": "abri de jardin / chalet de jardin",
+      "bg": "градинска къща",
+      "nota": "",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "produse",
+      "ro": "casă gata de livrare (produs finit)",
+      "en": "ready-to-deliver house (finished product)",
+      "fr": "maison prête à livrer",
+      "bg": "готова за доставка къща",
+      "nota": "Tiny House 22 m². «La cheie / turnkey / clé en main / до ключ» doar dacă fișa confirmă nivelul de echipare.",
+      "de_evitat": [
+        "turnkey fără fișă"
+      ],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "produse",
+      "ro": "terasă (acoperită)",
+      "en": "(covered) terrace",
+      "fr": "terrasse (couverte)",
+      "bg": "(покрита) тераса",
+      "nota": "",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "produse",
+      "ro": "foișor",
+      "en": "gazebo",
+      "fr": "kiosque de jardin / gloriette",
+      "bg": "беседка",
+      "nota": "",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "produse",
+      "ro": "carport",
+      "en": "carport",
+      "fr": "carport / abri voiture",
+      "bg": "навес за автомобил",
+      "nota": "",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "produse",
+      "ro": "scară interioară",
+      "en": "interior staircase",
+      "fr": "escalier intérieur",
+      "bg": "вътрешно стълбище",
+      "nota": "",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "produse",
+      "ro": "treaptă / contratreaptă",
+      "en": "tread / riser",
+      "fr": "marche / contremarche",
+      "bg": "стъпало / чело",
+      "nota": "",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "produse",
+      "ro": "riflaje",
+      "en": "vertical timber slats",
+      "fr": "claustra en tasseaux",
+      "bg": "декоративни ламели",
+      "nota": "",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "produse",
+      "ro": "observator de vânătoare",
+      "en": "hunting hide / observation tower",
+      "fr": "mirador de chasse",
+      "bg": "ловна чакало (наблюдателница)",
+      "nota": "BG de validat.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "produse",
+      "ro": "lucrare executată",
+      "en": "completed project",
+      "fr": "réalisation",
+      "bg": "изпълнен проект",
+      "nota": "Portofoliu; nu înseamnă stoc.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "livrare și teren",
+      "ro": "transport",
+      "en": "transport / delivery",
+      "fr": "transport / livraison",
+      "bg": "транспорт / доставка",
+      "nota": "Se calculează separat.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "livrare și teren",
+      "ro": "verificarea livrării",
+      "en": "delivery check",
+      "fr": "vérification de livraison",
+      "bg": "проверка за доставка",
+      "nota": "Numele funcției din pagina Tiny.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "livrare și teren",
+      "ro": "acces pentru camion",
+      "en": "lorry access",
+      "fr": "accès poids lourd",
+      "bg": "достъп за камион",
+      "nota": "",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "livrare și teren",
+      "ro": "macara",
+      "en": "crane",
+      "fr": "grue",
+      "bg": "кран",
+      "nota": "Linie separată de cost.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "livrare și teren",
+      "ro": "descărcare / amplasare",
+      "en": "unloading / positioning",
+      "fr": "déchargement / mise en place",
+      "bg": "разтоварване / поставяне",
+      "nota": "",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "livrare și teren",
+      "ro": "racordări (apă, curent, canalizare)",
+      "en": "utility connections (water, electricity, drainage)",
+      "fr": "raccordements (eau, électricité, évacuation)",
+      "bg": "присъединяване (вода, ток, канализация)",
+      "nota": "Nu sunt incluse.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "livrare și teren",
+      "ro": "autorizație de construire",
+      "en": "building permit",
+      "fr": "permis de construire / déclaration préalable",
+      "bg": "разрешение за строеж",
+      "nota": "Regimul diferă pe țări; nu se afirmă nimic fără validare locală.",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "livrare și teren",
+      "ro": "beneficiar",
+      "en": "client / customer",
+      "fr": "client / maître d'ouvrage",
+      "bg": "възложител / клиент",
+      "nota": "Pe site: «beneficiar». În microcopy: «tu».",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    },
+    {
+      "categorie": "livrare și teren",
+      "ro": "predare",
+      "en": "handover",
+      "fr": "remise / réception",
+      "bg": "предаване",
+      "nota": "",
+      "de_evitat": [],
+      "revizie": {
+        "en": "recomandată",
+        "fr": "necesită revizie nativă",
+        "bg": "necesită revizie nativă"
+      },
+      "aprobat": false
+    }
+  ]
+}

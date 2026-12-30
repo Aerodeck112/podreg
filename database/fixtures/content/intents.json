@@ -1,0 +1,681 @@
+{
+  "meta": {
+    "stare": "propunere pentru validare",
+    "actualizat": "2026-12-30",
+    "nota": "Termenii sunt ipoteze de cercetat; nu există volume de căutare verificate. Fiecare termen are validat_local=false până la confirmare cu instrument și vorbitor nativ. URL-urile marcate propus=true nu există încă."
+  },
+  "grupuri": [
+    {
+      "id": "case-lemn-masiv",
+      "nume": "Case din lemn masiv",
+      "etapa": "evaluare",
+      "pagina_principala": {
+        "ro": "/cabane-case-lemn/",
+        "en": "/en/cabane-case-lemn/",
+        "fr": null,
+        "bg": null,
+        "propus": false
+      },
+      "studii_de_caz": [
+        "/cabane-case-lemn/cabana-valea-doftanei/",
+        "/cabane-case-lemn/casa-carcassonne/",
+        "/cabane-case-lemn/casa-din-lemn-saissac/",
+        "/cabane-case-lemn/cabana-les-thuiles/"
+      ],
+      "cta": [
+        "Vezi devizul rapid",
+        "Încarcă schița ta"
+      ],
+      "intrebari": [
+        "Ce înseamnă lemn masiv față de structură pe cadre?",
+        "De la ce preț pornește un kit și ce nu include?"
+      ],
+      "termeni": {
+        "ro": [
+          {
+            "termen": "case din lemn masiv",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "case din lemn",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "preț casă din lemn masiv",
+            "validat_local": false,
+            "volum": null
+          }
+        ],
+        "en": [
+          {
+            "termen": "solid timber house kits",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "solid wood house manufacturer Romania",
+            "validat_local": false,
+            "volum": null
+          }
+        ],
+        "fr": [
+          {
+            "termen": "maison en bois massif",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "maison en madriers",
+            "validat_local": false,
+            "volum": null
+          }
+        ],
+        "bg": [
+          {
+            "termen": "дървени къщи",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "дървена къща от масив",
+            "validat_local": false,
+            "volum": null
+          }
+        ]
+      },
+      "actiune": "rescriere categorie (un H1, text introductiv, carduri comparabile)",
+      "incredere": "medie",
+      "observatii": "Nu prezenta oferta ca timber frame; singurul model pe cadre este cabana pe piloni."
+    },
+    {
+      "id": "cabane-munte",
+      "nume": "Cabane de munte",
+      "etapa": "evaluare",
+      "pagina_principala": {
+        "ro": "/cabane-case-lemn/",
+        "en": "/en/cabane-case-lemn/",
+        "fr": null,
+        "bg": null,
+        "propus": false
+      },
+      "studii_de_caz": [
+        "/cabane-case-lemn/poiana-marului/",
+        "/cabane-case-lemn/cabana-apuseni-zakopane/",
+        "/cabane-case-lemn/cabana-posaga/",
+        "/cabane-case-lemn/cabana-ibanesti/",
+        "/cabane-case-lemn/cabana-pont-de-fosse/",
+        "/cabana-comandau/"
+      ],
+      "cta": [
+        "Vezi devizul rapid",
+        "Vreau să modific proiectul"
+      ],
+      "intrebari": [
+        "Ce cabană se potrivește unei familii?",
+        "Pot vedea una construită?"
+      ],
+      "termeni": {
+        "ro": [
+          {
+            "termen": "cabane din lemn",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "cabană de munte din lemn",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "cabane lemn masiv preț",
+            "validat_local": false,
+            "volum": null
+          }
+        ],
+        "en": [
+          {
+            "termen": "mountain cabin kit",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "log cabin kit",
+            "validat_local": false,
+            "volum": null
+          }
+        ],
+        "fr": [
+          {
+            "termen": "chalet en madriers",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "chalet en bois en kit",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "chalet de montagne en bois",
+            "validat_local": false,
+            "volum": null
+          }
+        ],
+        "bg": [
+          {
+            "termen": "дървени вили",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "планинска дървена къща",
+            "validat_local": false,
+            "volum": null
+          }
+        ]
+      },
+      "actiune": "aceeași pagină principală ca grupul «case»; filtru în categorie, nu pagină nouă, până există conținut distinct",
+      "incredere": "medie",
+      "observatii": "Risc de suprapunere cu «case din lemn masiv»: aceeași categorie servește ambele intenții."
+    },
+    {
+      "id": "kit-automontaj",
+      "nume": "Kit de automontaj",
+      "etapa": "informare → evaluare",
+      "pagina_principala": {
+        "ro": "/kit-automontaj/",
+        "en": null,
+        "fr": null,
+        "bg": null,
+        "propus": true
+      },
+      "studii_de_caz": [
+        "/cabana-comandau/",
+        "/tiny-house-caransebes/",
+        "/casute-de-lemn/cabana-din-lemn-masiv-model-cassine/"
+      ],
+      "cta": [
+        "Vezi modelele disponibile în kit",
+        "Vezi devizul rapid"
+      ],
+      "intrebari": [
+        "Ce primesc în kit?",
+        "Ce mai am de plătit până la casa locuibilă?",
+        "Pot monta singur?",
+        "Ce înseamnă EXW Răstolița?"
+      ],
+      "termeni": {
+        "ro": [
+          {
+            "termen": "kit casă lemn automontaj",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "cabană lemn kit",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "casă din lemn la kit",
+            "validat_local": false,
+            "volum": null
+          }
+        ],
+        "en": [
+          {
+            "termen": "solid timber house kits",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "self-build timber cabin kit",
+            "validat_local": false,
+            "volum": null
+          }
+        ],
+        "fr": [
+          {
+            "termen": "chalet en kit",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "maison bois en kit à monter soi-même",
+            "validat_local": false,
+            "volum": null
+          }
+        ],
+        "bg": [
+          {
+            "termen": "сглобяеми дървени къщи",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "дървена къща комплект",
+            "validat_local": false,
+            "volum": null
+          }
+        ]
+      },
+      "actiune": "conținut nou (ghid) — lipsește o pagină care explică kitul",
+      "incredere": "mare (lipsa e observată; cererea e ipoteză)",
+      "observatii": "Formularea de kit se aplică numai pachetelor de kit."
+    },
+    {
+      "id": "tiny-house-la-cheie",
+      "nume": "Tiny house la cheie / gata de livrare",
+      "etapa": "decizie",
+      "pagina_principala": {
+        "ro": "/tiny-house-22/",
+        "en": "/en/tiny-house-22/",
+        "fr": "/fr/tiny-house-22/",
+        "bg": "/bg/tiny-house-22/",
+        "propus": true
+      },
+      "studii_de_caz": [
+        "/tiny-house-22/#tur-interior",
+        "/tiny-house-22/#livrare"
+      ],
+      "cta": [
+        "Verifică livrarea",
+        "Cere confirmarea livrării",
+        "Anunță-mă când este gata (înainte de activare)"
+      ],
+      "intrebari": [
+        "Ce vine cu casa?",
+        "Ce pregătesc eu?",
+        "Cât costă până la mine?",
+        "Am nevoie de autorizație?"
+      ],
+      "termeni": {
+        "ro": [
+          {
+            "termen": "tiny house România",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "tiny house la cheie",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "casă mică gata de livrare",
+            "validat_local": false,
+            "volum": null
+          }
+        ],
+        "en": [
+          {
+            "termen": "tiny house delivered",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "turnkey tiny house Europe",
+            "validat_local": false,
+            "volum": null
+          }
+        ],
+        "fr": [
+          {
+            "termen": "tiny house livrée",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "tiny house clé en main",
+            "validat_local": false,
+            "volum": null
+          }
+        ],
+        "bg": [
+          {
+            "termen": "малки дървени къщи",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "малка къща до ключ",
+            "validat_local": false,
+            "volum": null
+          }
+        ]
+      },
+      "actiune": "pagină nouă, după validarea fișei; versiunile pe limbi doar după traducere completă și eligibilitate de livrare aprobată",
+      "incredere": "mică până la fișa produsului",
+      "observatii": "«La cheie» se folosește doar dacă fișa confirmă nivelul de echipare. Nu se preiau date de la Tiny House 23 sau Tiny House Caransebeș. Suprapunere de rezolvat cu /tiny-house-caransebes/ și /tiny-house-23/."
+    },
+    {
+      "id": "casute-gradina",
+      "nume": "Căsuțe mici de grădină",
+      "etapa": "evaluare → decizie",
+      "pagina_principala": {
+        "ro": "/casute-de-lemn/",
+        "en": "/en/casute-de-lemn/",
+        "fr": null,
+        "bg": null,
+        "propus": false
+      },
+      "studii_de_caz": [
+        "/casute-de-lemn/casuta-de-gradina-din-lemn-profilat/",
+        "/casute-de-lemn/cabana-din-lemn-masiv-model-fuste/",
+        "/casute-de-lemn/cabana-din-lemn-masiv-model-la-chaup/",
+        "/casute-de-lemn/cabana-din-lemn-masiv-model-cahute/"
+      ],
+      "cta": [
+        "Vezi ce include kitul",
+        "Cere devizul"
+      ],
+      "intrebari": [
+        "Cât costă o căsuță de grădină?",
+        "E inclusă învelitoarea?",
+        "Se poate monta de către voi?"
+      ],
+      "termeni": {
+        "ro": [
+          {
+            "termen": "căsuță de grădină din lemn",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "căsuță lemn grădină preț",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "cabană mică din lemn",
+            "validat_local": false,
+            "volum": null
+          }
+        ],
+        "en": [
+          {
+            "termen": "garden cabin kit",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "small timber cabin",
+            "validat_local": false,
+            "volum": null
+          }
+        ],
+        "fr": [
+          {
+            "termen": "abri de jardin en madriers",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "petit chalet en bois",
+            "validat_local": false,
+            "volum": null
+          }
+        ],
+        "bg": [
+          {
+            "termen": "градинска къща от дърво",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "малки дървени къщи",
+            "validat_local": false,
+            "volum": null
+          }
+        ]
+      },
+      "actiune": "rescriere categorie; separarea clară căsuță de grădină (lemn profilat 40 mm) / cabană mică (lemn masiv) / casă gata de livrare",
+      "incredere": "medie",
+      "observatii": "«малки дървени къщи» apare și la tiny: de decis pagina principală pe BG după validare."
+    },
+    {
+      "id": "proiect-propriu",
+      "nume": "Casă pe proiectul meu",
+      "etapa": "evaluare",
+      "pagina_principala": {
+        "ro": "/proces/",
+        "en": "/en/proces/",
+        "fr": null,
+        "bg": null,
+        "propus": false
+      },
+      "studii_de_caz": [
+        "/cabane-case-lemn/cabana-valea-doftanei/",
+        "/cabane-case-lemn/cabana-posaga/"
+      ],
+      "cta": [
+        "Trimite planurile",
+        "Începe cu estimarea gratuită"
+      ],
+      "intrebari": [
+        "Lucrați după proiectul meu?",
+        "Cât costă analiza?",
+        "Ce documente trebuie?"
+      ],
+      "termeni": {
+        "ro": [
+          {
+            "termen": "casă din lemn pe comandă",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "casă lemn după proiect",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "constructor case lemn",
+            "validat_local": false,
+            "volum": null
+          }
+        ],
+        "en": [
+          {
+            "termen": "custom solid timber house",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "bespoke timber house builder",
+            "validat_local": false,
+            "volum": null
+          }
+        ],
+        "fr": [
+          {
+            "termen": "constructeur maison bois massif sur mesure",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "chalet sur mesure",
+            "validat_local": false,
+            "volum": null
+          }
+        ],
+        "bg": [
+          {
+            "termen": "дървена къща по проект",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "дървени къщи по поръчка",
+            "validat_local": false,
+            "volum": null
+          }
+        ]
+      },
+      "actiune": "rescriere /proces/ în pași numerotați; «Încarcă schița» lângă modele",
+      "incredere": "medie",
+      "observatii": "Tariful de analiză (500–1.000 RON) se afișează doar după confirmarea politicii."
+    },
+    {
+      "id": "costuri-livrare",
+      "nume": "Costuri de livrare, transport și montaj",
+      "etapa": "decizie",
+      "pagina_principala": {
+        "ro": "/tiny-house-22/#livrare",
+        "en": null,
+        "fr": null,
+        "bg": null,
+        "propus": true
+      },
+      "pagina_secundara": {
+        "ro": "/transport-si-montaj/",
+        "propus": true
+      },
+      "studii_de_caz": [],
+      "cta": [
+        "Verifică livrarea",
+        "Cere confirmarea livrării"
+      ],
+      "intrebari": [
+        "Cât costă transportul până la mine?",
+        "Cine aduce macaraua?",
+        "Montajul e inclus?",
+        "Livrați în afara României?"
+      ],
+      "termeni": {
+        "ro": [
+          {
+            "termen": "transport casă lemn",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "cost montaj casă din lemn",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "livrare tiny house",
+            "validat_local": false,
+            "volum": null
+          }
+        ],
+        "en": [
+          {
+            "termen": "timber house kit delivery cost",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "tiny house delivery cost",
+            "validat_local": false,
+            "volum": null
+          }
+        ],
+        "fr": [
+          {
+            "termen": "livraison chalet en kit",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "prix livraison tiny house",
+            "validat_local": false,
+            "volum": null
+          }
+        ],
+        "bg": [
+          {
+            "termen": "доставка дървена къща",
+            "validat_local": false,
+            "volum": null
+          },
+          {
+            "termen": "цена монтаж дървена къща",
+            "validat_local": false,
+            "volum": null
+          }
+        ]
+      },
+      "actiune": "conținut nou; fără cifre până la confirmarea regulilor de transport",
+      "incredere": "mică (nu există date logistice aprobate)",
+      "observatii": "Nu se publică pagini de țară fără informații logistice specifice. Nicio livrare documentată nu e disponibilă încă drept studiu de caz."
+    }
+  ],
+  "suprapuneri": [
+    {
+      "pagini": [
+        "/tiny-house-caransebes/",
+        "/tiny-house-22/",
+        "/tiny-house-23/"
+      ],
+      "problema": "trei pagini pe «tiny house» cu 22/23 m²",
+      "propunere": "H1 și titlu cu stadiul livrării; linkuri reciproce; fără canonical încrucișat",
+      "dovada": "conținut, nu date Search Console"
+    },
+    {
+      "pagini": [
+        "/cabane-case-lemn/",
+        "/casute-de-lemn/"
+      ],
+      "problema": "«cabane» apare în ambele categorii",
+      "propunere": "prag la 40 m²; titluri distincte",
+      "dovada": "conținut"
+    },
+    {
+      "pagini": [
+        "/scari-interioare-de-lemn-model-rastolita/",
+        "/scari-interioare-de-lemn-model-reghin/",
+        "/scari-interioare-de-lemn-model-reghin-barnutiu/"
+      ],
+      "problema": "text identic",
+      "propunere": "text propriu sau consolidare cu 301 individual",
+      "dovada": "conținut identic observat"
+    },
+    {
+      "pagini": [
+        "/cabane-case-lemn/casa-carcassonne/",
+        "/cabane-case-lemn/casa-din-lemn-saissac/"
+      ],
+      "problema": "text aproape identic",
+      "propunere": "rescriere pe diferențe",
+      "dovada": "conținut"
+    }
+  ],
+  "extensii_pregatite": [
+    {
+      "hreflang": "de-AT",
+      "activ": false,
+      "termeni": [
+        {
+          "termen": "Blockhaus Bausatz",
+          "validat_local": false,
+          "volum": null
+        },
+        {
+          "termen": "Massivholzhaus",
+          "validat_local": false,
+          "volum": null
+        }
+      ]
+    },
+    {
+      "hreflang": "sr-Latn-RS",
+      "activ": false,
+      "termeni": [
+        {
+          "termen": "brvnare",
+          "validat_local": false,
+          "volum": null
+        },
+        {
+          "termen": "drvene kuće",
+          "validat_local": false,
+          "volum": null
+        }
+      ]
+    }
+  ]
+}

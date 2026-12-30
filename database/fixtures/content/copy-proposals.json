@@ -1,0 +1,1377 @@
+{
+  "meta": {
+    "stare": "propunere pentru validare",
+    "actualizat": "2026-12-30",
+    "sursa_inventar": "database/fixtures/legacy/URL-uri-Podreg.csv",
+    "data_citirii_site": "2026-12-30",
+    "nota": "Propuneri pentru revizie umană. Nu înlocuiesc textul original. Prețurile din câmpul pret_afisat_pe_site sunt transcrieri ale site-ului live, nu valori aprobate.",
+    "formulare_kit": "Primești elementele din lemn pregătite pentru automontaj. Transportul și montajul pe teren se calculează separat."
+  },
+  "pagini": [
+    {
+      "id": 0,
+      "sursa": "https://podreg.ro/",
+      "tip": "acasă",
+      "pachet": null,
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": null,
+      "intentie": "Vizitator nou care vrea să afle repede ce face PODREG și pe unde să o ia.",
+      "intrebare_principala": "Construiți case pe proiectul meu sau aveți ceva gata de livrat?",
+      "dovada_disponibila": "Atelier propriu în Răstolița (Mureș), firmă din 1994 (J1994…), galerie de lucrări în România și Franța, tur video Poiana Mărului.",
+      "obiectie": "„Nu știu cât costă și nu vreau să sun doar ca să aflu un ordin de mărime.”",
+      "h1_propus": "Case din lemn masiv, făcute în Răstolița.",
+      "text_propus": "Alege un proiect pe care îl adaptăm terenului tău sau vezi ce presupune livrarea unei case de 22 m². Producem grinzile, le premontăm în atelier și îți spunem din start ce intră în preț și ce nu.",
+      "cta": "Explorează casele · Vezi Tiny House 22 m² (al doilea buton rămâne ascuns până la activarea produsului)",
+      "meta_title": "Case din lemn masiv, făcute în Răstolița | PODREG",
+      "meta_description": "Case și cabane din lemn masiv, produse în atelierul din Răstolița, Mureș. Vezi modelele, prețul kitului și ce se calculează separat.",
+      "observatii_editoriale": [
+        "9+ titluri H1 pe aceeași pagină; trebuie unul singur.",
+        "Mesaje contradictorii în primul ecran: „proiecte realizate la nivel național” vs. „clienți din toată Europa”.",
+        "Engleză rămasă în interfața RO (șablon de temă): „Have a Project?”, „Let’s Talk”, „Get in touch”, „Where to Find Us?”, „Want to Stock Up?”, „Go to Shop”, „Look Here”, „Hello”, „Scroll Down”, „Contacts”, „All rights reserved”.",
+        "Adresă de e-mail de șablon vizibilă: info@website.com.",
+        "Subsol: „Politica de cookie” trimite la /casute-de-lemn/ (pagina /politica-de-cookie/ există și răspunde 200).",
+        "Subsol/antet: „Look Here” → /contact-us/ (404); „Go to Shop” → /shop/ (pagină de șablon); /get-a-quote/ (404).",
+        "Linkuri către politica de confidențialitate fără bară finală și pe www (redirecționări inutile).",
+        "Meta description generată automat din text („Experienta de peste 30 de ANICine suntem?…”); titlu cu majuscule și 67 de caractere.",
+        "„Cel mai vizualizat produs” — afirmație fără sursă.",
+        "Textul „două condiții cumulative” (teren + schiță) descurajează vizitatorii aflați la început; mandatul cere un ordin de mărime fără apel.",
+        "Icoane sociale Twitter/Dribbble din șablon — de verificat dacă există conturi reale."
+      ],
+      "de_confirmat": [
+        "Anul de referință și formularea experienței („din 1994” este verificabil; „peste 30/32 de ani” se schimbă anual).",
+        "Numărul de proiecte („peste 400”).",
+        "Țările în care s-a livrat efectiv, cu lucrări nominalizabile.",
+        "Fotografia de hero (arhitectură + detaliu de îmbinare) și drepturile asupra ei.",
+        "Conturile sociale reale."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 1,
+      "sursa": "https://podreg.ro/cabane-case-lemn/",
+      "tip": "categorie",
+      "pachet": null,
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": null,
+      "intentie": "Compară modele de case și cabane ca mărime, stil și ordin de preț.",
+      "intrebare_principala": "Ce modele aveți și de la ce preț pornește fiecare?",
+      "dovada_disponibila": "12 modele cu suprafețe și secțiuni de grindă; lucrări localizate în România și Franța.",
+      "obiectie": "„Prețurile sunt pentru casa gata sau doar pentru lemn?”",
+      "h1_propus": "Case și cabane din lemn masiv",
+      "text_propus": "Fiecare model de aici a fost construit cel puțin o dată. Prețurile „de la” sunt pentru kitul din lemn, ridicat din Răstolița; transportul, montajul, fundația și instalațiile se calculează separat. Poți porni de la un model sau de la schița ta.",
+      "cta": "Vezi devizul rapid (pe fiecare card) · Încarcă schița ta",
+      "meta_title": "Case și cabane din lemn masiv – modele și prețuri | PODREG",
+      "meta_description": "Modele de case și cabane din lemn masiv, cu suprafețe, secțiuni de grindă și preț de pornire pentru kit. Adaptăm orice model terenului tău.",
+      "observatii_editoriale": [
+        "Mai multe H1; cardul Enchastrayes și cardul Poșaga nu au numele modelului în titlu („Cabana”).",
+        "Descrierea Poiana Mărului din categorie („amprentă 7,52×7,84 m”, dublaj cu vată bazaltică) contrazice pagina modelului (10,00×8,40 m) — textul pare copiat de la Ibănești.",
+        "Cabana Comandău: „58 m² utili” în categorie, dar pagina modelului indică 57,75 m² construiți și 51,25 m² utili.",
+        "Les Thuiles: 173 m² aici, 173,54 m² pe pagină; Pont de Fosse: 81 m² aici, 81,86 m² pe pagină.",
+        "Paragraful „după intrare, intrăm în spațiul de zi…” apare identic la Les Thuiles, Carcassonne și Saissac.",
+        "Text fără diacritice amestecat cu text cu diacritice."
+      ],
+      "de_confirmat": [
+        "Ordinea modelelor și care sunt disponibile efectiv pentru comandă în 2027.",
+        "Dacă toate prețurile „de la” sunt în aceeași bază (kit, fără TVA, EXW Răstolița)."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 2,
+      "sursa": "https://podreg.ro/cabane-case-lemn/poiana-marului/",
+      "tip": "model",
+      "pachet": "kit automontaj, EXW Răstolița (conform paginii)",
+      "formulare_kit_aplicata": true,
+      "pret_afisat_pe_site": "56.960 EUR fără TVA",
+      "intentie": "Evaluează modelul Poiana Mărului: mărime, compartimentare, ce primește și cât costă.",
+      "intrebare_principala": "Ce primesc pentru prețul afișat și ce mai am de plătit până la casa locuibilă?",
+      "dovada_disponibila": "Tur video al cabanei; exemplar construit vizitabil; fișă: 114 m², grinzi 100 × 200 mm, tălpi de stejar.",
+      "obiectie": "„Prețul pare mic față de o casă la cheie — ce lipsește?”",
+      "h1_propus": "Cabana Poiana Mărului – 114 m², lemn masiv",
+      "text_propus": "Parter și mezanin, două dormitoare, living deschis până sub acoperiș. Pereți din grinzi masive de 100 × 200 mm, îmbinate în coadă de rândunică. Un exemplar construit poate fi văzut în Poiana Mărului (Caraș-Severin), cu acordul proprietarului. Terasa acoperită de 30 m² este opțională și se ofertează separat. Primești elementele din lemn pregătite pentru automontaj. Transportul și montajul pe teren se calculează separat.",
+      "cta": "Vezi devizul rapid · Trimite-mi devizul · Vreau să modific proiectul",
+      "meta_title": "Cabana Poiana Mărului, 114 m² – kit lemn masiv | PODREG",
+      "meta_description": "Cabană din lemn masiv, 114 m² construiți, parter și mezanin. Kit de automontaj de la 56.960 EUR fără TVA, EXW Răstolița. Vezi ce include.",
+      "observatii_editoriale": [
+        "Două H1 (titlu + „CABANA POIANA MĂRULUI”).",
+        "„114 m² construiți” nu se regăsește în amprenta de 10,00 × 8,40 m (84 m²) + mezanin ≈ 27 m²: de precizat dacă 114 m² este suprafață desfășurată.",
+        "Învelitoarea nu este inclusă în configurația de automontaj — informația e îngropată în text; trebuie adusă lângă preț.",
+        "Formulările „peste 32 de ani” și „peste 400 de proiecte” sunt neverificate (firma e înființată în 1994 conform datelor din subsol).",
+        "„printre puținii meșteri autohtoni care păstrează această tehnică” — afirmație comparativă fără dovadă.",
+        "Meta description începe cu „Tur virtual…” și conține URL-ul fișierului video.",
+        "Test de regresie din mandat: nu se afișează 42.750 EUR (formula generică); terasa nu se taxează fără regulă."
+      ],
+      "de_confirmat": [
+        "Natura celor 114 m² (construită la sol / desfășurată) și suprafața utilă.",
+        "Valabilitatea prețului 56.960 EUR și cota de TVA.",
+        "Acordul proprietarului pentru menționarea vizitelor.",
+        "Prețul terasei de 30 m² (acum: fără regulă ⇒ „Necesită ofertă”)."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 3,
+      "sursa": "https://podreg.ro/cabane-case-lemn/cabana-valea-doftanei/",
+      "tip": "model",
+      "pachet": "kit automontaj, EXW Răstolița (conform paginii)",
+      "formulare_kit_aplicata": true,
+      "pret_afisat_pe_site": "58.970 Euro + TVA",
+      "intentie": "Evaluează modelul Valea Doftanei: mărime, compartimentare, ce primește și cât costă.",
+      "intrebare_principala": "Ce primesc pentru prețul afișat și ce mai am de plătit până la casa locuibilă?",
+      "dovada_disponibila": "Lucrare executată, fotografii cu ferma aparentă; fișă: 103,25 m², grinzi 150 × 200 mm.",
+      "obiectie": "„Prețul pare mic față de o casă la cheie — ce lipsește?”",
+      "h1_propus": "Cabana Valea Doftanei – 103 m² la sol, cu mezanin",
+      "text_propus": "Trei dormitoare cu băi proprii, living înalt și o fermă structurală aparentă din grinzi de 350 × 200 mm. Pereți exteriori din grinzi masive de 150 × 200 mm. Mezaninul de aproximativ 66 m² a fost adăugat la cererea proprietarilor. Primești elementele din lemn pregătite pentru automontaj. Transportul și montajul pe teren se calculează separat.",
+      "cta": "Vezi devizul rapid · Trimite-mi devizul · Vreau să modific proiectul",
+      "meta_title": "Cabana Valea Doftanei, 103 m² – lemn masiv | PODREG",
+      "meta_description": "Casă din lemn masiv cu fermă aparentă, 103,25 m² la sol și mezanin de circa 66 m². Vezi ce include kitul și ce se calculează separat.",
+      "observatii_editoriale": [
+        "Două H1 identice.",
+        "„Ofertă specială pentru livrare în kit” — nu există un termen sau un preț de referință; de eliminat „specială”.",
+        "Comparația „perete de 150 mm ≈ 50–70 cm de zidărie” nu are sursă tehnică.",
+        "„aproximativ două luni de activitate” este durata lucrării executate, nu un termen promis — de formulat ca atare.",
+        "Lista de excluderi (transport, montaj, fundație, proiectare, autorizare, tâmplărie exterioară, învelitoare, instalații) e corectă și trebuie afișată lângă preț.",
+        "Denumiri diferite ale aceluiași pachet pe site: „furnitură KIT”, „regim de automontaj”, „kit la sediul firmei”."
+      ],
+      "de_confirmat": [
+        "Dacă mezaninul de 66 m² intră în prețul de 58.970 EUR.",
+        "Sursa tehnică pentru afirmația despre rezistența termică.",
+        "Valabilitatea prețului."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 4,
+      "sursa": "https://podreg.ro/cabane-case-lemn/cabana-apuseni-zakopane/",
+      "tip": "model",
+      "pachet": "kit automontaj, EXW Răstolița (conform paginii)",
+      "formulare_kit_aplicata": true,
+      "pret_afisat_pe_site": "38.375 Euro fără TVA",
+      "intentie": "Evaluează modelul Apuseni–Zakopane (Măguri-Răcătău): mărime, compartimentare, ce primește și cât costă.",
+      "intrebare_principala": "Ce primesc pentru prețul afișat și ce mai am de plătit până la casa locuibilă?",
+      "dovada_disponibila": "Fișă cu 63,25 m² construiți, parter și etaj; balcon 6,20 m²; terasă 8,17 m²; fotografii ale lucrării executate.",
+      "obiectie": "„Prețul pare mic față de o casă la cheie — ce lipsește?”",
+      "h1_propus": "Cabana Măguri-Răcătău – 63 m², stil Zakopane",
+      "text_propus": "Cabană de munte construită în zona Măguri-Răcătău (Cluj), pe parter și etaj, din grinzi masive de rășinoase de 150 × 200 mm. Are balcon de 6,20 m² și terasă acoperită de 8,17 m². Primești elementele din lemn pregătite pentru automontaj. Transportul și montajul pe teren se calculează separat.",
+      "cta": "Vezi devizul rapid · Trimite-mi devizul · Vreau să modific proiectul",
+      "meta_title": "Cabana Măguri-Răcătău, 63 m² – lemn masiv | PODREG",
+      "meta_description": "Cabană de munte din lemn masiv, 63,25 m² construiți, parter și etaj, în stil Zakopane. Preț de pornire pentru kit și ce nu include.",
+      "observatii_editoriale": [
+        "Nume inconsecvent: meniul și URL-ul spun „Apuseni-Zakopane”, pagina spune „Măguri-Răcătău”. De ales un singur nume (slug-ul rămâne).",
+        "„surse gestionate durabil” — fără certificare numită (FSC/PEFC nu sunt menționate); nu se transformă în certificare.",
+        "Dacă 63,25 m² este amprenta la sol sau suma nivelurilor nu reiese din text.",
+        "Titlu cu spațiere greșită: „Apuseni- Zakopane”."
+      ],
+      "de_confirmat": [
+        "Numele comercial al modelului.",
+        "Documentele de trasabilitate a lemnului pe care se poate sprijini textul.",
+        "Natura celor 63,25 m²."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 5,
+      "sursa": "https://podreg.ro/cabane-case-lemn/cabana-enchastrayes/",
+      "tip": "model",
+      "pachet": "kit automontaj, EXW Răstolița (conform paginii)",
+      "formulare_kit_aplicata": true,
+      "pret_afisat_pe_site": "19.525 EUR fără TVA",
+      "intentie": "Evaluează modelul Enchastrayes: mărime, compartimentare, ce primește și cât costă.",
+      "intrebare_principala": "Ce primesc pentru prețul afișat și ce mai am de plătit până la casa locuibilă?",
+      "dovada_disponibila": "Lucrare în Franța (de datat); fișă: 38,73 m².",
+      "obiectie": "„Prețul pare mic față de o casă la cheie — ce lipsește?”",
+      "h1_propus": "Cabana Enchastrayes – 39 m², model compact",
+      "text_propus": "Cabană compactă din lemn masiv, gândită de un arhitect pentru un complex de cabane din Alpii Francezi. Două dormitoare, baie și zonă de zi deschisă pe 38,73 m² construiți. Terasa acoperită de 16,67 m² este opțională. Primești elementele din lemn pregătite pentru automontaj. Transportul și montajul pe teren se calculează separat.",
+      "cta": "Vezi devizul rapid · Trimite-mi devizul · Vreau să modific proiectul",
+      "meta_title": "Cabana Enchastrayes, 39 m² – kit lemn masiv | PODREG",
+      "meta_description": "Cabană compactă din lemn masiv, 38,73 m² construiți, proiectată pentru Alpii Francezi. Vezi prețul kitului și ce se calculează separat.",
+      "observatii_editoriale": [
+        "Două H1.",
+        "Localizare de verificat: categoria spune „Hautes Alpes”; comuna Enchastrayes ține, din câte știm, de Alpes-de-Haute-Provence — de validat înainte de versiunea FR.",
+        "Formulările „peste 32 de ani” și „peste 400 de proiecte” sunt neverificate (firma e înființată în 1994 conform datelor din subsol).",
+        "„complex de 4 cabane” — an și beneficiar nemenționate; pentru studiul de caz FR e nevoie de date."
+      ],
+      "de_confirmat": [
+        "Departamentul, anul și numărul de cabane livrate la Enchastrayes.",
+        "Acordul beneficiarului pentru studiu de caz."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 6,
+      "sursa": "https://podreg.ro/cabane-case-lemn/cabana-ibanesti/",
+      "tip": "model",
+      "pachet": "kit automontaj, EXW Răstolița (conform paginii)",
+      "formulare_kit_aplicata": true,
+      "pret_afisat_pe_site": "28.950 EUR fără TVA",
+      "intentie": "Evaluează modelul Ibănești: mărime, compartimentare, ce primește și cât costă.",
+      "intrebare_principala": "Ce primesc pentru prețul afișat și ce mai am de plătit până la casa locuibilă?",
+      "dovada_disponibila": "Proiect datat (2004–2005, Pont-du-Fossé); tur video; fișă: 58,95 m².",
+      "obiectie": "„Prețul pare mic față de o casă la cheie — ce lipsește?”",
+      "h1_propus": "Cabana Ibănești – 59 m², două dormitoare",
+      "text_propus": "Două dormitoare, baie și zonă de zi deschisă pe o amprentă de 7,52 × 7,84 m. Modelul pornește de la cele cinci cabane realizate în 2004–2005 pentru proiectul „Les Chalets du Soleil”, la Pont-du-Fossé, în Alpii Francezi. Se poate face și cu mezanin. Primești elementele din lemn pregătite pentru automontaj. Transportul și montajul pe teren se calculează separat.",
+      "cta": "Vezi devizul rapid · Trimite-mi devizul · Vreau să modific proiectul",
+      "meta_title": "Cabana Ibănești, 59 m² – kit din lemn masiv | PODREG",
+      "meta_description": "Cabană din lemn masiv cu două dormitoare, 58,95 m² construiți. Model derivat din cabanele livrate în Alpii Francezi în 2004–2005.",
+      "observatii_editoriale": [
+        "Două H1.",
+        "Preț prezent pe pagină (28.950 EUR), dar absent din inventarul CSV.",
+        "Tur video („Tur virtual”) — este un clip, nu un tur 360°; de numit „tur video”.",
+        "Formulările „peste 32 de ani” și „peste 400 de proiecte” sunt neverificate (firma e înființată în 1994 conform datelor din subsol).",
+        "Categoria spune „construite mai multe variante în România și Franța” — fără număr; nu se cuantifică."
+      ],
+      "de_confirmat": [
+        "Confirmarea datelor 2004–2005 și a celor cinci cabane.",
+        "Prețul variantei cu mezanin (altfel „Necesită ofertă”)."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 7,
+      "sursa": "https://podreg.ro/cabane-case-lemn/cabana-les-thuiles/",
+      "tip": "model",
+      "pachet": "kit automontaj, EXW Răstolița (conform paginii)",
+      "formulare_kit_aplicata": true,
+      "pret_afisat_pe_site": "87.281 EUR fără TVA",
+      "intentie": "Evaluează modelul Les Thuiles: mărime, compartimentare, ce primește și cât costă.",
+      "intrebare_principala": "Ce primesc pentru prețul afișat și ce mai am de plătit până la casa locuibilă?",
+      "dovada_disponibila": "Lucrare în Franța (Les Thuiles, lângă Barcelonnette); fișă: 173,54 m².",
+      "obiectie": "„Prețul pare mic față de o casă la cheie — ce lipsește?”",
+      "h1_propus": "Cabana Les Thuiles – 173 m² pe două niveluri",
+      "text_propus": "Reședință de munte pe două niveluri: trei camere, două băi, birou, atelier și living cu gol peste parter. Garajul și terasa (61,50 m²) se ofertează suplimentar. Primești elementele din lemn pregătite pentru automontaj. Transportul și montajul pe teren se calculează separat.",
+      "cta": "Vezi devizul rapid · Trimite-mi devizul · Vreau să modific proiectul",
+      "meta_title": "Cabana Les Thuiles, 173 m² – casă lemn masiv | PODREG",
+      "meta_description": "Casă din lemn masiv pe două niveluri, 173,54 m², construită lângă Barcelonnette. Preț de pornire pentru kit și ce nu este inclus.",
+      "observatii_editoriale": [
+        "Două H1.",
+        "„Suprafață construită de 173,54 m², distribuită pe două niveluri” — aceasta este suprafață desfășurată, nu construită la sol.",
+        "Preț prezent pe pagină (87.281 EUR), absent din CSV.",
+        "Formulările „peste 32 de ani” și „peste 400 de proiecte” sunt neverificate (firma e înființată în 1994 conform datelor din subsol).",
+        "Paragraf identic cu Carcassonne și Saissac în cardul de categorie."
+      ],
+      "de_confirmat": [
+        "Amprenta la sol și suprafața utilă.",
+        "Dacă garajul și terasa au preț sau rămân „Necesită ofertă”.",
+        "Anul lucrării și acordul pentru studiu de caz FR."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 8,
+      "sursa": "https://podreg.ro/cabane-case-lemn/cabana-pont-de-fosse/",
+      "tip": "model",
+      "pachet": "kit automontaj, EXW Răstolița (conform paginii)",
+      "formulare_kit_aplicata": true,
+      "pret_afisat_pe_site": "40.931 EUR fără TVA",
+      "intentie": "Evaluează modelul Pont-du-Fossé: mărime, compartimentare, ce primește și cât costă.",
+      "intrebare_principala": "Ce primesc pentru prețul afișat și ce mai am de plătit până la casa locuibilă?",
+      "dovada_disponibila": "Proiect realizat pentru Hautes-Alpes; fișă: 81,86 m².",
+      "obiectie": "„Prețul pare mic față de o casă la cheie — ce lipsește?”",
+      "h1_propus": "Cabana Pont-du-Fossé – 82 m², cu mezanin",
+      "text_propus": "Cabană de familie concepută pentru Hautes-Alpes, Franța: dormitor, cameră de zi cu bucătărie deschisă și mezanin de aproximativ 40 m². Grinzi dublu profilate de 100 × 200 mm, îmbinate în coadă de rândunică. Primești elementele din lemn pregătite pentru automontaj. Transportul și montajul pe teren se calculează separat.",
+      "cta": "Vezi devizul rapid · Trimite-mi devizul · Vreau să modific proiectul",
+      "meta_title": "Cabana Pont-du-Fossé, 82 m² – lemn masiv | PODREG",
+      "meta_description": "Cabană din lemn masiv, 81,86 m² construiți și mezanin de circa 40 m², concepută pentru Alpii Francezi. Vezi ce include kitul.",
+      "observatii_editoriale": [
+        "Trei grafii ale aceluiași loc: „Pont de Fosse” (URL, meniu), „Pont de Fossé” (titlu), „Pont-du-Fossé” (text). Toponimul folosit în textul despre Ibănești este „Pont-du-Fossé”.",
+        "Două H1.",
+        "Preț prezent pe pagină (40.931 EUR), absent din CSV.",
+        "Ușile interioare sunt „Eco Euro Doors” (produs de la terți) — de spus clar că nu sunt producție proprie.",
+        "„prețuri directe de producător” — formulare acceptabilă, fără „cele mai mici”.",
+        "Formulările „peste 32 de ani” și „peste 400 de proiecte” sunt neverificate (firma e înființată în 1994 conform datelor din subsol)."
+      ],
+      "de_confirmat": [
+        "Grafia oficială a numelui de model.",
+        "Dacă ușile interioare intră în kit."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 9,
+      "sursa": "https://podreg.ro/cabane-case-lemn/cabana-posaga/",
+      "tip": "model",
+      "pachet": "kit automontaj, EXW Răstolița (conform paginii)",
+      "formulare_kit_aplicata": true,
+      "pret_afisat_pe_site": "34.970 Euro fără TVA",
+      "intentie": "Evaluează modelul Poșaga: mărime, compartimentare, ce primește și cât costă.",
+      "intrebare_principala": "Ce primesc pentru prețul afișat și ce mai am de plătit până la casa locuibilă?",
+      "dovada_disponibila": "Fișă cu 92 m² (parter, etaj, mezanin); fotografii ale lucrării executate.",
+      "obiectie": "„Prețul pare mic față de o casă la cheie — ce lipsește?”",
+      "h1_propus": "Cabana Poșaga – 92 m², inspirată de casele moțești",
+      "text_propus": "Reinterpretare a casei moțești din Apuseni: acoperiș înalt, pridvor și grinzi de rășinoase de 150 × 200 mm. Învelitoarea din paie din fotografii și montajul ei nu fac parte din kit. Primești elementele din lemn pregătite pentru automontaj. Transportul și montajul pe teren se calculează separat.",
+      "cta": "Vezi devizul rapid · Trimite-mi devizul · Vreau să modific proiectul",
+      "meta_title": "Cabana Poșaga, 92 m² – casă moțească din lemn | PODREG",
+      "meta_description": "Cabană din lemn masiv inspirată de casele moțești, 92 m², parter, etaj și mezanin. Vezi prețul kitului și ce rămâne în sarcina ta.",
+      "observatii_editoriale": [
+        "„92 m² suprafață construită, distribuiți pe parter, etaj și mezanin” — de clarificat: construită la sol sau desfășurată.",
+        "Fotografiile arată materiale și dotări care nu sunt în kit; pagina o spune corect, dar târziu.",
+        "Cardul de categorie nu are numele modelului."
+      ],
+      "de_confirmat": [
+        "Natura celor 92 m².",
+        "Acordul beneficiarului pentru fotografii."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 10,
+      "sursa": "https://podreg.ro/cabana-comandau/",
+      "tip": "model",
+      "pachet": "kit automontaj, EXW Răstolița (conform paginii)",
+      "formulare_kit_aplicata": true,
+      "pret_afisat_pe_site": "23.856 euro fără TVA",
+      "intentie": "Evaluează modelul Comandău: mărime, compartimentare, ce primește și cât costă.",
+      "intrebare_principala": "Ce primesc pentru prețul afișat și ce mai am de plătit până la casa locuibilă?",
+      "dovada_disponibila": "Fișă completă: suprafață construită și utilă, uși de 45 mm, termoizolație de 250 mm recomandată.",
+      "obiectie": "„Prețul pare mic față de o casă la cheie — ce lipsește?”",
+      "h1_propus": "Cabana Comandău – 58 m² pe un nivel",
+      "text_propus": "Două dormitoare, living, bucătărie, baie și grup sanitar pe un singur nivel: 57,75 m² construiți, 51,25 m² utili. Terasa acoperită de 16,50 m² este opțională și nu intră în prețul afișat. Învelitoarea și termoizolația tavanului sunt furnizate de beneficiar. Primești elementele din lemn pregătite pentru automontaj. Transportul și montajul pe teren se calculează separat.",
+      "cta": "Vezi devizul rapid · Trimite-mi devizul · Vreau să modific proiectul",
+      "meta_title": "Cabana Comandău, 58 m² – kit din lemn masiv | PODREG",
+      "meta_description": "Cabană din lemn masiv pe un nivel: 57,75 m² construiți, 51,25 m² utili, două dormitoare. Vezi ce include kitul și ce nu.",
+      "observatii_editoriale": [
+        "Pagina nu are H1.",
+        "Singurul model de casă cu URL la rădăcină (nu sub /cabane-case-lemn/) — URL-ul se păstrează.",
+        "Singura pagină care dă și suprafața utilă — bun model pentru celelalte fișe.",
+        "Categoria afișează greșit „58 m² utili”.",
+        "Text foarte lung (peste 14.000 de caractere) cu repetiții; „luxul autentic” nu spune nimic concret.",
+        "Mențiunea „Nu este vorba despre o certificare a cabanei” e corectă și trebuie păstrată."
+      ],
+      "de_confirmat": [
+        "Dacă montajul învelitorii de către PODREG presupune contract de montaj separat (așa reiese)."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 11,
+      "sursa": "https://podreg.ro/cabane-case-lemn/cabana-saint-denis/",
+      "tip": "model",
+      "pachet": "kit automontaj, EXW Răstolița (conform paginii)",
+      "formulare_kit_aplicata": true,
+      "pret_afisat_pe_site": "44,875 Euro (separator ambiguu)",
+      "intentie": "Evaluează modelul Saint-Denis: mărime, compartimentare, ce primește și cât costă.",
+      "intrebare_principala": "Ce primesc pentru prețul afișat și ce mai am de plătit până la casa locuibilă?",
+      "dovada_disponibila": "Fișă cu 120,12 m² construiți; terasă acoperită 47,32 m²; fotografii ale lucrării executate.",
+      "obiectie": "„Prețul pare mic față de o casă la cheie — ce lipsește?”",
+      "h1_propus": "Cabana Saint-Denis – 120 m² pe două niveluri",
+      "text_propus": "Cabană pe două niveluri, cu living înalt, bucătărie deschisă, trei camere, o baie și două WC-uri. Terasa acoperită are 47,32 m². Primești elementele din lemn pregătite pentru automontaj. Transportul și montajul pe teren se calculează separat.",
+      "cta": "Vezi devizul rapid · Trimite-mi devizul · Vreau să modific proiectul",
+      "meta_title": "Cabana Saint-Denis, 120 m² – lemn masiv | PODREG",
+      "meta_description": "Cabană din lemn masiv pe două niveluri, 120,12 m², cu trei camere și living înalt. Cere devizul pentru configurația ta.",
+      "observatii_editoriale": [
+        "Preț scris „44,875 Euro”: virgula e folosită ca separator de mii, spre deosebire de „56.960”. Valoare ambiguă ⇒ calcul automat blocat până la confirmare.",
+        "Text fără diacritice („Cabana rustica…”).",
+        "Paragraful „Subliniem faptul că… a nu se confunda cu…” apare identic pe cel puțin șase pagini.",
+        "Nu reiese dacă terasa de 47,32 m² este inclusă în preț.",
+        "Nu se spune unde este Saint-Denis (sunt multe localități cu acest nume)."
+      ],
+      "de_confirmat": [
+        "Prețul exact și moneda (44.875 EUR?).",
+        "Dacă terasa e inclusă.",
+        "Localitatea și anul lucrării."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 12,
+      "sursa": "https://podreg.ro/cabane-case-lemn/casa-carcassonne/",
+      "tip": "model",
+      "pachet": "kit automontaj, EXW Răstolița (conform paginii)",
+      "formulare_kit_aplicata": true,
+      "pret_afisat_pe_site": "41,293 Euro (separator ambiguu)",
+      "intentie": "Evaluează modelul Carcassonne: mărime, compartimentare, ce primește și cât costă.",
+      "intrebare_principala": "Ce primesc pentru prețul afișat și ce mai am de plătit până la casa locuibilă?",
+      "dovada_disponibila": "Fișă cu 110,16 m² construiți; fotografii ale lucrării executate.",
+      "obiectie": "„Prețul pare mic față de o casă la cheie — ce lipsește?”",
+      "h1_propus": "Casa Carcassonne – 110 m², locuință permanentă",
+      "text_propus": "Casă pe un nivel, gândită ca locuință permanentă: trei dormitoare, cameră de zi cu bucătărie deschisă și fațadă sudică vitrată. Grinzi dublu profilate de 100 × 200 mm. Primești elementele din lemn pregătite pentru automontaj. Transportul și montajul pe teren se calculează separat.",
+      "cta": "Vezi devizul rapid · Trimite-mi devizul · Vreau să modific proiectul",
+      "meta_title": "Casa Carcassonne, 110 m² – casă din lemn masiv | PODREG",
+      "meta_description": "Casă din lemn masiv pe un nivel, 110,16 m², cu trei dormitoare și fațadă vitrată spre sud. Cere devizul pentru configurația ta.",
+      "observatii_editoriale": [
+        "Preț „41,293 Euro” — separator ambiguu; lipsește din CSV (marcat „verificare necesară”).",
+        "Text aproape identic cu Saissac.",
+        "„bucătărie și baie integrate” în camera de zi — formulare greșită.",
+        "Semne „!!!” în text tehnic.",
+        "„locuință permanentă” — de susținut cu alcătuirea de perete/izolație ofertată; kitul standard (grindă de 100 mm) nu garantează singur asta."
+      ],
+      "de_confirmat": [
+        "Prețul exact.",
+        "Ce alcătuire de perete se ofertează pentru locuire permanentă.",
+        "Localitatea și anul lucrării."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 13,
+      "sursa": "https://podreg.ro/cabane-case-lemn/casa-din-lemn-saissac/",
+      "tip": "model",
+      "pachet": "kit automontaj, EXW Răstolița (conform paginii)",
+      "formulare_kit_aplicata": true,
+      "pret_afisat_pe_site": "47,017 Euro (separator ambiguu)",
+      "intentie": "Evaluează modelul Saissac: mărime, compartimentare, ce primește și cât costă.",
+      "intrebare_principala": "Ce primesc pentru prețul afișat și ce mai am de plătit până la casa locuibilă?",
+      "dovada_disponibila": "Fișă cu 125,65 m² construiți, fără verandă; fotografii ale lucrării executate.",
+      "obiectie": "„Prețul pare mic față de o casă la cheie — ce lipsește?”",
+      "h1_propus": "Casa Saissac – 126 m² pe un nivel, cu verandă",
+      "text_propus": "Casă pe un nivel cu trei dormitoare, cameră de zi cu bucătărie deschisă și verandă vitrată spre sud. Suprafața de 125,65 m² nu include veranda. Primești elementele din lemn pregătite pentru automontaj. Transportul și montajul pe teren se calculează separat.",
+      "cta": "Vezi devizul rapid · Trimite-mi devizul · Vreau să modific proiectul",
+      "meta_title": "Casa Saissac, 126 m² – casă din lemn masiv | PODREG",
+      "meta_description": "Casă din lemn masiv pe un nivel, 125,65 m² fără verandă, trei dormitoare. Cere devizul pentru configurația ta.",
+      "observatii_editoriale": [
+        "Preț „47,017 Euro” — separator ambiguu.",
+        "Titlul spune „Casă”, subtitlul „Cabană Saissac”.",
+        "Text duplicat cu Carcassonne.",
+        "Suprafața verandei nu este dată."
+      ],
+      "de_confirmat": [
+        "Prețul exact.",
+        "Suprafața verandei și dacă e în preț."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 14,
+      "sursa": "https://podreg.ro/casute-de-lemn/",
+      "tip": "categorie",
+      "pachet": null,
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": null,
+      "intentie": "Caută o construcție mică: căsuță de grădină, cabană turistică sub 40 m², tiny house.",
+      "intrebare_principala": "Care e diferența dintre o căsuță de grădină, un kit de cabană și o casă gata de livrare?",
+      "dovada_disponibila": "Nouă modele între 6 și 38 m², cu prețuri de kit; lucrări pentru turism în Franța.",
+      "obiectie": "„Pot locui în ea tot anul?”",
+      "h1_propus": "Căsuțe și cabane din lemn sub 40 m²",
+      "text_propus": "Aici găsești trei lucruri diferite: căsuțe de grădină din lemn profilat, cabane mici din lemn masiv livrate în kit și, separat, casa de 22 m² gata de livrare. Pe fiecare card scrie ce fel de livrare este. O fotografie din portofoliu nu înseamnă produs în stoc.",
+      "cta": "Vezi modelele · Compară kit și casă finită",
+      "meta_title": "Căsuțe și cabane din lemn sub 40 m² | PODREG",
+      "meta_description": "Căsuțe de grădină și cabane mici din lemn masiv, între 6 și 38 m². Vezi pe fiecare model ce include kitul și ce se calculează separat.",
+      "observatii_editoriale": [
+        "Eroare de șablon vizibilă: „0{{total_slide_count}}” lângă fiecare slide.",
+        "„la Choup” în slider vs. „La Chaup” în rest.",
+        "Mai multe H1.",
+        "Meniul numește categoria „TINY HOUSE”, pagina „Cabane sub 40 m2”, titlul „Casute de lemn”.",
+        "Cardul Tiny House 23 promite „locuire permanentă”, pagina produsului condiționează asta de termoizolație.",
+        "Observatorul de vânătoare este încadrat la căsuțe."
+      ],
+      "de_confirmat": [
+        "Numele categoriei.",
+        "Dacă Tiny House 22 m² (produs nou) apare aici sau doar pe pagina de campanie."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 15,
+      "sursa": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-cahute/",
+      "tip": "model",
+      "pachet": "kit automontaj, EXW Răstolița (conform paginii)",
+      "formulare_kit_aplicata": true,
+      "pret_afisat_pe_site": "14,245 Euro (separator ambiguu)",
+      "intentie": "Evaluează modelul Cahute: mărime, compartimentare, ce primește și cât costă.",
+      "intrebare_principala": "Ce primesc pentru prețul afișat și ce mai am de plătit până la casa locuibilă?",
+      "dovada_disponibila": "Fișă cu 38 m² construiți; fotografii ale lucrării executate.",
+      "obiectie": "„Prețul pare mic față de o casă la cheie — ce lipsește?”",
+      "h1_propus": "Cabana Cahute – 38 m², cu mezanin",
+      "text_propus": "Cabană pentru închiriere, cu mezanin: baie și zonă de zi cu pat dublu la parter, dormitor pentru copii sus. Varianta standard are grinzi masive de 100 × 200 mm. Primești elementele din lemn pregătite pentru automontaj. Transportul și montajul pe teren se calculează separat.",
+      "cta": "Vezi devizul rapid · Trimite-mi devizul · Vreau să modific proiectul",
+      "meta_title": "Cabana Cahute, 38 m² cu mezanin – lemn masiv | PODREG",
+      "meta_description": "Cabană turistică din lemn masiv, 38 m², cu mezanin, pentru patru persoane. Vezi ce include kitul și opțiunea cu izolație suplimentară.",
+      "observatii_editoriale": [
+        "Preț „14,245 Euro” — separator ambiguu.",
+        "Asterisc la „Suprafata construita*” fără notă.",
+        "Dublajul interior e numit „timberframe”; corect: dublaj pe structură de lemn cu izolație (peretele rămâne din grindă masivă).",
+        "Fără diacritice.",
+        "„Concept inovator” — fără conținut; de înlocuit cu faptele."
+      ],
+      "de_confirmat": [
+        "Prețul exact.",
+        "Dacă 38 m² include mezaninul."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 16,
+      "sursa": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-cassine/",
+      "tip": "model",
+      "pachet": "kit automontaj, EXW Răstolița (conform paginii)",
+      "formulare_kit_aplicata": true,
+      "pret_afisat_pe_site": "14.970 Euro + TVA",
+      "intentie": "Evaluează modelul Cassine: mărime, compartimentare, ce primește și cât costă.",
+      "intrebare_principala": "Ce primesc pentru prețul afișat și ce mai am de plătit până la casa locuibilă?",
+      "dovada_disponibila": "Lucrare pentru turism în Franța; fișă: 32,10 m²; învelitoare inclusă.",
+      "obiectie": "„Prețul pare mic față de o casă la cheie — ce lipsește?”",
+      "h1_propus": "Cabana Cassine – 32 m², plan octogonal",
+      "text_propus": "Cabană octogonală din lemn masiv, cu cameră de zi, pat dublu și baie. A fost construită pentru un complex hotelier din sudul Franței, pe structură înălțată, cu pasarelă de acces. Învelitoarea metalică este livrată de PODREG; susținerea și pasarela se stabilesc pentru fiecare teren. Primești elementele din lemn pregătite pentru automontaj. Transportul și montajul pe teren se calculează separat.",
+      "cta": "Vezi devizul rapid · Trimite-mi devizul · Vreau să modific proiectul",
+      "meta_title": "Cabana Cassine, 32 m², octogonală – lemn masiv | PODREG",
+      "meta_description": "Cabană octogonală din lemn masiv, 32,10 m², construită pentru un complex hotelier din Franța. Vezi prețul kitului și ce nu include.",
+      "observatii_editoriale": [
+        "Două H1 identice; titlul „Informații utile” apare de două ori.",
+        "Preț prezent pe pagină (14.970 Euro + TVA), absent din CSV.",
+        "Text de peste 14.000 de caractere, cu multă atmosferă și puține date.",
+        "„complexului hotelier construit de noi” — de precizat ce a construit PODREG (cabanele) și ce nu.",
+        "Aici învelitoarea ESTE inclusă, spre deosebire de majoritatea kiturilor — de afișat explicit."
+      ],
+      "de_confirmat": [
+        "Numele și anul proiectului hotelier, acordul de menționare.",
+        "Dacă terasa de 8 m² e în preț."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 17,
+      "sursa": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-fuste/",
+      "tip": "model",
+      "pachet": "kit automontaj, EXW Răstolița (conform paginii)",
+      "formulare_kit_aplicata": true,
+      "pret_afisat_pe_site": "10,058 Euro (separator ambiguu)",
+      "intentie": "Evaluează modelul Fuste: mărime, compartimentare, ce primește și cât costă.",
+      "intrebare_principala": "Ce primesc pentru prețul afișat și ce mai am de plătit până la casa locuibilă?",
+      "dovada_disponibila": "Fișă cu 27,07 m² construiți fără terasă; 22,80 m² utili; fotografii ale lucrării executate.",
+      "obiectie": "„Prețul pare mic față de o casă la cheie — ce lipsește?”",
+      "h1_propus": "Cabana Fuste – 27 m² construiți, 22,80 m² utili",
+      "text_propus": "Cameră autonomă pentru turism, până la patru persoane: o încăpere cu pat dublu, una cu două paturi suprapuse, baie și terasă. 27,07 m² construiți, 22,80 m² utili. Primești elementele din lemn pregătite pentru automontaj. Transportul și montajul pe teren se calculează separat.",
+      "cta": "Vezi devizul rapid · Trimite-mi devizul · Vreau să modific proiectul",
+      "meta_title": "Cabana Fuste, 27 m² – cabană turistică lemn | PODREG",
+      "meta_description": "Cabană din lemn masiv pentru turism: 27,07 m² construiți, 22,80 m² utili, până la patru persoane. Vezi ce include kitul.",
+      "observatii_editoriale": [
+        "Preț „10,058 Euro” — separator ambiguu.",
+        "Suprafața terasei nu e dată.",
+        "22,80 m² utili — nu se confundă cu Tiny House 22 m² (produs nou) și nici cu Tiny House Caransebeș (22,04 m² construiți).",
+        "Formula „livrare fără montaj la sediul firmei” = același lucru cu EXW Răstolița; de unificat.",
+        "Fără diacritice."
+      ],
+      "de_confirmat": [
+        "Prețul exact.",
+        "Suprafața terasei."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 18,
+      "sursa": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-la-chaup/",
+      "tip": "model",
+      "pachet": "kit automontaj, EXW Răstolița (conform paginii)",
+      "formulare_kit_aplicata": true,
+      "pret_afisat_pe_site": "13,158 Euro (separator ambiguu)",
+      "intentie": "Evaluează modelul La Chaup: mărime, compartimentare, ce primește și cât costă.",
+      "intrebare_principala": "Ce primesc pentru prețul afișat și ce mai am de plătit până la casa locuibilă?",
+      "dovada_disponibila": "Fișă cu 35,10 m² construiți; terasă opțională 16,67 m²; fotografii ale lucrării executate.",
+      "obiectie": "„Prețul pare mic față de o casă la cheie — ce lipsește?”",
+      "h1_propus": "Cabana La Chaup – 35 m², două dormitoare",
+      "text_propus": "Cabană pentru patru persoane, desenată de un arhitect francez: zonă de zi cu bucătărie, două dormitoare, baie și WC pe 35,10 m². Terasa acoperită de 16,67 m² este opțională. Primești elementele din lemn pregătite pentru automontaj. Transportul și montajul pe teren se calculează separat.",
+      "cta": "Vezi devizul rapid · Trimite-mi devizul · Vreau să modific proiectul",
+      "meta_title": "Cabana La Chaup, 35 m² – kit din lemn masiv | PODREG",
+      "meta_description": "Cabană din lemn masiv cu două dormitoare, 35,10 m² construiți. Vezi ce include kitul și ce se calculează separat.",
+      "observatii_editoriale": [
+        "Preț „13,158 Euro” — separator ambiguu și fără „pornind de la”, spre deosebire de celelalte modele.",
+        "Absent ca preț din CSV („verificare necesară”).",
+        "Grafie „la Choup” în slider.",
+        "Aceeași terasă de 16,67 m² ca la Enchastrayes — de verificat dacă e aceeași piesă sau o copiere."
+      ],
+      "de_confirmat": [
+        "Prețul exact și dacă este fix sau „de la”.",
+        "Grafia numelui."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 19,
+      "sursa": "https://podreg.ro/casute-de-lemn/cabana-disney/",
+      "tip": "model",
+      "pachet": "furnitură din lemn pentru structură pe cadre, EXW Răstolița",
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": "11.970 Euro + TVA",
+      "intentie": "Evaluează modelul Disney – Escape Adventure: mărime, compartimentare, ce primește și cât costă.",
+      "intrebare_principala": "Ce primesc pentru prețul afișat și ce mai am de plătit până la casa locuibilă?",
+      "dovada_disponibila": "Proiect internațional pentru turism (de datat); fișă: C24, 45 × 150 mm.",
+      "obiectie": "„Prețul pare mic față de o casă la cheie — ce lipsește?”",
+      "h1_propus": "Cabană pe piloni, 35 m² – structură pe cadre de lemn",
+      "text_propus": "Spre deosebire de celelalte modele PODREG, această cabană are structură pe cadre din lemn C24 (montanți de 45 × 150 mm), nu pereți din grindă masivă. A fost gândită pentru amplasare la circa patru metri deasupra solului, dar se poate monta și pe platformă de beton. Primești structura și elementele din lemn; termoizolația, plăcile OSB, membranele, tâmplăria, învelitoarea și substructura nu sunt incluse. Transportul și montajul pe teren se calculează separat.",
+      "cta": "Vezi devizul rapid · Trimite-mi devizul · Vreau să modific proiectul",
+      "meta_title": "Cabană pe piloni, 35 m² – structură din lemn | PODREG",
+      "meta_description": "Cabană turistică de 35 m² pe structură din lemn C24, gândită pentru amplasare pe piloni. Vezi ce cuprinde furnitura din lemn și ce nu.",
+      "observatii_editoriale": [
+        "Numele „Disney” este marcă înregistrată a unui terț; folosirea lui în numele unui produs trebuie validată juridic. Propunem un nume descriptiv până la confirmare (slug-ul rămâne).",
+        "Singurul model declarat „Timber Frame” — trebuie păstrat separat de casele din lemn masiv, exact cum cere mandatul (nu se etichetează toate la fel).",
+        "Inconsecvență: „suprafață construită de 35 m²” și titlul de secțiune „confort în 33 m²”.",
+        "„Ofertă specială” fără termen.",
+        "Text de aproape 13.000 de caractere.",
+        "Formularea standard de kit NU se aplică identic aici: pachetul e doar furnitura din lemn, fără materialele de închidere."
+      ],
+      "de_confirmat": [
+        "Dreptul de a folosi numele „Disney” și de a menționa beneficiarul.",
+        "Suprafața corectă (33 sau 35 m²).",
+        "Anul și locul lucrării."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 20,
+      "sursa": "https://podreg.ro/tiny-house-caransebes/",
+      "tip": "model",
+      "pachet": "kit automontaj, EXW Răstolița (conform paginii)",
+      "formulare_kit_aplicata": true,
+      "pret_afisat_pe_site": "10.970 € + TVA",
+      "intentie": "Evaluează modelul Tiny House Caransebeș: mărime, compartimentare, ce primește și cât costă.",
+      "intrebare_principala": "Ce primesc pentru prețul afișat și ce mai am de plătit până la casa locuibilă?",
+      "dovada_disponibila": "Fișă completă (suprafață construită și utilă, dimensiuni, listă „ce primești”, excluderi).",
+      "obiectie": "„E casa de 22 m² din reclamă? De ce acolo e alt preț?”",
+      "h1_propus": "Tiny House Caransebeș – kit din lemn masiv, 22 m²",
+      "text_propus": "Kit de cabană din lemn masiv: pereți exteriori de 150 mm, pereți interiori, structura acoperișului, tâmplărie exterioară din PVC și învelitoare metalică. 22,04 m² construiți, aproximativ 18,70 m² utili. Se așază pe o fundație fixă pe care o pregătești tu. Acesta este un kit, nu casa de 22 m² gata de livrare. Primești elementele din lemn pregătite pentru automontaj. Transportul și montajul pe teren se calculează separat.",
+      "cta": "Vezi devizul rapid · Trimite-mi devizul · Vreau să modific proiectul",
+      "meta_title": "Tiny House Caransebeș, 22 m² – kit lemn masiv | PODREG",
+      "meta_description": "Kit de cabană din lemn masiv, 22,04 m² construiți, cu tâmplărie și învelitoare incluse. Fundația, transportul și montajul se calculează separat.",
+      "observatii_editoriale": [
+        "RISC MAJOR DE CONFUZIE: există deja pe site un „Tiny House” de 22 m² (kit, 10.970 € + TVA), promovat pe prima pagină ca „Cel mai vizualizat produs”. Produsul nou de campanie „Tiny House 22 m²” (casă gata de livrare) are aceeași suprafață în nume. Fără nume și etichete distincte, vizitatorul va compara prețul kitului cu al casei finite.",
+        "Nu este în CSV-ul din mandat ca model distinct de testat, dar este în inventar (id 20) — datele lui NU alimentează SKU-ul nou.",
+        "Pagina are deja structura bună: „Ce primești pentru…”, excluderi, mențiunea că fotografiile pot diferi de configurația standard.",
+        "Telefon scris altfel decât în rest („0752 675 675”).",
+        "„Construim din 1994. Peste 30 de ani…” — formulare consecventă cu data înființării.",
+        "Meta/titlu: „Tiny house – Caransebeș”."
+      ],
+      "de_confirmat": [
+        "Relația dintre Tiny House Caransebeș (kit) și produsul nou Tiny House 22 m²: același corp de casă livrat finit sau produs diferit?",
+        "Numele comercial al produsului nou, ca să nu se suprapună.",
+        "Dacă pagina Caransebeș rămâne „cel mai vizualizat produs” pe prima pagină în timpul campaniei."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 21,
+      "sursa": "https://podreg.ro/casute-de-lemn/casuta-de-gradina-din-lemn-profilat/",
+      "tip": "model",
+      "pachet": "kit automontaj, EXW Răstolița (conform paginii)",
+      "formulare_kit_aplicata": true,
+      "pret_afisat_pe_site": "4.100 Euro + TVA",
+      "intentie": "Evaluează modelul Căsuță de grădină: mărime, compartimentare, ce primește și cât costă.",
+      "intrebare_principala": "Ce primesc pentru prețul afișat și ce mai am de plătit până la casa locuibilă?",
+      "dovada_disponibila": "Fișă cu 14 m² suprafață totală, cu terasă inclusă; pereți de 40 mm; fotografii ale lucrării executate.",
+      "obiectie": "„Prețul pare mic față de o casă la cheie — ce lipsește?”",
+      "h1_propus": "Căsuță de grădină din lemn profilat – 14 m²",
+      "text_propus": "Căsuță din lemn de rășinoase profilat, cu pereți de 40 mm și terasă acoperită cu balustradă. Elementele vin tăiate și numerotate. Acoperișul este pregătit pentru învelitoare, care nu este inclusă. Primești elementele din lemn pregătite pentru automontaj. Transportul și montajul pe teren se calculează separat.",
+      "cta": "Vezi devizul rapid · Trimite-mi devizul · Vreau să modific proiectul",
+      "meta_title": "Căsuță de grădină din lemn, 14 m² – kit | PODREG",
+      "meta_description": "Căsuță de grădină din lemn profilat de 40 mm, 14 m² cu terasă acoperită. Kit cu elemente tăiate și numerotate, 4.100 EUR + TVA.",
+      "observatii_editoriale": [
+        "„Suprafață totală: 14 m²” — de precizat cât e interior și cât e terasă.",
+        "Test de regresie din mandat: 14 m², kit 4.100 EUR + TVA; nu alimentează SKU-ul nou.",
+        "Perete de 40 mm = lemn profilat, nu „lemn masiv” în sensul caselor (100–150 mm); termenii nu se amestecă.",
+        "„kit complet” — nu e complet (lipsește învelitoarea); de scris „kit”."
+      ],
+      "de_confirmat": [
+        "Împărțirea celor 14 m².",
+        "Valabilitatea prețului."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 22,
+      "sursa": "https://podreg.ro/tiny-house-23/",
+      "tip": "model",
+      "pachet": "kit automontaj, EXW Răstolița (conform paginii)",
+      "formulare_kit_aplicata": true,
+      "pret_afisat_pe_site": "11.700 Euro fără TVA",
+      "intentie": "Evaluează modelul Tiny House 23 / Cabana Poiana Sărată: mărime, compartimentare, ce primește și cât costă.",
+      "intrebare_principala": "Ce primesc pentru prețul afișat și ce mai am de plătit până la casa locuibilă?",
+      "dovada_disponibila": "Fișă cu 23 m² construiți; suprafața utilă „se determină conform planului”; fotografii ale lucrării executate.",
+      "obiectie": "„Prețul pare mic față de o casă la cheie — ce lipsește?”",
+      "h1_propus": "Cabana Poiana Sărată – 23 m², kit din lemn masiv",
+      "text_propus": "Cabană mică din lemn masiv de rășinoase, cu îmbinări în coadă de rândunică și terasă acoperită conform configurației ofertate. 23 m² construiți. Pentru folosire tot anul, termoizolația se stabilește prin proiect și ofertă. Primești elementele din lemn pregătite pentru automontaj. Transportul și montajul pe teren se calculează separat.",
+      "cta": "Vezi devizul rapid · Trimite-mi devizul · Vreau să modific proiectul",
+      "meta_title": "Cabana Poiana Sărată, 23 m² – kit lemn masiv | PODREG",
+      "meta_description": "Cabană din lemn masiv de 23 m² construiți, livrată în kit. Conținutul kitului, terasa și montajul se stabilesc prin deviz.",
+      "observatii_editoriale": [
+        "Două nume pentru aceeași pagină: „Tiny House 23” (meniu, titlu, URL) și „Cabana Poiana Sărată” (tot textul). Mandatul cere să nu se presupună că sunt același produs — de confirmat.",
+        "Pagina nu are H1.",
+        "Suprafața utilă lipsește (pagina o spune deschis).",
+        "Cardul din categorie promite „locuire permanentă”; pagina o condiționează.",
+        "Test de regresie: 23 m², de la 11.700 EUR fără TVA; NU alimentează SKU-ul Tiny House 22 m².",
+        "Nu se dau grosimea peretelui și dimensiunile exterioare."
+      ],
+      "de_confirmat": [
+        "Dacă „Tiny House 23” și „Cabana Poiana Sărată” sunt același produs.",
+        "Suprafața utilă, dimensiunile, grosimea peretelui.",
+        "Dacă terasa este în prețul de 11.700 EUR."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 23,
+      "sursa": "https://podreg.ro/casute-de-lemn/observator-vanatoare-fancel/",
+      "tip": "model",
+      "pachet": "kit automontaj, EXW Răstolița (conform paginii)",
+      "formulare_kit_aplicata": true,
+      "pret_afisat_pe_site": "3,199€ (separator ambiguu)",
+      "intentie": "Evaluează modelul Observator Fâncel: mărime, compartimentare, ce primește și cât costă.",
+      "intrebare_principala": "Ce primesc pentru prețul afișat și ce mai am de plătit până la casa locuibilă?",
+      "dovada_disponibila": "Fișă cu 6,25 m² construiți; fotografii ale lucrării executate.",
+      "obiectie": "„Prețul pare mic față de o casă la cheie — ce lipsește?”",
+      "h1_propus": "Observator de vânătoare – 6,25 m², lemn masiv",
+      "text_propus": "Observator pentru faună din grinzi masive de rășinoase de 100 × 200 mm, cu pardoseală din dușumea de stejar de 40 mm, obloane din lemn și scară din stejar. Primești elementele din lemn pregătite pentru automontaj. Transportul și montajul pe teren se calculează separat.",
+      "cta": "Vezi devizul rapid · Trimite-mi devizul · Vreau să modific proiectul",
+      "meta_title": "Observator de vânătoare din lemn masiv, 6 m² | PODREG",
+      "meta_description": "Observator de vânătoare din lemn masiv, 6,25 m², cu pardoseală și scară din stejar. Cere devizul pentru amplasamentul tău.",
+      "observatii_editoriale": [
+        "Preț „3,199€” — separator ambiguu.",
+        "Grafie „Fancel”, „vanatoare” fără diacritice (de verificat: Fâncel).",
+        "Pagina enumeră învelitoare Bilka și tâmplărie — de confirmat dacă sunt în preț (la alte kituri nu sunt).",
+        "Încadrat la căsuțe; e o construcție specială."
+      ],
+      "de_confirmat": [
+        "Prețul exact.",
+        "Ce include prețul.",
+        "Grafia localității."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 24,
+      "sursa": "https://podreg.ro/scari-interioare-lemn/",
+      "tip": "categorie",
+      "pachet": null,
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": null,
+      "intentie": "Are o casă (în construcție sau existentă) și caută o scară interioară la comandă.",
+      "intrebare_principala": "Faceți scara pe măsura casei mele și din ce lemn?",
+      "dovada_disponibila": "Cinci lucrări fotografiate; execuție în atelierul propriu; esențe: stejar, frasin, cireș, larice, rășinoase (conform primei pagini).",
+      "obiectie": "„Nu văd niciun preț.”",
+      "h1_propus": "Scări interioare din lemn, la comandă",
+      "text_propus": "Facem scara după măsurătorile luate la tine acasă, în atelierul nostru din Răstolița. Lucrăm în stejar, frasin sau rășinoase, pe structură nouă sau ca placare a unei scări din beton. Prețul se stabilește după măsurători.",
+      "cta": "Cere o ofertă pentru scară",
+      "meta_title": "Scări interioare din lemn, la comandă | PODREG",
+      "meta_description": "Scări interioare din stejar, frasin sau rășinoase, făcute pe măsură în atelierul din Răstolița. Vezi lucrări și cere o ofertă.",
+      "observatii_editoriale": [
+        "Titlul paginii: „Scari de interioare”.",
+        "Trei carduri cu același text.",
+        "Mai multe H1.",
+        "Niciun preț și niciun CTA specific."
+      ],
+      "de_confirmat": [
+        "Zona în care se fac măsurători și montaj de scări.",
+        "Dacă se poate afișa un interval orientativ de preț."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 25,
+      "sursa": "https://podreg.ro/scari-interioare-de-lemn-model-rastolita/",
+      "tip": "lucrare",
+      "pachet": null,
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": null,
+      "intentie": "Caută un exemplu apropiat de ce vrea și o cale de a cere preț.",
+      "intrebare_principala": "Puteți face ceva asemănător la mine și cât ar costa?",
+      "dovada_disponibila": "Fotografii ale lucrării executate.",
+      "obiectie": "„Nu știu dacă lucrați și în zona mea.”",
+      "h1_propus": "Scară placată cu frasin – Răstolița",
+      "text_propus": "Scară existentă din beton, placată cu trepte și contratrepte din lemn stratificat de frasin, cu mână curentă simplă.",
+      "cta": "Cere o ofertă asemănătoare",
+      "meta_title": "Scară placată cu frasin, Răstolița | PODREG",
+      "meta_description": "Scară din beton placată cu trepte și contratrepte din frasin stratificat. Vezi lucrarea și cere o ofertă pentru scara ta.",
+      "observatii_editoriale": [
+        "Text identic pe trei pagini (Răstolița, Reghin, Reghin-Bărnuțiu): toate descriu „placarea scării existente din beton… frasin”.",
+        "Fără H1; „Rastolita” fără diacritice.",
+        "Descrierea trebuie verificată pe fotografii pentru fiecare dintre cele trei lucrări."
+      ],
+      "de_confirmat": [
+        "Descrierea reală a acestei lucrări (esență, tip)."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 26,
+      "sursa": "https://podreg.ro/scari-interioare-de-lemn-model-reghin/",
+      "tip": "lucrare",
+      "pachet": null,
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": null,
+      "intentie": "Caută un exemplu apropiat de ce vrea și o cale de a cere preț.",
+      "intrebare_principala": "Puteți face ceva asemănător la mine și cât ar costa?",
+      "dovada_disponibila": "Fotografii ale lucrării executate.",
+      "obiectie": "„Nu știu dacă lucrați și în zona mea.”",
+      "h1_propus": "Scară interioară din lemn – Reghin",
+      "text_propus": "Scară interioară realizată la comandă pentru o locuință din Reghin. Descrierea tehnică se completează după validarea lucrării.",
+      "cta": "Cere o ofertă asemănătoare",
+      "meta_title": "Scară interioară din lemn, Reghin | PODREG",
+      "meta_description": "Scară interioară din lemn realizată la comandă în Reghin. Vezi fotografiile lucrării și cere o ofertă pentru scara ta.",
+      "observatii_editoriale": [
+        "Text identic pe trei pagini (Răstolița, Reghin, Reghin-Bărnuțiu): toate descriu „placarea scării existente din beton… frasin”.",
+        "Fără H1; „reghin” cu literă mică în titlu."
+      ],
+      "de_confirmat": [
+        "Descrierea reală a lucrării."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 27,
+      "sursa": "https://podreg.ro/scari-interioare-de-lemn-model-reghin-barnutiu/",
+      "tip": "lucrare",
+      "pachet": null,
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": null,
+      "intentie": "Caută un exemplu apropiat de ce vrea și o cale de a cere preț.",
+      "intrebare_principala": "Puteți face ceva asemănător la mine și cât ar costa?",
+      "dovada_disponibila": "Fotografii ale lucrării executate.",
+      "obiectie": "„Nu știu dacă lucrați și în zona mea.”",
+      "h1_propus": "Scară interioară din lemn – Reghin, str. Bărnuțiu",
+      "text_propus": "Scară interioară realizată la comandă în Reghin. Descrierea tehnică se completează după validarea lucrării.",
+      "cta": "Cere o ofertă asemănătoare",
+      "meta_title": "Scară interioară din lemn, Reghin Bărnuțiu | PODREG",
+      "meta_description": "Scară interioară din lemn realizată la comandă în Reghin. Vezi fotografiile lucrării și cere o ofertă pentru scara ta.",
+      "observatii_editoriale": [
+        "Text identic pe trei pagini (Răstolița, Reghin, Reghin-Bărnuțiu): toate descriu „placarea scării existente din beton… frasin”.",
+        "Fără H1; „reghin-barnutiu” cu literă mică și fără diacritice.",
+        "Un nume de stradă poate identifica locuința clientului — de verificat acordul."
+      ],
+      "de_confirmat": [
+        "Descrierea reală.",
+        "Acordul pentru numele străzii."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 28,
+      "sursa": "https://podreg.ro/scara-si-riflaje-cluj/",
+      "tip": "lucrare",
+      "pachet": null,
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": null,
+      "intentie": "Caută un exemplu apropiat de ce vrea și o cale de a cere preț.",
+      "intrebare_principala": "Puteți face ceva asemănător la mine și cât ar costa?",
+      "dovada_disponibila": "Fotografii ale lucrării executate.",
+      "obiectie": "„Nu știu dacă lucrați și în zona mea.”",
+      "h1_propus": "Scară din stejar cu riflaje – Cluj",
+      "text_propus": "Scară interioară din stejar: trepte din lemn lamelar de 40 mm, contratrepte de 21 mm și riflaje verticale din lemn.",
+      "cta": "Cere o ofertă asemănătoare",
+      "meta_title": "Scară din stejar cu riflaje, Cluj | PODREG",
+      "meta_description": "Scară interioară din stejar, cu trepte de 40 mm și riflaje verticale din lemn. Vezi lucrarea și cere o ofertă.",
+      "observatii_editoriale": [
+        "Fără H1.",
+        "Emoji (✔️) în loc de listă.",
+        "„aspect premium” — de înlocuit cu fapte."
+      ],
+      "de_confirmat": [],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 29,
+      "sursa": "https://podreg.ro/scara-gornesti/",
+      "tip": "lucrare",
+      "pachet": null,
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": null,
+      "intentie": "Caută un exemplu apropiat de ce vrea și o cale de a cere preț.",
+      "intrebare_principala": "Puteți face ceva asemănător la mine și cât ar costa?",
+      "dovada_disponibila": "Fotografii ale lucrării executate.",
+      "obiectie": "„Nu știu dacă lucrați și în zona mea.”",
+      "h1_propus": "Scară din stejar cu depozitare – Gornești",
+      "text_propus": "Scară din stejar cu trepte lamelare de 40 mm, balustradă și mână curentă din lemn masiv. Spațiul de sub scară a fost închis și transformat în depozitare, cu ușă integrată.",
+      "cta": "Cere o ofertă asemănătoare",
+      "meta_title": "Scară din stejar cu depozitare, Gornești | PODREG",
+      "meta_description": "Scară interioară din stejar cu spațiu de depozitare dedesubt, făcută pe măsură. Vezi lucrarea și cere o ofertă.",
+      "observatii_editoriale": [
+        "Fără H1.",
+        "Lacul poliuretanic „cu rezistență ridicată la… UV și agenți chimici” — afirmație de produs fără fișă tehnică."
+      ],
+      "de_confirmat": [
+        "Fișa tehnică a lacului folosit."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 30,
+      "sursa": "https://podreg.ro/terase-foisoare/",
+      "tip": "categorie",
+      "pachet": null,
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": null,
+      "intentie": "Vrea un foișor, o terasă acoperită sau un carport în curte.",
+      "intrebare_principala": "Cât costă un foișor și ce trebuie să pregătesc eu?",
+      "dovada_disponibila": "Șapte lucrări cu dimensiuni; material lemnos produs în atelier.",
+      "obiectie": "„Prețul include montajul și acoperișul?”",
+      "h1_propus": "Terase, foișoare și carporturi din lemn",
+      "text_propus": "Stâlpii, grinzile și lambriul sunt produse în atelierul nostru. La fiecare lucrare scrie ce cuprinde prețul: de regulă fundația, învelitoarea și vopsirea rămân în sarcina ta, iar transportul și montajul se calculează separat.",
+      "cta": "Cere o ofertă pentru foișor sau terasă",
+      "meta_title": "Terase, foișoare și carporturi din lemn | PODREG",
+      "meta_description": "Foișoare, terase acoperite și carporturi din lemn, cu dimensiuni și prețuri de pornire. Vezi ce cuprinde fiecare ofertă.",
+      "observatii_editoriale": [
+        "Cardul Solovăstru nu are titlu.",
+        "„elementi” (greșeală repetată).",
+        "Prețurile sunt în lei la unele lucrări și în euro la altele.",
+        "Mai multe H1."
+      ],
+      "de_confirmat": [
+        "Moneda unică de afișare pentru această categorie."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 31,
+      "sursa": "https://podreg.ro/foisor-gradina-medias/",
+      "tip": "lucrare",
+      "pachet": "elemente din lemn, fără transport și montaj (conform paginii)",
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": "11,737 lei (separator ambiguu)",
+      "intentie": "Caută un exemplu apropiat de ce vrea și o cale de a cere preț.",
+      "intrebare_principala": "Puteți face ceva asemănător la mine și cât ar costa?",
+      "dovada_disponibila": "Fotografii ale lucrării executate.",
+      "obiectie": "„Nu știu dacă lucrați și în zona mea.”",
+      "h1_propus": "Foișor de grădină 4 × 3 m – Mediaș",
+      "text_propus": "Foișor de 12 m², cu perete de fundal din lemn de 40 mm, acoperiș în două ape și finisaj din lambriu de 21 mm. Prețul afișat nu cuprinde transportul, montajul, vopsirea și învelitoarea; fundația o pregătești tu.",
+      "cta": "Cere o ofertă asemănătoare",
+      "meta_title": "Foișor de grădină 4 × 3 m, Mediaș | PODREG",
+      "meta_description": "Foișor de grădină din lemn, 4 × 3 m, cu perete de fundal și acoperiș în două ape. Vezi ce cuprinde prețul.",
+      "observatii_editoriale": [
+        "Preț „11,737 lei” — separator ambiguu și monedă diferită de modelele în EUR.",
+        "Fără H1; fără diacritice.",
+        "Mult mai scump decât Sălard la aceeași suprafață (12 m²) — de verificat cifra."
+      ],
+      "de_confirmat": [
+        "Prețul exact și moneda."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 32,
+      "sursa": "https://podreg.ro/foisor-gratar-poiana-marului/",
+      "tip": "lucrare",
+      "pachet": "lucrare completă cu livrare și montaj (conform paginii)",
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": "5,339€ (separator ambiguu)",
+      "intentie": "Caută un exemplu apropiat de ce vrea și o cale de a cere preț.",
+      "intrebare_principala": "Puteți face ceva asemănător la mine și cât ar costa?",
+      "dovada_disponibila": "Fotografii ale lucrării executate.",
+      "obiectie": "„Nu știu dacă lucrați și în zona mea.”",
+      "h1_propus": "Foișor pentru grătar 7,7 × 4,2 m – Poiana Mărului",
+      "text_propus": "Foișor de 32 m², cu pereți laterali din lambriu de 21 mm și acoperiș în două ape. Are o anexă cu baie (2,7 × 1,5 m) și magazie (1,5 × 1,5 m). Învelitoarea a fost furnizată de beneficiar și montată de noi.",
+      "cta": "Cere o ofertă asemănătoare",
+      "meta_title": "Foișor pentru grătar 7,7 × 4,2 m | PODREG",
+      "meta_description": "Foișor pentru grătar de 32 m², cu baie și magazie în anexă. Vezi cum a fost realizat și cere o ofertă pentru curtea ta.",
+      "observatii_editoriale": [
+        "Preț „5,339€” — separator ambiguu.",
+        "Singura pagină unde prețul „include materiale + livrare + montaj”; formularea de kit NU se aplică.",
+        "5.339 € pentru 32 m² cu livrare și montaj pare neobișnuit de mic față de celelalte foișoare — cifră de verificat înainte de publicare.",
+        "Anexa e descrisă ca „structură timber-frame” — corect tehnic pentru anexă, nu pentru foișor.",
+        "Fără H1."
+      ],
+      "de_confirmat": [
+        "Prețul și ce include.",
+        "Dacă e preț istoric al lucrării sau ofertă curentă."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 33,
+      "sursa": "https://podreg.ro/foisor-podreg-model-salard/",
+      "tip": "lucrare",
+      "pachet": "elemente din lemn, fără transport și montaj",
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": "7,468 lei (separator ambiguu)",
+      "intentie": "Caută un exemplu apropiat de ce vrea și o cale de a cere preț.",
+      "intrebare_principala": "Puteți face ceva asemănător la mine și cât ar costa?",
+      "dovada_disponibila": "Fotografii ale lucrării executate.",
+      "obiectie": "„Nu știu dacă lucrați și în zona mea.”",
+      "h1_propus": "Foișor 3 × 4 m, acoperiș în patru ape – Sălard",
+      "text_propus": "Foișor de 12 m², cu stâlpi de 100 × 100 mm, acoperiș în patru ape și mână curentă de 40 mm. Prețul afișat nu cuprinde transportul, montajul, vopsirea și învelitoarea; fundația o pregătești tu.",
+      "cta": "Cere o ofertă asemănătoare",
+      "meta_title": "Foișor 3 × 4 m în patru ape, Sălard | PODREG",
+      "meta_description": "Foișor din lemn de 3 × 4 m, cu acoperiș în patru ape și stâlpi de 100 × 100 mm. Vezi ce cuprinde prețul.",
+      "observatii_editoriale": [
+        "Preț „7,468 lei” — separator ambiguu.",
+        "Fără H1; fără diacritice."
+      ],
+      "de_confirmat": [
+        "Prețul exact."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 34,
+      "sursa": "https://podreg.ro/foisor-podreg-solovastru/",
+      "tip": "lucrare",
+      "pachet": "elemente din lemn, fără transport și montaj",
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": "7,789 lei (separator ambiguu)",
+      "intentie": "Caută un exemplu apropiat de ce vrea și o cale de a cere preț.",
+      "intrebare_principala": "Puteți face ceva asemănător la mine și cât ar costa?",
+      "dovada_disponibila": "Fotografii ale lucrării executate.",
+      "obiectie": "„Nu știu dacă lucrați și în zona mea.”",
+      "h1_propus": "Foișor de 22 m² – Solovăstru",
+      "text_propus": "Foișor cu stâlpi de 150 × 150 mm și finisaj din lambriu de 21 mm. Pardoseala terasei este din rășinoase tratate în autoclavă, de 40 mm, profilată antiderapant. Prețul afișat nu cuprinde transportul, montajul, vopsirea și învelitoarea; fundația o pregătești tu.",
+      "cta": "Cere o ofertă asemănătoare",
+      "meta_title": "Foișor din lemn de 22 m², Solovăstru | PODREG",
+      "meta_description": "Foișor din lemn de 22,40 m², cu stâlpi de 150 × 150 mm și pardoseală de terasă tratată în autoclavă. Vezi ce cuprinde prețul.",
+      "observatii_editoriale": [
+        "Suprafață „23 m2” în text și „22,40 m2” în fișă.",
+        "Preț „7,789 lei” — separator ambiguu.",
+        "„garanție 15 ani” pentru lemnul tratat — de susținut cu documentul furnizorului tratamentului; altfel se scoate.",
+        "„vă garantăm cele mai competitive prețuri” — superlativ nedovedit.",
+        "„clasa 4 biodegradabilitate” — termenul corect este clasa de utilizare 4."
+      ],
+      "de_confirmat": [
+        "Prețul exact.",
+        "Documentul de garanție pentru lemnul tratat."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 35,
+      "sursa": "https://podreg.ro/terasa-budiu/",
+      "tip": "lucrare",
+      "pachet": "elemente din lemn, fără transport și montaj",
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": "6,719 lei (separator ambiguu)",
+      "intentie": "Caută un exemplu apropiat de ce vrea și o cale de a cere preț.",
+      "intrebare_principala": "Puteți face ceva asemănător la mine și cât ar costa?",
+      "dovada_disponibila": "Fotografii ale lucrării executate.",
+      "obiectie": "„Nu știu dacă lucrați și în zona mea.”",
+      "h1_propus": "Terasă acoperită pentru grătar 6,2 × 2,3 m – Budiu",
+      "text_propus": "Terasă de 14 m², cu deschidere de 6 m fără stâlp intermediar și acoperiș în două ape asimetric. Stâlpi de 100 × 100 mm, grinzi de 240 × 100 mm, lambriu de 21 mm. Prețul afișat nu cuprinde transportul, montajul, vopsirea și învelitoarea; fundația o pregătești tu.",
+      "cta": "Cere o ofertă asemănătoare",
+      "meta_title": "Terasă acoperită 6,2 × 2,3 m, Budiu | PODREG",
+      "meta_description": "Terasă acoperită din lemn, 14 m², cu deschidere de 6 m fără stâlp. Vezi ce cuprinde prețul și cere o ofertă.",
+      "observatii_editoriale": [
+        "Preț „6,719 lei” — separator ambiguu.",
+        "„cele mai competitive prețuri” — superlativ nedovedit.",
+        "Fără H1."
+      ],
+      "de_confirmat": [
+        "Prețul exact."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 36,
+      "sursa": "https://podreg.ro/terasa-zefirului/",
+      "tip": "lucrare",
+      "pachet": null,
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": null,
+      "intentie": "Caută un exemplu apropiat de ce vrea și o cale de a cere preț.",
+      "intrebare_principala": "Puteți face ceva asemănător la mine și cât ar costa?",
+      "dovada_disponibila": "Fotografii ale lucrării executate.",
+      "obiectie": "„Nu știu dacă lucrați și în zona mea.”",
+      "h1_propus": "Terasă acoperită de 70 m²",
+      "text_propus": "Terasă de 70 m², cu stâlpi de 150 × 150 mm, grinzi de 200 × 150 mm, căpriori de 120 × 80 mm și finisaj interior din lambriu de 21 mm.",
+      "cta": "Cere o ofertă asemănătoare",
+      "meta_title": "Terasă acoperită din lemn, 70 m² | PODREG",
+      "meta_description": "Terasă acoperită din lemn de 70 m², cu stâlpi de 150 × 150 mm. Vezi lucrarea și cere o ofertă pentru terasa ta.",
+      "observatii_editoriale": [
+        "Pagină de un singur rând, fără preț, fără localitate („Zefirului” pare nume de stradă).",
+        "Fără H1."
+      ],
+      "de_confirmat": [
+        "Localitatea și dacă numele străzii poate fi publicat."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 37,
+      "sursa": "https://podreg.ro/carport-sambata-de-sus/",
+      "tip": "lucrare",
+      "pachet": null,
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": null,
+      "intentie": "Caută un exemplu apropiat de ce vrea și o cale de a cere preț.",
+      "intrebare_principala": "Puteți face ceva asemănător la mine și cât ar costa?",
+      "dovada_disponibila": "Fotografii ale lucrării executate.",
+      "obiectie": "„Nu știu dacă lucrați și în zona mea.”",
+      "h1_propus": "Carport din lemn pentru rulotă – Sâmbăta de Sus",
+      "text_propus": "Carport din lemn masiv cu acoperiș în două ape, dimensionat pentru o rulotă. Dimensiunile și finisajele se adaptează.",
+      "cta": "Cere o ofertă asemănătoare",
+      "meta_title": "Carport din lemn pentru rulotă | PODREG",
+      "meta_description": "Carport din lemn masiv pentru rulotă, cu acoperiș în două ape. Vezi lucrarea și cere o ofertă pe dimensiunile tale.",
+      "observatii_editoriale": [
+        "Nicio dimensiune, niciun preț.",
+        "Emoji în loc de listă; „Integrare armonioasă în orice curte” — text de umplutură.",
+        "Fără H1."
+      ],
+      "de_confirmat": [
+        "Dimensiunile lucrării."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 38,
+      "sursa": "https://podreg.ro/despre-noi/",
+      "tip": "instituțională",
+      "pachet": null,
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": null,
+      "intentie": "Verifică cine e în spatele firmei înainte de a cere o ofertă.",
+      "intrebare_principala": "De când lucrați, unde e atelierul și ce ați construit?",
+      "dovada_disponibila": "Firmă înființată în 1994 la Răstolița, a doua generație; experiență în Franța; atelier propriu.",
+      "obiectie": "„E o firmă reală, cu atelier, sau un intermediar?”",
+      "h1_propus": "Despre PODREG: familie, atelier, lemn masiv",
+      "text_propus": "PODREG a pornit în 1994 la Răstolița, la poalele Călimanilor, ca afacere de familie; azi lucrează a doua generație. În atelierul nostru lemnul trece prin debitare, profilare și premontaj înainte să plece spre șantier. Am construit în România și în Franța.",
+      "cta": "Vezi lucrările · Vizitează atelierul (cu programare)",
+      "meta_title": "Despre PODREG – atelier de familie din Răstolița",
+      "meta_description": "Afacere de familie din Răstolița, Mureș, din 1994. Producem și premontăm în atelierul propriu case din lemn masiv pentru România și Franța.",
+      "observatii_editoriale": [
+        "Pagina a răspuns o dată cu ecran de verificare anti-bot („One moment, please…”) — importul nu trebuie să arhiveze asemenea ecrane ca pagini.",
+        "Text bun și onest pe alocuri („o casă din lemn nu este un tratament medical”), dar foarte lung și fără fotografii datate din atelier.",
+        "„mai mult de 400 de proiecte” — neverificat.",
+        "„tehnologia CNC” — de confirmat ce utilaje există efectiv.",
+        "Biserica de lemn „Sf. Nicolae” (c. 1812) — fapt extern, de citat cu sursă.",
+        "„în inima Transilvaniei” apare de trei ori."
+      ],
+      "de_confirmat": [
+        "Numărul de proiecte.",
+        "Utilajele (CNC) și fotografiile din atelier.",
+        "Numele membrilor familiei care pot apărea ca autori/persoane de contact.",
+        "Dacă atelierul poate fi vizitat."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 39,
+      "sursa": "https://podreg.ro/proces/",
+      "tip": "proces",
+      "pachet": null,
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": null,
+      "intentie": "Are un proiect propriu și vrea să știe pașii și costul până la contract.",
+      "intrebare_principala": "Cum ajung de la schiță la un deviz ferm și cât mă costă analiza?",
+      "dovada_disponibila": "Proces în pași; tarif de analiză 500–1.000 RON, deductibil din avans la semnare.",
+      "obiectie": "„De ce să plătesc pentru o ofertă?”",
+      "h1_propus": "De la schiță la contract: cum lucrăm",
+      "text_propus": "1. Estimare gratuită, pe loc sau pe e-mail. 2. Ne trimiți planurile, secțiunile și memoriul. 3. Primești oferta pentru studiul tehnico-financiar: între 500 și 1.000 RON, după complexitate. 4. După plată, pregătim devizul detaliat. 5. Dacă semnăm contractul, suma plătită pentru studiu se scade integral din avans.",
+      "cta": "Începe cu estimarea gratuită · Trimite planurile",
+      "meta_title": "Cum lucrăm: de la schiță la contract | PODREG",
+      "meta_description": "Pașii unui proiect PODREG: estimare gratuită, studiu tehnico-financiar de 500–1.000 RON, deviz detaliat, contract. Studiul se scade din avans.",
+      "observatii_editoriale": [
+        "Pagina spune că estimarea ține cont de niveluri și tip de structură; configuratorul cere doar suprafața.",
+        "Emoji în titluri.",
+        "Două H1.",
+        "Pașii din mandat (solicitare planuri → ofertă de studiu → plată verificată → deviz → contract) sunt comprimați în doi pași pe pagină.",
+        "„sute de construcții realizate” — neverificat."
+      ],
+      "de_confirmat": [
+        "Politica de 500–1.000 RON și deducerea din avans (mandatul cere confirmare înainte de activare).",
+        "Dacă tariful include TVA.",
+        "Termenul de livrare al studiului."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 40,
+      "sursa": "https://podreg.ro/servicii/",
+      "tip": "servicii",
+      "pachet": null,
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": null,
+      "intentie": "Vrea să știe dacă PODREG face și proiectare, montaj, întreținere.",
+      "intrebare_principala": "Ce faceți voi și ce trebuie să contractez separat?",
+      "dovada_disponibila": "Listă de servicii: consultanță, ofertare, proiectare, execuție, întreținere contra cost, lambriuri, scări, terase.",
+      "obiectie": "„Faceți și montajul, sau doar livrați lemnul?”",
+      "h1_propus": "Ce facem și ce rămâne în sarcina ta",
+      "text_propus": "Producem elementele din lemn și le premontăm în atelier. La cerere, le montăm pe terenul tău, pe bază de deviz separat. Mai facem scări, terase, foișoare și lambriuri, iar după predare oferim, contra cost, tratarea și protejarea lemnului. Fundația, instalațiile și autorizarea nu le facem noi.",
+      "cta": "Cere un deviz · Vezi cum lucrăm",
+      "meta_title": "Servicii PODREG: producție, montaj, întreținere",
+      "meta_description": "Producție și premontaj în atelier, montaj la cerere, scări, terase, lambriuri și întreținerea lemnului. Vezi ce facem și ce nu.",
+      "observatii_editoriale": [
+        "Text generic, fără niciun fapt verificabil; emoji peste tot.",
+        "„Proiectare” — de precizat: proiectare de execuție a structurii din lemn, nu proiect de arhitectură/autorizare (alte pagini spun că proiectarea și autorizarea revin beneficiarului).",
+        "„Un parteneriat complet” — de înlocuit cu delimitarea clară a răspunderilor."
+      ],
+      "de_confirmat": [
+        "Ce înseamnă exact „proiectare” la PODREG.",
+        "Zona în care se face montaj și întreținere.",
+        "Dacă lambriurile se vând și separat."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 41,
+      "sursa": "https://podreg.ro/contact/",
+      "tip": "contact",
+      "pachet": null,
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": null,
+      "intentie": "Vrea să sune, să scrie sau să vină la atelier.",
+      "intrebare_principala": "Cum vă găsesc și cât de repede răspundeți?",
+      "dovada_disponibila": "Adresă: Răstolița nr. 345/B, jud. Mureș; telefon fix și mobil; office@podreg.ro; WhatsApp.",
+      "obiectie": "„Trimit formularul și nu mai aud nimic.”",
+      "h1_propus": "Contact",
+      "text_propus": "Sună-ne, scrie-ne pe WhatsApp sau lasă un mesaj mai jos. Atelierul este în Răstolița nr. 345/B, județul Mureș; pentru vizite, sună înainte.",
+      "cta": "Trimite mesajul · Sună · WhatsApp",
+      "meta_title": "Contact PODREG – Răstolița, Mureș",
+      "meta_description": "Telefon, WhatsApp, e-mail și adresa atelierului PODREG din Răstolița, județul Mureș. Scrie-ne despre proiectul tău.",
+      "observatii_editoriale": [
+        "Două H1.",
+        "Fără diacritice („Ai vreo intrebare? Suna-ne acum!”).",
+        "Fără program de lucru și fără timp estimat de răspuns.",
+        "Acordul de contactare și „Am citit politica” sunt în aceeași zonă; răspunsul la cerere nu trebuie condiționat de acord de marketing.",
+        "Linkul către politica de confidențialitate merge pe www și fără bară finală."
+      ],
+      "de_confirmat": [
+        "Programul de lucru.",
+        "Timpul de răspuns pe care îl putem promite.",
+        "Dacă atelierul primește vizite."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 42,
+      "sursa": "https://podreg.ro/configurator-cabane-lemn/",
+      "tip": "configurator",
+      "pachet": null,
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": null,
+      "intentie": "Vrea un ordin de mărime pentru o suprafață, fără apel.",
+      "intrebare_principala": "Cam cât costă lemnul pentru o cabană de X m²?",
+      "dovada_disponibila": "Regulă existentă: 10–300 m², estimare trimisă pe e-mail; pachet de automontaj cu premontaj inclus.",
+      "obiectie": "„Îmi cer datele și tot nu văd un preț.”",
+      "h1_propus": "Estimare rapidă pentru cabana ta",
+      "text_propus": "Alege suprafața și îți trimitem pe e-mail o estimare pentru pachetul de automontaj: elementele din lemn și premontajul în atelier. Transportul și montajul pe teren nu sunt incluse. Estimarea este orientativă și nu este ofertă.",
+      "cta": "Trimite-mi estimarea pe e-mail",
+      "meta_title": "Configurator cabane din lemn – estimare | PODREG",
+      "meta_description": "Alege suprafața (10–300 m²) și primești pe e-mail o estimare orientativă pentru kitul din lemn. Transportul și montajul se calculează separat.",
+      "observatii_editoriale": [
+        "Lipsește meta description.",
+        "Mesajul de confirmare afirmă „Estimarea a fost trimisă pe email” înainte ca livrarea să fie confirmată — de înlocuit (vezi microcopy).",
+        "Aceeași propoziție despre incluziuni apare de două ori la rând.",
+        "„Echipa PODREG va primi solicitarea direct în CRM” — jargon intern.",
+        "Tariful pe m² nu trebuie să apară nicăieri în pagină (regulă din mandat) — textul propus nu conține cifre."
+      ],
+      "de_confirmat": [
+        "Tariful de producție, valuta și regimul de TVA (blochează activarea comercială).",
+        "Dacă estimarea rămâne „doar pe e-mail”."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    },
+    {
+      "id": 43,
+      "sursa": "https://podreg.ro/en/",
+      "tip": "acasă (EN)",
+      "pachet": null,
+      "formulare_kit_aplicata": false,
+      "pret_afisat_pe_site": null,
+      "intentie": "Vizitator străin care vrea să afle dacă PODREG livrează în țara lui.",
+      "intrebare_principala": "Do you deliver outside Romania, and what exactly do I get?",
+      "dovada_disponibila": "Lucrări în Franța; versiune EN existentă pentru aproape toate paginile (49 de URL-uri /en/ găsite în linkuri).",
+      "obiectie": "„The page is half in Romanian — is this a serious exporter?”",
+      "h1_propus": "Solid timber houses, made in Răstolița, Romania",
+      "text_propus": "(EN, de revizuit de un vorbitor nativ) Choose a design we adapt to your plot, or send us your own drawings. We cut, profile and pre-assemble the timber in our own workshop. Prices shown are ex works Răstolița; transport and on-site assembly are quoted separately.",
+      "cta": "Explore the houses · Send your drawings",
+      "meta_title": "Solid timber houses from Romania | PODREG",
+      "meta_description": "Solid timber houses and cabins, cut and pre-assembled in our workshop in Răstolița, Romania. Kit prices ex works; transport quoted separately.",
+      "observatii_editoriale": [
+        "<html lang=\"en-GB\">, dar titlul și meta description sunt în română.",
+        "Blocul „Most viewed product” (Tiny House Caransebeș) este integral în română.",
+        "Toponime traduse automat: „Mărului Meadow” (Poiana Mărului), „Barbecue gazebo Mărului meadow”; „Hunting observer”; „Zefirului Teracce”.",
+        "hreflang dublat: en + en-GB către același URL, ro + ro-RO către același URL; lipsește x-default.",
+        "Versiunile /en/ nu apar în sitemap.",
+        "„Go to Shop”, „Want to Stock Up?” — text de șablon fără legătură cu oferta."
+      ],
+      "de_confirmat": [
+        "Țările în care se livrează efectiv și în ce condiții.",
+        "Cine face revizia nativă EN."
+      ],
+      "stare": "propunere",
+      "aprobat": false
+    }
+  ],
+  "pagini_descoperite": [
+    {
+      "cale": "/politica-de-cookie/",
+      "stare_http": "200",
+      "nota": "Există, dar subsolul nu trimite la ea."
+    },
+    {
+      "cale": "/politica-de-confidentialitate/",
+      "stare_http": "200",
+      "nota": "Linkuri interne fără bară finală / pe www."
+    },
+    {
+      "cale": "/termeni-si-conditii/",
+      "stare_http": "200",
+      "nota": "De validat juridic înainte de checkout."
+    },
+    {
+      "cale": "/shop/",
+      "stare_http": "200",
+      "nota": "Pagină de șablon; în sitemap; legată din antet („Go to Shop”). De scos (410) dacă nu are conținut."
+    },
+    {
+      "cale": "/contact-us/",
+      "stare_http": "404",
+      "nota": "Legată din antet („Look Here”)."
+    },
+    {
+      "cale": "/get-a-quote/",
+      "stare_http": "404",
+      "nota": "Legată din șablon."
+    },
+    {
+      "cale": "/our-clients/",
+      "stare_http": "în sitemap",
+      "nota": "Pagină de șablon — de verificat conținutul; nu se inventează clienți."
+    },
+    {
+      "cale": "/service-plus/",
+      "stare_http": "în sitemap",
+      "nota": "Pagină de șablon."
+    },
+    {
+      "cale": "/privacy-policy/",
+      "stare_http": "în sitemap",
+      "nota": "Dublură EN/șablon a politicii."
+    },
+    {
+      "cale": "/404-page/",
+      "stare_http": "în sitemap",
+      "nota": "Pagină tehnică în sitemap."
+    },
+    {
+      "cale": "/en/… (49 URL-uri)",
+      "stare_http": "—",
+      "nota": "Echivalente EN pentru aproape tot inventarul, inclusiv /en/tiny-house-23/ și /en/tiny-house-caransebes/; calitatea traducerii neverificată pagină cu pagină."
+    }
+  ]
+}
