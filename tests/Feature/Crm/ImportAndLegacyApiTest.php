@@ -199,9 +199,7 @@ class ImportAndLegacyApiTest extends TestCase
         $this->assertNotNull($lead->assigned_to);
         $this->assertSame(1, $lead->activities()->where('type', 'created')->count());
         $this->assertSame(1, OutboxMessage::where('type', 'lead.client_confirmation')->where('recipient', 'maria@example.test')->count());
-        $this->assertStringNotContainsString('375', $r->getContent());
-
-        // identical payload again (plugin retry) → same lead, no duplicate e-mail
+        $this->assertDoesNotMatchRegularExpression('/(?<![\\d.,])375(?:[.,]00)?(?![\\d.,])\\s*(?:EUR|€|euro|\\/|pe m)|(?<!\\d)37500(?!\\d)/iu', $r->getContent()); // tariful privat pe m² (nu un „375” întâmplător dintr-un token)
         $again = $this->postJson('/api/leads.php', $this->payload(), ['X-Podreg-Token' => $token]);
         $again->assertStatus(201)->assertJson(['lead_id' => $lead->id, 'reference' => $lead->reference]);
         $this->assertSame(1, Lead::count());

@@ -90,7 +90,7 @@ class OfferFlowTest extends TestCase
         $this->assertSame(2250000, $offer->items[0]->unit_price_minor);
         $this->assertSame('1.000', OfferTotals::qty($offer->items[0]->qty));
         $this->assertStringContainsString('60 m²', $offer->items[0]->description);
-        $this->assertStringNotContainsString('375', json_encode($offer->items->toArray()));
+        $this->assertDoesNotMatchRegularExpression('/(?<![\\d.,])375(?:[.,]00)?(?![\\d.,])\\s*(?:EUR|€|euro|\\/|pe m)|(?<!\\d)37500(?!\\d)/iu', json_encode($offer->items->toArray())); // tariful privat pe m² (nu un „375” întâmplător dintr-un token)
         $this->assertSame('quick_quote', $offer->type);
     }
 

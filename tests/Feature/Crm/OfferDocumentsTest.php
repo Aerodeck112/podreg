@@ -235,9 +235,9 @@ class OfferDocumentsTest extends TestCase
         $this->assertStringContainsString('Nu reprezintă ofertă contractuală', $t);
         $this->assertStringContainsString('30.000,00 EUR', $t);
         $this->assertStringContainsString('80 m²', $t);
-        $this->assertStringNotContainsString('375', $t); // the private per-m² rate
+        $this->assertDoesNotMatchRegularExpression('/(?<![\\d.,])375(?:[.,]00)?(?![\\d.,])\\s*(?:EUR|€|euro|\\/|pe m)|(?<!\\d)37500(?!\\d)/iu', $t); // tariful privat pe m² (nu un „375” întâmplător dintr-un token)
         $this->assertSame('Devizul orientativ PODREG '.$offer->number, $m->payload['subject']);
-        $this->assertStringNotContainsString('375', (new OutboxMail($m))->render());
+        $this->assertDoesNotMatchRegularExpression('/(?<![\\d.,])375(?:[.,]00)?(?![\\d.,])\\s*(?:EUR|€|euro|\\/|pe m)|(?<!\\d)37500(?!\\d)/iu', (new OutboxMail($m))->render()); // tariful privat pe m² (nu un „375” întâmplător dintr-un token)
     }
 
     public function test_file_downloads_require_login_and_ability(): void

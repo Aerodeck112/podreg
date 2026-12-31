@@ -129,7 +129,7 @@ class LeadIntakeTest extends TestCase
         $html = (new OutboxMail(OutboxMessage::where('type', 'lead.client_confirmation')->first()))->render();
         $this->assertStringContainsString('22.500 EUR', $html);
         $this->assertStringContainsString($lead->reference, $html);
-        $this->assertStringNotContainsString('375', $html);
+        $this->assertDoesNotMatchRegularExpression('/(?<![\\d.,])375(?:[.,]00)?(?![\\d.,])\\s*(?:EUR|€|euro|\\/|pe m)|(?<!\\d)37500(?!\\d)/iu', $html); // tariful privat pe m² (nu un „375” întâmplător dintr-un token)
         $this->assertStringContainsString('Transportul și montajul la amplasament nu sunt incluse', $html);
     }
 
