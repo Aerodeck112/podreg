@@ -27,8 +27,9 @@ final class Translatable
      * @param  Closure(string $locale): Field  $field
      * @param  bool  $required  the default language (RO) is required
      * @param  Closure(mixed $state): bool|null  $filledUsing  custom "is this language filled?" check
+     * @param  Closure(string $locale): list<Component>|null  $extra  more components in the same language tab (own state paths)
      */
-    public static function make(string $name, string $label, Closure $field, bool $required = false, ?Closure $filledUsing = null, ?string $helperText = null): Tabs
+    public static function make(string $name, string $label, Closure $field, bool $required = false, ?Closure $filledUsing = null, ?string $helperText = null, ?Closure $extra = null): Tabs
     {
         $tabs = [];
         foreach (Cms::locales() as $locale => $localeName) {
@@ -60,7 +61,7 @@ final class Translatable
                 ->extraAttributes(['title' => $localeName])
                 // a new record is written in the default language first; translations come after the first save
                 ->visible(fn ($livewire): bool => $locale === Cms::defaultLocale() || ! ($livewire instanceof CreateRecord))
-                ->schema([$component]);
+                ->schema(array_merge([$component], $extra ? $extra($locale) : []));
         }
 
         return Tabs::make($label)

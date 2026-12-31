@@ -58,6 +58,8 @@ final class BlockBuilder
     {
         $defs = BlockRegistry::definitions();
         $enabled = fn () => Toggle::make('enabled')->label('Afișat pe site')->default(true)->helperText('Dezactivarea ascunde blocul fără să șteargă conținutul.');
+        // a switched-off block may stay incomplete (imported blocks that cannot be shown yet)
+        $on = fn (Get $get): bool => (bool) ($get('enabled') ?? true);
         $block = fn (string $type, array $schema) => Block::make($type)
             ->label(fn (?array $state) => $defs[$type]['label'].(($state['enabled'] ?? true) ? '' : ' — dezactivat'))
             ->icon($defs[$type]['icon'])
@@ -65,10 +67,11 @@ final class BlockBuilder
 
         return [
             $block('rich_text', [
-                RichEditor::make('html')->label('Text')->toolbarButtons(self::TOOLBAR)->required(),
+                HtmlField::visual('html', self::TOOLBAR, 'html_mode')->label('Text')->required($on),
+                HtmlField::source('html_source', 'html_mode')->label('Text (HTML)')->required($on),
             ]),
             $block('gallery', [
-                MediaField::make('media_ids', 'Fotografii')->required(),
+                MediaField::make('media_ids', 'Fotografii')->required($on),
                 Select::make('layout')->label('Aranjare')->options(BlockRegistry::GALLERY_LAYOUTS)->default('grid')->required()->selectablePlaceholder(false),
             ]),
             $block('specs_table', [
@@ -79,7 +82,7 @@ final class BlockBuilder
             ]),
             $block('table', [
                 TextInput::make('head_line')->label('Cap de tabel')->helperText('Desparte coloanele cu bara verticală: Model | Suprafață | Preț')->maxLength(1000),
-                Textarea::make('rows_text')->label('Rânduri')->rows(5)->required()->helperText('Un rând pe linie; coloanele despărțite cu bara verticală |'),
+                Textarea::make('rows_text')->label('Rânduri')->rows(5)->required($on)->helperText('Un rând pe linie; coloanele despărțite cu bara verticală |'),
             ]),
             $block('faq', [
                 Repeater::make('items')->label('Întrebări')->schema([
@@ -89,40 +92,40 @@ final class BlockBuilder
                     ->itemLabel(fn (array $state): ?string => $state['q'] ?? null),
             ]),
             $block('cta', [
-                TextInput::make('title')->label('Titlu')->required()->maxLength(190),
+                TextInput::make('title')->label('Titlu')->required($on)->maxLength(190),
                 Textarea::make('text')->label('Text')->rows(2)->maxLength(1000),
-                TextInput::make('button_label')->label('Textul butonului')->required()->maxLength(80),
-                TextInput::make('button_url')->label('Adresa butonului')->required()->maxLength(500)->placeholder('/contact/'),
+                TextInput::make('button_label')->label('Textul butonului')->required($on)->maxLength(80),
+                TextInput::make('button_url')->label('Adresa butonului')->required($on)->maxLength(500)->placeholder('/contact/'),
                 Select::make('style')->label('Stil')->options(BlockRegistry::CTA_STYLES)->default('primary')->required()->selectablePlaceholder(false),
             ]),
             $block('video', [
-                TextInput::make('title')->label('Titlu (pentru accesibilitate)')->required()->maxLength(190),
+                TextInput::make('title')->label('Titlu (pentru accesibilitate)')->maxLength(190),
                 MediaField::make('media_id', 'Fișier video (MP4 sau WebM)', MediaField::VIDEOS, multiple: false),
                 TextInput::make('embed_url')->label('sau adresă YouTube / Vimeo / Facebook')->maxLength(500)->url(),
                 MediaField::make('poster_media_id', 'Imagine-poster', MediaField::IMAGES, multiple: false)
                     ->helperText('Se afișează până pornește filmul. Obligatorie pentru fișierele video proprii.'),
             ]),
             $block('embed', [
-                Select::make('provider')->label('Furnizor')->options(['youtube' => 'YouTube', 'vimeo' => 'Vimeo', 'facebook' => 'Facebook video'])->required(),
-                TextInput::make('url')->label('Adresa paginii video')->required()->url()->maxLength(500),
+                Select::make('provider')->label('Furnizor')->options(['youtube' => 'YouTube', 'vimeo' => 'Vimeo', 'facebook' => 'Facebook video'])->required($on),
+                TextInput::make('url')->label('Adresa paginii video')->required($on)->url()->maxLength(500),
             ]),
             $block('reviews', [
-                Select::make('review_ids')->label('Recenzii aprobate')->multiple()->required()
+                Select::make('review_ids')->label('Recenzii aprobate')->multiple()->required($on)
                     ->options(fn () => Review::where('is_approved', true)->orderByDesc('reviewed_on')->get()
                         ->mapWithKeys(fn (Review $r) => [$r->id => $r->author_name.' — '.str((string) $r->t('body'))->limit(60)])->all()),
             ]),
             $block('banner', [
-                TextInput::make('title')->label('Titlu')->required()->maxLength(190),
+                TextInput::make('title')->label('Titlu')->required($on)->maxLength(190),
                 Textarea::make('text')->label('Text')->rows(2)->maxLength(1000),
                 MediaField::make('media_id', 'Imagine', MediaField::IMAGES, multiple: false),
                 TextInput::make('link')->label('Link')->maxLength(500)->placeholder('/tiny-house-22/'),
             ]),
             $block('price_note', [
-                Textarea::make('text')->label('Notă')->rows(3)->required()->maxLength(2000)
+                Textarea::make('text')->label('Notă')->rows(3)->required($on)->maxLength(2000)
                     ->helperText('Explicație despre preț (ce include, condiții). Nu scrie aici sume care nu sunt aprobate.'),
             ]),
             $block('form', [
-                Select::make('form')->label('Formular')->options(BlockRegistry::FORMS)->required(),
+                Select::make('form')->label('Formular')->options(BlockRegistry::FORMS)->required($on),
             ]),
         ];
     }
@@ -140,6 +143,7 @@ final class BlockBuilder
             foreach (BlockRegistry::normalize(is_array($stored[$locale] ?? null) ? $stored[$locale] : []) as $block) {
                 $d = $block['data'];
                 $d = match ($block['type']) {
+                    'rich_text' => HtmlField::needsSource($d['html']) ? ['html' => null, 'html_source' => $d['html'], 'html_mode' => 'source'] : $d,
                     'gallery' => ['media_ids' => MediaField::state($d['media_ids'])] + $d,
                     'specs_table' => ['rows' => array_map(fn ($r) => ['label' => $r[0], 'value' => $r[1]], $d['rows'])],
                     'table' => ['head_line' => implode(' | ', $d['head']), 'rows_text' => implode("\n", array_map(fn ($r) => implode(' | ', $r), $d['rows']))],
@@ -164,8 +168,18 @@ final class BlockBuilder
      *
      * @throws ValidationException
      */
-    public static function fromForm(?array $formBlocks, string $errorKey = 'data.blocks', bool $validate = true): array
+    public static function fromForm(?array $formBlocks, string $errorKey = 'data.blocks', bool $validate = true, array $stored = []): array
     {
+        // texts already stored for this language: an untouched one is saved back byte for byte
+        $storedHtml = [];
+        foreach (BlockRegistry::normalize($stored) as $b) {
+            foreach ($b['type'] === 'rich_text' ? [$b['data']['html']] : ($b['type'] === 'faq' ? array_column($b['data']['items'], 'a') : []) as $html) {
+                if (is_string($html) && $html !== '') {
+                    $storedHtml[HtmlField::canonical($html)] = $html;
+                }
+            }
+        }
+        $keep = fn (mixed $html) => is_string($html) ? ($storedHtml[HtmlField::canonical($html)] ?? $html) : $html;
         $blocks = [];
         foreach ($formBlocks ?? [] as $item) {
             if (! is_array($item) || empty($item['type'])) {
@@ -176,14 +190,19 @@ final class BlockBuilder
             $source = is_string($d['_source'] ?? null) && strlen($d['_source']) < 500000 ? json_decode($d['_source'], true) : null;
             unset($d['enabled'], $d['_source']);
             $split = fn (?string $line) => array_map('trim', explode('|', (string) $line));
+            if ($item['type'] === 'rich_text' && array_key_exists('html_source', $d) && ($d['html_mode'] ?? null) === 'source') {
+                $d['html'] = $d['html_source'];
+            }
+            unset($d['html_source'], $d['html_mode']);
             $d = match ($item['type']) {
+                'rich_text' => ['html' => $keep($d['html'] ?? null)] + $d,
                 'gallery' => ['media_ids' => MediaField::ids($d['media_ids'] ?? [])] + $d,
                 'specs_table' => ['rows' => array_map(fn ($r) => [$r['label'] ?? '', $r['value'] ?? ''], array_values((array) ($d['rows'] ?? [])))],
                 'table' => [
                     'head' => filled($d['head_line'] ?? null) ? $split($d['head_line']) : [],
                     'rows' => array_map($split, array_values(array_filter(preg_split('/\R/u', (string) ($d['rows_text'] ?? '')) ?: [], fn ($l) => trim($l) !== ''))),
                 ],
-                'faq' => ['items' => array_values((array) ($d['items'] ?? []))],
+                'faq' => ['items' => array_map(fn ($it) => is_array($it) ? ['a' => $keep($it['a'] ?? null)] + $it : $it, array_values((array) ($d['items'] ?? [])))],
                 'video' => ['media_id' => MediaField::id($d['media_id'] ?? null), 'poster_media_id' => MediaField::id($d['poster_media_id'] ?? null)] + $d,
                 'banner' => ['media_id' => MediaField::id($d['media_id'] ?? null)] + $d,
                 default => $d,

@@ -23,6 +23,7 @@ trait BuildsCrm
         $root = storage_path('framework/testing/disks/crm-'.getmypid().'/'.$disk);
         (new Filesystem)->cleanDirectory($root);
         Storage::set($disk, Storage::createLocalDriver(['root' => $root, 'throw' => false]));
+        $this->beforeApplicationDestroyed(fn () => (new Filesystem)->deleteDirectory(dirname($root)));
     }
 
     protected function staff(string $role = 'sales', array $over = []): User

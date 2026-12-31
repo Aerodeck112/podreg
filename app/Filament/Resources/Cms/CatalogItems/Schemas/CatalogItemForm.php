@@ -6,6 +6,8 @@ use App\Domain\Cms\PriceWorkflow;
 use App\Enums\ConstructionType;
 use App\Enums\DeliveryStage;
 use App\Filament\Forms\BlockBuilder;
+use App\Filament\Forms\HtmlField;
+use App\Filament\Support\Cms;
 use App\Filament\Forms\MediaField;
 use App\Filament\Forms\SeoFields;
 use App\Filament\Forms\Translatable;
@@ -190,8 +192,10 @@ final class CatalogItemForm
             fn (string $l) => Textarea::make($l)->rows(3)->maxLength(4000), helperText: $help);
 
         return [
-            Translatable::make('description', 'Descriere', fn (string $l) => RichEditor::make($l)->toolbarButtons(BlockBuilder::TOOLBAR)->maxLength(60000),
-                helperText: 'Textul principal al paginii. Obligatoriu în fiecare limbă în care publici.'),
+            Translatable::make('description', 'Descriere', fn (string $l) => HtmlField::visual($l, BlockBuilder::TOOLBAR, "description_mode.{$l}")->maxLength(60000),
+                helperText: 'Textul principal al paginii. Obligatoriu în fiecare limbă în care publici.',
+                extra: fn (string $l) => [HtmlField::source("description_source.{$l}", "description_mode.{$l}")->label('Descriere ('.strtoupper($l).') — HTML')
+                    ->maxLength(200000)->disabled(fn (): bool => ! Cms::canEditLocale($l))]),
             Section::make('Ce include oferta')->schema([
                 $list('includes', 'Incluziuni', 'Un element pe rând.'),
                 $list('excludes', 'Excluderi', 'Un element pe rând (ex. transport, montaj pe teren, fundație).'),

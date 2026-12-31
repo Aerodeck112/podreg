@@ -4,6 +4,7 @@ namespace App\Filament\Support;
 
 use App\Domain\Cms\HtmlSanitizer;
 use App\Filament\Forms\BlockBuilder;
+use App\Filament\Forms\HtmlField;
 use App\Filament\Forms\MediaField;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
@@ -17,6 +18,8 @@ use Illuminate\Support\Str;
  */
 final class CmsFormData
 {
+    private const SEO_KEYS = ['title', 'description', 'og_media_id', 'noindex'];
+
     /**
      * @param  class-string<Model>  $modelClass
      * @param  array{html?: list<string>, lists?: list<string>, validate_blocks?: bool}  $options
@@ -41,18 +44,32 @@ final class CmsFormData
             }
         }
 
+        // formatted text edited as HTML source (imported content the visual editor would damage) arrives in "{field}_source"
+        foreach ($html as $field) {
+            foreach ((array) ($data[$field.'_source'] ?? []) as $locale => $value) {
+                $data[$field] = (array) ($data[$field] ?? []);
+                $data[$field][$locale] = $value;
+            }
+            unset($data[$field.'_source'], $data[$field.'_mode']);
+        }
+
         foreach ($translatable as $field) {
             if (! array_key_exists($field, $data)) {
                 continue;
             }
+            $stored = (array) ($record?->getAttribute($field) ?? []);
             $incoming = is_array($data[$field]) ? array_intersect_key($data[$field], Cms::locales()) : [];
             foreach ($incoming as $locale => $value) {
                 $incoming[$locale] = match (true) {
-                    $field === 'blocks' => BlockBuilder::fromForm(is_array($value) ? $value : [], "data.blocks.{$locale}", $options['validate_blocks'] ?? true),
+                    $field === 'blocks' => BlockBuilder::fromForm(is_array($value) ? $value : [], "data.blocks.{$locale}", $options['validate_blocks'] ?? true,
+                        is_array($stored[$locale] ?? null) ? $stored[$locale] : []),
                     $field === 'slug' => filled($value) ? Str::slug((string) $value) : null,
-                    $field === 'seo' => self::seo(is_array($value) ? $value : []),
-                    in_array($field, $html, true) => self::html($value),
+                    // keys the form does not edit (canonical, robots, og_* kept by the import) stay as they are
+                    $field === 'seo' => self::seo(is_array($value) ? $value : []) + array_diff_key(is_array($stored[$locale] ?? null) ? $stored[$locale] : [], array_flip(self::SEO_KEYS)),
+                    in_array($field, $html, true) => self::html($value, is_string($stored[$locale] ?? null) ? $stored[$locale] : null),
                     in_array($field, $lists, true) => self::lines($value),
+                    // an untouched plain text is stored back exactly as it was (no re-encoding of imported text)
+                    is_string($value) && is_string($stored[$locale] ?? null) && trim($value) === trim($stored[$locale]) => $stored[$locale],
                     is_string($value) => self::nullIfBlank(HtmlSanitizer::text($value)),
                     default => $value,
                 };
@@ -76,12 +93,20 @@ final class CmsFormData
     /**
      * Stored attributes → form state (blocks, list fields, SEO image).
      *
-     * @param  array{lists?: list<string>}  $options
+     * @param  array{lists?: list<string>, html?: list<string>}  $options
      */
     public static function forForm(array $data, array $options = []): array
     {
         if (array_key_exists('blocks', $data)) {
             $data['blocks'] = BlockBuilder::toForm(is_array($data['blocks']) ? $data['blocks'] : []);
+        }
+        foreach ($options['html'] ?? [] as $field) {
+            foreach ((array) ($data[$field] ?? []) as $locale => $value) {
+                if (is_string($value) && HtmlField::needsSource($value)) {
+                    $data[$field.'_source'][$locale] = $value;
+                    $data[$field.'_mode'][$locale] = 'source';
+                }
+            }
         }
         foreach ($options['lists'] ?? [] as $field) {
             foreach ((array) ($data[$field] ?? []) as $locale => $value) {
@@ -113,8 +138,11 @@ final class CmsFormData
         ], fn ($v) => $v !== null);
     }
 
-    private static function html(mixed $value): ?string
+    private static function html(mixed $value, ?string $stored = null): ?string
     {
+        if (is_string($value) && HtmlField::unchanged($value, $stored)) {
+            $value = $stored; // the editor only re-encoded it: keep the stored text byte for byte
+        }
         $clean = HtmlSanitizer::clean(is_string($value) ? $value : null);
 
         return ($clean === null || trim(strip_tags($clean, '<img>')) === '') ? null : $clean;
