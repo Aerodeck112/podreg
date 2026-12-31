@@ -30,6 +30,7 @@ abstract class CmsTestCase extends TestCase
     protected function tearDown(): void
     {
         File::deleteDirectory($this->diskRoot);
+        File::deleteDirectory($this->diskRoot.'-tmp');
         parent::tearDown();
     }
 
@@ -42,6 +43,10 @@ abstract class CmsTestCase extends TestCase
         File::ensureDirectoryExists($this->diskRoot);
         config(['filesystems.disks.public.root' => $this->diskRoot, 'filesystems.disks.public.throw' => true]);
         Storage::forgetDisk('public');
+        // same for Livewire's temporary uploads ("tmp-for-tests" is a shared directory that any other test process may wipe)
+        File::ensureDirectoryExists($this->diskRoot.'-tmp');
+        config(['filesystems.disks.tmp-for-tests' => ['driver' => 'local', 'root' => $this->diskRoot.'-tmp', 'throw' => false]]);
+        Storage::forgetDisk('tmp-for-tests');
         $this->seed(BaselineSeeder::class);
         $this->admin = User::factory()->create(['role' => 'admin', 'name' => 'Admin Test'])->fresh();
         $this->editor = User::factory()->create(['role' => 'editor', 'name' => 'Editor Test'])->fresh();

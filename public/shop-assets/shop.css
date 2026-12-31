@@ -113,3 +113,8 @@
   @keyframes t22-in { from { opacity: 0; } to { opacity: 1; } }
 }
 @media print { .t22 { display: none !important; } }
+
+/* fără fotografii aprobate: o singură coloană, fără loc gol */
+@media (min-width: 62rem) { .shop-hero.shop-hero--solo { grid-template-columns: minmax(0, 46rem); } }
+.shop-hero__media .pic--missing { display: grid; place-items: center; border: 2px dashed currentColor; border-radius: .5rem; padding: 1rem; text-align: center; opacity: .7; }
+.shop ul:not([class]) { list-style: disc; padding-left: 1.2rem; }

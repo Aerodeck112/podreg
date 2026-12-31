@@ -9,9 +9,22 @@ use App\Models\Offer;
 use App\Models\User;
 use Database\Factories\LeadFactory;
 use Database\Factories\OfferFactory;
+use Illuminate\Filesystem\Filesystem;
+use Illuminate\Support\Facades\Storage;
 
 trait BuildsCrm
 {
+    /**
+     * Like Storage::fake(), but in a directory owned by this PHP process: several agents/CI jobs run the suite at the
+     * same time from the same checkout, and the shared fake directory would be wiped under a running test.
+     */
+    protected function isolatedDisk(string $disk = 'local'): void
+    {
+        $root = storage_path('framework/testing/disks/crm-'.getmypid().'/'.$disk);
+        (new Filesystem)->cleanDirectory($root);
+        Storage::set($disk, Storage::createLocalDriver(['root' => $root, 'throw' => false]));
+    }
+
     protected function staff(string $role = 'sales', array $over = []): User
     {
         return User::factory()->create($over + ['role' => $role, 'is_active' => true]);

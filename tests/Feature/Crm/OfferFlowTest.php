@@ -40,7 +40,7 @@ class OfferFlowTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        Storage::fake('local');
+        $this->isolatedDisk('local');
         $this->seed(PilotSeeder::class);
     }
 

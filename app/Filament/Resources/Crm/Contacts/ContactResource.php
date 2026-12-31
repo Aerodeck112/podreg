@@ -42,6 +42,8 @@ class ContactResource extends Resource
 
     protected static ?string $pluralModelLabel = 'contacte';
 
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?int $navigationSort = 30;
 
     protected static ?string $recordTitleAttribute = 'name';

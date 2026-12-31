@@ -3,6 +3,7 @@
 namespace Tests\Feature\Shop;
 
 use App\Domain\Pricing\PricingService;
+use App\Domain\Shop\SkuChecklist;
 use App\Domain\Shop\SkuPricing;
 use App\Models\CatalogItem;
 use App\Models\Price;
@@ -38,7 +39,8 @@ class SkuSeparationTest extends ShopTestCase
         $this->assertSame(0, $item->prices()->count());
         $this->assertSame(0, $item->options()->count());
         $this->assertFalse((bool) $item->configurator_enabled);
-        $this->assertSame(22, $sku->checklist()->count());
+        $this->assertSame(23, $sku->checklist()->count());
+        $this->assertSame(1, $sku->checklist()->where('key', 'distinct_name')->where('is_required', true)->count());
         $this->assertSame(0, $sku->checklist()->whereNotNull('validated_at')->count());
     }
 
@@ -63,6 +65,51 @@ class SkuSeparationTest extends ShopTestCase
 
         // nici estimarea de catalog pentru articolul 22 nu are preț (prețul stă pe SKU, nu pe articol)
         $this->assertTrue(app(PricingService::class)->quoteForItem($t22)->requiresOffer);
+    }
+
+    /** Pe site există și „Tiny House Caransebeș”: kit de automontaj, 22,04 m², 10.970 EUR + TVA. Produsul finit de 22 m² nu are voie să preia nimic din el. */
+    public function test_sku_22_shares_nothing_with_the_caransebes_self_assembly_kit(): void
+    {
+        $kit = CatalogItem::withTrashed()->firstOrCreate(['code' => 'tiny-house-caransebes'], [
+            'construction_type' => 'tiny_house', 'delivery_stage' => 'kit',
+            'slug' => ['ro' => 'tiny-house-caransebes'], 'title' => ['ro' => 'Tiny House Caransebeș'],
+            'area_built_m2' => 22.04, 'status' => 'published', 'published_locales' => ['ro'],
+        ]);
+        if (! $kit->prices()->exists()) {
+            $kit->prices()->create(['kind' => 'base', 'version' => 1, 'amount_minor' => 1097000, 'currency' => 'EUR', 'basis' => 'fixed', 'vat_mode' => 'excluded',
+                'is_public' => true, 'approval_status' => 'approved', 'approved_at' => now()]);
+        }
+        $t22 = $this->sku->item->fresh();
+
+        // articol, cod, adresă și treaptă de livrare diferite
+        $this->assertNotSame($kit->id, $t22->id);
+        $this->assertNotSame($kit->t('slug', 'ro'), $t22->t('slug', 'ro'));
+        $this->assertNotSame($kit->delivery_stage, $t22->delivery_stage);
+        $this->assertSame('finished_product', $t22->delivery_stage->value);
+        $this->assertSame(0, Sku::where('catalog_item_id', $kit->id)->count());
+
+        // nici suprafața (22,04), nici prețul (10.970 EUR), nici numele kitului nu ajung la SKU-ul nou
+        $this->assertNull($t22->area_built_m2);
+        $this->assertNull($t22->area_useful_m2);
+        $pricing = app(SkuPricing::class);
+        $this->assertNull($pricing->confirmedPrice($this->sku));
+        $this->assertNull($pricing->totals($this->sku)->product);
+        $this->assertSame(0, Price::where('priceable_type', $this->sku->getMorphClass())->count());
+        $this->assertStringNotContainsStringIgnoringCase('caransebe', (string) $t22->t('title', 'ro'));
+        $this->assertNull($this->sku->c('name', 'ro'));
+
+        // seederul nu atinge kitul, iar schimbarea prețului kitului nu schimbă nimic la SKU
+        $before = $kit->fresh()->toArray();
+        $this->seed(Tiny22DraftSeeder::class);
+        $this->assertEquals($before, $kit->fresh()->toArray());
+        $this->makeSellable();
+        $hash = $pricing->totals($this->sku->fresh())->priceHash;
+        $kit->prices()->update(['amount_minor' => 1]);
+        $this->assertSame($hash, $pricing->totals($this->sku->fresh())->priceHash);
+        $this->assertSame(10000000, $pricing->totals($this->sku->fresh())->product->minor);
+
+        // numele distinct este un punct obligatoriu din checklist, decis de proprietar
+        $this->assertArrayHasKey('distinct_name', SkuChecklist::ITEMS);
     }
 
     public function test_sku_price_is_its_own_and_ignores_changes_to_23(): void

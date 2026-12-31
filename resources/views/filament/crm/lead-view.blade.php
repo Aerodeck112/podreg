@@ -29,6 +29,7 @@
                             <span class="crm-pill">{{ Crm::statusLabel($lead->status) }}</span>
                             <span class="crm-pill {{ $pillFor[$prio] ?? '' }}">{{ Crm::priority($prio) }}@if($lead->priority_override) (corectat manual)@endif</span>
                             @if($lead->needs_human)<span class="crm-pill is-amber">cere om</span>@endif
+                            @if($lead->intent)<span class="crm-pill is-green">{{ Crm::INTENTS[$lead->intent] ?? $lead->intent }}</span>@endif
                         </span>
                     </h3>
                     <dl class="crm-dl">

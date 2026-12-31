@@ -72,7 +72,7 @@ class PaymentExceptionResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn (Builder $q) => $q->with('order'))
+            ->modifyQueryUsing(fn (Builder $query) => $query->with('order'))
             ->defaultSort('id', 'desc')
             ->columns([
                 TextColumn::make('order.number')->label('Comandă')->weight('bold')->url(fn (PaymentException $r) => OrderResource::getUrl('view', ['record' => $r->order_id])),

@@ -2,10 +2,12 @@
 
 namespace Tests\Feature\Shop;
 
+use App\Domain\Shop\ProofUploader;
 use App\Models\OutboxMessage;
 use App\Models\Shop\PaymentProof;
 use App\Models\Task;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
 
@@ -124,7 +126,7 @@ class PrivateAccessTest extends ShopTestCase
         $this->makeSellable();
         $order = $this->placeOrder();
         $url = $order->accessPath('dovada/');
-        $this->withoutMiddleware(\Illuminate\Routing\Middleware\ThrottleRequests::class);
+        $this->withoutMiddleware(ThrottleRequests::class);
 
         $bad = [
             UploadedFile::fake()->create('script.php', 5, 'application/x-php'),
@@ -146,8 +148,8 @@ class PrivateAccessTest extends ShopTestCase
         $this->post($url, ['proof' => UploadedFile::fake()->create('gol.pdf', 20, 'application/pdf')]);
         $this->assertSame(0, PaymentProof::count());
         $this->assertSame([], Storage::disk('local')->allFiles());
-        $this->assertSame('pdf', \App\Domain\Shop\ProofUploader::sniff(self::PDF));
-        $this->assertNull(\App\Domain\Shop\ProofUploader::sniff('<svg xmlns='));
+        $this->assertSame('pdf', ProofUploader::sniff(self::PDF));
+        $this->assertNull(ProofUploader::sniff('<svg xmlns='));
 
         foreach (range(1, 5) as $i) {
             $this->post($url, ['proof' => UploadedFile::fake()->image("d{$i}.jpg", 600, 400)]);

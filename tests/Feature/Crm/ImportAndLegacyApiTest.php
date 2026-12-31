@@ -11,7 +11,6 @@ use App\Models\OutboxMessage;
 use App\Models\Setting;
 use Database\Seeders\PilotSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
@@ -29,7 +28,7 @@ class ImportAndLegacyApiTest extends TestCase
         putenv('PODREG_LEGACY_API_ENABLED=true'); // routes are registered at boot only when the adapter is enabled
         $_ENV['PODREG_LEGACY_API_ENABLED'] = $_SERVER['PODREG_LEGACY_API_ENABLED'] = 'true';
         parent::setUp();
-        Storage::fake('local');
+        $this->isolatedDisk('local');
     }
 
     protected function tearDown(): void

@@ -41,6 +41,8 @@ class OfferTemplateResource extends Resource
 
     protected static ?string $pluralModelLabel = 'șabloane de ofertă';
 
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?int $navigationSort = 51;
 
     public static function canCreate(): bool

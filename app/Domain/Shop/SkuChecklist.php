@@ -15,6 +15,7 @@ final class SkuChecklist
     /** key => [group, label, hint] */
     public const ITEMS = [
         'name' => ['presentation', 'Numele produsului', 'Denumirea comercială aprobată a casei de 22 m².'],
+        'distinct_name' => ['presentation', 'Nume distinct față de celelalte case mici', 'Numele se deosebește clar de „Tiny House Caransebeș” (kit de automontaj, 22,04 m²) și de „Tiny House 23” — de decis de proprietar.'],
         'area_nature' => ['presentation', 'Natura celor 22 m²', 'Suprafață utilă sau construită — conform planului semnat.'],
         'plan' => ['presentation', 'Planul', 'Plan real, cu cote, al produsului livrat.'],
         'transport_dimensions' => ['presentation', 'Dimensiunile de transport', 'Lungime, lățime, înălțime și masă la transport.'],

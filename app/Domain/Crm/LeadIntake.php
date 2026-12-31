@@ -81,6 +81,7 @@ class LeadIntake
             ],
             'idempotency_key' => $s->idempotencyKey,
             'quarantine' => $s->suspectedSpam ? 'spam_suspected' : null,
+            'intent' => in_array($s->intent, LeadSubmission::INTENTS, true) ? $s->intent : null,
         ]);
 
         $comparable = $quote?->total_minor;

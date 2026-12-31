@@ -67,7 +67,7 @@ class OrderResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn (Builder $q) => $q->with('lead'))
+            ->modifyQueryUsing(fn (Builder $query) => $query->with('lead'))
             ->defaultSort('id', 'desc')
             ->columns([
                 TextColumn::make('number')->label('Număr')->searchable()->weight('bold')

@@ -39,6 +39,8 @@ final class Crm
 
     public const OUTBOX_TYPES = ['lead.client_confirmation' => 'Confirmare către client', 'lead.internal_notification' => 'Notificare internă', 'offer.sent' => 'Ofertă către client'];
 
+    public const INTENTS = ['send_quote' => 'Cere devizul pe e-mail', 'modify' => 'Vrea să modifice proiectul'];
+
     public const LOCALES = ['ro' => 'Română', 'en' => 'English', 'fr' => 'Français', 'bg' => 'Български'];
 
     public static function can(string $ability): bool

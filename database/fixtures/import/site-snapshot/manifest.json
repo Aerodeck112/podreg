@@ -1,0 +1,16 @@
+{
+    "format": 1,
+    "generated_at": "2026-12-31T05:58:17+00:00",
+    "origin": "https://podreg.ro",
+    "note": "Rezultatul importului prin crawl public (doar GET). Conținutul este preluat literal de pe site-ul vechi. Fișierele media nu sunt incluse: vezi media.json (source_url + path pe discul public).",
+    "counts": {
+        "categories": 4,
+        "catalog_items": 33,
+        "pages": 23,
+        "media": 406,
+        "mediables": 510,
+        "prices": 26,
+        "redirects": 0,
+        "sources": 132
+    }
+}

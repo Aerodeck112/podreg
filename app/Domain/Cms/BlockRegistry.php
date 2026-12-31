@@ -65,7 +65,7 @@ final class BlockRegistry
                 'media_id' => ['nullable', 'integer', 'exists:media,id', 'required_without:embed_url'],
                 'embed_url' => ['nullable', 'string', 'max:500', 'required_without:media_id'],
                 'poster_media_id' => ['nullable', 'integer', 'exists:media,id'],
-                'title' => ['required', 'string', 'max:190'],
+                'title' => ['nullable', 'string', 'max:190'],
             ]],
             'embed' => ['label' => 'Conținut încorporat (YouTube, Vimeo, Facebook)', 'icon' => 'heroicon-o-code-bracket-square', 'rules' => [
                 'provider' => ['required', 'in:'.implode(',', self::EMBED_PROVIDERS)],
@@ -112,17 +112,115 @@ final class BlockRegistry
     {
         $out = [];
         foreach ($blocks ?? [] as $block) {
-            if (! is_array($block) || ! isset($block['type']) || ! array_key_exists($block['type'], self::definitions())) {
+            if (! is_array($block) || ! isset($block['type']) || ! is_string($block['type'])) {
                 continue;
             }
-            $out[] = [
+            if (! is_array($block['data'] ?? null) && ! array_key_exists('enabled', $block)) {
+                // block written by the site import (flat shape): convert, keeping the imported block verbatim in `source`
+                $block = self::fromImport($block);
+            }
+            if (! array_key_exists($block['type'], self::definitions())) {
+                continue;
+            }
+            $normalized = [
                 'type' => $block['type'],
                 'enabled' => (bool) ($block['enabled'] ?? true),
                 'data' => self::normalizeData($block['type'], is_array($block['data'] ?? null) ? $block['data'] : []),
             ];
+            if (is_array($block['source'] ?? null) && $block['source'] !== []) {
+                $normalized['source'] = $block['source']; // imported original, never rendered, never modified
+            }
+            $out[] = $normalized;
         }
 
         return $out;
+    }
+
+    /**
+     * Convert a block in the importer's flat shape (`{type, html, heading…}`) to the contract shape.
+     * Nothing is thrown away: the imported block is kept under `source`. A block that cannot be
+     * displayed as imported (no downloaded photo, provider not allowed…) is kept but switched off.
+     *
+     * @param  array<string, mixed>  $b
+     * @return array{type:string, enabled:bool, data:array<string, mixed>, source:array<string, mixed>}
+     */
+    public static function fromImport(array $b): array
+    {
+        $str = fn ($v): string => is_scalar($v) ? (string) $v : '';
+        $type = (string) $b['type'];
+        $data = [];
+        switch ($type) {
+            case 'rich_text':
+                $html = '';
+                if ($str($b['eyebrow'] ?? '') !== '' && isset($b['heading'])) {
+                    $html .= '<p>'.e($str($b['eyebrow'])).'</p>';
+                }
+                if (is_array($b['heading'] ?? null) && $str($b['heading']['text'] ?? '') !== '') {
+                    $level = max(2, min(4, (int) ($b['heading']['level'] ?? 2)));
+                    $html .= "<h{$level}>".e($str($b['heading']['text']))."</h{$level}>";
+                }
+                $data = ['html' => $html.$str($b['html'] ?? '')];
+                break;
+            case 'gallery':
+                $ids = [];
+                foreach (is_array($b['images'] ?? null) ? $b['images'] : [] as $image) {
+                    if (is_array($image) && ! empty($image['media_id'])) {
+                        $ids[] = (int) $image['media_id'];
+                    }
+                }
+                $data = ['media_ids' => $ids ?: (is_array($b['media_ids'] ?? null) ? $b['media_ids'] : []), 'layout' => $b['layout'] ?? 'grid'];
+                break;
+            case 'specs_table':
+                $rows = array_values(array_filter(is_array($b['rows'] ?? null) ? $b['rows'] : [], 'is_array'));
+                $widest = $rows ? max(array_map('count', $rows)) : 0;
+                if ($widest > 2) {
+                    $type = 'table'; // more than label + value: a plain table keeps every column
+                    $data = ['head' => [], 'rows' => array_map('array_values', $rows)];
+                } else {
+                    $data = ['rows' => array_map(fn ($r) => [array_values($r)[0] ?? '', array_values($r)[1] ?? ''], $rows)];
+                }
+                break;
+            case 'faq':
+                $data = ['items' => array_map(fn ($it) => [
+                    'q' => $str($it['q'] ?? $it['question'] ?? ''), 'a' => $str($it['a'] ?? $it['answer'] ?? ''),
+                ], array_values(array_filter(is_array($b['items'] ?? null) ? $b['items'] : [], 'is_array')))];
+                break;
+            case 'cta':
+                if (! empty($b['form'])) {
+                    $type = 'form';
+                    $data = ['form' => 'contact'];
+                } else {
+                    $label = $str($b['label'] ?? $b['button_label'] ?? '');
+                    $data = ['title' => $str($b['title'] ?? '') ?: $label, 'text' => $b['text'] ?? null, 'button_label' => $label,
+                        'button_url' => $str($b['url'] ?? $b['button_url'] ?? ''), 'style' => 'primary'];
+                }
+                break;
+            case 'video':
+                $self = ($b['provider'] ?? null) === 'self' || ! empty($b['media_id']);
+                $data = ['media_id' => $b['media_id'] ?? null, 'embed_url' => $self ? null : $str($b['url'] ?? ''), 'poster_media_id' => $b['poster_media_id'] ?? null,
+                    'title' => $str($b['title'] ?? '')];
+                break;
+            case 'embed':
+                $url = $str($b['src'] ?? $b['url'] ?? '');
+                $data = ['provider' => self::detectProvider($url), 'url' => $url];
+                break;
+            case 'price_note':
+                $data = ['text' => $str($b['text'] ?? $b['raw'] ?? '')];
+                break;
+            default:
+                if (array_key_exists($type, self::definitions())) {
+                    $data = array_diff_key($b, ['type' => 1]);
+                } else {
+                    $type = 'rich_text'; // unknown imported block: kept (switched off) so nothing is lost
+                    $data = ['html' => ''];
+                }
+        }
+        $block = ['type' => $type, 'enabled' => true, 'data' => self::normalizeData($type, $data), 'source' => $b];
+        if (self::validate([$block]) !== []) {
+            $block['enabled'] = false;
+        }
+
+        return $block;
     }
 
     /**

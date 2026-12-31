@@ -1,4 +1,4 @@
-<x-layouts.public :title="__('Case de 22 m² pentru pensiuni și comenzi multiple')" :canonical="\App\Domain\Shop\ShopUrl::abs('tiny-house-22/pensiuni-comenzi-multiple/')" body-class="shop-page">
+<x-layouts.public :action-bar="false" :title="__('Case de 22 m² pentru pensiuni și comenzi multiple')" :canonical="\App\Domain\Shop\ShopUrl::abs('tiny-house-22/pensiuni-comenzi-multiple/')" body-class="shop-page">
     <x-slot:head>@include('shop.partials.head')</x-slot:head>
     <div class="shop">
     <section class="section section--paper section--tight">

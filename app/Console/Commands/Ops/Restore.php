@@ -39,10 +39,13 @@ class Restore extends Command
 
             if ($this->option('verify')) {
                 $r = $backups->verifyByRestore($file, $this->option('verify-database') ?: null);
-                $this->info("Test de restaurare reușit: {$r['mode']} — {$r['tables']} tabele, {$r['rows']} rânduri.");
                 if (! empty($r['note'])) {
+                    $this->warn("Integritate verificată ({$r['tables']} tabele, {$r['rows']} rânduri), dar restaurarea de probă NU a fost făcută.");
                     $this->warn($r['note']);
+
+                    return self::SUCCESS;
                 }
+                $this->info("Test de restaurare reușit: {$r['mode']} — {$r['tables']} tabele, {$r['rows']} rânduri.");
 
                 return self::SUCCESS;
             }

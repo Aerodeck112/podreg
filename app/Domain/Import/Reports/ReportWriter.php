@@ -16,20 +16,20 @@ final class ReportWriter
         $md[] = '';
         $md[] = '- Domeniu canonic stabilit din răspunsuri reale: **'.($s['canonical'] ?? 'necunoscut').'**';
         $md[] = '- Surse-pagină descoperite: **'.$s['pages_total'].'** (din care '.$s['csv_total'].' în inventarul CSV și '.$s['discovered_outside_csv'].' descoperite suplimentar).';
-        $md[] = '- Din inventarul CSV: '.$s['csv_imported'].' / '.$s['csv_total'].' importate ca draft.';
+        $md[] = '- Din inventarul CSV: '.$s['csv_imported'].' / '.$s['csv_total'].' importate.';
         $states = [];
         foreach ($s['pages_by_state'] as $k => $n) {
             $states[] = "$k = $n";
         }
         $md[] = '- Stare pe limbă: '.implode(', ', $states).'.';
         $e = $s['entities'];
-        $md[] = "- Entități create/actualizate (toate **draft**, nimic publicat de import): {$e['categories']} categorii, {$e['catalog_items']} modele de catalog, {$e['pages']} pagini, {$e['media']} fișiere media (".round($s['media_bytes'] / 1048576, 1)." MB), {$e['prices']['total']} prețuri ({$e['prices']['ambigue']} cu ambiguitate, {$e['prices']['publice']} publice, {$e['prices']['aprobate']} aprobate), {$e['redirects']} redirecturi, {$e['revisions_original']} revizii „original”, {$e['proposals_pending']} propuneri editoriale în așteptare.";
+        $md[] = '- Entități create/actualizate ('.(($s['published_entities'] ?? 0) > 0 ? "**{$s['published_entities']} publicate „ca pe site” cu --publish-as-is**, restul draft" : 'toate **draft**, nimic publicat de import')."): {$e['categories']} categorii, {$e['catalog_items']} modele de catalog, {$e['pages']} pagini, {$e['media']} fișiere media (".round($s['media_bytes'] / 1048576, 1)." MB), {$e['prices']['total']} prețuri ({$e['prices']['ambigue']} cu ambiguitate, {$e['prices']['publice']} publice, {$e['prices']['aprobate']} aprobate), {$e['redirects']} redirecturi, {$e['revisions_original']} revizii „original”, {$e['proposals_pending']} propuneri editoriale în așteptare.";
         $mc = [];
         foreach ($s['media_counts'] as $k => $n) {
             $mc[] = "$k = $n";
         }
         $md[] = '- Media (surse): '.implode(', ', $mc).'.';
-        $md[] = '- Pagini /en/: '.$s['en_pages']['imported'].' importate ca traducere (draft), '.$s['en_pages']['untranslated'].' netraduse (identice cu RO), '.$s['en_pages']['challenge'].' blocate de ecran de verificare.';
+        $md[] = '- Pagini /en/: '.$s['en_pages']['imported'].' importate ca traducere, '.$s['en_pages']['untranslated'].' netraduse (identice cu RO), '.$s['en_pages']['challenge'].' blocate de ecran de verificare.';
         $md[] = '- **Surse nerezolvate (fără destinație și fără excepție): '.count($s['unresolved']).'**';
         foreach (array_slice($s['unresolved'], 0, 30) as $u) {
             $md[] = '  - `'.$u['url'].'` — '.$u['state'].': '.$u['reason'];

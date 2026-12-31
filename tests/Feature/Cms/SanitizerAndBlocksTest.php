@@ -36,11 +36,12 @@ class SanitizerAndBlocksTest extends CmsTestCase
         $clean = HtmlSanitizer::clean($dirty);
 
         foreach (['<script', 'alert(', 'onerror', 'onclick', 'onmouseover', 'javascript:', 'data:text', '<iframe', '<svg', '<style', '<form', '<input',
-            '<object', '<embed', 'style=', 'class=', 'evil.example', '<!--', '<math', 'steal'] as $bad) {
+            '<object', '<embed', 'style=', 'evil.example', '<!--', '<math', 'steal'] as $bad) {
             $this->assertStringNotContainsStringIgnoringCase($bad, $clean, "must not contain {$bad}");
         }
         $this->assertStringContainsString('<h2>Titlu</h2>', $clean);
         $this->assertStringContainsString('<strong>îngroșat</strong>', $clean);
+        $this->assertStringContainsString('<p class="x">Text', $clean, 'harmless classes stay, inline style goes');
         $this->assertStringContainsString('ăîâșț', $clean);
         $this->assertStringContainsString('<li>unu</li>', $clean);
         $this->assertStringContainsString('<a href="/contact/" target="_blank" rel="noopener noreferrer">bun</a>', $clean);

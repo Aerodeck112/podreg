@@ -8,6 +8,7 @@ use App\Domain\Offers\MoneyInput;
 use App\Domain\Offers\OfferBuilder;
 use App\Domain\Offers\OfferDocumentData;
 use App\Domain\Offers\OfferLink;
+use App\Domain\Offers\OfferLockedException;
 use App\Domain\Offers\OfferSender;
 use App\Domain\Offers\OfferTotals;
 use App\Domain\Offers\OfferVersions;
@@ -72,7 +73,7 @@ class ViewOffer extends Page
             return $result;
         } catch (ValidationException $e) {
             Notification::make()->title('Operațiunea nu a fost efectuată')->body(collect($e->errors())->flatten()->implode(' '))->danger()->persistent()->send();
-        } catch (StudyFeeException|\App\Domain\Offers\OfferLockedException|\LogicException|\InvalidArgumentException $e) {
+        } catch (StudyFeeException|OfferLockedException|\LogicException|\InvalidArgumentException $e) {
             Notification::make()->title('Operațiunea nu a fost efectuată')->body($e->getMessage())->danger()->persistent()->send();
         }
 

@@ -147,7 +147,7 @@ final class RevisionService
             $model = $proposal->revisable;
             $this->ensureBaseline($model, $userId);
             $this->record($model, 'manual', 'Înainte de aprobarea propunerii #'.$proposal->id, $userId);
-            $this->apply($model, $proposal->data, merge: true);
+            $this->apply($model, $this->contentOf($proposal)[0], merge: true);
             $proposal->forceFill(['status' => 'applied', 'reviewed_by' => $userId ?? auth()->id(), 'reviewed_at' => now()])->save();
             $this->record($model, 'manual', 'Propunerea #'.$proposal->id.' aprobată', $userId);
             Audit::log('cms.proposal.approved', $model, null, ['revision_id' => $proposal->id], $userId);
@@ -183,7 +183,8 @@ final class RevisionService
             $this->ensureBaseline($model, $userId);
             $this->record($model, 'manual', 'Înainte de restaurarea versiunii #'.$revision->id, $userId);
             // an autosave holds only the edited fields => merge over current; full snapshots replace content
-            $this->apply($model, $revision->data, merge: $revision->kind === 'autosave');
+            [$data, $partial] = $this->contentOf($revision);
+            $this->apply($model, $data, merge: $partial || $revision->kind === 'autosave');
             $new = $model->revisions()->create([
                 'kind' => 'restore', 'status' => 'applied', 'data' => $this->snapshot($model),
                 'note' => 'Restaurat din versiunea #'.$revision->id.' ('.$revision->created_at?->timezone(config('podreg.display_timezone'))->format('d.m.Y H:i').')',
@@ -193,6 +194,48 @@ final class RevisionService
 
             return $model;
         });
+    }
+
+    /**
+     * Content of a revision in snapshot shape (`field => value`, translatable fields as `{locale: value}`).
+     * Revisions written by the site import hold ONE language of the page exactly as found on the old site
+     * (`{source_key, locale, title, blocks, seo, proposed?}`); they are mapped to that language only.
+     *
+     * @return array{0: array<string, mixed>, 1: bool} [data, partial (merge over current content)]
+     */
+    public function contentOf(Revision $revision): array
+    {
+        $data = (array) $revision->data;
+        if (! isset($data['source_key'], $data['locale']) || ! is_string($data['locale'])) {
+            return [$data, false];
+        }
+        $locale = $data['locale'];
+        $model = $revision->revisable;
+        $payload = is_array($data['proposed'] ?? null) ? $data['proposed'] : null;
+        if ($payload === null) {
+            $blocks = is_array($data['blocks'] ?? null) ? $data['blocks'] : [];
+            $payload = ['title' => $data['title'] ?? null, 'blocks' => $blocks];
+            $seo = array_filter(['title' => $data['seo']['title'] ?? null, 'description' => $data['seo']['description'] ?? null], 'filled');
+            if ($seo !== []) {
+                $payload['seo'] = array_replace((array) (($model?->seo ?? [])[$locale] ?? []), $seo);
+            }
+            if ($model && in_array('description', self::fields($model), true)) {
+                $html = '';
+                foreach (BlockRegistry::normalize($blocks) as $block) {
+                    $html .= $block['type'] === 'rich_text' ? (string) $block['data']['html'] : '';
+                }
+                $payload['description'] = $html !== '' ? $html : null;
+            }
+        }
+        $fields = $model ? self::fields($model) : array_keys($payload);
+        $out = [];
+        foreach ($payload as $field => $value) {
+            if (in_array($field, $fields, true) && $value !== null) {
+                $out[$field] = [$locale => $value];
+            }
+        }
+
+        return [$out, true];
     }
 
     public function original(Model $model): ?Revision
@@ -230,9 +273,18 @@ final class RevisionService
     /** Diff between a revision and the entity's current content (only keys present in the revision). */
     public function diffWithCurrent(Revision $revision): array
     {
-        $current = Arr::only($this->snapshot($revision->revisable), array_keys($revision->data));
+        [$data, $partial] = $this->contentOf($revision);
+        $current = Arr::only($this->snapshot($revision->revisable), array_keys($data));
+        if ($partial) {
+            // the revision holds one language only: compare that language, not the others
+            foreach ($data as $field => $value) {
+                if (is_array($value) && is_array($current[$field] ?? null)) {
+                    $current[$field] = Arr::only($current[$field], array_keys($value));
+                }
+            }
+        }
 
-        return $this->diff($current, $revision->data);
+        return $this->diff($current, $data);
     }
 
     public static function fieldLabel(string $key): string

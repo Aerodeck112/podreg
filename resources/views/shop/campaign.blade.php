@@ -7,7 +7,7 @@
     $cols = array_filter(['with' => [__('Vine cu casa'), $sku->c('comes_with'), ''], 'you' => [__('Pregătești tu'), $sku->c('you_prepare'), 'shop-col--you'], 'both' => [__('Confirmăm împreună'), $sku->c('confirm_together'), 'shop-col--both']], fn ($c) => $c[1]);
     $sales = $mode === 'sales';
 @endphp
-<x-layouts.public :title="$name.' — '.__('cum ajunge la tine')" :description="$intro ? \Illuminate\Support\Str::limit(strip_tags($intro), 155) : null" :canonical="$canonical" :alternates="$alternates" :noindex="$preview" body-class="shop-page">
+<x-layouts.public :action-bar="false" :title="$name.' — '.__('cum ajunge la tine')" :description="$intro ? \Illuminate\Support\Str::limit(strip_tags($intro), 155) : null" :canonical="$canonical" :alternates="$alternates" :noindex="$preview" body-class="shop-page">
     <x-slot:head>
         @include('shop.partials.head')
         @if($jsonLd)<script type="application/ld+json">{!! json_encode($jsonLd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>@endif
@@ -25,7 +25,8 @@
     @endif
 
     <section class="section section--paper section--tight">
-        <div class="wrap shop-hero">
+        <div class="wrap shop-hero {{ $hero || $preview ? '' : 'shop-hero--solo' }}">
+            @if($hero || $preview)
             <div class="shop-hero__media">
                 @if($hero)
                     <div class="pic"><img src="{{ $hero->url(960) }}" @if($hero->srcset()) srcset="{{ $hero->srcset() }}" sizes="(min-width: 62rem) 50vw, 100vw" @endif alt="{{ $hero->t('alt') ?? '' }}" @if($hero->width) width="{{ $hero->width }}" height="{{ $hero->height }}" @endif fetchpriority="high" decoding="async"></div>
@@ -40,6 +41,7 @@
                     <div class="pic pic--missing" style="aspect-ratio:4/3"><span>{{ __('Fotografiile reale ale produsului se adaugă înainte de publicare') }}</span></div>
                 @endif
             </div>
+            @endif
             <div class="stack">
                 <p><span class="chip">{{ __('Produs finit') }}</span></p>
                 <h1 class="shop-h1">{{ $title }}</h1>

@@ -1,0 +1,808 @@
+[
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "EUR",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "are a tasării Terasă acoperită opțională: 16,50 m², neinclusă în prețul afișat Preț pornind de la: 23.856 euro, fără TVA Prețul se referă la furnizarea kitului constructiv, cu livrare EXW Răstolița, județul Mureș",
+                "candidates_minor": [
+                    2385600,
+                    2386
+                ],
+                "asterisk_notes": []
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "23.856 euro",
+        "ambiguity": "Separator ambiguu „.” în „23.856”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/cabana-comandau/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/cabana-comandau/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "EUR",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "față construită: 63,25 m² Balcon: 6,20 m² Terasă acoperită: 8,17 m² Preț pornind de la (fără TVA): 38.375 Euro* *Prezenta ofertă vizează exclusiv livrarea construcției în regim de automontaj, în condiții EXW Răstol",
+                "candidates_minor": [
+                    3837500,
+                    3838
+                ],
+                "asterisk_notes": [
+                    "*Prezenta ofertă vizează exclusiv livrarea construcției în regim de automontaj, în condiții EXW Răstolița, și este supusă respectării integrale a termenilor și condițiilor comerciale și contractuale aplicabile."
+                ]
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "38.375 Euro*",
+        "ambiguity": "Separator ambiguu „.” în „38.375”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/cabane-case-lemn/cabana-apuseni-zakopane/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/cabane-case-lemn/cabana-apuseni-zakopane/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "EUR",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "nstruită: 38,73 m² Terasă acoperită, suplimentar: 16,67 m² Preț în regim de automontaj, pornind de la: 19.525 EUR, fără TVA* *Prezenta ofertă vizează exclusiv livrarea construcției în regim de automontaj, în condiți",
+                "candidates_minor": [
+                    1952500,
+                    1953
+                ],
+                "asterisk_notes": []
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "19.525 EUR",
+        "ambiguity": "Separator ambiguu „.” în „19.525”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/cabane-case-lemn/cabana-enchastrayes/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/cabane-case-lemn/cabana-enchastrayes/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "EUR",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "uplimentare Terasă acoperită, suplimentar: aproximativ 20 m² Preț în regim de automontaj, pornind de la: 28.950 EUR, fără TVA* *Prezenta ofertă vizează exclusiv livrarea construcției în regim de automontaj, în condiți",
+                "candidates_minor": [
+                    2895000,
+                    2895
+                ],
+                "asterisk_notes": []
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "28.950 EUR",
+        "ambiguity": "Separator ambiguu „.” în „28.950”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/cabane-case-lemn/cabana-ibanesti/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/cabane-case-lemn/cabana-ibanesti/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "EUR",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "entizare energetică: opțional, pe baza unui deviz suplimentar Preț în regim de automontaj, pornind de la: 87.281 EUR, fără TVA* *Prezenta ofertă vizează exclusiv livrarea construcției în regim de automontaj, în condiți",
+                "candidates_minor": [
+                    8728100,
+                    8728
+                ],
+                "asterisk_notes": []
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "87.281 EUR",
+        "ambiguity": "Separator ambiguu „.” în „87.281”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/cabane-case-lemn/cabana-les-thuiles/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/cabane-case-lemn/cabana-les-thuiles/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "EUR",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "bazaltică de 250 mm Terasă acoperită, suplimentar: 47,98 m² Preț în regim de automontaj, pornind de la: 40.931 EUR, fără TVA* *Prezenta ofertă vizează exclusiv livrarea construcției în regim de automontaj, în condiți",
+                "candidates_minor": [
+                    4093100,
+                    4093
+                ],
+                "asterisk_notes": []
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "40.931 EUR",
+        "ambiguity": "Separator ambiguu „.” în „40.931”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/cabane-case-lemn/cabana-pont-de-fosse/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/cabane-case-lemn/cabana-pont-de-fosse/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "EUR",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "ță. Etaje: parter + etaj + mezanin compact Suprafață construită: 92 m² Preț pornind de la (fără TVA): 34.970 Euro* Oferta se referă la o livrare în kit pentru automontaj la sediul firmei și este supusă unor termene și",
+                "candidates_minor": [
+                    3497000,
+                    3497
+                ],
+                "asterisk_notes": []
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "34.970 Euro*",
+        "ambiguity": "Separator ambiguu „.” în „34.970”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/cabane-case-lemn/cabana-posaga/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/cabane-case-lemn/cabana-posaga/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "EUR",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "supra camerei de zi Suprafata construita: 120,12 m2 Terasa acoperita: 47,32 m2 Pret*pornind de la (fara TVA): 44,875 Euro *Oferta se referă la o livrare în kit la sediul firmei și este supusă unor termene și condiții",
+                "candidates_minor": [
+                    4487500,
+                    4488
+                ],
+                "asterisk_notes": [
+                    "*Oferta se referă la o livrare în kit la sediul firmei și este supusă unor termene și condiții"
+                ]
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "44,875 Euro*",
+        "ambiguity": "Separator ambiguu „,” în „44,875”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/cabane-case-lemn/cabana-saint-denis/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/cabane-case-lemn/cabana-saint-denis/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "EUR",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "ori aparenți și termoizolație din vată bazaltică cu proprietăți acustice, 250 mm Preț furnitură KIT: 58.970 Euro + TVA*",
+                "candidates_minor": [
+                    5897000,
+                    5897
+                ],
+                "asterisk_notes": []
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "58.970 Euro",
+        "ambiguity": "Separator ambiguu „.” în „58.970”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/cabane-case-lemn/cabana-valea-doftanei/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/cabane-case-lemn/cabana-valea-doftanei/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "EUR",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "Doors (livrate fara sild). Etaje: pe un nivel Suprafata construita: 110,16 m2 Pret* pornind de la (fara TVA): 41,293 Euro **Oferta se referă la o livrare în kit la sediul firmei și este supusă unor termene și condiții",
+                "candidates_minor": [
+                    4129300,
+                    4129
+                ],
+                "asterisk_notes": [
+                    "**Oferta se referă la o livrare în kit la sediul firmei și este supusă unor termene și condiții"
+                ]
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "41,293 Euro**",
+        "ambiguity": "Separator ambiguu „,” în „41,293”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/cabane-case-lemn/casa-carcassonne/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/cabane-case-lemn/casa-carcassonne/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "EUR",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "parter Suprafata construita, fara veranda: 125,65 m2 Dotari: terasa acoperita Pret* pornind de la (fara TVA): 47,017 Euro *Oferta se referă la o livrare în kit la sediul firmei și este supusă unor termene și condiții",
+                "candidates_minor": [
+                    4701700,
+                    4702
+                ],
+                "asterisk_notes": [
+                    "*Oferta se referă la o livrare în kit la sediul firmei și este supusă unor termene și condiții"
+                ]
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "47,017 Euro*",
+        "ambiguity": "Separator ambiguu „,” în „47,017”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/cabane-case-lemn/casa-din-lemn-saissac/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/cabane-case-lemn/casa-din-lemn-saissac/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "EUR",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "ă construită: 114 m² Terasă acoperită, opțională: 30 m² Preț în regim de automontaj, pornind de la: 56.960 EUR, fără TVA* *Prezenta ofertă vizează exclusiv livrarea construcției în regim de automontaj, în condiți",
+                "candidates_minor": [
+                    5696000,
+                    5696
+                ],
+                "asterisk_notes": []
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "56.960 EUR",
+        "ambiguity": "Separator ambiguu „.” în „56.960”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/cabane-case-lemn/poiana-marului/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/cabane-case-lemn/poiana-marului/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "EUR",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "rosime 200 mm. Etaje: pe doua niveluri (mezanin) Suprafata construita*: 38 m2 Pret**pornind de la (fara TVA): 14,245 Euro * Suprafata construita difera de suprafata utila. **Oferta se referă la o livrare în kit la sediul firmei și",
+                "candidates_minor": [
+                    1424500,
+                    1425
+                ],
+                "asterisk_notes": [
+                    "* Suprafata construita difera de suprafata utila.",
+                    "**Oferta se referă la o livrare în kit la sediul firmei și este supusă unor termene și condiții."
+                ]
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "14,245 Euro*",
+        "ambiguity": "Separator ambiguu „,” în „14,245”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-cahute/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/casute-de-lemn/cabana-din-lemn-masiv-model-cahute/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "EUR",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 1,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "e rășinoase, 21 mm Tâmplărie interioară: Uși din lemn masiv, producție PODREG Preț pentru automontaj: de la 14.970 Euro + TVA. Suprafața construită diferă de suprafața utilă.",
+                "candidates_minor": [
+                    1497000,
+                    1497
+                ],
+                "asterisk_notes": []
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "14.970 Euro",
+        "ambiguity": "Separator ambiguu „.” în „14.970”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-cassine/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/casute-de-lemn/cabana-din-lemn-masiv-model-cassine/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "EUR",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "e fara sild). Etaje: pe un nivel Suprafata construita, fara terasa*: 27,07 m2 Pret**pornind de la (fara TVA): 10,058 Euro * Suprafata construita difera de suprafata utila. **Oferta se referă la o livrare fara montaj la sediul firmei",
+                "candidates_minor": [
+                    1005800,
+                    1006
+                ],
+                "asterisk_notes": [
+                    "* Suprafata construita difera de suprafata utila.",
+                    "**Oferta se referă la o livrare fara montaj la sediul firmei și este supusă unor termene și condiții."
+                ]
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "10,058 Euro*",
+        "ambiguity": "Separator ambiguu „,” în „10,058”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-fuste/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/casute-de-lemn/cabana-din-lemn-masiv-model-fuste/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "EUR",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "d). Etaje: pe un nivel Suprafata construita: 35,10 m2 Terasa acoperita (optional): 16,67 m2 Pret* (fara TVA): 13,158 Euro *Oferta se referă la o livrare fara montaj la sediul firmei și este supusă unor termene și condiții.",
+                "candidates_minor": [
+                    1315800,
+                    1316
+                ],
+                "asterisk_notes": [
+                    "*Oferta se referă la o livrare fara montaj la sediul firmei și este supusă unor termene și condiții."
+                ]
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "13,158 Euro*",
+        "ambiguity": "Separator ambiguu „,” în „13,158”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-la-chaup/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/casute-de-lemn/cabana-din-lemn-masiv-model-la-chaup/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "EUR",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "ect realizat: Le Bois de Rosoy, Franța – Harmonie, Bonheur, Coup de Cœur și Idylle Preț furnitură KIT: 11.970 Euro + TVA*",
+                "candidates_minor": [
+                    1197000,
+                    1197
+                ],
+                "asterisk_notes": []
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "11.970 Euro",
+        "ambiguity": "Separator ambiguu „.” în „11.970”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/casute-de-lemn/cabana-disney/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/casute-de-lemn/cabana-disney/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "EUR",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "La cerere, oferim și servicii de montaj contra cost, calculate separat în funcție de locație. Preț kit: 4.100 Euro + TVA",
+                "candidates_minor": [
+                    410000,
+                    410
+                ],
+                "asterisk_notes": []
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "4.100 Euro",
+        "ambiguity": "Separator ambiguu „.” în „4.100”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/casute-de-lemn/casuta-de-gradina-din-lemn-profilat/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/casute-de-lemn/casuta-de-gradina-din-lemn-profilat/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "EUR",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "ar, grosime 40 mm. Etaje: pe un nivel Suprafață construită cabana:6,25m² Prețpornind de la (fără TVA): 3,199€ *Oferta se referă la o livrare fara montaj la sediul firmei și este supusă unor termene și condiții.",
+                "candidates_minor": [
+                    319900,
+                    320
+                ],
+                "asterisk_notes": [
+                    "*Oferta se referă la o livrare fara montaj la sediul firmei și este supusă unor termene și condiții."
+                ]
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "3,199 €*",
+        "ambiguity": "Separator ambiguu „,” în „3,199”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/casute-de-lemn/observator-vanatoare-fancel/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/casute-de-lemn/observator-vanatoare-fancel/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "RON",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "izanal, balustrada cu elementi de gard orizontali. Suprafata construita: 12 m2 Pret*pornind de la (fara TVA): 11,737 lei *Oferta supusa unor termene si conditii, ea nu cuprinde transportul si montajul pe fundatia din beton realizata",
+                "candidates_minor": [
+                    1173700,
+                    1174
+                ],
+                "asterisk_notes": [
+                    "*Oferta supusa unor termene si conditii, ea nu cuprinde transportul si montajul pe fundatia din beton realizata de beneficiar, vopsirea si invelitoarea acoperisului."
+                ]
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "11,737 lei*",
+        "ambiguity": "Separator ambiguu „,” în „11,737”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/foisor-gradina-medias/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/foisor-gradina-medias/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "EUR",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "superioară și montaj profesionist. Suprafață construită (cu baie si magazie): 32 m² Preț (fără TVA): 5,339€ Oferta include: materiale + livrare + montaj (sub rezerva termenilor și condițiilor aplicabile).",
+                "candidates_minor": [
+                    533900,
+                    534
+                ],
+                "asterisk_notes": []
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "5,339 €",
+        "ambiguity": "Separator ambiguu „,” în „5,339”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/foisor-gratar-poiana-marului/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/foisor-gratar-poiana-marului/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "RON",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "tia si planseul este realizat de catre beneficiar. Suprafata construita: 12 m2 Pret*pornind de la (fara TVA): 7,468 lei *Oferta supusa unor termene si conditii, ea nu cuprinde transportul si montajul pe fundatia din beton realizata",
+                "candidates_minor": [
+                    746800,
+                    747
+                ],
+                "asterisk_notes": [
+                    "*Oferta supusa unor termene si conditii, ea nu cuprinde transportul si montajul pe fundatia din beton realizata de beneficiar, vopsirea si invelitoarea acoperisului."
+                ]
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "7,468 lei*",
+        "ambiguity": "Separator ambiguu „,” în „7,468”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/foisor-podreg-model-salard/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/foisor-podreg-model-salard/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "RON",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": ") din beton este realizata de catre beneficiar. Suprafata construita: 22,40 m2 Pret*pornind de la (fara TVA): 7,789 lei *Oferta supusa unor termene si conditii, ea nu cuprinde transportul si montajul pe fundatia din beton realizata",
+                "candidates_minor": [
+                    778900,
+                    779
+                ],
+                "asterisk_notes": [
+                    "*Oferta supusa unor termene si conditii, ea nu cuprinde transportul si montajul pe fundatia din beton realizata de beneficiar, vopsirea si invelitoarea acoperisului."
+                ]
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "7,789 lei*",
+        "ambiguity": "Separator ambiguu „,” în „7,789”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/foisor-podreg-solovastru/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/foisor-podreg-solovastru/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "RON",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "tia si planseul este realizat de catre beneficiar. Suprafata construita: 14 m2 Pret*pornind de la (fara TVA): 6,719 lei *Oferta supusa unor termene si conditii, ea nu cuprinde transportul si montajul pe fundatia din beton realizata",
+                "candidates_minor": [
+                    671900,
+                    672
+                ],
+                "asterisk_notes": [
+                    "*Oferta supusa unor termene si conditii, ea nu cuprinde transportul si montajul pe fundatia din beton realizata de beneficiar, vopsirea si invelitoarea acoperisului."
+                ]
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "6,719 lei*",
+        "ambiguity": "Separator ambiguu „,” în „6,719”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/terasa-budiu/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/terasa-budiu/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "EUR",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "ață construită: 23 m²; suprafața utilă se determină conform planului Preț pornind de la (fără TVA): 11.700 Euro* Oferta se referă la o livrare în kit la sediul firmei și este supusă unor termene și condiții. Conținu",
+                "candidates_minor": [
+                    1170000,
+                    1170
+                ],
+                "asterisk_notes": []
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "11.700 Euro*",
+        "ambiguity": "Separator ambiguu „.” în „11.700”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/tiny-house-23/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/tiny-house-23/"
+    },
+    {
+        "kind": "base",
+        "amount_minor": null,
+        "currency": "EUR",
+        "basis": "fixed",
+        "vat_mode": "excluded",
+        "vat_rate_bp": null,
+        "is_from": 0,
+        "is_public": 0,
+        "delivery_terms": null,
+        "conditions": {
+            "ro": {
+                "context": "tură. Un refugiu personal, o cabană de weekend sau începutul unei investiții turistice. Preț de pornire: 10.970 € + TVA Pachet constructiv pentru automontaj, cu tâmplărie exterioară și învelitoare metalică incluse.",
+                "candidates_minor": [
+                    1097000,
+                    1097
+                ],
+                "asterisk_notes": []
+            }
+        },
+        "valid_from": null,
+        "valid_until": null,
+        "version": 1,
+        "approval_status": "draft",
+        "raw_source_value": "10.970 €",
+        "ambiguity": "Separator ambiguu „.” în „10.970”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "source": "https://podreg.ro/tiny-house-caransebes/",
+        "entity_type": "App\\Models\\CatalogItem",
+        "entity_key": "wp:/tiny-house-caransebes/"
+    }
+]

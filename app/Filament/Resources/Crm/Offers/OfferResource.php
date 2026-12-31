@@ -54,6 +54,8 @@ class OfferResource extends Resource
 
     protected static ?string $pluralModelLabel = 'oferte';
 
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?int $navigationSort = 40;
 
     protected static ?string $recordTitleAttribute = 'number';
@@ -85,8 +87,8 @@ class OfferResource extends Resource
         $money = fn (string $name, string $label) => TextInput::make($name)->label($label)->regex(MoneyInput::PATTERN)->validationMessages(['regex' => 'Sumă invalidă. '.MoneyInput::HELP])->maxLength(16);
         $percent = fn (string $name, string $label) => TextInput::make($name)->label($label)->regex('/^\d{1,3}([.,]\d{1,2})?$/')->suffix('%')->validationMessages(['regex' => 'Procent invalid (ex. 21 sau 5,5).']);
 
-        return $schema->components([
-            Section::make('Date generale')->columns(3)->schema([
+        return $schema->columns(1)->components([
+            Section::make('Date generale')->columns(4)->schema([
                 TextInput::make('title')->label('Titlul ofertei')->required()->maxLength(255)->columnSpan(2),
                 Select::make('locale')->label('Limba documentelor')->options(Crm::LOCALES)->required()->helperText('PDF, DOCX, XLSX, e-mailul și pagina privată folosesc această limbă.'),
                 Select::make('currency')->label('Monedă')->options(OfferEditor::CURRENCIES)->required()->helperText('Fără conversie automată: prețurile rămân cum le scrii.'),
@@ -126,9 +128,9 @@ class OfferResource extends Resource
                         ->columns(12)->defaultItems(0)
                         ->schema([
                             Hidden::make('id'),
-                            TextInput::make('chapter')->label('Capitol')->maxLength(120)->columnSpan(3)->datalist(fn (Get $get) => collect($get('../../lines') ?? [])->pluck('chapter')->filter()->unique()->values()->all()),
+                            TextInput::make('chapter')->label('Capitol')->maxLength(120)->columnSpan(2)->datalist(fn (Get $get) => collect($get('../../lines') ?? [])->pluck('chapter')->filter()->unique()->values()->all()),
                             TextInput::make('code')->label('Cod')->maxLength(40)->columnSpan(2),
-                            TextInput::make('unit')->label('UM')->maxLength(30)->columnSpan(1),
+                            TextInput::make('unit')->label('UM')->maxLength(30)->columnSpan(2),
                             TextInput::make('qty')->label('Cantitate')->required()->default('1')->regex('/^\d{1,9}([.,]\d{1,3})?$/')->validationMessages(['regex' => 'Cantitate invalidă (maximum 3 zecimale).'])->columnSpan(2),
                             $money('unit_price', 'Preț unitar')->required()->default('0')->columnSpan(2),
                             $money('cost', 'Cost intern / UM')->columnSpan(2)->visible(fn () => static::canSeeCost())->helperText('Vizibil doar rolurilor autorizate.'),

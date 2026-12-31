@@ -20,22 +20,22 @@ Route::middleware($trailing)->name('shop.')->group(function () {
         Route::get('/', [CampaignController::class, 'show'])->name('campaign');
         Route::get('pensiuni-comenzi-multiple', [CampaignController::class, 'b2b'])->name('b2b');
         Route::get('ghid-amplasare.pdf', [CampaignController::class, 'guide'])->name('guide');
-        Route::post('informare', [CampaignController::class, 'inquiry'])->middleware('throttle:10,1')->name('inquiry');
+        Route::post('informare', [CampaignController::class, 'inquiry'])->middleware('throttle:10,1,shop-inquiry')->name('inquiry');
 
         Route::get('livrare', [DeliveryController::class, 'show'])->name('delivery');
-        Route::post('livrare', [DeliveryController::class, 'check'])->middleware('throttle:20,1')->name('delivery.check');
-        Route::post('livrare/cerere', [DeliveryController::class, 'request'])->middleware('throttle:10,1')->name('delivery.request');
-        Route::get('reluare/{token}', [DeliveryController::class, 'resume'])->middleware('throttle:30,1')->name('resume');
+        Route::post('livrare', [DeliveryController::class, 'check'])->middleware('throttle:20,1,shop-delivery-check')->name('delivery.check');
+        Route::post('livrare/cerere', [DeliveryController::class, 'request'])->middleware('throttle:10,1,shop-delivery-request')->name('delivery.request');
+        Route::get('reluare/{token}', [DeliveryController::class, 'resume'])->middleware('throttle:30,1,shop-resume')->name('resume');
     });
 
     Route::get('cos', [CartController::class, 'show'])->name('cart');
-    Route::post('cos/adauga', [CartController::class, 'add'])->middleware('throttle:30,1')->name('cart.add');
+    Route::post('cos/adauga', [CartController::class, 'add'])->middleware('throttle:30,1,shop-cart-add')->name('cart.add');
     Route::post('cos/goleste', [CartController::class, 'clear'])->name('cart.clear');
 
     Route::get('finalizare-comanda', [CheckoutController::class, 'show'])->name('checkout');
-    Route::post('finalizare-comanda', [CheckoutController::class, 'store'])->middleware('throttle:10,1')->name('checkout.store');
+    Route::post('finalizare-comanda', [CheckoutController::class, 'store'])->middleware('throttle:10,1,shop-checkout-store')->name('checkout.store');
 
-    Route::get('comanda/{token}', [OrderController::class, 'show'])->middleware('throttle:60,1')->name('order');
-    Route::get('comanda/{token}/instructiuni-plata.pdf', [OrderController::class, 'pdf'])->middleware('throttle:30,1')->name('order.pdf');
-    Route::post('comanda/{token}/dovada', [OrderController::class, 'proof'])->middleware('throttle:10,1')->name('order.proof');
+    Route::get('comanda/{token}', [OrderController::class, 'show'])->middleware('throttle:60,1,shop-order')->name('order');
+    Route::get('comanda/{token}/instructiuni-plata.pdf', [OrderController::class, 'pdf'])->middleware('throttle:30,1,shop-order-pdf')->name('order.pdf');
+    Route::post('comanda/{token}/dovada', [OrderController::class, 'proof'])->middleware('throttle:10,1,shop-order-proof')->name('order.proof');
 });

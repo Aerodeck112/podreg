@@ -1,4 +1,4 @@
-<x-layouts.public :title="__('Coșul tău')" :noindex="true" body-class="shop-page">
+<x-layouts.public :action-bar="false" :title="__('Coșul tău')" :noindex="true" body-class="shop-page">
     <x-slot:head>@include('shop.partials.head')</x-slot:head>
     <div class="shop">
     <section class="section section--paper section--tight">

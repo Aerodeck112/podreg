@@ -213,7 +213,8 @@ class Reconciler
             'exceptions' => $pages->where('state', 'exception')->map(fn ($s) => ['url' => $s->url, 'reason' => $s->exception_reason, 'kind' => $s->meta['exception_kind'] ?? ''])->values()->all(),
             'entities' => ['categories' => Category::whereNotNull('source_key')->count(), 'catalog_items' => CatalogItem::whereNotNull('source_key')->count(), 'pages' => Page::whereNotNull('source_key')->count(), 'media' => Media::whereNotNull('source_key')->count(), 'prices' => $priceStats, 'redirects' => Redirect::count(),
                 'revisions_original' => Revision::where('kind', 'original')->count(), 'proposals_pending' => Revision::where('kind', 'editorial_proposal')->where('status', 'pending_review')->count()],
-            'published_entities' => CatalogItem::whereNotNull('source_key')->where('status', 'published')->count(),
+            'published_entities' => CatalogItem::where('source_key', 'like', 'wp:%')->where('status', 'published')->count()
+                + Page::where('source_key', 'like', 'wp:%')->where('status', 'published')->count() + Category::where('source_key', 'like', 'wp:%')->where('status', 'published')->count(),
             'media_counts' => $mediaCounts,
             'media_bytes' => (int) Media::whereNotNull('source_key')->sum('size'),
             'anomaly_counts' => array_count_values(array_column($anomalies, 'cod')),

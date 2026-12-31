@@ -47,6 +47,8 @@ class LeadResource extends Resource
 
     protected static ?string $pluralModelLabel = 'cereri';
 
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?int $navigationSort = 10;
 
     protected static ?string $recordTitleAttribute = 'reference';
@@ -125,6 +127,7 @@ class LeadResource extends Resource
                 TextColumn::make('assignee.name')->label('Responsabil')->placeholder('⚠ fără responsabil')->color(fn (Lead $r) => $r->assigned_to ? null : 'danger')->toggleable(),
                 TextColumn::make('next_action_at')->label('Următoarea acțiune')->dateTime('d.m.Y H:i', config('podreg.display_timezone'))->description(fn (Lead $r) => $r->next_action)->placeholder('—')->sortable()->toggleable(),
                 TextColumn::make('estimate_total_minor')->label('Estimare')->state(fn (Lead $r) => $r->estimate()?->format('ro'))->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('intent')->label('Intenție')->formatStateUsing(fn ($state) => Crm::INTENTS[$state] ?? $state)->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('country')->label('Țară')->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('locale')->label('Limbă')->toggleable(isToggledHiddenByDefault: true),
             ])
@@ -140,6 +143,7 @@ class LeadResource extends Resource
                 SelectFilter::make('locale')->label('Limbă')->options(Crm::LOCALES),
                 SelectFilter::make('country')->label('Țară')->options(fn () => Lead::query()->whereNotNull('country')->distinct()->orderBy('country')->pluck('country', 'country')->all()),
                 SelectFilter::make('catalog_item_id')->label('Model')->options(fn () => Crm::modelOptions())->searchable(),
+                SelectFilter::make('intent')->label('Intenție')->options(Crm::INTENTS),
                 Filter::make('needs_human')->label('Cere om (apel / comandă)')->query(fn (Builder $query) => $query->where('needs_human', true))->toggle(),
             ])
             ->recordActions([

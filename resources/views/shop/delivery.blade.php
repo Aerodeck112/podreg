@@ -3,7 +3,7 @@
     $sales = $mode === 'sales';
     $known = $check && $check->result === 'known' && $totals?->isComplete;
 @endphp
-<x-layouts.public :title="__('Verifică livrarea').' — '.$name" :noindex="true" body-class="shop-page">
+<x-layouts.public :action-bar="false" :title="__('Verifică livrarea').' — '.$name" :noindex="true" body-class="shop-page">
     <x-slot:head>@include('shop.partials.head')</x-slot:head>
     <div class="shop">
     <section class="section section--paper section--tight">

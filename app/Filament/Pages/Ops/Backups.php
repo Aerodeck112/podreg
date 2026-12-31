@@ -71,7 +71,12 @@ class Backups extends Page
                         @set_time_limit(600);
                         $r = $backups->verifyByRestore($latest['path'].'/db.jsonl.gz');
                         Audit::log('backup.verified', null, null, ['id' => $latest['id']] + $r);
-                        Notification::make()->success()->title('Test de restaurare reușit')->body("{$r['mode']}: {$r['tables']} tabele, {$r['rows']} rânduri.".(isset($r['note']) ? ' '.$r['note'] : ''))->persistent()->send();
+                        if (isset($r['note'])) {
+                            // pe MySQL fără drept de a crea o bază temporară: doar integritatea a fost verificată
+                            Notification::make()->warning()->title('Integritate verificată; restaurarea de probă NU a fost făcută')->body("{$r['tables']} tabele, {$r['rows']} rânduri. {$r['note']}")->persistent()->send();
+                        } else {
+                            Notification::make()->success()->title('Test de restaurare reușit')->body("{$r['mode']}: {$r['tables']} tabele, {$r['rows']} rânduri.")->persistent()->send();
+                        }
                     } catch (\Throwable $e) {
                         Notification::make()->danger()->title('Testul de restaurare a eșuat')->body($e->getMessage())->persistent()->send();
                     }

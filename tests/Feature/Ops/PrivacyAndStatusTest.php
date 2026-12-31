@@ -63,13 +63,15 @@ class PrivacyAndStatusTest extends TestCase
 
     public function test_erase_anonymizes_personal_data(): void
     {
-        Storage::fake('local');
+        // disc fals cu nume propriu: Storage::fake('local') împarte un director cu alte rulări paralele de teste
+        $disk = 'ops-privacy-'.bin2hex(random_bytes(4));
+        Storage::fake($disk);
         $ids = $this->contactWithLead();
-        Storage::disk('local')->put('leads/schita.pdf', 'PDF');
-        Storage::disk('local')->put('leads/contract.pdf', 'PDF');
+        Storage::disk($disk)->put('leads/schita.pdf', 'PDF');
+        Storage::disk($disk)->put('leads/contract.pdf', 'PDF');
         DB::table('lead_documents')->insert([
-            ['lead_id' => $ids['lead'], 'kind' => 'attachment', 'original_name' => 'schita.pdf', 'disk' => 'local', 'path' => 'leads/schita.pdf', 'created_at' => now(), 'updated_at' => now()],
-            ['lead_id' => $ids['lead'], 'kind' => 'signed_contract', 'original_name' => 'contract.pdf', 'disk' => 'local', 'path' => 'leads/contract.pdf', 'created_at' => now(), 'updated_at' => now()],
+            ['lead_id' => $ids['lead'], 'kind' => 'attachment', 'original_name' => 'schita.pdf', 'disk' => $disk, 'path' => 'leads/schita.pdf', 'created_at' => now(), 'updated_at' => now()],
+            ['lead_id' => $ids['lead'], 'kind' => 'signed_contract', 'original_name' => 'contract.pdf', 'disk' => $disk, 'path' => 'leads/contract.pdf', 'created_at' => now(), 'updated_at' => now()],
         ]);
 
         // --dry-run nu schimbă nimic
@@ -92,8 +94,8 @@ class PrivacyAndStatusTest extends TestCase
         $this->assertNotNull($lead->reference, 'rândul rămâne pentru statistici');
         $this->assertSame(PrivacyService::MARK, DB::table('lead_notes')->where('lead_id', $ids['lead'])->value('note'));
 
-        Storage::disk('local')->assertMissing('leads/schita.pdf');
-        Storage::disk('local')->assertExists('leads/contract.pdf'); // document juridic păstrat
+        Storage::disk($disk)->assertMissing('leads/schita.pdf');
+        Storage::disk($disk)->assertExists('leads/contract.pdf'); // document juridic păstrat
         $this->assertSame(1, AuditLog::where('action', 'privacy.erased')->count());
         $this->assertStringNotContainsString('maria@example.test', json_encode(AuditLog::where('action', 'privacy.erased')->first()->after));
     }

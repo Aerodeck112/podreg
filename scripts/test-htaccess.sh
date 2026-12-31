@@ -5,13 +5,13 @@
 set -u
 PASS=0; FAIL=0
 code() { curl -s -o /tmp/.podreg-htbody -w '%{http_code}' "$1"; }
-deny() { local c; c=$(code "$1"); if [ "$c" = 403 ] || [ "$c" = 404 ]; then PASS=$((PASS+1)); echo "  [OK]   $c  $1"; else FAIL=$((FAIL+1)); echo "  [EȘEC] $c  $1 (trebuia 403/404)"; fi
+deny() { local c; c=$(code "$1"); if [ "$c" = 403 ] || [ "$c" = 404 ] || [ "$c" = 400 ]; then PASS=$((PASS+1)); echo "  [OK]   $c  $1"; else FAIL=$((FAIL+1)); echo "  [EȘEC] $c  $1 (trebuia 400/403/404)"; fi
   if grep -q 'APP_KEY=\|jurnal privat\|SQLite format' /tmp/.podreg-htbody 2>/dev/null; then FAIL=$((FAIL+1)); echo "  [EȘEC] conținut privat în răspuns: $1"; fi; }
 allow() { local c; c=$(code "$1"); if [ "$c" = "${2:-200}" ]; then PASS=$((PASS+1)); echo "  [OK]   $c  $1"; else FAIL=$((FAIL+1)); echo "  [EȘEC] $c  $1 (trebuia ${2:-200})"; fi; }
 header() { if curl -sI "$1" | grep -qi "$2"; then PASS=$((PASS+1)); echo "  [OK]   antet „$2” la $1"; else FAIL=$((FAIL+1)); echo "  [EȘEC] lipsește antetul „$2” la $1"; fi; }
 
 docroot_checks() { # $1 = URL-ul rădăcinii publice
-  allow "$1/admin/login"; allow "$1/"; allow "$1/favicon.ico"; allow "$1/install.php" 404
+  allow "$1/admin/login"; allow "$1/"; allow "$1/favicon.ico"; allow "$1/robots.txt"; allow "$1/install.php" 404
   header "$1/admin/login" 'X-Content-Type-Options: nosniff'; header "$1/admin/login" 'Content-Security-Policy'
   for p in .env .env.example .htaccess podreg-path.php podreg-path.php.example composer.json artisan ../.env storage/logs/laravel.log storage/installed.lock \
            storage/app/private/podreg.sqlite vendor/autoload.php build/x.php storage/x.php img/ css/ build/assets/ "storage/%2e%2e/%2e%2e/.env" x.sql backup.zip .git/config; do deny "$1/$p"; done

@@ -35,7 +35,7 @@
     .crm-btn:hover { border-color: var(--c-g); color: var(--c-g); }
     .crm-pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; font: inherit; }
     .crm-board { display: flex; gap: .75rem; overflow-x: auto; padding-bottom: .75rem; align-items: flex-start; }
-    .crm-colk { flex: 0 0 16.5rem; background: var(--c-soft); border: 1px solid var(--c-line); border-radius: .75rem; padding: .6rem; min-height: 8rem; }
+    .crm-colk { flex: 0 0 14.5rem; background: var(--c-soft); border: 1px solid var(--c-line); border-radius: .75rem; padding: .6rem; min-height: 8rem; }
     .crm-colk.is-over { outline: 2px dashed var(--c-g); outline-offset: -2px; }
     .crm-colk h3 { font-size: .85rem; font-weight: 700; margin: 0 0 .5rem; display: flex; justify-content: space-between; }
     .crm-kcard { background: var(--c-card); border: 1px solid var(--c-line); border-radius: .6rem; padding: .55rem .65rem; margin-bottom: .5rem; cursor: grab; display: grid; gap: .2rem; }

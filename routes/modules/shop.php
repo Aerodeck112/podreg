@@ -13,4 +13,4 @@ use Illuminate\Support\Facades\Route;
  */
 Route::get('shop/preview/tiny-house-22', [CampaignController::class, 'preview'])->middleware('signed')->name('shop.preview');
 Route::get('shop/files/proofs/{proof}', [AdminFileController::class, 'proof'])->whereNumber('proof')->name('shop.files.proof');
-Route::post('shop/track', [TrackController::class, 'store'])->middleware('throttle:60,1')->name('shop.track');
+Route::post('shop/track', [TrackController::class, 'store'])->middleware('throttle:60,1,shop-shop-track')->name('shop.track');

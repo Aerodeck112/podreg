@@ -16,18 +16,27 @@ use DOMNode;
 final class HtmlSanitizer
 {
     /** tag => allowed attributes */
+    /** tag => attributes allowed in addition to GLOBAL */
     private const ALLOWED = [
-        'p' => [], 'br' => [], 'hr' => [],
+        'p' => [], 'br' => [], 'hr' => [], 'div' => [], 'span' => [],
         'strong' => [], 'b' => [], 'em' => [], 'i' => [], 'u' => [], 's' => [], 'sub' => [], 'sup' => [], 'small' => [], 'mark' => [],
-        'h2' => [], 'h3' => [], 'h4' => [],
-        'ul' => [], 'ol' => ['start'], 'li' => [],
+        'del' => [], 'ins' => [], 'abbr' => [], 'cite' => [], 'code' => [], 'pre' => [],
+        'h2' => [], 'h3' => [], 'h4' => [], 'h5' => [], 'h6' => [],
+        'ul' => [], 'ol' => ['start', 'reversed', 'type'], 'li' => ['value'], 'dl' => [], 'dt' => [], 'dd' => [],
         'blockquote' => [], 'figure' => [], 'figcaption' => [],
-        'a' => ['href', 'title', 'target', 'rel'],
-        'img' => ['src', 'alt', 'width', 'height', 'loading'],
-        'table' => [], 'thead' => [], 'tbody' => [], 'tr' => [],
+        'a' => ['href', 'target', 'rel', 'download'],
+        'img' => ['src', 'alt', 'width', 'height', 'loading', 'decoding', 'srcset', 'sizes'],
+        'table' => [], 'caption' => [], 'thead' => [], 'tbody' => [], 'tfoot' => [], 'tr' => [], 'colgroup' => ['span'], 'col' => ['span'],
         'th' => ['colspan', 'rowspan', 'scope'], 'td' => ['colspan', 'rowspan'],
-        'span' => [],
     ];
+
+    /** harmless presentation / language attributes kept on every allowed tag (imported content keeps its markup) */
+    private const GLOBAL = ['class', 'id', 'title', 'lang', 'dir', 'style'];
+
+    /** the only inline style kept (WordPress alignment); everything else in `style` is dropped */
+    private const STYLE = '/^\s*text-align\s*:\s*(left|right|center|justify)\s*;?\s*$/i';
+
+    private static bool $changed = false;
 
     /** removed together with everything inside */
     private const DROP_WITH_CONTENT = ['script', 'style', 'iframe', 'object', 'applet', 'form', 'button', 'select', 'textarea',
@@ -66,7 +75,13 @@ final class HtmlSanitizer
         if (! $root) {
             return e(strip_tags($html));
         }
+        self::$changed = false;
         self::walk($root);
+        if (! self::$changed && self::isStrictMarkup($html)) {
+            // nothing had to be removed and the markup is unambiguous: keep the text byte for byte
+            // (imported content must not be re-encoded just because somebody pressed "Salvează")
+            return $html;
+        }
 
         $out = '';
         foreach ($root->childNodes as $child) {
@@ -74,6 +89,26 @@ final class HtmlSanitizer
         }
 
         return trim($out);
+    }
+
+    /**
+     * True when every tag in the string is a plainly written allowed tag (quoted attributes, no comments,
+     * no stray "<"), so a browser cannot read it differently from the parser that just validated it.
+     */
+    private static function isStrictMarkup(string $html): bool
+    {
+        $rest = preg_replace('~</?[a-zA-Z][a-zA-Z0-9]*(?:\s+[a-zA-Z][a-zA-Z0-9:_-]*(?:\s*=\s*(?:"[^"<>]*"|\'[^\'<>]*\'))?)*\s*/?>~', '', $html, -1, $count);
+        if ($rest === null || str_contains($rest, '<') || str_contains($rest, '>')) {
+            return false;
+        }
+        preg_match_all('~</?([a-zA-Z][a-zA-Z0-9]*)~', $html, $m);
+        foreach (array_unique(array_map('strtolower', $m[1])) as $tag) {
+            if (! array_key_exists($tag, self::ALLOWED)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /** Plain text only (titles, labels, alt). */
@@ -112,6 +147,7 @@ final class HtmlSanitizer
         // iterate over a static copy: we mutate the tree
         foreach (iterator_to_array($node->childNodes) as $child) {
             if ($child->nodeType === XML_COMMENT_NODE || $child->nodeType === XML_PI_NODE || $child->nodeType === XML_CDATA_SECTION_NODE) {
+                self::$changed = true;
                 $node->removeChild($child);
 
                 continue;
@@ -121,6 +157,7 @@ final class HtmlSanitizer
             }
             $tag = strtolower($child->nodeName);
             if (in_array($tag, self::VOID_DROP, true)) {
+                self::$changed = true;
                 // void in HTML5 but libxml may nest the following siblings inside: keep them, drop the element
                 while ($child->firstChild) {
                     $node->insertBefore($child->firstChild, $child);
@@ -131,12 +168,14 @@ final class HtmlSanitizer
                 return;
             }
             if (in_array($tag, self::DROP_WITH_CONTENT, true)) {
+                self::$changed = true;
                 $node->removeChild($child);
 
                 continue;
             }
             self::walk($child);
             if (! array_key_exists($tag, self::ALLOWED)) {
+                self::$changed = true;
                 // unwrap: keep (already sanitized) children
                 while ($child->firstChild) {
                     $node->insertBefore($child->firstChild, $child);
@@ -151,41 +190,58 @@ final class HtmlSanitizer
 
     private static function cleanAttributes(DOMElement $el, string $tag): void
     {
-        $allowed = self::ALLOWED[$tag];
+        $allowed = array_merge(self::ALLOWED[$tag], self::GLOBAL);
+        $drop = function (string $name) use ($el): void {
+            self::$changed = true;
+            $el->removeAttribute($name);
+        };
         foreach (iterator_to_array($el->attributes) as $attr) {
             $name = strtolower($attr->nodeName);
+            $value = (string) $attr->nodeValue;
             if (! in_array($name, $allowed, true)) {
-                $el->removeAttribute($attr->nodeName);
+                $drop($attr->nodeName);
 
                 continue;
             }
-            if (in_array($name, ['href', 'src'], true)) {
-                $safe = self::safeUrl($attr->nodeValue, allowMail: $name === 'href');
-                if ($safe === null) {
-                    $el->removeAttribute($attr->nodeName);
-                } else {
-                    $el->setAttribute($name, $safe);
-                }
-            }
-            if (in_array($name, ['width', 'height', 'colspan', 'rowspan', 'start'], true) && ! ctype_digit((string) $attr->nodeValue)) {
-                $el->removeAttribute($attr->nodeName);
-            }
-            if ($name === 'target' && $attr->nodeValue !== '_blank') {
-                $el->removeAttribute($attr->nodeName);
-            }
-            if ($name === 'loading' && ! in_array($attr->nodeValue, ['lazy', 'eager'], true)) {
-                $el->removeAttribute($attr->nodeName);
+            $ok = match ($name) {
+                'href', 'src' => self::safeUrl($value, allowMail: $name === 'href') !== null,
+                'srcset' => self::safeSrcset($value),
+                'width', 'height', 'colspan', 'rowspan', 'start', 'span', 'value' => ctype_digit($value),
+                'target' => $value === '_blank',
+                'loading' => in_array($value, ['lazy', 'eager'], true),
+                'decoding' => in_array($value, ['async', 'sync', 'auto'], true),
+                'style' => preg_match(self::STYLE, $value) === 1,
+                'id' => preg_match('/^[A-Za-z][A-Za-z0-9_:.-]{0,80}$/', $value) === 1 && ! str_starts_with($value, '__'),
+                'class' => preg_match('/^[A-Za-z0-9 _:-]{0,300}$/', $value) === 1,
+                'rel' => preg_match('/^[a-z ]{0,80}$/i', $value) === 1,
+                'dir' => in_array(strtolower($value), ['ltr', 'rtl', 'auto'], true),
+                'type' => in_array($value, ['1', 'a', 'A', 'i', 'I'], true),
+                default => true,
+            };
+            if (! $ok) {
+                $drop($attr->nodeName);
             }
         }
-        if ($tag === 'a') {
-            if ($el->getAttribute('target') === '_blank') {
-                $el->setAttribute('rel', 'noopener noreferrer');
-            } elseif ($el->hasAttribute('rel')) {
-                $el->setAttribute('rel', 'noopener noreferrer');
-            }
+        if ($tag === 'a' && $el->getAttribute('target') === '_blank' && ! str_contains(strtolower($el->getAttribute('rel')), 'noopener')) {
+            self::$changed = true;
+            $el->setAttribute('rel', trim($el->getAttribute('rel').' noopener noreferrer'));
         }
         if ($tag === 'img' && ! $el->hasAttribute('src')) {
+            self::$changed = true;
             $el->parentNode?->removeChild($el);
         }
+    }
+
+    private static function safeSrcset(string $value): bool
+    {
+        foreach (explode(',', $value) as $candidate) {
+            $parts = preg_split('/\s+/', trim($candidate)) ?: [];
+            if (($parts[0] ?? '') === '' || self::safeUrl($parts[0], allowMail: false) === null || count($parts) > 2
+                || (isset($parts[1]) && ! preg_match('/^\d+(\.\d+)?[wx]$/', $parts[1]))) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }

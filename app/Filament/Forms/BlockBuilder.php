@@ -8,6 +8,7 @@ use App\Models\Review;
 use Filament\Forms\Components\Builder;
 use Filament\Forms\Components\Builder\Block;
 use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -60,7 +61,7 @@ final class BlockBuilder
         $block = fn (string $type, array $schema) => Block::make($type)
             ->label(fn (?array $state) => $defs[$type]['label'].(($state['enabled'] ?? true) ? '' : ' — dezactivat'))
             ->icon($defs[$type]['icon'])
-            ->schema(array_merge($schema, [$enabled()]));
+            ->schema(array_merge($schema, [$enabled(), Hidden::make('_source')]));
 
         return [
             $block('rich_text', [
@@ -147,6 +148,7 @@ final class BlockBuilder
                     default => $d,
                 };
                 $d['enabled'] = $block['enabled'];
+                $d['_source'] = isset($block['source']) ? json_encode($block['source'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null;
                 $out[$locale][] = ['type' => $block['type'], 'data' => $d];
             }
         }
@@ -171,7 +173,8 @@ final class BlockBuilder
             }
             $d = is_array($item['data'] ?? null) ? $item['data'] : [];
             $enabled = (bool) ($d['enabled'] ?? true);
-            unset($d['enabled']);
+            $source = is_string($d['_source'] ?? null) && strlen($d['_source']) < 500000 ? json_decode($d['_source'], true) : null;
+            unset($d['enabled'], $d['_source']);
             $split = fn (?string $line) => array_map('trim', explode('|', (string) $line));
             $d = match ($item['type']) {
                 'gallery' => ['media_ids' => MediaField::ids($d['media_ids'] ?? [])] + $d,
@@ -185,7 +188,7 @@ final class BlockBuilder
                 'banner' => ['media_id' => MediaField::id($d['media_id'] ?? null)] + $d,
                 default => $d,
             };
-            $blocks[] = ['type' => $item['type'], 'enabled' => $enabled, 'data' => $d];
+            $blocks[] = ['type' => $item['type'], 'enabled' => $enabled, 'data' => $d] + (is_array($source) ? ['source' => $source] : []);
         }
         $blocks = BlockRegistry::normalize($blocks);
         if ($validate) {

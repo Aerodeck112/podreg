@@ -49,7 +49,7 @@
                             @if($ch['title'])<tr><td colspan="6" class="crm-strong">{{ $ch['title'] }}</td><td class="r crm-strong">{{ number_format($ch['total_minor'] / 100, 2, ',', '.') }}</td></tr>@endif
                             @foreach($ch['lines'] as $l)
                                 <tr>
-                                    <td>{{ $l['pos'] }}</td><td>{{ $l['code'] }}</td>
+                                    <td>{{ $l['pos'] }}</td><td style="white-space:nowrap">{{ $l['code'] }}</td>
                                     <td>{{ $l['description'] }}@if($l['is_optional']) <span class="crm-pill {{ $l['counted'] ? 'is-green' : 'is-amber' }}">{{ $l['counted'] ? 'opțional — inclus' : 'opțional — neinclus în total' }}</span>@endif</td>
                                     <td>{{ $l['unit'] }}</td><td class="r">{{ D::qtyDisplay($l['qty'], 'ro') }}</td>
                                     <td class="r">{{ number_format($l['unit_price_minor'] / 100, 2, ',', '.') }}</td>
@@ -84,12 +84,6 @@
                 </section>
                 @endif
 
-                <section class="crm-card">
-                    <h3>Document <span><a class="crm-link" href="{{ route('crm.files.offer.preview', $offer) }}" target="_blank" rel="noopener">Deschide PDF-ul în pagină nouă</a></span></h3>
-                    <p class="crm-mut" style="margin-bottom:.5rem">Secțiuni: @foreach(array_merge($doc['sections_before'], $doc['sections_after']) as $s){{ $s['title'] }}@if(! $loop->last) · @endif @endforeach</p>
-                    <iframe src="{{ route('crm.files.offer.preview', $offer) }}#view=FitH" title="Previzualizare PDF ofertă" style="width:100%;height:46rem;border:1px solid var(--c-line);border-radius:.5rem;background:#fff" loading="lazy"></iframe>
-                </section>
-
                 @if($diff)
                 <section class="crm-card">
                     <h3>Comparație v{{ $diff['from']['version_no'] }} → v{{ $diff['to']['version_no'] }} <a class="crm-btn" href="{{ OfferResource::getUrl('view', ['record' => $offer]) }}">Închide comparația</a></h3>
@@ -119,6 +113,12 @@
                     @if($secChanges->isNotEmpty())<p style="margin-top:.6rem">Secțiuni de text modificate: {{ $secChanges->map(fn ($s) => ($s['to']['title'] ?? $s['from']['title'] ?? '').' ('.['added' => 'adăugată', 'removed' => 'eliminată', 'changed' => 'modificată'][$s['change']].')')->implode('; ') }}</p>@endif
                 </section>
                 @endif
+
+                <section class="crm-card">
+                    <h3>Document <span><a class="crm-link" href="{{ route('crm.files.offer.preview', $offer) }}" target="_blank" rel="noopener">Deschide PDF-ul în pagină nouă</a></span></h3>
+                    <p class="crm-mut" style="margin-bottom:.5rem">Secțiuni: @foreach(array_merge($doc['sections_before'], $doc['sections_after']) as $s){{ $s['title'] }}@if(! $loop->last) · @endif @endforeach</p>
+                    <iframe src="{{ route('crm.files.offer.preview', $offer) }}#view=FitH" title="Previzualizare PDF ofertă" style="width:100%;height:46rem;border:1px solid var(--c-line);border-radius:.5rem;background:#fff" loading="lazy"></iframe>
+                </section>
             </div>
 
             <div class="crm-col">

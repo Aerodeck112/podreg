@@ -41,6 +41,8 @@ class ContractTemplateResource extends Resource
 
     protected static ?string $pluralModelLabel = 'șabloane de contract';
 
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?int $navigationSort = 53;
 
     public static function canCreate(): bool

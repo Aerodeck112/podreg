@@ -27,7 +27,7 @@ class StudyFeeAndContractTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        Storage::fake('local');
+        $this->isolatedDisk('local');
         Settings::set('company.legal_name', 'PODREG TEST SRL', 'company');
     }
 

@@ -3,7 +3,8 @@
 > **Stare reală (nu „migrare completă”)**: tot ce se află acum în aplicație provine dintr-un **crawl public, politicos
 > (doar GET)** al site-ului https://podreg.ro și dintr-un **fixture anonim** pentru CRM. Migrarea se poate declara
 > completă abia după ce proprietarul livrează exporturile din secțiunea 3 și reconcilierea se reface pe ele.
-> Tot conținutul importat este **draft**; nimic nu se publică automat și niciun preț nu este aprobat automat.
+> Implicit tot conținutul importat este **draft**; publicarea „ca pe site” se face doar explicit, cu `--publish-as-is`
+> (folosită în baza de import și în snapshot, pentru comparație 1:1). Niciun preț nu este aprobat automat.
 
 ## 1. Ce face importatorul
 
@@ -15,6 +16,8 @@
 | `php artisan podreg:import:report --update-docs` | Rezumatul rulărilor; actualizează secțiunea 7 din acest document. |
 | `php artisan podreg:import:delta` | Reimport incremental după hash; nu suprascrie editările locale. |
 | `php artisan podreg:import:crm` | Importul CRM-ului vechi v0.3.1 din dump SQL (fără server MySQL) sau dintr-o conexiune secundară. |
+| `php artisan podreg:import:snapshot` | Exportă rezultatul importului în `database/fixtures/import/site-snapshot/*.json` (chei stabile, fără ID-uri, fără fișiere media). |
+| `php artisan podreg:import:load-snapshot` | Încarcă snapshotul comis într-o bază nouă, fără re-crawl. Idempotent; `--as-draft`, `--dry-run`. |
 | `php artisan podreg:import:site-facts` | Fișă pentru echipa de UI: domeniu, meniu, subsol, logo, culori, fonturi, contact. |
 
 Toate comenzile au `--dry-run` (tranzacție anulată la final; jurnalul JSONL rămâne în `storage/app/import/logs/`),
@@ -34,6 +37,21 @@ php artisan podreg:import:crm --dump=/cale/privata/crm.sql --storage=/cale/priva
 Configurare: `config/import.php` (variabile `IMPORT_BASE_URL`, `IMPORT_DELAY_MS`, `IMPORT_STORAGE_ROOT`). Clientul HTTP
 trimite un singur fir, cu pauză ≥ 1,1 s, `User-Agent: PodregMigrationBot/1.0`, respectă `robots.txt`, nu trimite formulare
 și nu face POST. După trei ecrane de verificare consecutive rularea se oprește singură.
+
+### „Datele identic cum sunt pe site” (instrucțiunea proprietarului)
+
+- Textele, titlurile, denumirile, ordinea secțiunilor și a galeriilor, imaginile, alt-urile, legendele și cifrele se preiau
+  **literal**. Importatorul nu rescrie, nu corectează și nu rezumă; elimină doar scripturile și marcajul builder-ului.
+- Prețul se păstrează exact cum e afișat (`prices.raw_source_value`, plus blocul `price_note` în poziția lui din pagină), ca să
+  poată fi afișat identic. Regula de siguranță rămâne: valoarea ambiguă nu primește `amount_minor`, nu se aprobă și nu intră
+  în calcul automat.
+- Anomaliile (secțiunea 7) **nu sunt corectate în date**; sunt doar propuneri editoriale pentru proprietar.
+- `podreg:import:run --publish-as-is` publică exact ce s-a importat (`status = published`, limba în `published_locales`):
+  RO pentru toate paginile, EN doar unde `/en/` are traducere reală. Prețurile rămân neaprobate și nepublice. Excepție de
+  siguranță: o pagină care conține un tarif generic pe m² rămâne draft (acum: `/termeni-si-conditii/`) până la decizia editorială.
+- Reproducere fără crawl: `php artisan podreg:import:load-snapshot` (apoi fișierele media din `storage/app/public/media/import`;
+  snapshotul conține doar `source_url` + `path`). Conținutul din snapshot înlocuiește textele locale de rezervă ale
+  entităților cu același `source_key` / `code`.
 
 ### Reguli de mapare (WordPress → aplicația nouă)
 
@@ -96,7 +114,7 @@ versiune, fișierele și orfanii.
 | Lista publică a tipurilor de conținut din REST | Produse/comenzi/clienți WooCommerce, utilizatori WordPress |
 | — | CRM-ul vechi: dump SQL real + directorul `storage/` (documente, PDF-uri de ofertă) |
 
-Trei pagini `/en/` au răspuns cu ecranul de verificare al serverului (HTTP 403) și **nu** au fost preluate; nu am insistat.
+Câteva pagini au răspuns sporadic cu ecranul de verificare al serverului (HTTP 403); ecranul nu a fost arhivat ca pagină, iar la o reîncercare ulterioară, rară, toate au fost preluate în original.
 Redirectul `http → https` nu a putut fi verificat din acest mediu (doar HTTPS prin proxy).
 
 ## 3. Ce trebuie cerut proprietarului (pe canal privat, niciodată în repo)
@@ -152,18 +170,18 @@ anonim (`database/fixtures/import/crm_v031_sample.sql`); nu folosesc rețeaua (`
 
 <!-- IMPORT-REPORT:START (generat de `php artisan podreg:import:report --update-docs`; nu edita manual) -->
 
-### Rezultatul ultimei reconcilieri (2026-12-30T18:45 UTC)
+### Rezultatul ultimei reconcilieri (2026-12-31T05:58 UTC)
 
 - Domeniu canonic stabilit din răspunsuri reale: **https://podreg.ro**
 - Surse-pagină descoperite: **133** (din care 44 în inventarul CSV și 89 descoperite suplimentar).
-- Din inventarul CSV: 44 / 44 importate ca draft.
-- Stare pe limbă: ro:imported = 60, ro:exception = 9, en:imported = 25, en:exception = 39.
-- Entități create/actualizate (toate **draft**, nimic publicat de import): 4 categorii, 33 modele de catalog, 23 pagini, 406 fișiere media (194.4 MB), 26 prețuri (26 cu ambiguitate, 0 publice, 0 aprobate), 0 redirecturi, 95 revizii „original”, 0 propuneri editoriale în așteptare.
+- Din inventarul CSV: 44 / 44 importate.
+- Stare pe limbă: ro:imported = 60, ro:exception = 9, en:imported = 27, en:exception = 37.
+- Entități create/actualizate (**59 publicate „ca pe site” cu --publish-as-is**, restul draft): 4 categorii, 33 modele de catalog, 23 pagini, 406 fișiere media (194.4 MB), 26 prețuri (26 cu ambiguitate, 0 publice, 0 aprobate), 0 redirecturi, 97 revizii „original”, 0 propuneri editoriale în așteptare.
 - Media (surse): excepție = 1, neutilizat în pagini = 271, importat = 441.
-- Pagini /en/: 25 importate ca traducere (draft), 32 netraduse (identice cu RO), 3 blocate de ecran de verificare.
+- Pagini /en/: 27 importate ca traducere, 33 netraduse (identice cu RO), 0 blocate de ecran de verificare.
 - **Surse nerezolvate (fără destinație și fără excepție): 0**
 
-#### Excepții explicite (48)
+#### Excepții explicite (46)
 
 | URL vechi | Tip | Motiv |
 |---|---|---|
@@ -177,7 +195,7 @@ anonim (`database/fixtures/import/crm_v031_sample.sql`); nu folosesc rețeaua (`
 | `/shop/` | rule | Pagină funcțională WooCommerce/wishlist — înlocuită de fluxul nou (magazin/checkout), nu se migrează ca text. |
 | `/termeni-si-conditii` | redirect | Redirect 301 → https://podreg.ro/termeni-si-conditii/ (HTTP final 200) |
 | `/en/404-page/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
-| `/en/cabana-comandau/` | challenge | Ecran de verificare (Imunify360 challenge) — necesită exportul proprietarului. |
+| `/en/cabana-comandau/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
 | `/en/cabane-case-lemn/cabana-apuseni-zakopane/` | untranslated | Pagina /en/ are text 98% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
 | `/en/cabane-case-lemn/cabana-enchastrayes/` | untranslated | Pagina /en/ are text 99% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
 | `/en/cabane-case-lemn/cabana-ibanesti/` | untranslated | Pagina /en/ are text 97% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
@@ -210,8 +228,6 @@ anonim (`database/fixtures/import/crm_v031_sample.sql`); nu folosesc rețeaua (`
 | `/en/scara-si-riflaje-cluj/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
 | `/en/service-plus/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
 | `/en/shop/` | rule | Pagină funcțională WooCommerce/wishlist — înlocuită de fluxul nou (magazin/checkout), nu se migrează ca text. |
-| `/en/terasa-budiu/` | challenge | Ecran de verificare (Imunify360 challenge) — necesită exportul proprietarului. |
-| `/en/terasa-zefirului/` | challenge | Ecran de verificare (Imunify360 challenge) — necesită exportul proprietarului. |
 | `/en/termeni-si-conditii/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
 | `/en/tiny-house-23/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
 | `/en/tiny-house-caransebes/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
@@ -253,7 +269,7 @@ Monede întâlnite pe paginile de model: EUR = 23 pagini, RON = 5 pagini. Nicio 
 
 #### Anomalii editoriale
 
-`alt_missing` × 75, `h1_missing` × 71, `english_in_ro_ui` × 53, `price_ambiguous` × 27, `embed_external` × 24, `text_coverage_low` × 20, `h1_multiple` × 16, `price_asterisk_note` × 12, `price_not_in_csv` × 7, `meta_description_url` × 4, `price_in_lei` × 4, `footer_demo_social` × 4, `meta_description_duplicate` × 3, `price_asterisk_without_note` × 2, `meta_description_missing` × 2, `english_content_in_ro` × 2, `shortcode_leftover` × 2, `generic_rate_public` × 2, `poiana_sarata` × 2, `title_duplicate` × 2, `footer_link_no_trailing_slash` × 2, `footer_cookie_link_wrong` × 1, `label_mismatch` × 1
+`alt_missing` × 78, `h1_missing` × 74, `english_in_ro_ui` × 53, `price_ambiguous` × 27, `embed_external` × 24, `text_coverage_low` × 20, `h1_multiple` × 16, `price_asterisk_note` × 12, `price_not_in_csv` × 7, `meta_description_url` × 4, `price_in_lei` × 4, `footer_demo_social` × 4, `meta_description_duplicate` × 3, `price_asterisk_without_note` × 2, `meta_description_missing` × 2, `english_content_in_ro` × 2, `shortcode_leftover` × 2, `generic_rate_public` × 2, `poiana_sarata` × 2, `title_duplicate` × 2, `footer_link_no_trailing_slash` × 2, `footer_cookie_link_wrong` × 1, `label_mismatch` × 1
 
 **Severitate mare:**
 
@@ -295,21 +311,16 @@ Monede întâlnite pe paginile de model: EUR = 23 pagini, RON = 5 pagini. Nicio 
 - `/ (subsol / meniu, pe toate paginile)` — **footer_demo_social**: Link social din subsol către contul demo al temei, nu către PODREG. _(instagram → https://www.instagram.com/themerex_net/)_
 - `/ (subsol / meniu, pe toate paginile)` — **footer_cookie_link_wrong**: Linkul „Politica de cookie” din subsol NU duce la politica de cookie, ci la https://podreg.ro/casute-de-lemn/ (aceeași destinație ca secțiunea de căsuțe). _(Pagina corectă există: /politica-de-cookie/ (de verificat în raportul de URL-uri).)_
 
-#### Linkuri rupte sau către redirecturi (13)
+#### Linkuri rupte sau către redirecturi (8)
 
 - `/contact-us/` („Look Here”, content) — link rupt (HTTP 404); apare în 50 pagini (ex. `/`)
-- `/en/cabana-comandau/` („English”, header) — link rupt (HTTP 403); apare în 56 pagini (ex. `/cabana-comandau/`)
 - `/get-a-quote/` („Let’s Talk”, header) — link rupt (HTTP 404); apare în 17 pagini (ex. `/cabana-comandau/`)
 - `/our-process/` („Vezi Produsul”, content) — link rupt (HTTP 404); apare în 1 pagini (ex. `/casute-de-lemn/`)
 - `/get-a-quote/` („Let’s Talk”, content) — link rupt (HTTP 404); apare în 2 pagini (ex. `/layouts/header-main-style-1/`)
-- `/en/terasa-budiu/` („English”, header) — link rupt (HTTP 403); apare în 56 pagini (ex. `/terasa-budiu/`)
-- `/en/terasa-zefirului/` („English”, header) — link rupt (HTTP 403); apare în 56 pagini (ex. `/terasa-zefirului/`)
-- `/en/contact-us/` („Look Here”, content) — link rupt (HTTP 404); apare în 47 pagini (ex. `/en/`)
-- `/en/get-a-quote/` („Let’s Talk”, header) — link rupt (HTTP 404); apare în 14 pagini (ex. `/en/cabane-case-lemn/`)
-- `/en/cabana-comandau/` („View product”, content) — link rupt (HTTP 403); apare în 1 pagini (ex. `/en/cabane-case-lemn/`)
+- `/en/contact-us/` („Look Here”, content) — link rupt (HTTP 404); apare în 50 pagini (ex. `/en/`)
+- `/en/get-a-quote/` („Let’s Talk”, header) — link rupt (HTTP 404); apare în 17 pagini (ex. `/en/cabana-comandau/`)
 - `/en/our-process/` („View product”, content) — link rupt (HTTP 404); apare în 1 pagini (ex. `/en/casute-de-lemn/`)
 - `/en/get-a-quote/` („Let’s Talk”, content) — link rupt (HTTP 404); apare în 2 pagini (ex. `/en/layouts/header-main-style-1/`)
-- `/en/terasa-budiu/` („Read more”, content) — link rupt (HTTP 403); apare în 1 pagini (ex. `/en/terase-foisoare/`)
 
 #### Formulare găsite (22 apariții) — niciunul trimis
 
@@ -322,138 +333,138 @@ Gazde externe legate din pagini: www.facebook.com (2), x.com (1), dribbble.com (
 
 | URL vechi | HTTP | Rezolvare | Entitate | URL nou | Traduceri |
 |---|---|---|---|---|---|
-| `/` | 200 | importat | Page#1 (home) | `/` | ro(draft) en(draft) |
-| `/404-page/` | 200 | importat | Page#6 (404-page) | `/404-page/` | ro(draft) |
+| `/` | 200 | importat | Page#1 (home) | `/` | ro(publicat) en(publicat) |
+| `/404-page/` | 200 | importat | Page#6 (404-page) | `/404-page/` | ro(publicat) |
 | `/author/vitim/` |  | excepție |  | — |  |
-| `/cabana-comandau/` | 200 | importat | CatalogItem#6 (cabana-comandau) | `/cabana-comandau/` | ro(draft) |
-| `/cabane-case-lemn/` | 200 | importat | Category#1 (cabane-case) | `/cabane-case-lemn/` | ro(draft) en(draft) |
-| `/cabane-case-lemn/cabana-apuseni-zakopane/` | 200 | importat | CatalogItem#26 (cabana-apuseni-zakopane) | `/cabane-case-lemn/cabana-apuseni-zakopane/` | ro(draft) |
-| `/cabane-case-lemn/cabana-enchastrayes/` | 200 | importat | CatalogItem#21 (cabana-enchastrayes) | `/cabane-case-lemn/cabana-enchastrayes/` | ro(draft) |
-| `/cabane-case-lemn/cabana-ibanesti/` | 200 | importat | CatalogItem#17 (cabana-ibanesti) | `/cabane-case-lemn/cabana-ibanesti/` | ro(draft) |
-| `/cabane-case-lemn/cabana-les-thuiles/` | 200 | importat | CatalogItem#19 (cabana-les-thuiles) | `/cabane-case-lemn/cabana-les-thuiles/` | ro(draft) |
-| `/cabane-case-lemn/cabana-pont-de-fosse/` | 200 | importat | CatalogItem#22 (cabana-pont-de-fosse) | `/cabane-case-lemn/cabana-pont-de-fosse/` | ro(draft) |
-| `/cabane-case-lemn/cabana-posaga/` | 200 | importat | CatalogItem#16 (cabana-posaga) | `/cabane-case-lemn/cabana-posaga/` | ro(draft) |
-| `/cabane-case-lemn/cabana-saint-denis/` | 200 | importat | CatalogItem#20 (cabana-saint-denis) | `/cabane-case-lemn/cabana-saint-denis/` | ro(draft) en(draft) |
-| `/cabane-case-lemn/cabana-valea-doftanei/` | 200 | importat | CatalogItem#24 (cabana-valea-doftanei) | `/cabane-case-lemn/cabana-valea-doftanei/` | ro(draft) |
-| `/cabane-case-lemn/casa-carcassonne/` | 200 | importat | CatalogItem#18 (casa-carcassonne) | `/cabane-case-lemn/casa-carcassonne/` | ro(draft) en(draft) |
-| `/cabane-case-lemn/casa-din-lemn-saissac/` | 200 | importat | CatalogItem#25 (casa-din-lemn-saissac) | `/cabane-case-lemn/casa-din-lemn-saissac/` | ro(draft) en(draft) |
-| `/cabane-case-lemn/poiana-marului/` | 200 | importat | CatalogItem#2 (poiana-marului) | `/cabane-case-lemn/poiana-marului/` | ro(draft) |
-| `/carport-sambata-de-sus/` | 200 | importat | CatalogItem#11 (carport-sambata-de-sus) | `/carport-sambata-de-sus/` | ro(draft) |
-| `/casute-de-lemn/` | 200 | importat | Category#2 (casute) | `/casute-de-lemn/` | ro(draft) en(draft) |
-| `/casute-de-lemn/cabana-din-lemn-masiv-model-cahute/` | 200 | importat | CatalogItem#31 (cabana-din-lemn-masiv-model-cahute) | `/casute-de-lemn/cabana-din-lemn-masiv-model-cahute/` | ro(draft) en(draft) |
-| `/casute-de-lemn/cabana-din-lemn-masiv-model-cassine/` | 200 | importat | CatalogItem#32 (cabana-din-lemn-masiv-model-cassine) | `/casute-de-lemn/cabana-din-lemn-masiv-model-cassine/` | ro(draft) |
-| `/casute-de-lemn/cabana-din-lemn-masiv-model-fuste/` | 200 | importat | CatalogItem#30 (cabana-din-lemn-masiv-model-fuste) | `/casute-de-lemn/cabana-din-lemn-masiv-model-fuste/` | ro(draft) en(draft) |
-| `/casute-de-lemn/cabana-din-lemn-masiv-model-la-chaup/` | 200 | importat | CatalogItem#33 (cabana-din-lemn-masiv-model-la-chaup) | `/casute-de-lemn/cabana-din-lemn-masiv-model-la-chaup/` | ro(draft) en(draft) |
-| `/casute-de-lemn/cabana-disney/` | 200 | importat | CatalogItem#14 (cabana-disney) | `/casute-de-lemn/cabana-disney/` | ro(draft) |
-| `/casute-de-lemn/casuta-de-gradina-din-lemn-profilat/` | 200 | importat | CatalogItem#3 (casuta-de-gradina-din-lemn-profilat) | `/casute-de-lemn/casuta-de-gradina-din-lemn-profilat/` | ro(draft) en(draft) |
-| `/casute-de-lemn/observator-vanatoare-fancel/` | 200 | importat | CatalogItem#28 (observator-vanatoare-fancel) | `/casute-de-lemn/observator-vanatoare-fancel/` | ro(draft) en(draft) |
-| `/configurator-cabane-lemn/` | 200 | importat | Page#4 (configurator-cabane-lemn) | `/configurator-cabane-lemn/` | ro(draft) |
+| `/cabana-comandau/` | 200 | importat | CatalogItem#6 (cabana-comandau) | `/cabana-comandau/` | ro(publicat) |
+| `/cabane-case-lemn/` | 200 | importat | Category#1 (cabane-case) | `/cabane-case-lemn/` | ro(publicat) en(publicat) |
+| `/cabane-case-lemn/cabana-apuseni-zakopane/` | 200 | importat | CatalogItem#26 (cabana-apuseni-zakopane) | `/cabane-case-lemn/cabana-apuseni-zakopane/` | ro(publicat) |
+| `/cabane-case-lemn/cabana-enchastrayes/` | 200 | importat | CatalogItem#21 (cabana-enchastrayes) | `/cabane-case-lemn/cabana-enchastrayes/` | ro(publicat) |
+| `/cabane-case-lemn/cabana-ibanesti/` | 200 | importat | CatalogItem#17 (cabana-ibanesti) | `/cabane-case-lemn/cabana-ibanesti/` | ro(publicat) |
+| `/cabane-case-lemn/cabana-les-thuiles/` | 200 | importat | CatalogItem#19 (cabana-les-thuiles) | `/cabane-case-lemn/cabana-les-thuiles/` | ro(publicat) |
+| `/cabane-case-lemn/cabana-pont-de-fosse/` | 200 | importat | CatalogItem#22 (cabana-pont-de-fosse) | `/cabane-case-lemn/cabana-pont-de-fosse/` | ro(publicat) |
+| `/cabane-case-lemn/cabana-posaga/` | 200 | importat | CatalogItem#16 (cabana-posaga) | `/cabane-case-lemn/cabana-posaga/` | ro(publicat) |
+| `/cabane-case-lemn/cabana-saint-denis/` | 200 | importat | CatalogItem#20 (cabana-saint-denis) | `/cabane-case-lemn/cabana-saint-denis/` | ro(publicat) en(publicat) |
+| `/cabane-case-lemn/cabana-valea-doftanei/` | 200 | importat | CatalogItem#24 (cabana-valea-doftanei) | `/cabane-case-lemn/cabana-valea-doftanei/` | ro(publicat) |
+| `/cabane-case-lemn/casa-carcassonne/` | 200 | importat | CatalogItem#18 (casa-carcassonne) | `/cabane-case-lemn/casa-carcassonne/` | ro(publicat) en(publicat) |
+| `/cabane-case-lemn/casa-din-lemn-saissac/` | 200 | importat | CatalogItem#25 (casa-din-lemn-saissac) | `/cabane-case-lemn/casa-din-lemn-saissac/` | ro(publicat) en(publicat) |
+| `/cabane-case-lemn/poiana-marului/` | 200 | importat | CatalogItem#2 (poiana-marului) | `/cabane-case-lemn/poiana-marului/` | ro(publicat) |
+| `/carport-sambata-de-sus/` | 200 | importat | CatalogItem#11 (carport-sambata-de-sus) | `/carport-sambata-de-sus/` | ro(publicat) |
+| `/casute-de-lemn/` | 200 | importat | Category#2 (casute) | `/casute-de-lemn/` | ro(publicat) en(publicat) |
+| `/casute-de-lemn/cabana-din-lemn-masiv-model-cahute/` | 200 | importat | CatalogItem#31 (cabana-din-lemn-masiv-model-cahute) | `/casute-de-lemn/cabana-din-lemn-masiv-model-cahute/` | ro(publicat) en(publicat) |
+| `/casute-de-lemn/cabana-din-lemn-masiv-model-cassine/` | 200 | importat | CatalogItem#32 (cabana-din-lemn-masiv-model-cassine) | `/casute-de-lemn/cabana-din-lemn-masiv-model-cassine/` | ro(publicat) |
+| `/casute-de-lemn/cabana-din-lemn-masiv-model-fuste/` | 200 | importat | CatalogItem#30 (cabana-din-lemn-masiv-model-fuste) | `/casute-de-lemn/cabana-din-lemn-masiv-model-fuste/` | ro(publicat) en(publicat) |
+| `/casute-de-lemn/cabana-din-lemn-masiv-model-la-chaup/` | 200 | importat | CatalogItem#33 (cabana-din-lemn-masiv-model-la-chaup) | `/casute-de-lemn/cabana-din-lemn-masiv-model-la-chaup/` | ro(publicat) en(publicat) |
+| `/casute-de-lemn/cabana-disney/` | 200 | importat | CatalogItem#14 (cabana-disney) | `/casute-de-lemn/cabana-disney/` | ro(publicat) |
+| `/casute-de-lemn/casuta-de-gradina-din-lemn-profilat/` | 200 | importat | CatalogItem#3 (casuta-de-gradina-din-lemn-profilat) | `/casute-de-lemn/casuta-de-gradina-din-lemn-profilat/` | ro(publicat) en(publicat) |
+| `/casute-de-lemn/observator-vanatoare-fancel/` | 200 | importat | CatalogItem#28 (observator-vanatoare-fancel) | `/casute-de-lemn/observator-vanatoare-fancel/` | ro(publicat) en(publicat) |
+| `/configurator-cabane-lemn/` | 200 | importat | Page#4 (configurator-cabane-lemn) | `/configurator-cabane-lemn/` | ro(publicat) |
 | `/contact` | 301 | excepție |  | — |  |
 | `/contact-us/` | 404 | excepție |  | — |  |
-| `/contact/` | 200 | importat | Page#3 (contact) | `/contact/` | ro(draft) en(draft) |
+| `/contact/` | 200 | importat | Page#3 (contact) | `/contact/` | ro(publicat) en(publicat) |
 | `/despre-noi` | 301 | excepție |  | — |  |
-| `/despre-noi/` | 200 | importat | Page#7 (despre-noi) | `/despre-noi/` | ro(draft) |
-| `/foisor-gradina-medias/` | 200 | importat | CatalogItem#10 (foisor-gradina-medias) | `/foisor-gradina-medias/` | ro(draft) en(draft) |
-| `/foisor-gratar-poiana-marului/` | 200 | importat | CatalogItem#15 (foisor-gratar-poiana-marului) | `/foisor-gratar-poiana-marului/` | ro(draft) en(draft) |
-| `/foisor-podreg-model-salard/` | 200 | importat | CatalogItem#13 (foisor-podreg-model-salard) | `/foisor-podreg-model-salard/` | ro(draft) en(draft) |
-| `/foisor-podreg-solovastru/` | 200 | importat | CatalogItem#12 (foisor-podreg-solovastru) | `/foisor-podreg-solovastru/` | ro(draft) en(draft) |
+| `/despre-noi/` | 200 | importat | Page#7 (despre-noi) | `/despre-noi/` | ro(publicat) |
+| `/foisor-gradina-medias/` | 200 | importat | CatalogItem#10 (foisor-gradina-medias) | `/foisor-gradina-medias/` | ro(publicat) en(publicat) |
+| `/foisor-gratar-poiana-marului/` | 200 | importat | CatalogItem#15 (foisor-gratar-poiana-marului) | `/foisor-gratar-poiana-marului/` | ro(publicat) en(publicat) |
+| `/foisor-podreg-model-salard/` | 200 | importat | CatalogItem#13 (foisor-podreg-model-salard) | `/foisor-podreg-model-salard/` | ro(publicat) en(publicat) |
+| `/foisor-podreg-solovastru/` | 200 | importat | CatalogItem#12 (foisor-podreg-solovastru) | `/foisor-podreg-solovastru/` | ro(publicat) en(publicat) |
 | `/get-a-quote/` | 404 | excepție |  | — |  |
-| `/layouts/footer-main-style-1/` | 200 | importat | Page#17 (layouts--footer-main-style-1) | `/layouts/footer-main-style-1/` | ro(draft) en(draft) |
-| `/layouts/header-default-single/` | 200 | importat | Page#23 (layouts--header-default-single) | `/layouts/header-default-single/` | ro(draft) |
-| `/layouts/header-default/` | 200 | importat | Page#14 (layouts--header-default) | `/layouts/header-default/` | ro(draft) |
-| `/layouts/header-main-sticky/` | 200 | importat | Page#16 (layouts--header-main-sticky) | `/layouts/header-main-sticky/` | ro(draft) |
-| `/layouts/header-main-style-1/` | 200 | importat | Page#18 (layouts--header-main-style-1) | `/layouts/header-main-style-1/` | ro(draft) en(draft) |
-| `/layouts/header-main-style-2/` | 200 | importat | Page#19 (layouts--header-main-style-2) | `/layouts/header-main-style-2/` | ro(draft) |
-| `/layouts/header-main-style-3/` | 200 | importat | Page#20 (layouts--header-main-style-3) | `/layouts/header-main-style-3/` | ro(draft) |
-| `/layouts/header-main-style-4/` | 200 | importat | Page#21 (layouts--header-main-style-4) | `/layouts/header-main-style-4/` | ro(draft) |
-| `/layouts/header-shop-single/` | 200 | importat | Page#15 (layouts--header-shop-single) | `/layouts/header-shop-single/` | ro(draft) |
-| `/layouts/panel-bar-1/` | 200 | importat | Page#13 (layouts--panel-bar-1) | `/layouts/panel-bar-1/` | ro(draft) |
-| `/our-clients/` | 200 | importat | Page#8 (our-clients) | `/our-clients/` | ro(draft) |
+| `/layouts/footer-main-style-1/` | 200 | importat | Page#17 (layouts--footer-main-style-1) | `/layouts/footer-main-style-1/` | ro(publicat) en(publicat) |
+| `/layouts/header-default-single/` | 200 | importat | Page#23 (layouts--header-default-single) | `/layouts/header-default-single/` | ro(publicat) |
+| `/layouts/header-default/` | 200 | importat | Page#14 (layouts--header-default) | `/layouts/header-default/` | ro(publicat) |
+| `/layouts/header-main-sticky/` | 200 | importat | Page#16 (layouts--header-main-sticky) | `/layouts/header-main-sticky/` | ro(publicat) |
+| `/layouts/header-main-style-1/` | 200 | importat | Page#18 (layouts--header-main-style-1) | `/layouts/header-main-style-1/` | ro(publicat) en(publicat) |
+| `/layouts/header-main-style-2/` | 200 | importat | Page#19 (layouts--header-main-style-2) | `/layouts/header-main-style-2/` | ro(publicat) |
+| `/layouts/header-main-style-3/` | 200 | importat | Page#20 (layouts--header-main-style-3) | `/layouts/header-main-style-3/` | ro(publicat) |
+| `/layouts/header-main-style-4/` | 200 | importat | Page#21 (layouts--header-main-style-4) | `/layouts/header-main-style-4/` | ro(publicat) |
+| `/layouts/header-shop-single/` | 200 | importat | Page#15 (layouts--header-shop-single) | `/layouts/header-shop-single/` | ro(publicat) |
+| `/layouts/panel-bar-1/` | 200 | importat | Page#13 (layouts--panel-bar-1) | `/layouts/panel-bar-1/` | ro(publicat) |
+| `/our-clients/` | 200 | importat | Page#8 (our-clients) | `/our-clients/` | ro(publicat) |
 | `/our-process/` | 404 | excepție |  | — |  |
 | `/politica-de-confidentialitate` | 301 | excepție |  | — |  |
-| `/politica-de-confidentialitate/` | 200 | importat | Page#22 (politica-de-confidentialitate) | `/politica-de-confidentialitate/` | ro(draft) |
-| `/politica-de-cookie/` | 200 | importat | Page#11 (politica-de-cookie) | `/politica-de-cookie/` | ro(draft) |
-| `/privacy-policy/` | 200 | importat | Page#10 (privacy-policy) | `/privacy-policy/` | ro(draft) |
-| `/proces/` | 200 | importat | Page#2 (proces) | `/proces/` | ro(draft) en(draft) |
-| `/scara-gornesti/` | 200 | importat | CatalogItem#5 (scara-gornesti) | `/scara-gornesti/` | ro(draft) |
-| `/scara-si-riflaje-cluj/` | 200 | importat | CatalogItem#9 (scara-si-riflaje-cluj) | `/scara-si-riflaje-cluj/` | ro(draft) |
-| `/scari-interioare-de-lemn-model-rastolita/` | 200 | importat | CatalogItem#27 (scari-interioare-de-lemn-model-rastolita) | `/scari-interioare-de-lemn-model-rastolita/` | ro(draft) en(draft) |
-| `/scari-interioare-de-lemn-model-reghin-barnutiu/` | 200 | importat | CatalogItem#29 (scari-interioare-de-lemn-model-reghin-barnutiu) | `/scari-interioare-de-lemn-model-reghin-barnutiu/` | ro(draft) en(draft) |
-| `/scari-interioare-de-lemn-model-reghin/` | 200 | importat | CatalogItem#23 (scari-interioare-de-lemn-model-reghin) | `/scari-interioare-de-lemn-model-reghin/` | ro(draft) en(draft) |
-| `/scari-interioare-lemn/` | 200 | importat | Category#3 (scari) | `/scari-interioare-lemn/` | ro(draft) en(draft) |
-| `/service-plus/` | 200 | importat | Page#9 (service-plus) | `/service-plus/` | ro(draft) |
-| `/servicii/` | 200 | importat | Page#5 (servicii) | `/servicii/` | ro(draft) en(draft) |
+| `/politica-de-confidentialitate/` | 200 | importat | Page#22 (politica-de-confidentialitate) | `/politica-de-confidentialitate/` | ro(publicat) |
+| `/politica-de-cookie/` | 200 | importat | Page#11 (politica-de-cookie) | `/politica-de-cookie/` | ro(publicat) |
+| `/privacy-policy/` | 200 | importat | Page#10 (privacy-policy) | `/privacy-policy/` | ro(publicat) |
+| `/proces/` | 200 | importat | Page#2 (proces) | `/proces/` | ro(publicat) en(publicat) |
+| `/scara-gornesti/` | 200 | importat | CatalogItem#5 (scara-gornesti) | `/scara-gornesti/` | ro(publicat) |
+| `/scara-si-riflaje-cluj/` | 200 | importat | CatalogItem#9 (scara-si-riflaje-cluj) | `/scara-si-riflaje-cluj/` | ro(publicat) |
+| `/scari-interioare-de-lemn-model-rastolita/` | 200 | importat | CatalogItem#27 (scari-interioare-de-lemn-model-rastolita) | `/scari-interioare-de-lemn-model-rastolita/` | ro(publicat) en(publicat) |
+| `/scari-interioare-de-lemn-model-reghin-barnutiu/` | 200 | importat | CatalogItem#29 (scari-interioare-de-lemn-model-reghin-barnutiu) | `/scari-interioare-de-lemn-model-reghin-barnutiu/` | ro(publicat) en(publicat) |
+| `/scari-interioare-de-lemn-model-reghin/` | 200 | importat | CatalogItem#23 (scari-interioare-de-lemn-model-reghin) | `/scari-interioare-de-lemn-model-reghin/` | ro(publicat) en(publicat) |
+| `/scari-interioare-lemn/` | 200 | importat | Category#3 (scari) | `/scari-interioare-lemn/` | ro(publicat) en(publicat) |
+| `/service-plus/` | 200 | importat | Page#9 (service-plus) | `/service-plus/` | ro(publicat) |
+| `/servicii/` | 200 | importat | Page#5 (servicii) | `/servicii/` | ro(publicat) en(publicat) |
 | `/shop/` |  | excepție |  | — |  |
-| `/terasa-budiu/` | 200 | importat | CatalogItem#4 (terasa-budiu) | `/terasa-budiu/` | ro(draft) |
-| `/terasa-zefirului/` | 200 | importat | CatalogItem#7 (terasa-zefirului) | `/terasa-zefirului/` | ro(draft) |
-| `/terase-foisoare/` | 200 | importat | Category#4 (terase-foisoare) | `/terase-foisoare/` | ro(draft) en(draft) |
+| `/terasa-budiu/` | 200 | importat | CatalogItem#4 (terasa-budiu) | `/terasa-budiu/` | ro(publicat) en(publicat) |
+| `/terasa-zefirului/` | 200 | importat | CatalogItem#7 (terasa-zefirului) | `/terasa-zefirului/` | ro(publicat) en(publicat) |
+| `/terase-foisoare/` | 200 | importat | Category#4 (terase-foisoare) | `/terase-foisoare/` | ro(publicat) en(publicat) |
 | `/termeni-si-conditii` | 301 | excepție |  | — |  |
 | `/termeni-si-conditii/` | 200 | importat | Page#12 (termeni-si-conditii) | `/termeni-si-conditii/` | ro(draft) |
-| `/tiny-house-23/` | 200 | importat | CatalogItem#1 (tiny-house-23) | `/tiny-house-23/` | ro(draft) |
-| `/tiny-house-caransebes/` | 200 | importat | CatalogItem#8 (tiny-house-caransebes) | `/tiny-house-caransebes/` | ro(draft) |
-| `/en/` | 200 | importat | Page#1 (home) | `/en/` | ro(draft) en(draft) |
-| `/en/404-page/` | 200 | excepție | Page#6 (404-page) | — | ro(draft) |
-| `/en/cabana-comandau/` | 403 | excepție |  | — |  |
-| `/en/cabane-case-lemn/` | 200 | importat | Category#1 (cabane-case) | `/en/cabane-case-lemn/` | ro(draft) en(draft) |
-| `/en/cabane-case-lemn/cabana-apuseni-zakopane/` | 200 | excepție | CatalogItem#26 (cabana-apuseni-zakopane) | — | ro(draft) |
-| `/en/cabane-case-lemn/cabana-enchastrayes/` | 200 | excepție | CatalogItem#21 (cabana-enchastrayes) | — | ro(draft) |
-| `/en/cabane-case-lemn/cabana-ibanesti/` | 200 | excepție | CatalogItem#17 (cabana-ibanesti) | — | ro(draft) |
-| `/en/cabane-case-lemn/cabana-les-thuiles/` | 200 | excepție | CatalogItem#19 (cabana-les-thuiles) | — | ro(draft) |
-| `/en/cabane-case-lemn/cabana-pont-de-fosse/` | 200 | excepție | CatalogItem#22 (cabana-pont-de-fosse) | — | ro(draft) |
-| `/en/cabane-case-lemn/cabana-posaga/` | 200 | excepție | CatalogItem#16 (cabana-posaga) | — | ro(draft) |
-| `/en/cabane-case-lemn/cabana-saint-denis/` | 200 | importat | CatalogItem#20 (cabana-saint-denis) | `/en/cabane-case-lemn/cabana-saint-denis/` | ro(draft) en(draft) |
-| `/en/cabane-case-lemn/cabana-valea-doftanei/` | 200 | excepție | CatalogItem#24 (cabana-valea-doftanei) | — | ro(draft) |
-| `/en/cabane-case-lemn/casa-carcassonne/` | 200 | importat | CatalogItem#18 (casa-carcassonne) | `/en/cabane-case-lemn/casa-carcassonne/` | ro(draft) en(draft) |
-| `/en/cabane-case-lemn/casa-din-lemn-saissac/` | 200 | importat | CatalogItem#25 (casa-din-lemn-saissac) | `/en/cabane-case-lemn/casa-din-lemn-saissac/` | ro(draft) en(draft) |
-| `/en/cabane-case-lemn/poiana-marului/` | 200 | excepție | CatalogItem#2 (poiana-marului) | — | ro(draft) |
-| `/en/carport-sambata-de-sus/` | 200 | excepție | CatalogItem#11 (carport-sambata-de-sus) | — | ro(draft) |
-| `/en/casute-de-lemn/` | 200 | importat | Category#2 (casute) | `/en/casute-de-lemn/` | ro(draft) en(draft) |
-| `/en/casute-de-lemn/cabana-din-lemn-masiv-model-cahute/` | 200 | importat | CatalogItem#31 (cabana-din-lemn-masiv-model-cahute) | `/en/casute-de-lemn/cabana-din-lemn-masiv-model-cahute/` | ro(draft) en(draft) |
-| `/en/casute-de-lemn/cabana-din-lemn-masiv-model-cassine/` | 200 | excepție | CatalogItem#32 (cabana-din-lemn-masiv-model-cassine) | — | ro(draft) |
-| `/en/casute-de-lemn/cabana-din-lemn-masiv-model-fuste/` | 200 | importat | CatalogItem#30 (cabana-din-lemn-masiv-model-fuste) | `/en/casute-de-lemn/cabana-din-lemn-masiv-model-fuste/` | ro(draft) en(draft) |
-| `/en/casute-de-lemn/cabana-din-lemn-masiv-model-la-chaup/` | 200 | importat | CatalogItem#33 (cabana-din-lemn-masiv-model-la-chaup) | `/en/casute-de-lemn/cabana-din-lemn-masiv-model-la-chaup/` | ro(draft) en(draft) |
-| `/en/casute-de-lemn/cabana-disney/` | 200 | excepție | CatalogItem#14 (cabana-disney) | — | ro(draft) |
-| `/en/casute-de-lemn/casuta-de-gradina-din-lemn-profilat/` | 200 | importat | CatalogItem#3 (casuta-de-gradina-din-lemn-profilat) | `/en/casute-de-lemn/casuta-de-gradina-din-lemn-profilat/` | ro(draft) en(draft) |
-| `/en/casute-de-lemn/observator-vanatoare-fancel/` | 200 | importat | CatalogItem#28 (observator-vanatoare-fancel) | `/en/casute-de-lemn/observator-vanatoare-fancel/` | ro(draft) en(draft) |
-| `/en/configurator-cabane-lemn/` | 200 | excepție | Page#4 (configurator-cabane-lemn) | — | ro(draft) |
+| `/tiny-house-23/` | 200 | importat | CatalogItem#1 (tiny-house-23) | `/tiny-house-23/` | ro(publicat) |
+| `/tiny-house-caransebes/` | 200 | importat | CatalogItem#8 (tiny-house-caransebes) | `/tiny-house-caransebes/` | ro(publicat) |
+| `/en/` | 200 | importat | Page#1 (home) | `/en/` | ro(publicat) en(publicat) |
+| `/en/404-page/` | 200 | excepție | Page#6 (404-page) | — | ro(publicat) |
+| `/en/cabana-comandau/` | 200 | excepție | CatalogItem#6 (cabana-comandau) | — | ro(publicat) |
+| `/en/cabane-case-lemn/` | 200 | importat | Category#1 (cabane-case) | `/en/cabane-case-lemn/` | ro(publicat) en(publicat) |
+| `/en/cabane-case-lemn/cabana-apuseni-zakopane/` | 200 | excepție | CatalogItem#26 (cabana-apuseni-zakopane) | — | ro(publicat) |
+| `/en/cabane-case-lemn/cabana-enchastrayes/` | 200 | excepție | CatalogItem#21 (cabana-enchastrayes) | — | ro(publicat) |
+| `/en/cabane-case-lemn/cabana-ibanesti/` | 200 | excepție | CatalogItem#17 (cabana-ibanesti) | — | ro(publicat) |
+| `/en/cabane-case-lemn/cabana-les-thuiles/` | 200 | excepție | CatalogItem#19 (cabana-les-thuiles) | — | ro(publicat) |
+| `/en/cabane-case-lemn/cabana-pont-de-fosse/` | 200 | excepție | CatalogItem#22 (cabana-pont-de-fosse) | — | ro(publicat) |
+| `/en/cabane-case-lemn/cabana-posaga/` | 200 | excepție | CatalogItem#16 (cabana-posaga) | — | ro(publicat) |
+| `/en/cabane-case-lemn/cabana-saint-denis/` | 200 | importat | CatalogItem#20 (cabana-saint-denis) | `/en/cabane-case-lemn/cabana-saint-denis/` | ro(publicat) en(publicat) |
+| `/en/cabane-case-lemn/cabana-valea-doftanei/` | 200 | excepție | CatalogItem#24 (cabana-valea-doftanei) | — | ro(publicat) |
+| `/en/cabane-case-lemn/casa-carcassonne/` | 200 | importat | CatalogItem#18 (casa-carcassonne) | `/en/cabane-case-lemn/casa-carcassonne/` | ro(publicat) en(publicat) |
+| `/en/cabane-case-lemn/casa-din-lemn-saissac/` | 200 | importat | CatalogItem#25 (casa-din-lemn-saissac) | `/en/cabane-case-lemn/casa-din-lemn-saissac/` | ro(publicat) en(publicat) |
+| `/en/cabane-case-lemn/poiana-marului/` | 200 | excepție | CatalogItem#2 (poiana-marului) | — | ro(publicat) |
+| `/en/carport-sambata-de-sus/` | 200 | excepție | CatalogItem#11 (carport-sambata-de-sus) | — | ro(publicat) |
+| `/en/casute-de-lemn/` | 200 | importat | Category#2 (casute) | `/en/casute-de-lemn/` | ro(publicat) en(publicat) |
+| `/en/casute-de-lemn/cabana-din-lemn-masiv-model-cahute/` | 200 | importat | CatalogItem#31 (cabana-din-lemn-masiv-model-cahute) | `/en/casute-de-lemn/cabana-din-lemn-masiv-model-cahute/` | ro(publicat) en(publicat) |
+| `/en/casute-de-lemn/cabana-din-lemn-masiv-model-cassine/` | 200 | excepție | CatalogItem#32 (cabana-din-lemn-masiv-model-cassine) | — | ro(publicat) |
+| `/en/casute-de-lemn/cabana-din-lemn-masiv-model-fuste/` | 200 | importat | CatalogItem#30 (cabana-din-lemn-masiv-model-fuste) | `/en/casute-de-lemn/cabana-din-lemn-masiv-model-fuste/` | ro(publicat) en(publicat) |
+| `/en/casute-de-lemn/cabana-din-lemn-masiv-model-la-chaup/` | 200 | importat | CatalogItem#33 (cabana-din-lemn-masiv-model-la-chaup) | `/en/casute-de-lemn/cabana-din-lemn-masiv-model-la-chaup/` | ro(publicat) en(publicat) |
+| `/en/casute-de-lemn/cabana-disney/` | 200 | excepție | CatalogItem#14 (cabana-disney) | — | ro(publicat) |
+| `/en/casute-de-lemn/casuta-de-gradina-din-lemn-profilat/` | 200 | importat | CatalogItem#3 (casuta-de-gradina-din-lemn-profilat) | `/en/casute-de-lemn/casuta-de-gradina-din-lemn-profilat/` | ro(publicat) en(publicat) |
+| `/en/casute-de-lemn/observator-vanatoare-fancel/` | 200 | importat | CatalogItem#28 (observator-vanatoare-fancel) | `/en/casute-de-lemn/observator-vanatoare-fancel/` | ro(publicat) en(publicat) |
+| `/en/configurator-cabane-lemn/` | 200 | excepție | Page#4 (configurator-cabane-lemn) | — | ro(publicat) |
 | `/en/contact-us/` | 404 | excepție |  | — |  |
-| `/en/contact/` | 200 | importat | Page#3 (contact) | `/en/contact/` | ro(draft) en(draft) |
-| `/en/despre-noi/` | 200 | excepție | Page#7 (despre-noi) | — | ro(draft) |
-| `/en/foisor-gradina-medias/` | 200 | importat | CatalogItem#10 (foisor-gradina-medias) | `/en/foisor-gradina-medias/` | ro(draft) en(draft) |
-| `/en/foisor-gratar-poiana-marului/` | 200 | importat | CatalogItem#15 (foisor-gratar-poiana-marului) | `/en/foisor-gratar-poiana-marului/` | ro(draft) en(draft) |
-| `/en/foisor-podreg-model-salard/` | 200 | importat | CatalogItem#13 (foisor-podreg-model-salard) | `/en/foisor-podreg-model-salard/` | ro(draft) en(draft) |
-| `/en/foisor-podreg-solovastru/` | 200 | importat | CatalogItem#12 (foisor-podreg-solovastru) | `/en/foisor-podreg-solovastru/` | ro(draft) en(draft) |
+| `/en/contact/` | 200 | importat | Page#3 (contact) | `/en/contact/` | ro(publicat) en(publicat) |
+| `/en/despre-noi/` | 200 | excepție | Page#7 (despre-noi) | — | ro(publicat) |
+| `/en/foisor-gradina-medias/` | 200 | importat | CatalogItem#10 (foisor-gradina-medias) | `/en/foisor-gradina-medias/` | ro(publicat) en(publicat) |
+| `/en/foisor-gratar-poiana-marului/` | 200 | importat | CatalogItem#15 (foisor-gratar-poiana-marului) | `/en/foisor-gratar-poiana-marului/` | ro(publicat) en(publicat) |
+| `/en/foisor-podreg-model-salard/` | 200 | importat | CatalogItem#13 (foisor-podreg-model-salard) | `/en/foisor-podreg-model-salard/` | ro(publicat) en(publicat) |
+| `/en/foisor-podreg-solovastru/` | 200 | importat | CatalogItem#12 (foisor-podreg-solovastru) | `/en/foisor-podreg-solovastru/` | ro(publicat) en(publicat) |
 | `/en/get-a-quote/` | 404 | excepție |  | — |  |
-| `/en/layouts/footer-main-style-1/` | 200 | importat | Page#17 (layouts--footer-main-style-1) | `/en/layouts/footer-main-style-1/` | ro(draft) en(draft) |
-| `/en/layouts/header-default-single/` | 200 | excepție | Page#23 (layouts--header-default-single) | — | ro(draft) |
-| `/en/layouts/header-default/` | 200 | excepție | Page#14 (layouts--header-default) | — | ro(draft) |
-| `/en/layouts/header-main-sticky/` | 200 | excepție | Page#16 (layouts--header-main-sticky) | — | ro(draft) |
-| `/en/layouts/header-main-style-1/` | 200 | importat | Page#18 (layouts--header-main-style-1) | `/en/layouts/header-main-style-1/` | ro(draft) en(draft) |
-| `/en/layouts/header-main-style-2/` | 200 | excepție | Page#19 (layouts--header-main-style-2) | — | ro(draft) |
-| `/en/layouts/header-main-style-3/` | 200 | excepție | Page#20 (layouts--header-main-style-3) | — | ro(draft) |
-| `/en/layouts/header-main-style-4/` | 200 | excepție | Page#21 (layouts--header-main-style-4) | — | ro(draft) |
-| `/en/layouts/header-shop-single/` | 200 | excepție | Page#15 (layouts--header-shop-single) | — | ro(draft) |
-| `/en/layouts/panel-bar-1/` | 200 | excepție | Page#13 (layouts--panel-bar-1) | — | ro(draft) |
-| `/en/our-clients/` | 200 | excepție | Page#8 (our-clients) | — | ro(draft) |
+| `/en/layouts/footer-main-style-1/` | 200 | importat | Page#17 (layouts--footer-main-style-1) | `/en/layouts/footer-main-style-1/` | ro(publicat) en(publicat) |
+| `/en/layouts/header-default-single/` | 200 | excepție | Page#23 (layouts--header-default-single) | — | ro(publicat) |
+| `/en/layouts/header-default/` | 200 | excepție | Page#14 (layouts--header-default) | — | ro(publicat) |
+| `/en/layouts/header-main-sticky/` | 200 | excepție | Page#16 (layouts--header-main-sticky) | — | ro(publicat) |
+| `/en/layouts/header-main-style-1/` | 200 | importat | Page#18 (layouts--header-main-style-1) | `/en/layouts/header-main-style-1/` | ro(publicat) en(publicat) |
+| `/en/layouts/header-main-style-2/` | 200 | excepție | Page#19 (layouts--header-main-style-2) | — | ro(publicat) |
+| `/en/layouts/header-main-style-3/` | 200 | excepție | Page#20 (layouts--header-main-style-3) | — | ro(publicat) |
+| `/en/layouts/header-main-style-4/` | 200 | excepție | Page#21 (layouts--header-main-style-4) | — | ro(publicat) |
+| `/en/layouts/header-shop-single/` | 200 | excepție | Page#15 (layouts--header-shop-single) | — | ro(publicat) |
+| `/en/layouts/panel-bar-1/` | 200 | excepție | Page#13 (layouts--panel-bar-1) | — | ro(publicat) |
+| `/en/our-clients/` | 200 | excepție | Page#8 (our-clients) | — | ro(publicat) |
 | `/en/our-process/` | 404 | excepție |  | — |  |
-| `/en/politica-de-confidentialitate/` | 200 | excepție | Page#22 (politica-de-confidentialitate) | — | ro(draft) |
-| `/en/politica-de-cookie/` | 200 | excepție | Page#11 (politica-de-cookie) | — | ro(draft) |
-| `/en/privacy-policy/` | 200 | excepție | Page#10 (privacy-policy) | — | ro(draft) |
-| `/en/proces/` | 200 | importat | Page#2 (proces) | `/en/proces/` | ro(draft) en(draft) |
-| `/en/scara-gornesti/` | 200 | excepție | CatalogItem#5 (scara-gornesti) | — | ro(draft) |
-| `/en/scara-si-riflaje-cluj/` | 200 | excepție | CatalogItem#9 (scara-si-riflaje-cluj) | — | ro(draft) |
-| `/en/scari-interioare-de-lemn-model-rastolita/` | 200 | importat | CatalogItem#27 (scari-interioare-de-lemn-model-rastolita) | `/en/scari-interioare-de-lemn-model-rastolita/` | ro(draft) en(draft) |
-| `/en/scari-interioare-de-lemn-model-reghin-barnutiu/` | 200 | importat | CatalogItem#29 (scari-interioare-de-lemn-model-reghin-barnutiu) | `/en/scari-interioare-de-lemn-model-reghin-barnutiu/` | ro(draft) en(draft) |
-| `/en/scari-interioare-de-lemn-model-reghin/` | 200 | importat | CatalogItem#23 (scari-interioare-de-lemn-model-reghin) | `/en/scari-interioare-de-lemn-model-reghin/` | ro(draft) en(draft) |
-| `/en/scari-interioare-lemn/` | 200 | importat | Category#3 (scari) | `/en/scari-interioare-lemn/` | ro(draft) en(draft) |
-| `/en/service-plus/` | 200 | excepție | Page#9 (service-plus) | — | ro(draft) |
-| `/en/servicii/` | 200 | importat | Page#5 (servicii) | `/en/servicii/` | ro(draft) en(draft) |
+| `/en/politica-de-confidentialitate/` | 200 | excepție | Page#22 (politica-de-confidentialitate) | — | ro(publicat) |
+| `/en/politica-de-cookie/` | 200 | excepție | Page#11 (politica-de-cookie) | — | ro(publicat) |
+| `/en/privacy-policy/` | 200 | excepție | Page#10 (privacy-policy) | — | ro(publicat) |
+| `/en/proces/` | 200 | importat | Page#2 (proces) | `/en/proces/` | ro(publicat) en(publicat) |
+| `/en/scara-gornesti/` | 200 | excepție | CatalogItem#5 (scara-gornesti) | — | ro(publicat) |
+| `/en/scara-si-riflaje-cluj/` | 200 | excepție | CatalogItem#9 (scara-si-riflaje-cluj) | — | ro(publicat) |
+| `/en/scari-interioare-de-lemn-model-rastolita/` | 200 | importat | CatalogItem#27 (scari-interioare-de-lemn-model-rastolita) | `/en/scari-interioare-de-lemn-model-rastolita/` | ro(publicat) en(publicat) |
+| `/en/scari-interioare-de-lemn-model-reghin-barnutiu/` | 200 | importat | CatalogItem#29 (scari-interioare-de-lemn-model-reghin-barnutiu) | `/en/scari-interioare-de-lemn-model-reghin-barnutiu/` | ro(publicat) en(publicat) |
+| `/en/scari-interioare-de-lemn-model-reghin/` | 200 | importat | CatalogItem#23 (scari-interioare-de-lemn-model-reghin) | `/en/scari-interioare-de-lemn-model-reghin/` | ro(publicat) en(publicat) |
+| `/en/scari-interioare-lemn/` | 200 | importat | Category#3 (scari) | `/en/scari-interioare-lemn/` | ro(publicat) en(publicat) |
+| `/en/service-plus/` | 200 | excepție | Page#9 (service-plus) | — | ro(publicat) |
+| `/en/servicii/` | 200 | importat | Page#5 (servicii) | `/en/servicii/` | ro(publicat) en(publicat) |
 | `/en/shop/` |  | excepție |  | — |  |
-| `/en/terasa-budiu/` | 403 | excepție |  | — |  |
-| `/en/terasa-zefirului/` | 403 | excepție |  | — |  |
-| `/en/terase-foisoare/` | 200 | importat | Category#4 (terase-foisoare) | `/en/terase-foisoare/` | ro(draft) en(draft) |
+| `/en/terasa-budiu/` | 200 | importat | CatalogItem#4 (terasa-budiu) | `/en/terasa-budiu/` | ro(publicat) en(publicat) |
+| `/en/terasa-zefirului/` | 200 | importat | CatalogItem#7 (terasa-zefirului) | `/en/terasa-zefirului/` | ro(publicat) en(publicat) |
+| `/en/terase-foisoare/` | 200 | importat | Category#4 (terase-foisoare) | `/en/terase-foisoare/` | ro(publicat) en(publicat) |
 | `/en/termeni-si-conditii/` | 200 | excepție | Page#12 (termeni-si-conditii) | — | ro(draft) |
-| `/en/tiny-house-23/` | 200 | excepție | CatalogItem#1 (tiny-house-23) | — | ro(draft) |
-| `/en/tiny-house-caransebes/` | 200 | excepție | CatalogItem#8 (tiny-house-caransebes) | — | ro(draft) |
+| `/en/tiny-house-23/` | 200 | excepție | CatalogItem#1 (tiny-house-23) | — | ro(publicat) |
+| `/en/tiny-house-caransebes/` | 200 | excepție | CatalogItem#8 (tiny-house-caransebes) | — | ro(publicat) |
 
 <!-- IMPORT-REPORT:END -->

@@ -43,6 +43,8 @@ class OutboxResource extends Resource
 
     protected static ?string $pluralModelLabel = 'mesaje e-mail';
 
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?int $navigationSort = 60;
 
     public static function canCreate(): bool

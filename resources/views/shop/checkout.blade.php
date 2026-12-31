@@ -7,7 +7,7 @@
     $err = fn ($k) => $errors->has($k) ? 'aria-invalid=true aria-describedby='.str_replace('.', '-', $k).'-e' : '';
     $tz = config('podreg.display_timezone');
 @endphp
-<x-layouts.public :title="__('Finalizare comandă')" :noindex="true" body-class="shop-page shop-checkout">
+<x-layouts.public :action-bar="false" :title="__('Finalizare comandă')" :noindex="true" body-class="shop-page shop-checkout">
     <x-slot:head>@include('shop.partials.head')</x-slot:head>
     <div class="shop">
     <section class="section section--paper section--tight">

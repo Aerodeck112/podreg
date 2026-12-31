@@ -40,7 +40,10 @@ final class LeadSubmission
         public ?string $estimateCurrency = null,
         public array $extraOutbox = [],        // additional outbox rows: [['type'=>..., 'recipient'=>..., 'payload'=>[...]]]
         public bool $notifyClient = true,
+        public ?string $intent = null,         // send_quote|modify (public model form); stored on the lead, shown in CRM
     ) {}
+
+    public const INTENTS = ['send_quote', 'modify'];
 
     public const ALLOWED_UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 

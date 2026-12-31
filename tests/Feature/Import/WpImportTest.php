@@ -356,4 +356,133 @@ class WpImportTest extends TestCase
         $this->assertSame(1, CatalogItem::count());
         $this->assertSame(1, Revision::where('kind', 'editorial_proposal')->where('status', 'pending_review')->count());
     }
+
+    public function test_publish_as_is_publishes_literal_content_but_never_prices_or_fake_translations(): void
+    {
+        $this->discover();
+        $this->importAll(['--publish-as-is' => true]);
+
+        $item = CatalogItem::where('source_key', 'wp:/cabane-case-lemn/model-test/')->firstOrFail();
+        $this->assertSame('published', $item->status);
+        $this->assertSame(['ro', 'en'], $item->published_locales, 'EN se publică doar unde există traducere reală.');
+        $home = Page::where('code', 'home')->firstOrFail();
+        $this->assertSame(['ro'], $home->published_locales, '/en/ identic cu RO nu devine traducere publicată.');
+        // textul și prețul rămân literal cum sunt pe site; prețul nu se aprobă și nu se calculează
+        $this->assertStringContainsString('Preț de la <strong>44,875 Euro*</strong> fără TVA, EXW.', json_encode($item->blocks['ro'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+        $price = Price::where('priceable_id', $item->id)->where('priceable_type', $item->getMorphClass())->firstOrFail();
+        $this->assertSame('44,875 Euro*', $price->raw_source_value);
+        $this->assertNull($price->amount_minor);
+        $this->assertFalse($price->is_public);
+        $this->assertSame('draft', $price->approval_status);
+
+        // publicarea nu este o „editare locală”: reimportul rămâne idempotent, fără propuneri
+        $counts = $this->counts();
+        $this->importAll(['--publish-as-is' => true]);
+        $this->artisan('podreg:import:delta')->assertSuccessful();
+        $this->assertSame($counts, $this->counts());
+        $this->assertSame(0, Revision::where('kind', 'editorial_proposal')->count());
+        $this->assertSame('published', $item->fresh()->status);
+    }
+
+    public function test_page_with_generic_rate_per_sqm_is_not_published(): void
+    {
+        $this->siteOverrides['/contact/'] = [200, $this->simplePage('Contact', 'https://legacy.test/contact/', 'Pentru estimări se poate folosi un preț orientativ de 123 EUR/m², fără TVA.')];
+        $this->discover();
+        $this->importAll(['--publish-as-is' => true]);
+
+        $contact = Page::where('source_key', 'wp:/contact/')->firstOrFail();
+        $this->assertSame('draft', $contact->status);
+        $this->assertSame([], $contact->published_locales);
+        $this->assertStringContainsString('123 EUR/m²', json_encode($contact->blocks, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), 'Conținutul rămâne literal, doar nepublicat.');
+        $summary = app(Reconciler::class)->run(false);
+        $this->assertArrayHasKey('generic_rate_public', $summary['anomaly_counts']);
+        $this->assertStringNotContainsString('123 EUR', json_encode($summary['anomalies_high'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+    }
+
+    public function test_snapshot_round_trip_reproduces_the_import_without_crawling(): void
+    {
+        $this->discover();
+        $this->importAll(['--publish-as-is' => true]);
+        $dir = $this->importRoot.'/snapshot';
+        $this->artisan('podreg:import:snapshot', ['--dir' => $dir])->assertSuccessful();
+
+        $item = CatalogItem::where('source_key', 'wp:/cabane-case-lemn/model-test/')->firstOrFail();
+        $expected = ['title' => $item->title, 'blocks' => json_encode($this->withoutMediaIds($item->blocks)), 'path' => $item->path_ro, 'locales' => $item->published_locales,
+            'gallery' => $this->collectionKeys($item, 'gallery'), 'plan' => $this->collectionKeys($item, 'plan'), 'counts' => array_diff_key($this->counts(), ['revisions' => 1, 'sources' => 1])];
+        $this->assertStringNotContainsString('"id":', (string) file_get_contents($dir.'/catalog_items.json'), 'Snapshotul leagă entitățile prin chei stabile, nu prin ID-uri.');
+
+        // „bază nouă”: golim tot ce a produs importul, apoi încărcăm doar din snapshot — fără nicio cerere HTTP
+        foreach (['mediables', 'prices', 'revisions', 'legacy_id_maps', 'import_logs', 'import_runs', 'import_sources', 'catalog_items', 'pages', 'categories', 'media'] as $table) {
+            DB::table($table)->delete();
+        }
+        Category::create(['code' => 'cabane-case', 'slug' => ['ro' => 'vechi'], 'title' => ['ro' => 'Categorie din seed'], 'status' => 'draft', 'published_locales' => [], 'source_key' => 'wp:/cabane-case-lemn/']);
+        $requests = count(Http::recorded());
+        $this->artisan('podreg:import:load-snapshot', ['--dir' => $dir, '--dry-run' => true])->assertSuccessful();
+        $this->assertSame(0, CatalogItem::count());
+        $this->artisan('podreg:import:load-snapshot', ['--dir' => $dir])->assertSuccessful();
+        $this->artisan('podreg:import:load-snapshot', ['--dir' => $dir])->assertSuccessful();
+        $this->assertCount($requests, Http::recorded());
+
+        $loaded = CatalogItem::where('source_key', 'wp:/cabane-case-lemn/model-test/')->firstOrFail();
+        $this->assertSame($expected, ['title' => $loaded->title, 'blocks' => json_encode($this->withoutMediaIds($loaded->blocks)), 'path' => $loaded->path_ro, 'locales' => $loaded->published_locales,
+            'gallery' => $this->collectionKeys($loaded, 'gallery'), 'plan' => $this->collectionKeys($loaded, 'plan'), 'counts' => array_diff_key($this->counts(), ['revisions' => 1, 'sources' => 1])]);
+        $this->assertSame('published', $loaded->status);
+        $this->assertSame(1, Category::count(), 'Categoria existentă este actualizată, nu dublată.');
+        $this->assertNotSame('Categorie din seed', Category::firstOrFail()->title['ro']);
+        // blocurile indică spre media reîncărcată
+        $gallery = collect($loaded->blocks['ro'])->where('type', 'gallery')->last();
+        $this->assertSame($gallery['images'][0]['media_key'], Media::findOrFail($gallery['images'][0]['media_id'])->source_key);
+        $price = Price::where('priceable_id', $loaded->id)->firstOrFail();
+        $this->assertSame('44,875 Euro*', $price->raw_source_value);
+        $this->assertNull($price->amount_minor);
+        $this->assertFalse($price->is_public);
+        $this->assertSame(1, Revision::where(['revisable_id' => $loaded->id, 'revisable_type' => $loaded->getMorphClass(), 'kind' => 'original'])->where('data->locale', 'ro')->count());
+
+        // după încărcare, un delta pe aceeași sursă nu vede nicio schimbare (mapările de idempotență au fost refăcute)
+        $before = $this->counts();
+        $this->artisan('podreg:import:delta')->assertSuccessful();
+        $this->assertSame(0, Revision::where('kind', 'editorial_proposal')->count());
+        $this->assertSame($before['items'], CatalogItem::count());
+        $this->assertSame($before['media'], Media::count());
+
+        $this->artisan('podreg:import:load-snapshot', ['--dir' => $dir, '--as-draft' => true])->assertSuccessful();
+        $this->assertSame(0, CatalogItem::where('status', 'published')->count());
+    }
+
+    public function test_committed_snapshot_is_loadable_and_carries_no_secrets(): void
+    {
+        $dir = database_path('fixtures/import/site-snapshot');
+        if (! is_file($dir.'/manifest.json')) {
+            $this->markTestSkipped('Snapshotul site-ului nu este prezent.');
+        }
+        $all = '';
+        foreach (glob($dir.'/*.json') as $file) {
+            $all .= (string) file_get_contents($file);
+        }
+        $this->assertDoesNotMatchRegularExpression('/_wpnonce|"password"|"api_token"|<script/i', $all);
+        $this->artisan('podreg:import:load-snapshot')->assertSuccessful();
+        $this->artisan('podreg:import:load-snapshot')->assertSuccessful();
+        $manifest = json_decode((string) file_get_contents($dir.'/manifest.json'), true);
+        $this->assertSame($manifest['counts']['catalog_items'], CatalogItem::count());
+        $this->assertSame($manifest['counts']['pages'], Page::count());
+        $this->assertSame($manifest['counts']['media'], Media::count());
+        $this->assertSame(0, Price::where('is_public', true)->count() + Price::where('approval_status', 'approved')->count());
+        $this->assertSame(0, Price::whereNotNull('ambiguity')->whereNotNull('amount_minor')->count());
+    }
+
+    private function withoutMediaIds(mixed $node): mixed
+    {
+        if (! is_array($node)) {
+            return $node;
+        }
+        unset($node['media_id']);
+
+        return array_map(fn ($v) => $this->withoutMediaIds($v), $node);
+    }
+
+    private function collectionKeys(CatalogItem $item, string $collection): array
+    {
+        return DB::table('mediables')->join('media', 'media.id', '=', 'mediables.media_id')->where(['mediable_type' => $item->getMorphClass(), 'mediable_id' => $item->id, 'collection' => $collection])
+            ->orderBy('position')->pluck('media.source_key')->all();
+    }
 }

@@ -45,6 +45,8 @@ class CatalogEntryResource extends Resource
 
     protected static ?string $pluralModelLabel = 'articole de ofertă';
 
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?int $navigationSort = 50;
 
     public static function canSeeCost(): bool

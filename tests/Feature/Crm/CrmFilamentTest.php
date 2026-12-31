@@ -14,7 +14,6 @@ use App\Filament\Resources\Crm\Catalog\Pages\ManageCatalogEntries;
 use App\Filament\Resources\Crm\Contacts\Pages\ListContacts;
 use App\Filament\Resources\Crm\Contracts\Pages\ListContracts;
 use App\Filament\Resources\Crm\ContractTemplates\Pages\ManageContractTemplates;
-use App\Filament\Resources\Crm\Leads\LeadResource;
 use App\Filament\Resources\Crm\Leads\Pages\CreateLead;
 use App\Filament\Resources\Crm\Leads\Pages\ListLeads;
 use App\Filament\Resources\Crm\Leads\Pages\ViewLead;
@@ -38,6 +37,7 @@ use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Livewire\Livewire;
 use Tests\Feature\Crm\Concerns\BuildsCrm;
 use Tests\TestCase;
@@ -49,7 +49,7 @@ class CrmFilamentTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        Storage::fake('local');
+        $this->isolatedDisk('local');
         Filament::setCurrentPanel(Filament::getPanel('admin'));
     }
 
@@ -306,9 +306,9 @@ class CrmFilamentTest extends TestCase
     {
         $this->actingAs($this->staff('sales'));
         $lead = $this->lead();
-        $dead = OutboxMessage::create(['uuid' => (string) \Illuminate\Support\Str::uuid(), 'type' => 'lead.internal_notification', 'recipient' => 'office@example.test', 'locale' => 'ro', 'payload' => ['lead_id' => $lead->id],
+        $dead = OutboxMessage::create(['uuid' => (string) Str::uuid(), 'type' => 'lead.internal_notification', 'recipient' => 'office@example.test', 'locale' => 'ro', 'payload' => ['lead_id' => $lead->id],
             'status' => 'dead', 'attempts' => 6, 'last_error' => 'Connection could not be established with host smtp.example.test', 'idempotency_key' => 'k-dead']);
-        $sent = OutboxMessage::create(['uuid' => (string) \Illuminate\Support\Str::uuid(), 'type' => 'lead.client_confirmation', 'recipient' => 'ok@example.test', 'locale' => 'ro', 'payload' => ['lead_id' => $lead->id],
+        $sent = OutboxMessage::create(['uuid' => (string) Str::uuid(), 'type' => 'lead.client_confirmation', 'recipient' => 'ok@example.test', 'locale' => 'ro', 'payload' => ['lead_id' => $lead->id],
             'status' => 'sent', 'sent_at' => now(), 'idempotency_key' => 'k-sent']);
 
         $this->assertSame('1', OutboxResource::getNavigationBadge());

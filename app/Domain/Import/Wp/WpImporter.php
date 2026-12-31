@@ -139,7 +139,8 @@ class WpImporter
         }
 
         $currentHash = $model->exists ? self::localHash($model, $locale) : null;
-        $placeholder = $preexisting && $model->status === 'draft' && empty(($model->blocks ?? [])[$locale]);
+        // loc gol: ciornă fără conținut sau o limbă încă necompletată (adăugarea unei traduceri nu suprascrie nimic)
+        $placeholder = $preexisting && empty(($model->blocks ?? [])[$locale]) && ($model->status === 'draft' || ($locale !== 'ro' && empty(($model->title ?? [])[$locale])));
         $locallyEdited = ($map && $currentHash !== $map->local_hash) || ($preexisting && ! $placeholder);
 
         if ($locallyEdited) {

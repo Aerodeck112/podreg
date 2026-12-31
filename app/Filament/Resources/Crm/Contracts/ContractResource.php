@@ -44,6 +44,8 @@ class ContractResource extends Resource
 
     protected static ?string $pluralModelLabel = 'contracte';
 
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static ?int $navigationSort = 52;
 
     public static function canCreate(): bool

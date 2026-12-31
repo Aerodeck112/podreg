@@ -185,13 +185,27 @@ final class BackupService
             }
         }
         config(['database.connections.ops_verify' => array_merge($base, ['database' => $verifyDatabase])]);
+        $ours = false;
         try {
             if (! $created && $dumper->tables(DB::connection('ops_verify')) !== []) {
                 throw new RuntimeException("Baza de verificare „{$verifyDatabase}” nu este goală; refuz să o suprascriu.");
             }
+            $ours = true; // baza era goală: tot ce apare în ea de aici încolo este copia de probă
             $r = $dumper->restore($dbFile, 'ops_verify');
             $this->assertCounts('ops_verify', $info['tables']);
         } finally {
+            if (! $created && $ours) {
+                // golim baza de verificare (conține o copie a datelor personale) ca să poată fi refolosită
+                try {
+                    $verify = DB::connection('ops_verify');
+                    $verify->getSchemaBuilder()->disableForeignKeyConstraints();
+                    foreach ($dumper->tables($verify) as $table) {
+                        $verify->getSchemaBuilder()->drop($table);
+                    }
+                    $verify->getSchemaBuilder()->enableForeignKeyConstraints();
+                } catch (\Throwable) {
+                }
+            }
             if ($created) {
                 try {
                     DB::connection('ops_verify')->statement('DROP DATABASE `'.str_replace('`', '', $verifyDatabase).'`');

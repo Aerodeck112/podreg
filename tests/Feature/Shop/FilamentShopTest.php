@@ -37,7 +37,7 @@ class FilamentShopTest extends ShopTestCase
 
     public function test_all_shop_pages_render_for_an_administrator(): void
     {
-        $this->makeSellable();
+        $this->makeSellable(sku: ['stock_qty' => 2]);
         $order = $this->placeOrder();
         $this->actingAs($this->admin);
 
@@ -48,7 +48,7 @@ class FilamentShopTest extends ShopTestCase
         Livewire::test(ViewOrder::class, ['record' => $order->id])->assertOk()
             ->assertSee($order->number)->assertSee('TEST BENEFICIAR SRL')->assertSee('Nicio încasare confirmată');
         Livewire::test(EditSku::class, ['record' => $this->sku->id])->assertOk();
-        Livewire::test(Tiny22Checklist::class)->assertSee('22 din 22 puncte validate')->assertSee('Toate condițiile pentru comandă sunt îndeplinite');
+        Livewire::test(Tiny22Checklist::class)->assertSee('23 din 23 puncte validate')->assertSee('Toate condițiile pentru comandă sunt îndeplinite');
         Livewire::test(ShopDashboard::class)->assertSee('NU este venit');
     }
 
@@ -79,7 +79,7 @@ class FilamentShopTest extends ShopTestCase
         $this->actingAs($this->finance);
 
         Livewire::test(ListOrders::class)
-            ->callTableAction('confirmPayment', $order, data: ['amount' => '5000', 'booked_on' => '2027-01-10', 'bank_reference' => 'EXTRAS-77'])
+            ->callTableAction('confirmPayment', $order, data: ['amount' => '5000', 'booked_on' => now()->toDateString(), 'bank_reference' => 'EXTRAS-77'])
             ->assertHasNoTableActionErrors();
         $order->refresh();
         $this->assertSame(500000, $order->paid_minor);
@@ -88,17 +88,17 @@ class FilamentShopTest extends ShopTestCase
 
         // sumă scrisă ambiguu → eroare de validare, nimic înregistrat
         Livewire::test(ListOrders::class)
-            ->callTableAction('confirmPayment', $other, data: ['amount' => '5.000,00', 'booked_on' => '2027-01-10', 'bank_reference' => 'EXTRAS-78'])
+            ->callTableAction('confirmPayment', $other, data: ['amount' => '5.000,00', 'booked_on' => now()->toDateString(), 'bank_reference' => 'EXTRAS-78'])
             ->assertHasTableActionErrors(['amount']);
         // aceeași referință bancară → refuz
         Livewire::test(ListOrders::class)
-            ->callTableAction('confirmPayment', $other, data: ['amount' => '5000', 'booked_on' => '2027-01-10', 'bank_reference' => 'EXTRAS-77']);
+            ->callTableAction('confirmPayment', $other, data: ['amount' => '5000', 'booked_on' => now()->toDateString(), 'bank_reference' => 'EXTRAS-77']);
         $this->assertSame(0, $other->fresh()->paid_minor);
         $this->assertSame(1, Payment::count());
 
         // fișa comenzii arată registrul
         Livewire::test(ViewOrder::class, ['record' => $order->id])->assertSee('EXTRAS-77')->assertSee('Rest de plată')
-            ->callAction('refund', data: ['amount' => '1000', 'booked_on' => '2027-01-12', 'bank_reference' => 'EXTRAS-90', 'note' => 'test restituire']);
+            ->callAction('refund', data: ['amount' => '1000', 'booked_on' => now()->toDateString(), 'bank_reference' => 'EXTRAS-90', 'note' => 'test restituire']);
         $this->assertSame(400000, $order->fresh()->paid_minor);
     }
 
@@ -123,14 +123,14 @@ class FilamentShopTest extends ShopTestCase
         $item = $this->sku->checklist()->where('key', 'name')->first();
 
         Livewire::test(Tiny22Checklist::class)
-            ->assertSee('0 din 22 puncte validate')->assertSee('Nu este publică')
+            ->assertSee('0 din 23 puncte validate')->assertSee('Nu este publică')
             ->set('notes.'.$item->id, 'Denumire confirmată în fișa semnată (TEST)')
             ->call('saveNote', $item->id)
             ->call('validateItem', $item->id)
-            ->assertSee('1 din 22 puncte validate')
+            ->assertSee('1 din 23 puncte validate')
             ->callAction('activate');
         $this->assertNotNull($item->fresh()->validated_at);
-        $this->assertSame('draft', $this->sku->fresh()->status); // activarea a fost refuzată: lipsesc 21 de puncte
+        $this->assertSame('draft', $this->sku->fresh()->status); // activarea a fost refuzată: lipsesc 22 de puncte
 
         // campania informativă cere toate datele de prezentare
         Livewire::test(Tiny22Checklist::class)->callAction('infoOn');

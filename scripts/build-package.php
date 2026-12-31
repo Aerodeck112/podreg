@@ -103,6 +103,9 @@ $keep = function (string $p) use ($excludePrefixes, $excludeRegex, $docs): bool 
         }
     }
 
+    if (str_starts_with($p, 'docs/screenshots/')) {
+        return false; // capturi de lucru, nu fac parte din produs
+    }
     if (preg_match('~^\.[^/]+$~', $p)) {
         return false; // fișiere ascunse din rădăcină (.npmrc, .nvmrc, .prettierrc …): unelte de dezvoltare
     }

@@ -193,4 +193,10 @@ final class AnomalyScanner
 
         return $en > $ro * 1.5 ? 'en' : ($ro > $en * 1.5 ? 'ro' : 'mixed');
     }
+
+    /** Textul conține un tarif generic pe m² (care nu are voie să ajungă public)? */
+    public static function containsGenericRate(string $text): bool
+    {
+        return (bool) preg_match('/\b\d{2,4}(?:[.,]\d{1,2})?\s*(?:EUR|euro|€)\s*\/\s*m(?:²|2|p)\b/iu', $text);
+    }
 }

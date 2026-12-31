@@ -3,7 +3,9 @@
 namespace Tests\Feature\Crm;
 
 use App\Domain\Crm\LeadExport;
+use App\Domain\Crm\LeadIntake;
 use App\Domain\Crm\LeadPipeline;
+use App\Domain\Crm\LeadSubmission;
 use App\Domain\Offers\OfferEditor;
 use App\Enums\LeadStatus;
 use App\Models\Activity;
@@ -91,8 +93,8 @@ class LeadPipelineTest extends TestCase
 
     public function test_documents_are_private_and_download_requires_an_authenticated_crm_user(): void
     {
-        Storage::fake('local');
-        Storage::fake('public');
+        $this->isolatedDisk('local');
+        $this->isolatedDisk('public');
         $this->actingAs($sales = $this->staff());
         $lead = $this->lead();
         $doc = app(LeadPipeline::class)->attachDocument($lead, UploadedFile::fake()->createWithContent('plan teren.pdf', "%PDF-1.4\nplan"), 'plan');
@@ -203,5 +205,14 @@ class LeadPipelineTest extends TestCase
         $b = $this->lead(['contact_id' => $a->contact_id]);
         $this->assertNotNull($a->contact_id);
         $this->assertSame([$b->id], Lead::where('contact_id', $a->contact_id)->where('id', '!=', $a->id)->pluck('id')->all());
+    }
+
+    public function test_public_form_intent_is_stored_and_unknown_values_are_dropped(): void
+    {
+        $in = app(LeadIntake::class);
+        $a = $in->submit(new LeadSubmission(source: 'model_form', name: 'Ion Test', email: 'ion@example.test', idempotencyKey: 'i-1', intent: 'send_quote'));
+        $b = $in->submit(new LeadSubmission(source: 'model_form', name: 'Ion Test', email: 'ion@example.test', idempotencyKey: 'i-2', intent: '<script>'));
+        $this->assertSame('send_quote', $a->fresh()->intent);
+        $this->assertNull($b->fresh()->intent);
     }
 }

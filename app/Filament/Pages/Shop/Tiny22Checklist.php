@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\URL;
 
 /**
- * „Tiny 22 — checklist”: cele 22 de puncte care trebuie completate și validate înainte de activarea vânzării.
+ * „Tiny 22 — checklist”: punctele care trebuie completate și validate înainte de activarea vânzării.
  * Activarea este refuzată cât timp lipsește un punct obligatoriu sau o condiție de sistem (preț, TVA, IBAN, termeni, stoc).
  */
 class Tiny22Checklist extends Page
