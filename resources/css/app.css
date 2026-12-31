@@ -538,8 +538,8 @@
             display: block;
         }
         .nav a {
-            padding: 0 0.5rem;
-            font-size: 0.875rem;
+            padding: 0 0.4rem;
+            font-size: 0.8125rem;
         }
         .menu {
             display: none;
@@ -2112,5 +2112,137 @@
         display: inline-block;
         min-height: 1.5rem;
         padding-block: 0.15rem;
+    }
+}
+
+/* Conținut original (importat): secțiuni în ordinea de pe site. Text la stânga, o fotografie + text = rând pe două coloane. */
+@layer components {
+    .content {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--s-7);
+    }
+    .csec {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--s-4);
+        min-width: 0;
+    }
+    .csec__body {
+        display: grid;
+        gap: var(--s-3);
+        align-content: start;
+        max-width: 46rem;
+        min-width: 0;
+    }
+    .csec__kicker {
+        font-size: var(--fs-sm);
+        font-weight: 600;
+        color: var(--c-fir);
+    }
+    .csec__title {
+        text-wrap: balance;
+    }
+    .csec__cta {
+        margin-top: var(--s-2);
+    }
+    .csec__figure {
+        margin: 0;
+        display: grid;
+        gap: var(--s-2);
+    }
+    .csec__figure .pic {
+        width: 100%;
+    }
+    .csec__figure img {
+        width: 100%;
+        height: auto;
+        max-height: 34rem;
+        object-fit: cover;
+        border-radius: var(--r);
+    }
+    .csec__figure--small img {
+        width: auto;
+        max-width: min(100%, 14rem);
+        object-fit: contain;
+    }
+    .content > .csec > .gallery {
+        max-width: 46rem;
+    }
+    .csec__form {
+        margin-top: var(--s-3);
+    }
+    @media (min-width: 60rem) {
+        .csec--row {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: var(--s-7);
+            align-items: center;
+        }
+        .content--listing .csec--row,
+        .model--content .csec--row {
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+            gap: var(--s-6);
+        }
+        .model--content .csec--row.csec--figure-first,
+        .content--listing .csec--row.csec--figure-first {
+            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        }
+    }
+    .content--listing .csec {
+        padding-bottom: var(--s-7);
+        border-bottom: 1px solid var(--c-line);
+    }
+    .content--listing .csec:last-child {
+        border-bottom: 0;
+    }
+    .item-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--s-2) var(--s-3);
+    }
+    .price-raw {
+        display: grid;
+        gap: 0.15rem;
+        padding: var(--s-3) var(--s-4);
+        border-left: 3px solid var(--c-forest);
+        background: var(--c-paper);
+    }
+    .price-raw strong {
+        font-size: var(--fs-lg);
+    }
+    .embed {
+        min-height: 12rem;
+    }
+    .embed.is-loaded {
+        min-height: 500px;
+        background: var(--c-paper);
+    }
+    .embed__note {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: calc(50% + 2.25rem);
+        padding-inline: var(--s-4);
+        text-align: center;
+        opacity: 0.85;
+    }
+    .model--content .model__aside {
+        order: -1;
+    }
+    @media (min-width: 64rem) {
+        .model--content {
+            grid-template-areas: 'details aside';
+            grid-template-rows: auto;
+        }
+        .model--content .model__aside {
+            order: 0;
+        }
+    }
+}
+
+@layer components {
+    .site-header .nav {
+        margin-left: var(--s-4);
     }
 }

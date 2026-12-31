@@ -35,7 +35,7 @@ final class Nav
     {
         try {
             return Category::query()->publishedIn()->orderBy('position')->get()
-                ->map(fn ($c) => ['label' => (string) $c->t('title'), 'url' => (string) Urls::url($c)])->filter(fn ($l) => $l['url'] !== '')->values()->all();
+                ->map(fn ($c) => ['label' => self::categoryName($c), 'url' => (string) Urls::url($c)])->filter(fn ($l) => $l['url'] !== '')->values()->all();
         } catch (\Throwable) {
             return [];
         }
@@ -78,5 +78,19 @@ final class Nav
         } catch (\Throwable) {
             return [];
         }
+    }
+
+    /**
+     * Category name as the old site showed it. An imported category page was a list of products, so its first heading is a
+     * product name; the page's own name survives only in the <title> ("Name – PODREG | …").
+     */
+    public static function categoryName(\App\Models\Category $c, ?string $locale = null): string
+    {
+        $seo = (array) $c->t('seo', $locale, false);
+        if (str_starts_with((string) $c->source_key, 'wp:/') && ! empty($seo['title']) && preg_match('/^(.+?)\s+[–-]\s+PODREG\b/u', (string) $seo['title'], $m)) {
+            return trim($m[1]);
+        }
+
+        return (string) $c->t('title', $locale);
     }
 }

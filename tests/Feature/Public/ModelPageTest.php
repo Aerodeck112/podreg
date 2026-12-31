@@ -76,21 +76,36 @@ class ModelPageTest extends PublicTestCase
         $this->postJson('/api/quote', [])->assertStatus(422);
     }
 
-    public function test_ambiguous_price_shows_no_amount_and_no_offer_markup(): void
+    public function test_unconfirmed_price_is_shown_exactly_as_on_the_old_site_and_never_calculated(): void
     {
+        // Decizia #13: șirul de pe site se afișează literal; nu intră în calcul, în deviz sau în date structurate.
         $html = $this->get('/cabane-case-lemn/cabana-saint-denis/')->assertOk()->getContent();
-        foreach (['44,875', '44.875', '44875', '448,75'] as $forbidden) {
+        $this->assertMatchesRegularExpression('/data-price-raw>44,875 EUR</', $html);
+        $this->assertStringContainsString('preț afișat ca pe site; devizul calculat necesită confirmare', $html);
+        foreach (['44.875', '44875', '448,75', '4487500'] as $forbidden) { // nicio interpretare a valorii
             $this->assertStringNotContainsString($forbidden, $html);
         }
-        $this->assertStringContainsString('Preț prin ofertă', $html);
         $this->assertStringNotContainsString('data-price-amount', $html);
         $this->assertStringNotContainsString('price__from', $html);
+        $this->assertStringContainsString('Necesită ofertă', $html);
         foreach ($this->jsonLd($html) as $node) {
             $this->assertNotSame('Product', $node['@type'] ?? null);
         }
-        $json = $this->postJson('/api/quote', ['item_id' => $this->item('cabana-saint-denis')->id])->assertOk()->json();
-        $this->assertNull($json['known']);
-        $this->assertTrue($json['requires_offer']);
+        $raw = $this->postJson('/api/quote', ['item_id' => $this->item('cabana-saint-denis')->id])->assertOk();
+        $this->assertNull($raw->json('known'));
+        $this->assertTrue($raw->json('requires_offer'));
+        $this->assertStringNotContainsString('44', $raw->getContent());
+
+        $this->assertMatchesRegularExpression('/data-price-raw>44,875 EUR</', $this->get('/cabane-case-lemn/')->getContent());
+    }
+
+    public function test_without_any_source_string_an_unpriced_model_shows_price_by_offer(): void
+    {
+        $item = $this->item('cabana-saint-denis');
+        Price::where('priceable_id', $item->id)->where('priceable_type', $item->getMorphClass())->delete();
+        $html = $this->get('/cabane-case-lemn/cabana-saint-denis/')->assertOk()->getContent();
+        $this->assertStringContainsString('Preț prin ofertă', $html);
+        $this->assertStringNotContainsString('data-price-raw', $html);
     }
 
     public function test_email_only_model_exposes_no_amount_in_html_or_api(): void

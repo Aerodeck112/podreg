@@ -21,7 +21,7 @@
             </section>
             <section class="stack">
                 <h2 class="h3">{{ __('Ce construim') }}</h2>
-                <ul class="ticks">@foreach($categories as $c)<li><a href="{{ Urls::url($c) }}">{{ $c->t('title') }}</a></li>@endforeach</ul>
+                <ul class="ticks">@foreach($categories as $c)<li><a href="{{ Urls::url($c) }}">{{ \App\View\Nav::categoryName($c) }}</a></li>@endforeach</ul>
             </section>
         </div>
         <div class="cta-block on-dark" style="margin-top:var(--s-8)">

@@ -2,6 +2,12 @@
 <x-layouts.public :seo="$meta" body-class="page-contact">
     <div class="wrap" style="padding-block:var(--s-5) var(--s-8)">
         <div class="two-col" style="align-items:start">
+            @if($sections)
+                <div class="stack-lg">
+                    <header><h1 class="h1">{{ $h1 }}</h1></header>
+                    <div class="content">@include('public.partials.content', ['sections' => $sections, 'galleryTitle' => $h1, 'formMode' => 'skip'])</div>
+                </div>
+            @else
             <div class="stack-lg">
                 <header class="stack">
                     <h1 class="h1">{{ __('Scrie-ne despre proiectul tău') }}</h1>
@@ -15,6 +21,7 @@
                 </dl>
                 <p class="notice small">{{ __('Pentru o estimare pe suprafață, folosește configuratorul: primești cifra pe e-mail.') }} <a href="{{ \App\Domain\Seo\Urls::system('configurator') }}">{{ __('Deschide configuratorul') }}</a></p>
             </div>
+            @endif
             <div class="panel">@include('public.partials.lead-form', ['form' => 'contact', 'item' => null])</div>
         </div>
     </div>

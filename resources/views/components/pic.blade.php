@@ -4,7 +4,7 @@
     <picture {{ $attributes->class(['pic', 'ratio-'.$ratio => $ratio, 'pic--contain' => $contain]) }}>
         @if($img->webpSrcset)<source type="image/webp" srcset="{{ $img->webpSrcset }}" sizes="{{ $sizes }}">@endif
         <img src="{{ $img->src }}" @if($img->srcset) srcset="{{ $img->srcset }}" sizes="{{ $sizes }}" @endif
-             alt="{{ $alt ?? $img->alt }}" @if($img->w && $img->h) width="{{ $img->w }}" height="{{ $img->h }}" @endif
+             alt="{{ $alt ?? $img->alt }}" @if($img->key) data-m="{{ $img->key }}" @endif @if($img->w && $img->h) width="{{ $img->w }}" height="{{ $img->h }}" @endif
              @if($img->position) style="object-position: {{ $img->position }}" @endif
              @if($eager) fetchpriority="high" decoding="sync" @else loading="lazy" decoding="async" @endif>
     </picture>

@@ -2,6 +2,12 @@
 <x-layouts.public :seo="$meta" body-class="page-configurator" :action-bar="false">
     <div class="wrap" style="padding-block:var(--s-5) var(--s-8)">
         <div class="two-col" style="align-items:start">
+            @if($sections)
+                <div class="stack-lg">
+                    <header><h1 class="h1">{{ $h1 }}</h1></header>
+                    <div class="content">@include('public.partials.content', ['sections' => $sections, 'galleryTitle' => $h1, 'formMode' => 'skip'])</div>
+                </div>
+            @else
             <div class="stack-lg">
                 <header class="stack">
                     <h1 class="h1">{{ __('Configurator cabane și case din lemn') }}</h1>
@@ -22,6 +28,7 @@
                 <p class="notice small">{{ __('Estimarea pornește doar de la suprafață. Numărul de niveluri și tipul de structură schimbă costul real, de aceea le analizăm pe proiect, în pasul următor.') }}
                     <a href="{{ Urls::system('process') }}">{{ __('Vezi procesul complet') }}</a></p>
             </div>
+            @endif
             <div class="panel">
                 <h2 class="h3" style="margin-bottom:var(--s-4)">{{ __('Cere estimarea') }}</h2>
                 @include('public.partials.lead-form', ['form' => 'configurator', 'item' => null])

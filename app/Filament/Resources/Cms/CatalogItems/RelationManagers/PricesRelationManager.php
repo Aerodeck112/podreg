@@ -13,13 +13,13 @@ use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Components\Grid;
-use Illuminate\Support\HtmlString;
 use Filament\Schemas\Components\Text;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\HtmlString;
 
 /** Versioned prices of a model: draft → approved (only `pricing.approve`) → retired. */
 class PricesRelationManager extends RelationManager

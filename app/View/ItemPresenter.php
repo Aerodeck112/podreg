@@ -25,7 +25,7 @@ final class ItemPresenter
 
     /**
      * @return array{state:string,amount:?string,from:bool,vat:?string,terms:?string,label:string}
-     *                                                                                             state: public (sum shown) | email (sum only by e-mail) | quote (needs an offer)
+     *                                                                                             state: public (sum shown) | email (sum only by e-mail) | raw (old-site string, unconfirmed) | quote (needs an offer)
      */
     public static function price(CatalogItem $item, ?array $quote = null): array
     {
@@ -39,7 +39,33 @@ final class ItemPresenter
             return ['state' => 'email', 'amount' => null, 'from' => false, 'vat' => null, 'terms' => $q['delivery_terms'], 'label' => __('Deviz pe e-mail')];
         }
 
+        if ($raw = self::rawPrice($item)) {
+            return ['state' => 'raw', 'amount' => $raw, 'from' => false, 'vat' => null, 'terms' => null, 'label' => $raw];
+        }
+
         return ['state' => 'quote', 'amount' => null, 'from' => false, 'vat' => null, 'terms' => $q['delivery_terms'], 'label' => __('Necesită ofertă')];
+    }
+
+    /**
+     * The price string exactly as it stood on the old site, for a price that is NOT approved yet (decision #13).
+     * Display only: it never enters a calculation, a quote or structured data.
+     */
+    public static function rawPrice(CatalogItem $item): ?string
+    {
+        if ($item->price_display === 'email_only') {
+            return null;
+        }
+        $price = $item->prices->filter(fn ($p) => trim((string) $p->raw_source_value) !== '' && $p->approval_status !== 'approved')->sortByDesc('id')->first();
+
+        return $price ? trim((string) $price->raw_source_value) : null;
+    }
+
+    /** The delivery stage is shown only once someone confirmed it (the import fills a placeholder value). */
+    public static function stageConfirmed(CatalogItem $item): bool
+    {
+        $import = ($item->spec_sources ?? [])['_import'] ?? null;
+
+        return $item->delivery_stage !== null && ! (is_array($import) && empty($import['checked_at']));
     }
 
     public static function vatLabel(string $mode): string

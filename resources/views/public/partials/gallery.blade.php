@@ -17,7 +17,7 @@
         @endif
         @php $first = $images->first(); @endphp
         <div class="gallery__main {{ $colOf($first) === 'plan' ? 'is-plan' : '' }}" data-gallery-main>
-            <a href="{{ $first->full ?? $first->src }}" aria-label="{{ __('Mărește fotografia') }}">
+            <a href="{{ $first->full ?? $first->src }}" aria-label="{{ __('Mărește fotografia') }}" data-caption="{{ $first->caption }}" @if($images->count() === 1 && $first->key) data-m="{{ $first->key }}" @endif>
                 <picture>
                     @if($first->webpSrcset)<source type="image/webp" srcset="{{ $first->webpSrcset }}" sizes="(min-width: 64rem) 60vw, 100vw">@endif
                     <img src="{{ $first->src }}" alt="{{ $first->alt }}" @if($first->w) width="{{ $first->w }}" height="{{ $first->h }}" @endif @if($eager ?? false) fetchpriority="high" @else loading="lazy" decoding="async" @endif>
@@ -33,7 +33,7 @@
                         $thumb = $sets ? explode(' ', $sets[0])[0] : $img->src;
                     @endphp
                     <li>
-                        <a href="{{ $img->full ?? $img->src }}" data-collection="{{ $colOf($img) }}" data-src="{{ $img->full ?? $img->src }}" data-srcset="{{ $img->webpSrcset }}" data-alt="{{ $img->alt }}" data-caption="{{ $img->caption }}"
+                        <a href="{{ $img->full ?? $img->src }}" data-collection="{{ $colOf($img) }}" data-src="{{ $img->full ?? $img->src }}" data-srcset="{{ $img->webpSrcset }}" data-alt="{{ $img->alt }}" data-caption="{{ $img->caption }}" @if($img->key) data-m="{{ $img->key }}" @endif
                            aria-current="{{ $loop->first ? 'true' : 'false' }}" aria-label="{{ $colLabel[$colOf($img)] }}: {{ $img->alt ?: __('fotografia :n', ['n' => $loop->iteration]) }}">
                             <img src="{{ $thumb }}" alt="" width="176" height="132" loading="lazy" decoding="async">
                         </a>

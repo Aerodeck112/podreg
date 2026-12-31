@@ -20,6 +20,8 @@ final class Img
         public readonly ?string $full = null,
         public readonly ?string $position = null,
         public readonly ?string $caption = null,
+        /** Library path of the original file (stable across variants). */
+        public readonly ?string $key = null,
     ) {}
 
     /** $alt / $caption: the text used where the picture was placed on the old page (wins over the library's own). */
@@ -30,7 +32,7 @@ final class Img
         $caption = $caption !== null && $caption !== '' ? $caption : ($m->t('caption') ?: null);
 
         return new self($m->url(960), $m->srcset() ?: null, $m->srcset(true) ?: null, $m->width, $m->height,
-            $alt, $collection ?? ($m->pivot->collection ?? 'gallery'), $m->url(1600), $pos, $caption);
+            $alt, $collection ?? ($m->pivot->collection ?? 'gallery'), $m->url(1600), $pos, $caption, $m->path);
     }
 
     private static ?array $manifest = null;

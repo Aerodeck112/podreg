@@ -2,8 +2,8 @@
 <x-layouts.public :seo="$meta" body-class="page-category">
     <div class="wrap section--tight" style="padding-block:var(--s-5) var(--s-8)">
         <header class="stack" style="margin-bottom:var(--s-6)">
-            <h1 class="h1">{{ $category->t('title') }}</h1>
-            @if($category->t('summary'))<p class="lead muted">{{ $category->t('summary') }}</p>@endif
+            <h1 class="h1">{{ $name }}</h1>
+            @if(! $sections && $category->t('summary'))<p class="lead muted">{{ $category->t('summary') }}</p>@endif
         </header>
 
         @if($stages->count() > 1)
@@ -15,7 +15,14 @@
             </nav>
         @endif
 
-        @if($items->isNotEmpty())
+        @if($sections)
+            {{-- Lista originală a categoriei, în ordinea de pe site; peste ea: tipul construcției și prețul fiecărui model. --}}
+            <div class="content content--listing">@include('public.partials.content', ['sections' => $sections, 'galleryTitle' => $name, 'itemsByPath' => $itemsByPath])</div>
+            @if($unlisted->isNotEmpty())
+                <h2 class="h2" style="margin:var(--s-8) 0 var(--s-5)">{{ __('Alte modele din categorie') }}</h2>
+                <div class="grid-cards">@foreach($unlisted as $item)<x-item-card :item="$item" />@endforeach</div>
+            @endif
+        @elseif($items->isNotEmpty())
             <div class="grid-cards">
                 @foreach($items as $item)<x-item-card :item="$item" heading="h2" />@endforeach
             </div>
@@ -25,10 +32,6 @@
                 <p><strong>{{ __('Încă nu am publicat modele în această categorie.') }}</strong></p>
                 <p>{{ __('Spune-ne ce cauți și îți trimitem exemple de lucrări apropiate.') }} <a href="{{ Urls::system('contact') }}">{{ __('Scrie-ne') }}</a></p>
             </div>
-        @endif
-
-        @if($blocks)
-            <div class="stack-lg" style="margin-top:var(--s-8)">@include('public.partials.blocks', ['blocks' => $blocks])</div>
         @endif
     </div>
 </x-layouts.public>

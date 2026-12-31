@@ -32,6 +32,25 @@ if (bar) {
     }
 }
 
+// conținut extern (tur virtual): scriptul furnizorului se încarcă doar la click
+document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-embed-play]');
+    const box = btn?.closest('[data-script-embed]');
+    if (!box) return;
+    const s = document.createElement('script');
+    s.src = box.dataset.src;
+    s.async = true;
+    try {
+        Object.entries(JSON.parse(box.dataset.attrs || '{}')).forEach(([k, v]) => /^data-[a-z-]+$/.test(k) && s.setAttribute(k, v));
+    } catch { /* atribute lipsă: scriptul pornește cu valorile lui implicite */ }
+    s.setAttribute('width', '100%');
+    s.setAttribute('height', '500px');
+    btn.remove();
+    box.classList.add('is-loaded');
+    box.append(s);
+    window.podregTrack('embed_open', { provider: new URL(s.src).hostname });
+});
+
 // video cu poster: playerul se creează abia la click
 document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-video-play]');

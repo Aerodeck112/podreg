@@ -39,7 +39,12 @@ final class Resolver
             }
         }
 
-        $page = Page::query()->publishedIn($locale)->where('slug->'.$locale, $path)->first();
+        $page = Page::query()->publishedIn($locale)->where(function ($q) use ($locale, $path) {
+            $q->where('slug->'.$locale, $path);
+            if ($locale === 'ro') {
+                $q->orWhere('source_key', 'wp:/'.$path.'/');
+            }
+        })->get()->first(fn (Page $p) => trim((string) Urls::path($p, $locale), '/') === $path);
         if ($page && $page->code !== 'home' && $page->isPublishedIn($locale)) {
             return $page;
         }

@@ -10,6 +10,7 @@ use App\Filament\Resources\Cms\CatalogItems\RelationManagers\PricesRelationManag
 use App\Filament\Resources\Cms\Pages\Pages\EditPage;
 use App\Models\Page;
 use App\Models\Revision;
+use Filament\Schemas\Components\Text;
 use Livewire\Livewire;
 
 /** Owner's rule: "pune datele identic cum sunt pe site" — the CMS shows and saves imported content without altering it. */
@@ -174,7 +175,7 @@ class ImportedContentIntactTest extends CmsTestCase
         $rm->assertSee('de la 11.700 € + TVA')->assertSee('44,875 EUR');           // list
         // both price forms start with the note "Pe site scrie exact: …" (plain text, not an editable field)
         foreach ([PricesRelationManager::priceForm(rawSource: $clear->raw_source_value)[0], PricesRelationManager::rawSourceNote($ambiguous->raw_source_value)[0]] as $i => $note) {
-            $this->assertInstanceOf(\Filament\Schemas\Components\Text::class, $note);
+            $this->assertInstanceOf(Text::class, $note);
             $this->assertStringContainsString('Pe site scrie exact', (string) $note->getContent());
             $this->assertStringContainsString($i === 0 ? 'de la 11.700 € + TVA' : '44,875 EUR', (string) $note->getContent());
         }

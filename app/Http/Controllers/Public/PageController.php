@@ -13,9 +13,11 @@ use App\Http\Requests\Public\LeadRequest;
 use App\Models\CatalogItem;
 use App\Models\Category;
 use App\Models\Page;
+use App\View\Content;
 use App\View\Contrast;
 use App\View\Img;
 use App\View\ItemPresenter;
+use App\View\Nav;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -31,12 +33,36 @@ class PageController extends Controller
         $meta = $this->systemMeta('home', __('Case din lemn masiv, făcute în Răstolița'),
             __('PODREG, afacere de familie din Răstolița, Mureș: case și cabane din lemn masiv pe proiectul tău, kituri pentru automontaj și proiecte livrate în Europa.'));
         $meta->ld(JsonLd::organization());
-        if ($hero = Img::fromStatic('cabana-iarna')) {
+        $hero = Img::fromStatic('cabana-iarna', __('Cabană din lemn masiv cu balcon, iarna, construită de PODREG'));
+        $heroLines = [];
+
+        // Original homepage content (imported as on the old site) under the new first screen.
+        $page = Page::query()->publishedIn()->where('code', 'home')->first();
+        $sections = $page && $page->isPublishedIn() ? Content::sections($this->blocks($page)) : [];
+        if ($sections) {
+            $seo = (array) $page->t('seo', null, false);
+            $meta->title = $seo['title'] ?? $meta->title;
+            $meta->description = isset($seo['description']) ? $this->legacyDescription($seo['description']) : $meta->description;
+            $first = $sections[0];
+            if ($first['figure'] && $first['figureFirst'] && ! $first['heading']) { // the first slide of the old slider is the first screen
+                array_shift($sections);
+                $hero = $first['figure'];
+                foreach ($first['nodes'] as $n) {
+                    if ($n['t'] === 'html' && preg_match_all('#<p>(.*?)</p>#su', $n['html'], $m)) {
+                        $heroLines = array_map(fn ($x) => trim(html_entity_decode(strip_tags($x))), $m[1]);
+                    }
+                }
+            }
+        }
+        if ($hero) {
             $meta->image = $hero->absolute();
         }
 
         return view('public.home', [
             'meta' => $meta,
+            'hero' => $hero,
+            'heroLines' => $heroLines,
+            'sections' => $sections,
             'featured' => $items->sortByDesc('is_featured')->take(6)->values(),
             'categories' => $this->categories(),
             'projects' => $this->projectList($items)->take(6),
@@ -75,8 +101,9 @@ class PageController extends Controller
         $meta = $this->systemMeta('configurator', __('Configurator cabane și case din lemn: estimare gratuită pe e-mail'),
             __('Alege suprafața construită între 10 și 300 m² și primești pe e-mail o estimare orientativă pentru pachetul de automontaj, fără obligații.'));
         $meta->crumb(__('Acasă'), Urls::system('home'))->crumb(__('Configurator'));
+        [$h1, $sections] = $this->systemContent('configurator-cabane-lemn', $meta);
 
-        return view('public.configurator', ['meta' => $meta, 'cfg' => config('podreg.pricing')] + $this->formState());
+        return view('public.configurator', ['meta' => $meta, 'cfg' => config('podreg.pricing'), 'h1' => $h1, 'sections' => $sections] + $this->formState());
     }
 
     public function contact()
@@ -85,8 +112,48 @@ class PageController extends Controller
             __('Scrie-ne despre proiectul tău din lemn masiv sau sună la :phone. Atelierul PODREG este în Răstolița, județul Mureș.', ['phone' => config('podreg.company.phone_display')]));
         $meta->crumb(__('Acasă'), Urls::system('home'))->crumb(__('Contact'));
         $meta->ld(JsonLd::organization());
+        [$h1, $sections] = $this->systemContent('contact', $meta);
 
-        return view('public.contact', ['meta' => $meta] + $this->formState());
+        return view('public.contact', ['meta' => $meta, 'h1' => $h1, 'sections' => $sections] + $this->formState());
+    }
+
+    /**
+     * Original text of a built-in page (contact, configurator) when the CMS holds a published page with that code.
+     * The page keeps its form and behaviour; only the wording comes from the CMS.
+     *
+     * @return array{0:?string,1:array}
+     */
+    private function systemContent(string $code, Meta $meta): array
+    {
+        $page = Page::query()->publishedIn()->where('code', $code)->first();
+        $blocks = $page && $page->isPublishedIn() ? $this->blocks($page) : [];
+        if (! $blocks) {
+            return [null, []];
+        }
+        $h1 = $this->firstH1($blocks) ?? (string) $page->t('title');
+        $seo = (array) $page->t('seo', null, false);
+        $meta->title = $seo['title'] ?? $meta->title;
+        $meta->description = isset($seo['description']) ? $this->legacyDescription($seo['description']) : $meta->description;
+
+        return [$h1, Content::sections($blocks, ['h1' => $h1])];
+    }
+
+    /** Old-site meta description, as it was, minus raw file addresses of the old server. */
+    private function legacyDescription(string $text): string
+    {
+        return Str::limit(trim((string) preg_replace('/\s+/u', ' ', (string) preg_replace('#https?://\S+#u', '', $text))), 160, '');
+    }
+
+    /** The first level-1 heading of an imported block list: it was the H1 of the old page. */
+    private function firstH1(array $blocks): ?string
+    {
+        foreach ($blocks as $b) {
+            if (($b['type'] ?? null) === 'rich_text' && (int) ($b['heading']['level'] ?? 0) === 1 && trim((string) ($b['heading']['text'] ?? '')) !== '') {
+                return trim((string) $b['heading']['text']);
+            }
+        }
+
+        return null;
     }
 
     public function process()
@@ -147,26 +214,33 @@ class PageController extends Controller
 
     private function category(Request $request, Category $category)
     {
-        $items = CatalogItem::query()->publishedIn()->with(self::ITEM_WITH)->where('category_id', $category->id)
+        $items = CatalogItem::query()->publishedIn()->with(self::ITEM_WITH)->where('category_id', $category->id)->where('template', '!=', 'finished_product')
             ->orderByDesc('is_featured')->orderBy('position')->orderBy('id')->get();
         $stage = (string) $request->query('stadiu');
         $shown = $stage !== '' ? $items->filter(fn ($i) => $i->delivery_stage?->value === $stage)->values() : $items;
 
         $seo = (array) $category->t('seo', null, false);
+        // On the old site the category page lists its products one after another; the page name lives only in the <title>.
+        $name = Nav::categoryName($category);
+        $sections = Content::sections($this->blocks($category));
         $meta = new Meta(
-            $seo['title'] ?? (string) $category->t('title'),
-            $seo['description'] ?? ($category->t('summary') ?: __(':title de la PODREG, Răstolița: modele cu tipul construcției și stadiul livrării afișate separat.', ['title' => $category->t('title')])),
+            $seo['title'] ?? $name,
+            $seo['description'] ?? ($category->t('summary') ?: __(':title de la PODREG, Răstolița: modele cu tipul construcției și stadiul livrării afișate separat.', ['title' => $name])),
             Urls::url($category, null, true), Urls::alternates($category), (bool) ($seo['noindex'] ?? false),
         );
-        $meta->crumb(__('Acasă'), Urls::system('home'))->crumb((string) $category->t('title'));
-        if ($items->first() && ($img = Img::cover($items->first()))) {
+        $meta->crumb(__('Acasă'), Urls::system('home'))->crumb($name);
+        $images = Content::images($sections);
+        if ($img = $images->first() ?? ($items->first() ? Img::cover($items->first()) : null)) {
             $meta->image = $img->absolute();
         }
+        $byPath = $items->keyBy(fn ($i) => trim((string) Urls::path($i), '/'));
+        $linked = Content::linkedPaths($sections);
 
         return view('public.category', [
-            'meta' => $meta, 'category' => $category, 'items' => $shown, 'total' => $items->count(),
-            'stages' => $items->map(fn ($i) => $i->delivery_stage)->filter()->unique(fn ($s) => $s->value)->values(), 'activeStage' => $stage,
-            'blocks' => $this->blocks($category),
+            'meta' => $meta, 'category' => $category, 'name' => $name, 'items' => $shown, 'total' => $items->count(),
+            'stages' => $items->filter(fn ($i) => ItemPresenter::stageConfirmed($i))->map(fn ($i) => $i->delivery_stage)->filter()->unique(fn ($s) => $s->value)->values(), 'activeStage' => $stage,
+            'sections' => $stage === '' ? $sections : [], 'itemsByPath' => $byPath,
+            'unlisted' => $sections && $stage === '' ? $shown->reject(fn ($i) => in_array(trim((string) Urls::path($i), '/'), $linked, true))->values() : $shown,
         ]);
     }
 
@@ -183,8 +257,12 @@ class PageController extends Controller
             $quote = $pricing->quoteForItem($item, [], null, $locale)->toPublicArray($locale);
         }
         $standard = ItemPresenter::quote($item);
-        $gallery = Img::gallery($item);
-        $cover = Img::cover($item);
+        $blocks = $this->blocks($item);
+        $h1 = $this->firstH1($blocks) ?? (string) $item->t('title');
+        $sections = Content::sections($blocks, ['h1' => $h1]);
+        // With original content the pictures stay where the old page had them; otherwise the model's own collections.
+        $gallery = $sections ? collect() : Img::gallery($item);
+        $cover = Img::cover($item) ?? Content::images($sections)->first();
         $url = Urls::url($item, null, true);
 
         $seo = (array) $item->t('seo', null, false);
@@ -193,12 +271,12 @@ class PageController extends Controller
         $autoDesc = trim(($item->t('summary') ?: $item->t('title')).' '.($price['state'] === 'public' ? Str::ucfirst($price['label']).' '.$price['vat'].($price['terms'] ? ', '.$price['terms'] : '').'.' : ''));
         $meta = new Meta(
             $seo['title'] ?? trim($item->t('title').($area ? ', '.$area['value'] : '')),
-            $seo['description'] ?? $autoDesc,
+            isset($seo['description']) ? $this->legacyDescription($seo['description']) : $autoDesc,
             $url, Urls::alternates($item), (bool) ($seo['noindex'] ?? false), $cover?->absolute(), 'product',
         );
         $meta->crumb(__('Acasă'), Urls::system('home'));
         if ($item->category && $item->category->isPublishedIn($locale)) {
-            $meta->crumb((string) $item->category->t('title'), Urls::url($item->category));
+            $meta->crumb(Nav::categoryName($item->category), Urls::url($item->category));
         }
         $meta->crumb((string) $item->t('title'));
         $meta->ld(JsonLd::product($item, $standard, $url, $cover?->absolute(), $locale));
@@ -212,8 +290,9 @@ class PageController extends Controller
         return view('public.item', [
             'meta' => $meta, 'item' => $item, 'template' => $template, 'gallery' => $gallery, 'cover' => $cover, 'videos' => $videos,
             'quote' => $quote, 'standard' => $standard, 'price' => $price, 'selected' => $selected,
-            'options' => $selectable->values(), 'specs' => ItemPresenter::specs($item), 'blocks' => $this->blocks($item),
-            'related' => CatalogItem::query()->publishedIn()->with(self::ITEM_WITH)->where('category_id', $item->category_id)->where('id', '!=', $item->id)->limit(3)->get(),
+            'options' => $selectable->values(), 'specs' => ItemPresenter::specs($item), 'h1' => $h1, 'sections' => $sections,
+            'related' => CatalogItem::query()->publishedIn()->with(self::ITEM_WITH)->where('category_id', $item->category_id)->where('id', '!=', $item->id)
+                ->where('template', '!=', 'finished_product')->limit(3)->get(),
             'quoteOpen' => $request->has('opt') || $request->has('deviz') || session()->has('lead_price_changed'),
         ] + $this->formState());
     }
@@ -221,13 +300,19 @@ class PageController extends Controller
     private function page(Page $page, ?string $systemName = null)
     {
         $seo = (array) $page->t('seo', null, false);
-        $meta = new Meta($seo['title'] ?? (string) $page->t('title'), $seo['description'] ?? $page->t('summary'),
+        $blocks = $this->blocks($page);
+        $h1 = $this->firstH1($blocks) ?? (string) $page->t('title');
+        $sections = Content::sections($blocks, ['h1' => $h1]);
+        $meta = new Meta($seo['title'] ?? (string) $page->t('title'), isset($seo['description']) ? $this->legacyDescription($seo['description']) : $page->t('summary'),
             $systemName ? Urls::system($systemName, null, true) : Urls::url($page, null, true),
             $systemName ? array_intersect_key(Urls::systemAlternates($systemName), array_flip($page->published_locales ?? [])) : Urls::alternates($page),
-            (bool) ($seo['noindex'] ?? false));
+            (bool) ($seo['noindex'] ?? false) || Urls::isThemeDemo($page));
         $meta->crumb(__('Acasă'), Urls::system('home'))->crumb((string) $page->t('title'));
+        if ($img = Content::images($sections)->first()) {
+            $meta->image = $img->absolute();
+        }
 
-        return view('public.page', ['meta' => $meta, 'page' => $page, 'blocks' => $this->blocks($page)] + $this->formState());
+        return view('public.page', ['meta' => $meta, 'page' => $page, 'h1' => $h1, 'sections' => $sections] + $this->formState());
     }
 
     private function cmsOr(string $name, string $view, string $title, string $description, string $crumb, array $data = [])
@@ -255,7 +340,7 @@ class PageController extends Controller
 
     private function items()
     {
-        return CatalogItem::query()->publishedIn()->with(self::ITEM_WITH)->orderBy('position')->orderBy('id')->get();
+        return CatalogItem::query()->publishedIn()->with(self::ITEM_WITH)->where('template', '!=', 'finished_product')->orderBy('position')->orderBy('id')->get();
     }
 
     private function categories()

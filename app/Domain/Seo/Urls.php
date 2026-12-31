@@ -87,9 +87,30 @@ final class Urls
         if ($e instanceof Page && $e->code === 'home') {
             return '';
         }
+        if ($e instanceof Page && $locale === 'ro' && ($legacy = self::legacyPath($e))) {
+            return $legacy; // pages imported from the old site keep their full old path (e.g. layouts/header-default/)
+        }
         $s = $slug($e);
 
         return $s ? trim($s, '/').'/' : null;
+    }
+
+    /** Old-site path kept in source_key ("wp:/a/b/"), or null. */
+    public static function legacyPath(Model $e): ?string
+    {
+        $key = (string) ($e->source_key ?? '');
+        if (! str_starts_with($key, 'wp:/')) {
+            return null;
+        }
+        $path = trim(substr($key, 3), '/');
+
+        return $path === '' ? null : $path.'/';
+    }
+
+    /** Demo pages of the old WordPress theme (English filler text): shown if published, never indexed, never listed. */
+    public static function isThemeDemo(Page $p): bool
+    {
+        return str_starts_with((string) $p->code, 'layouts--') || in_array($p->code, ['404-page', 'our-clients', 'service-plus', 'privacy-policy'], true);
     }
 
     public static function url(Model $e, ?string $locale = null, bool $absolute = false): ?string

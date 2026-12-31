@@ -15,7 +15,7 @@
         <{{ $heading }} class="card__title"><a href="{{ $url }}">{{ $item->t('title') }}</a></{{ $heading }}>
         <div class="chips">
             @if($item->construction_type)<span class="chip"><span class="sr-only">{{ __('Tip construcție') }}: </span>{{ __($item->construction_type->label()) }}</span>@endif
-            @if($item->delivery_stage)<span class="chip chip--stage"><span class="sr-only">{{ __('Stadiu livrare') }}: </span>{{ __($item->delivery_stage->label()) }}</span>@endif
+            @if(ItemPresenter::stageConfirmed($item))<span class="chip chip--stage"><span class="sr-only">{{ __('Stadiu livrare') }}: </span>{{ __($item->delivery_stage->label()) }}</span>@endif
         </div>
         <dl class="card__facts">
             @if($area)<dt>{{ __('Suprafață') }}</dt><dd>{{ $area['value'] }} {{ $area['suffix'] }}</dd>@endif
@@ -29,6 +29,9 @@
                 <span class="small muted">{{ $price['vat'] }}@if($price['terms']), {{ $price['terms'] }}@endif</span>
             @elseif($price['state'] === 'email')
                 <strong>{{ __('Deviz pe e-mail') }}</strong>
+            @elseif($price['state'] === 'raw')
+                <strong class="nums" data-price-raw>{{ $price['amount'] }}</strong>
+                <span class="small muted">{{ __('preț afișat ca pe site') }}</span>
             @else
                 <strong>{{ __('Preț prin ofertă') }}</strong>
             @endif

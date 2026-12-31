@@ -1,7 +1,6 @@
 @use('App\View\Img')
 @use('App\Domain\Seo\Urls')
 @php
-    $hero = Img::fromStatic('cabana-iarna', __('Cabană din lemn masiv cu balcon, iarna, construită de PODREG'));
     $housesUrl = ($c = $categories->firstWhere('code', 'cabane-case')) ? Urls::url($c) : Urls::system('projects');
     $smallUrl = ($c = $categories->firstWhere('code', 'casute')) ? Urls::url($c) : Urls::system('configurator');
 @endphp
@@ -10,13 +9,17 @@
         <div class="hero__media">
             @if($hero)
                 <picture>
-                    <source type="image/webp" srcset="{{ $hero->webpSrcset }}" sizes="100vw">
+                    @if($hero->webpSrcset)<source type="image/webp" srcset="{{ $hero->webpSrcset }}" sizes="100vw">@endif
                     <img src="{{ $hero->src }}" alt="{{ $hero->alt }}" width="{{ $hero->w }}" height="{{ $hero->h }}" fetchpriority="high" decoding="async">
                 </picture>
             @endif
         </div>
         <div class="wrap hero__body">
             <h1 class="display" id="hero-title">{{ __('Case din lemn masiv, făcute în Răstolița.') }}</h1>
+            @if($heroLines)
+                {{-- textul primului cadru din sliderul original --}}
+                <p>@foreach($heroLines as $line){{ $line }}@if(! $loop->last)<br>@endif @endforeach</p>
+            @else
             <p>
                 @if($tinyActive)
                     {{ __('Alege un proiect pe care îl adaptăm terenului tău sau vezi ce presupune livrarea unei case de 22 m².') }}
@@ -24,6 +27,7 @@
                     {{ __('Alege un proiect pe care îl adaptăm terenului tău sau vezi modelele mici, pregătite ca kit pentru automontaj.') }}
                 @endif
             </p>
+            @endif
         </div>
     </section>
 
@@ -47,7 +51,12 @@
         </nav>
     </div>
 
-    @if($featured->isNotEmpty())
+    @includeIf('shop.partials.home-card')
+
+    @if($sections)
+        {{-- Conținutul original al paginii de pornire, în ordinea de pe site. --}}
+        <div class="wrap section content content--home">@include('public.partials.content', ['sections' => $sections, 'galleryTitle' => 'PODREG', 'formMode' => 'home'])</div>
+    @elseif($featured->isNotEmpty())
         <section class="section wrap" aria-labelledby="modele-title">
             <div class="stack" style="margin-bottom:var(--s-6)">
                 <h2 class="h2" id="modele-title">{{ __('Modele de la care poți porni') }}</h2>
@@ -103,6 +112,7 @@
         </section>
     @endif
 
+    @unless($sections)
     <section class="section section--cream" aria-labelledby="pasi-title">
         <div class="wrap two-col">
             <div class="stack">
@@ -132,4 +142,5 @@
             <a class="btn btn--lime" href="{{ Urls::system('configurator') }}" data-track="cta_click" data-track-params='{"cta":"home_configurator"}'>{{ __('Deschide configuratorul') }}</a>
         </div>
     </section>
+    @endunless
 </x-layouts.public>

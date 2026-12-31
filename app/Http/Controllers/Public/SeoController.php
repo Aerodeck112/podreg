@@ -101,7 +101,9 @@ class SeoController extends Controller
         }
         $system = array_values(Urls::SYSTEM_PAGE_CODES);
         foreach (Page::query()->publishedIn($locale)->orderBy('id')->get() as $p) {
-            if ($p->code === 'home' || in_array($p->code, $system, true) || ! $p->isPublishedIn($locale) || ! empty(((array) $p->t('seo', $locale, false))['noindex'])) {
+            $path = trim((string) Urls::path($p, $locale), '/');
+            $isSystem = in_array($path, array_map(fn ($slugs) => $slugs[$locale] ?? null, Urls::SYSTEM), true); // contact, configurator: listed once, as system pages
+            if ($p->code === 'home' || in_array($p->code, $system, true) || $isSystem || Urls::isThemeDemo($p) || ! $p->isPublishedIn($locale) || ! empty(((array) $p->t('seo', $locale, false))['noindex'])) {
                 continue;
             }
             if ($u = Urls::url($p, $locale, true)) {

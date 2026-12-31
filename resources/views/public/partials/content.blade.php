@@ -8,6 +8,7 @@
     $galleryTitle = $galleryTitle ?? '';
     $formShown = false;
 @endphp
+<!--content-->
 @foreach($sections as $sec)
     @php
         $fig = $sec['figure'];
@@ -15,7 +16,7 @@
     @endphp
     <section @class(['csec', 'csec--row' => $fig && $hasText, 'csec--figure-first' => $fig && $sec['figureFirst']])>
         @if($fig && $sec['figureFirst'])
-            <figure class="csec__figure"><x-pic :img="$fig" :ratio="null" sizes="(min-width: 60rem) 45vw, 100vw" />@if($fig->caption)<figcaption class="small muted">{{ $fig->caption }}</figcaption>@endif</figure>
+            <figure @class(['csec__figure', 'csec__figure--small' => $fig->w && $fig->w < 700])><x-pic :img="$fig" :ratio="null" sizes="(min-width: 60rem) 45vw, 100vw" />@if($fig->caption)<figcaption class="small muted">{{ $fig->caption }}</figcaption>@endif</figure>
         @endif
         @if($hasText)
             <div class="csec__body">
@@ -29,6 +30,7 @@
                         @case('cta')
                             <p class="csec__cta"><a class="btn btn--ghost" href="{{ $n['url'] }}" @if($n['external']) rel="nofollow noopener" @endif
                                    @if(str_starts_with($n['url'], 'tel:')) data-track="phone_click" data-track-params='{"place":"content"}' @endif>{{ $n['label'] }}</a></p>
+                            @if(isset($itemsByPath) && ($li = $itemsByPath[trim((string) parse_url($n['url'], PHP_URL_PATH), '/')] ?? null))<x-item-meta :item="$li" />@endif
                             @break
                         @case('price')
                             @if(($priceNote ?? true) && $n['raw'] !== '' && ! $n['approved'] && ! Content::mentions($sections, $n['raw']))
@@ -56,12 +58,18 @@
                             </div>
                             @break
                         @case('form')
-                            @if($formMode === 'contact' && ! $formShown && isset($formKey))
+                            @php
+                                $mode = $formMode;
+                                if ($mode === 'home') {
+                                    $mode = str_contains(mb_strtolower(($sec['heading']['text'] ?? '').' '.($sec['kicker'] ?? '')), 'configur') ? 'configurator' : 'contact';
+                                }
+                            @endphp
+                            @if($mode === 'contact' && ! $formShown && isset($formKey))
                                 @php $formShown = true; @endphp
                                 <div class="panel csec__form">@include('public.partials.lead-form', ['form' => 'contact', 'item' => null])</div>
-                            @elseif($formMode === 'link')
+                            @elseif($mode === 'link' || $mode === 'contact')
                                 <p class="csec__cta"><a class="btn" href="{{ Urls::system('contact') }}">{{ __('Scrie-ne') }}</a></p>
-                            @elseif($formMode === 'configurator')
+                            @elseif($mode === 'configurator')
                                 <p class="csec__cta"><a class="btn" href="{{ Urls::system('configurator') }}">{{ __('Deschide configuratorul') }}</a></p>
                             @endif
                             @break
@@ -78,7 +86,8 @@
             @endif
         @endforeach
         @if($fig && ! $sec['figureFirst'])
-            <figure class="csec__figure"><x-pic :img="$fig" :ratio="null" sizes="(min-width: 60rem) 45vw, 100vw" />@if($fig->caption)<figcaption class="small muted">{{ $fig->caption }}</figcaption>@endif</figure>
+            <figure @class(['csec__figure', 'csec__figure--small' => $fig->w && $fig->w < 700])><x-pic :img="$fig" :ratio="null" sizes="(min-width: 60rem) 45vw, 100vw" />@if($fig->caption)<figcaption class="small muted">{{ $fig->caption }}</figcaption>@endif</figure>
         @endif
     </section>
 @endforeach
+<!--/content-->

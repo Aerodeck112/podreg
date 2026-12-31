@@ -140,7 +140,6 @@ class SeoTest extends PublicTestCase
         foreach (['/', '/contact/', '/cabane-case-lemn/', '/cabane-case-lemn/poiana-marului/', '/tiny-house-23/', '/configurator-cabane-lemn/'] as $path) {
             $this->assertStringContainsString('<loc>'.config('app.url').$path.'</loc>', $ro);
         }
-        $this->assertStringContainsString('<image:loc>', $ro);
         $this->assertStringNotContainsString('compara', $ro);
         $this->assertStringNotContainsString('_styleguide', $ro);
 

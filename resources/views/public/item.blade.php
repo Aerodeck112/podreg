@@ -11,6 +11,10 @@
     $excludes = ItemPresenter::list($item->t('excludes')) ?: ItemPresenter::list($package?->t('excludes'));
     $isCase = $template === 'case_study';
     $showConfig = $item->configurator_enabled;
+    $hasContent = ! empty($sections);            // conținut original (importat): se afișează în ordinea lui, fără rescriere
+    $rawPrice = $price['state'] === 'raw';        // șirul de preț de pe site, neconfirmat: doar afișare
+    $showQuote = $showConfig || $rawPrice;
+    $stageOk = ItemPresenter::stageConfirmed($item);
     $staff = auth()->check();
     $i18n = [
         'package' => __('Pachet'), 'included' => __('Inclus în pachet'), 'optional' => __('Opțional, bifat'), 'needsOffer' => __('Necesită ofertă'),
@@ -30,20 +34,26 @@
         <header class="stack" style="margin-bottom:var(--s-5)">
             <div class="chips">
                 @if($item->construction_type)<span class="chip"><span class="sr-only">{{ __('Tip construcție') }}: </span>{{ __($item->construction_type->label()) }}</span>@endif
-                @if($item->delivery_stage)<span class="chip chip--stage"><span class="sr-only">{{ __('Stadiu livrare') }}: </span>{{ __($item->delivery_stage->label()) }}</span>@endif
+                @if($stageOk)<span class="chip chip--stage"><span class="sr-only">{{ __('Stadiu livrare') }}: </span>{{ __($item->delivery_stage->label()) }}</span>@endif
                 @if($isCase && $item->project_country)<span class="chip chip--stage">{{ ItemPresenter::country($item->project_country) }}@if($item->project_year), {{ $item->project_year }}@endif</span>@endif
             </div>
-            <h1 class="h1">{{ $title }}@if($area)<span class="muted" style="font-weight:500">, {{ $area['value'] }} {{ $area['suffix'] }}</span>@endif</h1>
-            @if($item->t('summary'))<p class="lead">{{ $item->t('summary') }}</p>@endif
+            @if($hasContent)
+                <h1 class="h1">{{ $h1 }}</h1>
+            @else
+                <h1 class="h1">{{ $title }}@if($area)<span class="muted" style="font-weight:500">, {{ $area['value'] }} {{ $area['suffix'] }}</span>@endif</h1>
+                @if($item->t('summary'))<p class="lead">{{ $item->t('summary') }}</p>@endif
+            @endif
         </header>
 
-        <div class="model">
-            <div class="model__gallery">
-                @include('public.partials.gallery', ['images' => $gallery, 'title' => $title, 'eager' => true])
-            </div>
+        <div @class(['model', 'model--content' => $hasContent])>
+            @unless($hasContent)
+                <div class="model__gallery">
+                    @include('public.partials.gallery', ['images' => $gallery, 'title' => $title, 'eager' => true])
+                </div>
+            @endunless
 
             <div class="model__details stack-lg">
-                @foreach($videos as $video)
+                @foreach($hasContent ? [] : $videos as $video)
                     @php $tracks = collect($video->subtitles ?? [])->map(fn ($src, $lang) => ['kind' => 'subtitles', 'srclang' => $lang, 'src' => $src])->values()->toJson(); @endphp
                     <div class="video" data-video data-src="{{ $video->url() }}" data-title="{{ $video->t('caption') ?: $title }}" data-tracks="{{ $tracks }}">
                         <button type="button" data-video-play aria-label="{{ __('Pornește filmul') }}: {{ $video->t('caption') ?: $title }}">
@@ -54,7 +64,9 @@
                     </div>
                 @endforeach
 
-                @if($item->t('description'))
+                @if($hasContent)
+                    <div class="content">@include('public.partials.content', ['sections' => $sections, 'galleryTitle' => $title, 'formMode' => 'skip'])</div>
+                @elseif($item->t('description'))
                     <section class="prose" aria-label="{{ __('Descriere') }}">{!! class_exists(\App\Domain\Cms\HtmlSanitizer::class) ? \App\Domain\Cms\HtmlSanitizer::clean($item->t('description')) : e(strip_tags($item->t('description'))) !!}</section>
                 @endif
 
@@ -85,8 +97,6 @@
                         </div>
                     </section>
                 @endif
-
-                @include('public.partials.blocks', ['blocks' => $blocks])
 
                 @if($item->faqs->where('is_active', true)->isNotEmpty())
                     <section class="faq stack" aria-labelledby="faq-title">
@@ -122,6 +132,9 @@
                         @elseif($price['state'] === 'email')
                             <span class="price__amount" style="font-size:var(--fs-lg)">{{ __('Deviz pe e-mail') }}</span>
                             <span class="price__meta">{{ __('Pentru acest model trimitem suma doar prin e-mail.') }}</span>
+                        @elseif($rawPrice)
+                            <span class="price__amount" data-price-raw>{{ $price['amount'] }}</span>
+                            <span class="price__meta">{{ __('preț afișat ca pe site; devizul calculat necesită confirmare') }}</span>
                         @else
                             <span class="price__amount" style="font-size:var(--fs-lg)">{{ __('Preț prin ofertă') }}</span>
                             <span class="price__meta">{{ __('Îți calculăm prețul pe configurația ta, fără estimări automate.') }}</span>
@@ -142,7 +155,7 @@
                         <p data-nojs><button type="submit" class="btn btn--ghost btn--block">{{ __('Actualizează devizul') }}</button></p>
                     @endif
 
-                    @if($showConfig)
+                    @if($showQuote)
                         <details class="quote" id="deviz" data-quote @if($quoteOpen) open @endif>
                             <summary class="btn btn--block" data-track="cta_click" data-track-params='{"cta":"quick_quote"}'>
                                 <span class="when-closed">{{ __('Vezi devizul rapid') }}</span><span class="when-open">{{ __('Ascunde devizul') }}</span>
@@ -209,7 +222,7 @@
             @if($price['state'] === 'public')<strong class="nums">@if($quote['is_from']){{ __('de la') }} @endif<span data-price-amount>{{ $quote['known'] }}</span></strong>{{ ItemPresenter::vatLabel($quote['vat_mode']) }}
             @else<strong>{{ $price['label'] }}</strong>@endif
         </div>
-        @if($showConfig)
+        @if($showQuote)
             <a class="btn" href="#deviz" onclick="var d=document.getElementById('deviz');if(d)d.open=true" data-track="cta_click" data-track-params='{"cta":"bar_quick_quote"}'>{{ __('Vezi devizul rapid') }}</a>
         @else
             <a class="btn" href="#cerere-model">{{ __('Cere o ofertă') }}</a>
