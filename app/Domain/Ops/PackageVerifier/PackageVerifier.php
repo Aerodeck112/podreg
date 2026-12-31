@@ -197,8 +197,8 @@ final class PackageVerifier
                 $ctx = hash_init('sha256');
                 $bytes = 0;
                 while (! feof($in)) {
-                    $chunk = fread($in, 1 << 16);
-                    if ($chunk === false) {
+                    $chunk = @fread($in, 1 << 16); // date comprimate stricate ⇒ citire incompletă ⇒ respins mai jos prin mărime/hash
+                    if ($chunk === false || $chunk === '') {
                         break;
                     }
                     $bytes += strlen($chunk);
@@ -246,7 +246,7 @@ final class PackageVerifier
             throw new PackageRejected('manifest_invalid', "{$name} are o mărime neașteptată.");
         }
         $in = $zip->getStreamIndex($index);
-        $data = $in === false ? false : stream_get_contents($in, $max + 1);
+        $data = $in === false ? false : @stream_get_contents($in, $max + 1);
         if ($in) {
             fclose($in);
         }

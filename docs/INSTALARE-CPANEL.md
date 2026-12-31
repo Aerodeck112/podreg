@@ -1,7 +1,7 @@
 # Instalarea PODREG pe cPanel (fără SSH)
 
 Ai nevoie doar de cPanel: **File Manager**, **MySQL® Databases**, **Cron Jobs**, **Select PHP Version / MultiPHP**.
-Durată: 15–20 de minute. Pachetul folosit: `podreg-X.Y.Z-full.zip` (conține toate dependențele; nu se rulează Composer sau Node pe server).
+Durată: circa 30–45 de minute, în funcție de viteza de încărcare. Pachetul folosit: `podreg-X.Y.Z-full.zip` (conține toate dependențele; nu se rulează Composer sau Node pe server).
 
 > Starea verificărilor: pașii de mai jos au fost rulați integral pe un server de test (PHP 8.3, Apache 2.4 cu `.htaccess`,
 > SQLite și MariaDB 10.11) — vezi `docs/UPDATE-ROLLBACK.md`. **Nu au fost încă rulați pe contul cPanel real al PODREG.**
@@ -45,6 +45,16 @@ Așa, doar `public/` este vizibil din internet; codul, `.env`, baza SQLite (dac�
 > Dacă, din greșeală, tot directorul aplicației ajunge sub rădăcina web, fișierul `.htaccess` din pachet refuză (403) orice
 > în afara lui `public/`. Este o plasă de siguranță, nu o configurație acceptată: mută aplicația în afara rădăcinii web.
 
+### Fotografiile site-ului (ambele variante)
+
+Fotografiile preluate de pe site vin separat, în mai multe arhive `podreg-fotografii-NN.zip`, fiindcă sunt mari.
+
+1. Urcă toate arhivele în `podreg-app` (directorul care conține fișierul `artisan`, **nu** în `public_html`).
+2. *Extract* pe fiecare, tot în `podreg-app`. Se completează singure directorul `storage/app/public/media/import`; ordinea nu contează.
+3. Șterge arhivele de pe server.
+
+Le poți urca și după instalare; până atunci paginile funcționează, dar fără fotografii.
+
 ## 2. Creează secretul de instalare
 
 Installerul nu pornește până când nu creezi tu, privat, un secret:
@@ -62,7 +72,7 @@ Deschide `https://domeniul-tău/install.php` și introdu secretul. Pașii:
 |---|---|---|
 | 1. Verificări | PHP, extensii, drepturi de scriere, HTTPS | nimic; corectezi ce apare cu roșu și reîncarci |
 | 2. Configurare | scrie `.env` (permisiuni 600), generează cheia aplicației | adresa site-ului, datele bazei, e-mail (poți lăsa „doar în jurnal” și configurezi SMTP ulterior) |
-| 3. Bază de date | creează tabelele și datele de pornire | nimic |
+| 3. Bază de date | creează tabelele și încarcă tot conținutul: modelele și prețurile, paginile, termenii și politicile, Tiny House 22 m² | nimic; poate dura până la un minut, nu închide pagina |
 | 4. Administrator | creează contul tău | nume, e-mail, **parola aleasă de tine** (minimum 12 caractere, nu una uzuală). Nu există parolă implicită. |
 | 5. Cron și final | arată linia de cron și dacă a rulat; test SMTP opțional | apeși „Încheie instalarea” |
 
@@ -103,6 +113,19 @@ minimum 32 de caractere, apoi configurează un serviciu extern de monitorizare s
 5. Verifică din browser că acestea **nu** se deschid (trebuie 403/404): `https://domeniu/.env`,
    `https://domeniu/storage/logs/laravel.log`, `https://domeniu/vendor/autoload.php`.
 
+## 6. Ce completezi din panou
+
+1. **Contul bancar în lei** (IBAN și beneficiar) și aprobarea **termenilor de vânzare**, din grupul Magazin. Până atunci pagina
+   Tiny House 22 m² arată prețul și primește cereri, dar nu acceptă comandă cu transfer.
+2. **Setări CRM**: responsabilul implicit și adresa la care vin cererile. Până la configurarea SMTP, cererile se văd în panou, dar nu vin pe e-mail.
+3. **Date firmă**: e-mailul oficial, statutul de plătitor de TVA, conturile sociale.
+
+## 7. Trecerea de la site-ul actual
+
+Instalează întâi pe un subdomeniu de probă și verifică totul acolo. Înainte de a înlocui site-ul actual, fă din cPanel un backup
+complet al contului (fișiere și baze de date) și păstrează-l în afara serverului. Nu șterge WordPress-ul vechi: mută-l din
+`public_html`, ca să poți reveni. Adresa site-ului este în `.env` (`APP_URL`) și se schimbă la mutarea pe domeniul principal.
+
 ## Probleme frecvente
 
 | Simptom | Cauză și rezolvare |
@@ -112,5 +135,6 @@ minimum 32 de caractere, apoi configurează un serviciu extern de monitorizare s
 | „Conexiune nesigură” | Deschide adresa cu `https://`; activează AutoSSL. |
 | Eroare 500 imediat după dezarhivare | Versiune PHP prea veche pe domeniu sau `.htaccess` nu a fost copiat (fișier ascuns). |
 | Site-ul afișează „în curs de instalare” (503) | Instalarea nu a fost încheiată: redeschide `install.php` și termină pașii. |
+| Modelele apar fără fotografii | Arhivele `podreg-fotografii-NN.zip` nu au fost dezarhivate în `podreg-app`; verifică dacă există `storage/app/public/media/import`. |
 | Imaginile încărcate nu apar (varianta B) | Verifică `podreg-path.php` și că în `.env` există `PODREG_PUBLIC_PATH`. |
 | Pași de urgență | `docs/RECUPERARE.md` |

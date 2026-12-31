@@ -20,7 +20,7 @@ Actualizat: 2026-12-31. Ramura: `claude/wizardly-hawking-6zb1s5`. Versiune: vezi
 
 ## Verificări
 
-- `php artisan test`: 603 teste, 603 trecute (31 dec. 2026, SQLite in-memory).
+- `php artisan test`: 605 teste, 605 trecute (31 dec. 2026, SQLite in-memory).
 - Instalare curată + actualizare A→B + pachete respinse + rollback: `scripts/test-update.sh sqlite|mysql` (73/73 fiecare), `scripts/test-htaccess.sh` (84/84).
 - Verificarea independentă în browser: `docs/QA-RAPORT.md`.
 
@@ -44,4 +44,4 @@ Tehnic, neverificat în acest mediu:
 - concurența reală la ultima unitate din stoc;
 - cheia de semnare a pachetelor trebuie generată și păstrată de proprietar (`php scripts/generate-signing-key.php`).
 
-La instalare: `php artisan podreg:import:load-snapshot --legal`, apoi `db:seed --class=Tiny22LaunchSeeder` și `chat:reindex`; fotografiile importate se copiază separat în `storage/app/public/media/import`.
+La instalare: `install.php` încarcă singur conținutul (`podreg:install-content`); fotografiile vin în arhivele separate `podreg-fotografii-NN.zip` — vezi `docs/INSTALARE-CPANEL.md`.

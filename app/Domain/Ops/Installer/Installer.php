@@ -306,7 +306,9 @@ final class Installer
         }
         try {
             $out = $this->app->artisan('migrate', ['--force' => true]);
+            @set_time_limit(300); // încărcarea conținutului prelucrează și imagini
             $out .= $this->app->artisan('db:seed', ['--force' => true]);
+            $out .= $this->app->artisan('podreg:install-content');
         } catch (\Throwable $e) {
             $this->markFailed('migrate', $e->getMessage());
             throw new InstallerException('Migrarea a eșuat: '.$e->getMessage().' — după remedierea cauzei apasă din nou „Rulează migrările”; pașii deja făcuți se păstrează.', 'migrate_failed');

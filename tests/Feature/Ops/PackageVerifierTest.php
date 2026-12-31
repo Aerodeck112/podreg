@@ -92,6 +92,28 @@ class PackageVerifierTest extends TestCase
         }
     }
 
+    public function test_corrupted_compressed_data_is_rejected_cleanly_at_any_position(): void
+    {
+        mt_srand(7);
+        $body = implode("\n", array_map(fn () => (string) mt_rand(), range(1, 400)));
+        $p = $this->makePackage(['app/Example.php' => "<?php\n/*\n{$body}\n*/\n"] + self::FILES);
+        $raw = file_get_contents($p['zip']);
+        $corrupt = $this->tmpDir('c').'/c.zip';
+        for ($pos = 100; $pos < strlen($raw) - 100; $pos += 97) {
+            $bad = $raw;
+            $bad[$pos] = chr(ord($bad[$pos]) ^ 0x01);
+            file_put_contents($corrupt, $bad);
+            try {
+                $this->verifier($p['keys']['public'])->verify($corrupt, '0.1.0', $this->tmpDir('st').'/x');
+            } catch (PackageRejected) {
+                $this->addToAssertionCount(1); // orice altă eroare (ex. „Zlib error”) pică testul
+
+                continue;
+            }
+            // un octet din metadate nefolosite poate fi inofensiv: conținutul a fost verificat integral prin hash
+        }
+    }
+
     public function test_unsigned_package_is_rejected(): void
     {
         $p = $this->makePackage(self::FILES);

@@ -180,7 +180,7 @@ class InstallerTest extends TestCase
         $this->assertSame('app', $r['db']['state']);
         $installer->migrate();
 
-        $this->assertSame(['migrate', 'db:seed'], array_column($this->runner->commands, 0));
+        $this->assertSame(['migrate', 'db:seed', 'podreg:install-content'], array_column($this->runner->commands, 0));
         foreach ($this->runner->commands as [$command, $params]) {
             $this->assertStringNotContainsString('fresh', $command);
             $this->assertStringNotContainsString('reset', $command);

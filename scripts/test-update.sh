@@ -147,6 +147,9 @@ grep -q 'Cron-ul a rulat' "$WORK/body.html" && ok "după un schedule:run, wizard
 T=$(token)
 expect_code "finalizare" 200 "$(http -X POST "$BASE/install.php" --data-urlencode "_token=$T" -d action=finish)"
 check "installed.lock scris, secret șters" test -f "$SITE/storage/installed.lock" -a ! -e "$SITE/storage/install.secret"
+for u in / /cabane-case-lemn/poiana-marului/ /tiny-house-23/ /tiny-house-22/ /termeni-si-conditii/; do
+  expect_code "conținutul site-ului există după instalare: $u" 200 "$(http "$BASE$u")"
+done
 expect_code "installer blocat după instalare" 404 "$(http "$BASE/install.php")"
 printf '%s\n' "$SECRET" > "$SITE/storage/install.secret"
 expect_code "installer blocat chiar dacă cineva recreează secretul" 404 "$(http "$BASE/install.php")"
