@@ -150,7 +150,8 @@ class PaymentLedger
             }
             $email = $order->customer['email'] ?? null;
             if ($email) {
-                $this->outbox->queue('order.payment_confirmed', $email, ['order_id' => $order->id, 'payment_id' => $trigger->id, 'reference' => $order->number], $order, $order->locale, "order:{$order->id}:payment:{$trigger->id}");
+                $this->outbox->queue('order.payment_confirmed', $email, ['order_id' => $order->id, 'payment_id' => $trigger->id, 'reference' => $order->number,
+                    'amounts' => ['payment_minor' => (int) $trigger->amount_minor] + $order->amountsSnapshot()], $order, $order->locale, "order:{$order->id}:payment:{$trigger->id}");
             }
         } elseif ($trigger && in_array($trigger->type, ['reversal', 'refund'], true)) {
             if ($trigger->type === 'reversal' && $order->fulfillment_status !== 'reserved' && $order->fulfillment_status !== 'cancelled' && $paid < $order->deposit_minor) {

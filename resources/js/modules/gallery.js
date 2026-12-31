@@ -83,7 +83,8 @@ export default function gallery(root) {
             const a = visible[index];
             const img = stage.querySelector('img');
             img.src = a.href;
-            img.alt = a.dataset.alt || '';
+            // fără text alternativ în date: numele galeriei + poziția, ca fotografia mărită să nu rămână mută (QA m11)
+            img.alt = a.dataset.alt || a.dataset.caption || `${L.txtDialog || 'Galerie foto'} — ${index + 1} / ${visible.length}`;
             dialog.querySelector('[data-caption]').textContent = a.dataset.caption || a.dataset.alt || '';
             dialog.querySelector('[data-prev]').hidden = dialog.querySelector('[data-next]').hidden = visible.length < 2;
             dialog.querySelector('[data-count]').textContent = `${index + 1} / ${visible.length}`;
@@ -97,6 +98,15 @@ export default function gallery(root) {
         dialog.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowLeft') (show(index - 1), dialog.render());
             if (e.key === 'ArrowRight') (show(index + 1), dialog.render());
+            if (e.key !== 'Tab') return;
+            // focusul rămâne în dialog: fără asta, Tab după ultimul control iese în interfața browserului (QA m11)
+            const stops = [...dialog.querySelectorAll('button:not([hidden]):not([disabled]), [tabindex="0"]')].filter((el) => el.offsetParent !== null);
+            if (!stops.length) return;
+            const first = stops[0];
+            const last = stops[stops.length - 1];
+            const active = document.activeElement;
+            if (e.shiftKey && (active === first || !dialog.contains(active))) (e.preventDefault(), last.focus());
+            else if (!e.shiftKey && (active === last || !dialog.contains(active))) (e.preventDefault(), first.focus());
         });
         dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
         dialog.addEventListener('close', () => {

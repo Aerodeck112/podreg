@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Domain\Ops\Security\Filament\Login;
 use App\Filament\Pages\Crm\Today;
+use App\Filament\Support\InitialsAvatarProvider;
 use App\Http\Middleware\EnsureMfaForSensitiveRoles;
 use App\Http\Middleware\SessionIdleTimeout;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
@@ -56,6 +57,7 @@ class AdminPanelProvider extends PanelProvider
             // „obligatoriu” se decide per rol, nu global:
             ->multiFactorAuthenticationRequiredMiddlewareName(EnsureMfaForSensitiveRoles::class)
             ->brandName('PODREG')
+            ->defaultAvatarProvider(InitialsAvatarProvider::class) // inițiale locale: fără cereri către terți (CSP)
             ->colors([
                 'primary' => Color::hex('#2D6548'),
             ])

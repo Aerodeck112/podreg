@@ -30,6 +30,8 @@ return [
             'cancel' => 'Nu acum',
             'note' => 'Folosim datele doar ca să te contactăm în legătură cu această cerere.',
             'invalid' => 'Completează numele și un telefon sau un e-mail valid.',
+            'invalid_name' => 'Completează numele.',
+            'invalid_contact' => 'Completează un telefon sau un e-mail valid.',
         ],
     ],
     'empty' => 'Scrie o întrebare și îți răspund din ce este publicat pe site.',

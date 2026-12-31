@@ -3,13 +3,14 @@
 Data: 2026-12-31 · Întocmit de QA independent. Detalii, pași și defecte: `docs/QA-RAPORT.md`. Scripturi: `tests/qa/`.
 
 **Concluzie: producția NU este declarată gata.** Lipsesc verificări pe mediul real (cPanel, MySQL/MariaDB, Apache, SMTP), WebKit,
-Lighthouse, datele comerciale confirmate pentru Tiny House 22 și remedierea defectelor majore M1–M5 și M7.
+Lighthouse și datele comerciale confirmate pentru Tiny House 22. Defectele majore M1–M5 și M7 au fost reparate de agentul de
+reparații (cu teste; vezi `docs/QA-RAPORT.md` §0), dar **reparațiile nu au fost reverificate de QA independent**.
 
 ## Legendă
 
 | Status | Înseamnă |
 |---|---|
-| **testat automat** | implementat și acoperit de teste PHPUnit care trec (suita: 531 trecute, 0 eșuate) |
+| **testat automat** | implementat și acoperit de teste PHPUnit care trec (suita după reparații: 553 trecute, 0 eșuate) |
 | **verificat în browser** | parcurs manual/scriptat în Chromium pe serverul local, de QA |
 | **simulat** | condiția a fost provocată artificial (date modificate în bază, mailer `log`, provider fals) |
 | **parțial** | o parte merge, o parte nu sau nu a fost verificată — vezi observația |
@@ -25,9 +26,9 @@ sunt doar în log; „în browser” înseamnă Chromium headless.
 
 | Criteriu | Status | Dovadă / observație |
 |---|---|---|
-| Fiecare URL sursă are destinație sau excepție explicită | **parțial** | 132 de URL-uri `import_sources` cerute pe rând: 14 marcate `imported` răspund 404 fără redirecționare, tabelul `redirects` e gol (defect M2). 41 de URL-uri EN sunt excepții documentate (404). |
+| Fiecare URL sursă are destinație sau excepție explicită | testat automat | după reparația M2: `Import/SourceUrlCoverageTest` cere fiecare URL sursă din snapshot — 200, redirecționare către o țintă 200 sau excepție listată în `docs/MIGRATION.md` (47, inclusiv `/termeni-si-conditii/`, nepublicată prin decizia 15). Adresele EN vechi răspund 302 către echivalentul RO cât timp EN nu e publicată. Neverificat pe Apache/cPanel și nereverificat de QA independent. |
 | Fiecare fișier sursă are destinație sau excepție | testat automat | `tests/Feature/Import/WpImportTest.php`, `Cms/ImportedContentIntactTest.php`; neverificat manual fișier cu fișier |
-| Zero pierderi neexplicate | **parțial** | vezi M2; rapoartele de reconciliere din `docs/MIGRATION.md` nu au fost reconciliate independent |
+| Zero pierderi neexplicate | **parțial** | M2 reparat (vezi rândul de mai sus); rapoartele de reconciliere din `docs/MIGRATION.md` nu au fost reconciliate independent |
 | Delta | testat automat | `test_delta_updates_untouched_entities_and_never_overwrites_local_edits` (pe site vechi simulat — `FakesLegacySite`) |
 | Reimport | testat automat | `test_reimport_twice_is_idempotent`, `test_reimport_twice_creates_zero_duplicates` |
 | Rollback import | testat automat | `test_original_and_proposals_written_by_the_import_restore_only_their_language_exactly`; neverificat în browser |
@@ -39,7 +40,7 @@ sunt doar în log; „în browser” înseamnă Chromium headless.
 | Editorul creează și traduce un model (poze, video, plan, preț, opțiuni, categorie) fără dezvoltator | testat automat | `Cms/EditorPublishesModelTest::test_editor_creates_translates_and_publishes_a_model_and_restores_a_version`. **Neparcurs manual în browser cu 10 poze reale.** |
 | Restaurarea versiunii | testat automat | `Cms/RevisionTest::test_restore_returns_exactly_the_old_content_and_adds_a_restore_revision` |
 | Limitele rolurilor editor/traducător | verificat în browser + testat automat | `tests/qa/roles.js`: traducătorul nu creează pagini, câmpurile RO și netraductibile sunt dezactivate; `Cms/RoleAuthorizationTest` |
-| Nu se publică traduceri incomplete | **parțial** | paginile EN publicate au titluri/meniu în română și linkuri rupte (defect M3) |
+| Nu se publică traduceri incomplete | **parțial** | după reparația M3 nicio limbă în afara `site.published_locales` (acum doar RO) nu are pagini, sitemap, hreflang sau linkuri (testat automat: `SourceUrlCoverageTest`, `SeoTest`). Conținutul EN importat **nu a fost tradus/revizuit**: entitățile au încă `en` în `published_locales`, deci activarea EN le-ar publica incomplete. |
 
 ### Configurator
 
@@ -49,7 +50,7 @@ sunt doar în log; „în browser” înseamnă Chromium headless.
 | Limite 9/10/300/301 | verificat în browser + testat automat | server: 9, 301, 9.99, „abc”, −5 → 422; 10 și 300 → 201; `test_limits_9_10_300_301` |
 | Prețul de model | verificat în browser | Poiana Mărului 56.960 EUR fără TVA din `/api/quote`; preț modificat în DOM ignorat (în bază 5.696.000 unități minore) |
 | Confidențialitatea tarifului | verificat în browser | „375” și tariful pe m² absente din HTML, JS, JSON, e-mail, PDF, chat (crawl 128 URL-uri); răspunsul public are sumele `null` |
-| TVA | verificat în browser + testat automat | ofertă 21 %: 54.538,58 + 11.453,10 = 65.991,68 calculat de mână = PDF = DOCX = XLSX. **Excepție: e-mailul de ofertă etichetează greșit totalul (M1).** |
+| TVA | verificat în browser + testat automat | ofertă 21 %: 54.538,58 + 11.453,10 = 65.991,68 calculat de mână = PDF = DOCX = XLSX. E-mailul de ofertă arată aceleași trei rânduri ca PDF-ul (M1 reparat; testat automat: `OfferDocumentsTest::test_offer_email_shows_net_vat_and_gross_exactly_like_the_pdf`). |
 | Valori ambigue blochează calculul | verificat în browser | modelele cu `44,875` etc. afișează „preț afișat ca pe site” și „Necesită ofertă”; API cu sume `null` |
 | Terasa opțională nu se taxează fără regulă | verificat în browser | opțiunea → „Necesită ofertă”, totalul rămâne 56.960 |
 
@@ -61,7 +62,7 @@ sunt doar în log; „în browser” înseamnă Chromium headless.
 | Configurator → pipeline | verificat în browser | `tests/qa/configurator.js` |
 | Chat → pipeline | verificat în browser | `tests/qa/chat-handoff.js`: o singură cerere, sursă `chat`, cu rezumat |
 | Checkout → pipeline | verificat în browser | comanda CMD-2026-00001 creează cerere cu sursa `checkout` |
-| SMTP căzut | **simulat** (doar testat automat) | `test_smtp_down_keeps_lead_and_retries_then_delivers`, `test_smtp_down_keeps_the_offer_shows_it_in_undelivered_and_manual_resend_works`. Neverificat cu un SMTP real. Atenție la M5. |
+| SMTP căzut | **simulat** (doar testat automat) | `test_smtp_down_keeps_lead_and_retries_then_delivers`, `test_smtp_down_keeps_the_offer_shows_it_in_undelivered_and_manual_resend_works`. Neverificat cu un SMTP real. M5 reparat: e-mailurile de comandă folosesc sumele înghețate în outbox la plasare (testat automat: `PaymentLedgerTest::test_order_emails_use_the_amounts_frozen_in_the_outbox_payload_not_the_state_at_send_time`). |
 | Dublu click | verificat în browser + testat automat | o cerere, o ofertă, un e-mail, o comandă, o încasare la dublu click |
 | Același client, proiecte diferite | testat automat | `test_same_contact_two_projects_are_linked`, `test_same_person_two_models_are_two_linked_requests`. În browser a doua cerere din aceeași sesiune a intrat în „Carantină spam” (m21). |
 | PDF | verificat în browser | 3 pagini A4, diacritice corecte, cifre identice cu ecranul |
@@ -94,7 +95,7 @@ sunt doar în log; „în browser” înseamnă Chromium headless.
 |---|---|---|
 | Surse | verificat în browser | răspunsurile despre preț și montaj citează sursa |
 | Actualizare | testat automat | `Chat/ChatKnowledgeTest`; în browser doar `chat:reindex` |
-| Escaladare | **parțial** | transferul cu acord funcționează (o cerere); conversația se blochează după oferta de transfer (defect M4) |
+| Escaladare | testat automat | transferul cu acord funcționează (o cerere); după oferta de transfer întrebările următoare primesc răspuns normal, iar oferta rămâne disponibilă (`Chat/ChatAfterHandoffOfferTest`). Blocajul M4 venea în principal din scriptul de test (vezi QA-RAPORT). Doar pe index local, fără furnizor AI extern. |
 | Confidențialitate | verificat în browser | refuză IBAN, reguli interne, injecție; `Chat/ChatSafetyTest` |
 | Lipsa unui răspuns | verificat în browser | mesaj onest + ofertă de transfer; pe `/tiny-house-22/` lipsește contextul paginii (m7) |
 | Indisponibilitatea providerului | **simulat** (doar testat automat) | `Chat/ChatProviderTest` (provider fals, circuit breaker, limite de cost). Niciun furnizor extern real configurat sau apelat. |
@@ -106,10 +107,10 @@ sunt doar în log; „în browser” înseamnă Chromium headless.
 | Playwright mobil și desktop | verificat în browser | Chromium, `tests/qa/sweep.js` |
 | WebKit | **nu se poate verifica aici** | WebKit indisponibil în acest mediu (executabil lipsă; nu s-a instalat) |
 | 360/390/768/1440 px | verificat în browser | 11 pagini × 4 lățimi, fără derulare orizontală; `docs/screenshots/qa/` |
-| Tastatură | **parțial** | formular de contact trimis numai din tastatură; chat OK; lightbox scapă focusul (m11); pop-up mobil fără Escape (M7). Checkout parcurs din tastatură: neverificat cap-coadă. |
+| Tastatură | **parțial** | formular de contact trimis numai din tastatură, cu erori de server anunțate (m9); chat OK; lightbox ține focusul (m11) și pop-upul mobil se închide cu Escape (M7) — verificate în Chromium cu `tests/qa/a11y-regress.js` și `tests/qa/popup.js` de agentul de reparații. Checkout parcurs din tastatură: neverificat cap-coadă. WebKit neverificat. |
 | reduced-motion | verificat în browser | nicio animație activă cu `prefers-reduced-motion: reduce` pe 9 pagini |
 | Formulare fără pierdere de stare | verificat în browser | checkout păstrează valorile la eroare; eroarea la dovada respinsă se pierdea — reparat (M6) |
-| URL-uri localizate | **parțial** | RO corect; EN cu linkuri rupte și `/en/` 404 (M3) |
+| URL-uri localizate | **parțial** | RO corect; EN/FR/BG nepublicate la nivel de site: adresele lor răspund 302 către RO, fără linkuri sau hreflang (M2/M3 reparate, testat automat). Publicarea unei a doua limbi nu a fost verificată cu conținut real tradus. |
 | Date structurate | verificat în browser | JSON-LD valid pe toate paginile; `Offer` doar unde prețul e aprobat |
 | Capturi comparative | **parțial** | capturi noi în `docs/screenshots/qa/`; comparația cu site-ul vechi nu a fost făcută (site-ul live nu a fost atins) |
 | Canonical, hreflang, sitemap, robots, 404/410 | verificat în browser | 67 de URL-uri în sitemap, toate 200. Robots de producție: doar testat automat. |
@@ -162,12 +163,12 @@ sunt doar în log; „în browser” înseamnă Chromium headless.
 | Retenție, export și ștergere date | testat automat | `Ops/PrivacyAndStatusTest`; neverificat în browser |
 | Cookie-uri opționale izolate | verificat în browser | cu „Doar necesare” nu pleacă nicio cerere către terți |
 | Texte contractuale/fiscale/confidențialitate validate de beneficiar și specialiști | **în așteptare** | `/termeni-si-conditii/` nepublicat (404); termenii Tiny 22 sunt text TEST |
-| Calitatea codului (`pint`) | **parțial** | `pint --test` eșuează pe 2 fișiere |
+| Calitatea codului (`pint`) | testat automat | `pint --test` curat după reparații |
 
 ## Ce trebuie făcut înainte de orice declarație „gata de producție”
 
-1. Remedierea M1–M5 și M7 din `docs/QA-RAPORT.md` și retestare.
+1. Reverificarea independentă a reparațiilor M1–M5 și M7 (făcute și testate de agentul de reparații; vezi `docs/QA-RAPORT.md` §0).
 2. Instalare reală pe cPanel cu MySQL/MariaDB: instalator, cron, SMTP, `.htaccess`, un update valid și unul respins, o restaurare.
 3. Rulare pe WebKit/Safari real și Lighthouse (mobil + desktop, mediana a 3) pe build de producție.
 4. Date confirmate pentru Tiny House 22 (preț, IBAN, stoc, termeni) și texte juridice validate.
-5. Decizie pentru cele 14 URL-uri fără destinație și pentru versiunea EN (publicare completă sau retragere + 301).
+5. Versiunea EN: acum retrasă din public (302 către RO). Înainte de activare — traducere/revizuire nativă a celor 27 de entități importate.

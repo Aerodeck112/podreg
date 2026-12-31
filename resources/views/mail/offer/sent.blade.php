@@ -15,10 +15,23 @@
 @if($offer && $doc)
 <p>{{ __('offers.mail.greeting', ['name' => $lead?->name ?? '']) }}</p>
 <p>{{ __('offers.mail.intro', ['number' => $doc['number'], 'version' => $doc['version_no'], 'title' => $doc['title']]) }}</p>
+@php
+    // Aceleași rânduri ca în PDF / DOCX / XLSX / pagina privată (OfferDocumentData::summaryRows peste totalurile
+    // din OfferTotals, înghețate în snapshot la trimitere). Nimic nu se recalculează aici.
+    $sumRows = collect(D::summaryRows($doc))->whereIn('key', ['net', 'vat', 'total'])->values();
+    $hasBreakdown = $sumRows->contains('key', 'vat');
+@endphp
 <div style="padding:18px 20px;background:#F4F0E7;border-radius:12px;margin:18px 0">
   <div style="font-size:12px;color:#68746B;text-transform:uppercase;letter-spacing:.6px">{{ __('offers.mail.total') }}</div>
-  <div style="font-size:28px;font-weight:bold;color:#173F2D">{{ D::money($doc['totals']['total_minor'], $doc['currency'], $l) }}</div>
-  <div style="font-size:13px;color:#68746B">{{ D::vatNote($doc) }}</div>
+  <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin-top:6px">
+  @foreach($sumRows as $row)
+    <tr>
+      <td style="padding:4px 0;color:#173F2D;font-size:{{ $row['key'] === 'total' ? '16px' : '14px' }};{{ $row['key'] === 'total' ? 'font-weight:bold;border-top:1px solid #D9D2C2;padding-top:8px' : '' }}">{{ $row['label'] }}</td>
+      <td style="padding:4px 0;text-align:right;white-space:nowrap;color:#173F2D;font-size:{{ $row['key'] === 'total' ? '22px' : '14px' }};{{ $row['key'] === 'total' ? 'font-weight:bold;border-top:1px solid #D9D2C2;padding-top:8px' : '' }}">{{ D::money($row['minor'], $doc['currency'], $l) }}</td>
+    </tr>
+  @endforeach
+  </table>
+  @unless($hasBreakdown)<div style="font-size:13px;color:#68746B">{{ D::vatNote($doc) }}</div>@endunless
 </div>
 @if($doc['valid_until'])<p>{{ __('offers.mail.valid', ['date' => D::date($doc['valid_until'], $l)]) }}</p>@endif
 @if($doc['type'] === 'quick_quote')<p>{{ __('offers.doc.orientative') }}</p>@endif

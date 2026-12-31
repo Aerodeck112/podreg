@@ -30,6 +30,8 @@ return [
             'cancel' => 'Not now',
             'note' => 'We use these details only to contact you about this request.',
             'invalid' => 'Fill in your name and a valid phone number or e-mail.',
+            'invalid_name' => 'Please enter your name.',
+            'invalid_contact' => 'Please enter a valid phone number or e-mail address.',
         ],
     ],
     'empty' => 'Type a question and I will answer from what is published on the site.',

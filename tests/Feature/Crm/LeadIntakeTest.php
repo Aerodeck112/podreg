@@ -7,6 +7,7 @@ use App\Domain\Crm\LeadSubmission;
 use App\Domain\Outbox\Outbox;
 use App\Domain\Pricing\PricingService;
 use App\Domain\Pricing\QuoteRecorder;
+use App\Enums\ProjectStage;
 use App\Mail\OutboxMail;
 use App\Models\CatalogItem;
 use App\Models\Contact;
@@ -138,5 +139,15 @@ class LeadIntakeTest extends TestCase
         $lead = app(LeadIntake::class)->submit($this->submission(['suspectedSpam' => true]));
         $this->assertSame('spam_suspected', $lead->quarantine);
         $this->assertSame(0, OutboxMessage::count());
+    }
+
+    /** QA m6: e-mailul intern arată stadiul proiectului cu eticheta lui, nu valoarea brută din bază. */
+    public function test_internal_notification_shows_the_project_stage_label(): void
+    {
+        app(LeadIntake::class)->submit($this->submission(['projectStage' => 'land_and_project', 'idempotencyKey' => 'k-m6']));
+        $message = OutboxMessage::where('type', 'lead.internal_notification')->firstOrFail();
+        $html = (new OutboxMail($message))->render();
+        $this->assertStringContainsString(ProjectStage::from('land_and_project')->label(), $html);
+        $this->assertStringNotContainsString('land_and_project', $html);
     }
 }

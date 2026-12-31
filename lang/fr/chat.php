@@ -30,6 +30,8 @@ return [
             'cancel' => 'Pas maintenant',
             'note' => 'Nous utilisons ces données uniquement pour vous recontacter au sujet de cette demande.',
             'invalid' => 'Indiquez votre nom et un téléphone ou un e-mail valide.',
+            'invalid_name' => 'Indiquez votre nom.',
+            'invalid_contact' => 'Indiquez un téléphone ou un e-mail valide.',
         ],
     ],
     'empty' => 'Écrivez une question et je réponds à partir de ce qui est publié sur le site.',

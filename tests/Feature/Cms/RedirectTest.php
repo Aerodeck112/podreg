@@ -33,6 +33,19 @@ class RedirectTest extends CmsTestCase
         $this->assertFalse($v->resolve('/nimic/')['matched']);
     }
 
+    /** QA m15: un rând 302 se servește ca 302, iar șirul de interogare ajunge la țintă. */
+    public function test_temporary_redirect_keeps_its_status_and_the_query_string(): void
+    {
+        Redirect::create(['from_path' => '/promo-veche', 'to_path' => '/contact/', 'status' => 302, 'is_active' => true]);
+        Redirect::create(['from_path' => '/mutat', 'to_path' => '/contact/', 'status' => 301, 'is_active' => true]);
+        $base = rtrim((string) config('app.url'), '/');
+
+        $res = $this->get($base.'/promo-veche/?utm_source=x&a=1')->assertStatus(302);
+        $this->assertSame('/contact/?a=1&utm_source=x', $res->headers->get('Location'));
+        $res = $this->get($base.'/mutat/')->assertStatus(301);
+        $this->assertSame('/contact/', $res->headers->get('Location'));
+    }
+
     public function test_loops_and_invalid_input_are_rejected(): void
     {
         $v = app(RedirectValidator::class);
@@ -91,5 +104,13 @@ class RedirectTest extends CmsTestCase
         $this->actingAs($this->translator);
         Livewire::test(ManageRedirects::class)->assertActionHidden('create')
             ->assertTableActionHidden('edit', Redirect::first())->assertTableActionHidden('delete', Redirect::first());
+    }
+
+    /** QA m14: front controllerul în URL nu dă o a doua adresă pentru aceeași pagină. */
+    public function test_index_php_in_the_path_redirects_permanently_to_the_clean_url(): void
+    {
+        $this->get('/index.php/contact/?utm_source=x')->assertStatus(301)->assertRedirect('/contact/?utm_source=x');
+        $this->get('/index.php/')->assertStatus(301)->assertRedirect('/');
+        $this->get('/index.php')->assertStatus(301)->assertRedirect('/');
     }
 }

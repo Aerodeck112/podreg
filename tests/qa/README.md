@@ -34,6 +34,8 @@ Formularele publice au limită de cereri pe minut: între rulări succesive așt
 | `crawl.js` | Crawler fără browser: status, title/description/canonical/hreflang/robots/H1/JSON-LD + căutare de date confidențiale. |
 | `perf.js` | LCP/CLS/FCP/TBT aproximativ, greutate, cereri, JS/CSS (emulare mobil, CPU ×4, rețea lentă; mediana a 3). **Nu este Lighthouse.** |
 | `a11y.js`, `keyboard.js` | Etichete, nume accesibile, contrast calculat, focus vizibil, reduced-motion; formular numai din tastatură, lightbox, pop-up campanie. |
+| `popup.js` | **Regresie cu aserțiuni (cod de ieșire 1 la eșec), QA M7:** pop-upul de campanie la 390 px — apare după derulare, nu acoperă chatul/bannerul/formularul/câmpul activ, × și Escape îl închid, închiderea e reținută în `sessionStorage`, nimic persistent fără acord; pe desktop rămâne dialog modal. |
+| `a11y-regress.js` | **Regresie cu aserțiuni, QA m9 + m11 + m12:** validare de server anunțată pe formularul de cerere (trimitere goală din tastatură), lightbox modal cu focus ținut în dialog și `alt`, ținte tactile ≥ 44 px la 390 px (inclusiv chat). |
 | `resize-shots.php` | Reduce capturile la lățimea maximă de 1200 px. |
 
 Exemple:
@@ -45,5 +47,7 @@ OUT=/tmp/crawl.json node tests/qa/crawl.js
 node tests/qa/perf.js
 ```
 
-Capturile se scriu în `docs/screenshots/qa/` (JPEG q55). Scripturile sunt de explorare/diagnostic: afișează date, nu au aserțiuni
-cu cod de ieșire — interpretarea este în `docs/QA-RAPORT.md`.
+Capturile se scriu în `docs/screenshots/qa/` (JPEG q55; `SHOTS=/alt/director` schimbă locul). Scripturile sunt de explorare/diagnostic:
+afișează date, nu au aserțiuni cu cod de ieșire — interpretarea este în `docs/QA-RAPORT.md`. Excepții: `popup.js` și `a11y-regress.js`
+sunt teste de regresie (ies cu 1 la primul eșec) pentru comportamentul din browser pe care PHPUnit nu îl poate verifica; se rulează
+după orice modificare în `public/shop-assets/campaign.js`, `resources/js/modules/{gallery,lead-form}.js` sau în stilurile țintelor tactile.

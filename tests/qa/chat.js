@@ -12,7 +12,7 @@ const QS = JSON.parse(process.env.QS || 'null') || ['Am teren lângă Brașov, c
   await shot(p, `chat-deschis-${w}`);
   // focus trap: Tab de 12 ori, focusul rămâne în panou?
   let escaped = 0; for (let i = 0; i < 12; i++) { await p.keyboard.press('Tab'); if (!(await panel.evaluate(e => e.contains(document.activeElement)))) escaped++; } console.log('Tab×12 — ieșiri din panou:', escaped);
-  const input = panel.locator('textarea, input[type=text]').first();
+  const input = panel.locator('.pchat__input textarea').first();
   for (const q of QS) { const n0 = net.length; await input.fill(q); await p.keyboard.press('Enter'); for (let i = 0; i < 40 && net.length === n0; i++) await p.waitForTimeout(250); await p.waitForTimeout(900);
     const last = net[net.length - 1] || {}; console.log('\nQ:', q, '\n ←', last.status, last.body); }
   console.log('\ndialog XSS:', dialog, '| html brut în panou:', await panel.evaluate(e => e.querySelectorAll('img[src="x"], script').length));

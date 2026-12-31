@@ -27,7 +27,7 @@ return [
         'unit_price' => 'Единична цена',
         'line_total' => 'Стойност',
         'chapter_total' => 'Общо за раздела',
-        'general_chapter' => 'Позиции',
+        'general_chapter' => 'Други позиции',
         'optional' => 'по избор',
         'optional_not_included' => 'по избор, не е включено в общата сума',
         'optional_items' => 'Опции, които не са включени в общата сума',

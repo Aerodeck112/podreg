@@ -96,11 +96,21 @@
                     </div>
                     <div class="panel stack">
                         <h2 class="shop-h3">{{ __('Ce urmează') }}</h2>
-                        <ol class="small" style="margin:0;padding-left:1.2rem">
-                            <li>{{ __('Faci transferul cu referința comenzii.') }}</li>
-                            <li>{{ __('Confirmăm încasarea din extras și îți scriem.') }}</li>
-                            <li>{{ __('Stabilim împreună pregătirea terenului și data transportului.') }}</li>
-                        </ol>
+                        {{-- pașii urmează starea reală: nu cerem un transfer pentru o comandă plătită, expirată sau anulată (QA m4) --}}
+                        @if(in_array($order->fulfillment_status, ['expired', 'cancelled'], true))
+                            <p class="small" data-next="closed">{{ __('Comanda nu mai este activă: nu este de făcut nicio plată. Pentru o comandă nouă sau pentru lămuriri, sună-ne.') }}</p>
+                        @elseif($order->financial_status === 'paid')
+                            <ol class="small" style="margin:0;padding-left:1.2rem" data-next="paid">
+                                <li>{{ __('Plata este confirmată: nu mai ai nimic de virat.') }}</li>
+                                <li>{{ __('Stabilim împreună pregătirea terenului și data transportului.') }}</li>
+                            </ol>
+                        @else
+                            <ol class="small" style="margin:0;padding-left:1.2rem" data-next="pay">
+                                <li>{{ __('Faci transferul cu referința comenzii.') }}</li>
+                                <li>{{ __('Confirmăm încasarea din extras și îți scriem.') }}</li>
+                                <li>{{ __('Stabilim împreună pregătirea terenului și data transportului.') }}</li>
+                            </ol>
+                        @endif
                         <p class="small"><a href="tel:{{ config('podreg.company.phone') }}">{{ __('Sună') }} {{ config('podreg.company.phone_display') }}</a></p>
                     </div>
                 </aside>

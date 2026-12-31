@@ -56,7 +56,7 @@ class OrderLifecycle
             Audit::log('shop.order.cancelled', $order, $before, $order->only(array_keys($before)) + ['reason' => $reason], $user?->id);
             $order->lead?->log('order_cancelled', 'Comanda '.$order->number.' a fost anulată: '.$reason, ['order_id' => $order->id], $user?->id);
             if ($email = $order->customer['email'] ?? null) {
-                $this->outbox->queue('order.cancelled', $email, ['order_id' => $order->id, 'reference' => $order->number], $order, $order->locale, "order:{$order->id}:cancelled");
+                $this->outbox->queue('order.cancelled', $email, ['order_id' => $order->id, 'reference' => $order->number, 'amounts' => $order->amountsSnapshot()], $order, $order->locale, "order:{$order->id}:cancelled");
             }
         });
     }

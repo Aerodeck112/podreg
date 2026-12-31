@@ -37,7 +37,7 @@ final class Crm
 
     public const OUTBOX_COLORS = ['pending' => 'gray', 'sending' => 'info', 'sent' => 'success', 'failed' => 'warning', 'dead' => 'danger', 'cancelled' => 'gray'];
 
-    public const OUTBOX_TYPES = ['lead.client_confirmation' => 'Confirmare către client', 'lead.internal_notification' => 'Notificare internă', 'offer.sent' => 'Ofertă către client'];
+    public const OUTBOX_TYPES = ['lead.client_confirmation' => 'Confirmare către client', 'lead.internal_notification' => 'Notificare internă', 'offer.sent' => 'Ofertă către client', 'offer.client_response_internal' => 'Răspunsul clientului la ofertă (intern)'];
 
     public const INTENTS = ['send_quote' => 'Cere devizul pe e-mail', 'modify' => 'Vrea să modifice proiectul'];
 

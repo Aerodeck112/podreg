@@ -153,9 +153,10 @@ class OrderPlacer
                 $lead->log('order_placed', "Comandă {$number} plasată (în așteptarea plății). Rezervare până la ".$reservedUntil->timezone(config('podreg.display_timezone'))->format('d.m.Y H:i').'.', ['order_id' => $order->id], null);
                 Audit::log('shop.order.placed', $order, null, ['number' => $number, 'total_minor' => $order->total_minor, 'currency' => $order->currency, 'deposit_minor' => $order->deposit_minor]);
 
-                $this->outbox->queue('order.placed_client', $d['email'], ['order_id' => $order->id, 'reference' => $number], $order, $locale, "order:{$order->id}:placed:client");
+                $amounts = $order->fresh()->amountsSnapshot(); // sumele de la plasare călătoresc cu mesajul (QA M5)
+                $this->outbox->queue('order.placed_client', $d['email'], ['order_id' => $order->id, 'reference' => $number, 'amounts' => $amounts], $order, $locale, "order:{$order->id}:placed:client");
                 foreach (self::internalRecipients($lead->assigned_to) as $to) {
-                    $this->outbox->queue('order.placed_internal', $to, ['order_id' => $order->id, 'reference' => $number], $order, 'ro', "order:{$order->id}:placed:internal:{$to}");
+                    $this->outbox->queue('order.placed_internal', $to, ['order_id' => $order->id, 'reference' => $number, 'amounts' => $amounts], $order, 'ro', "order:{$order->id}:placed:internal:{$to}");
                 }
                 // comandă în așteptare ≠ venit
                 $this->tracker->record('order_placed', ['sku_id' => $sku->id, 'order_id' => $order->id, 'cart_id' => $cart->id, 'ab_variant' => $cart->ab_variant,

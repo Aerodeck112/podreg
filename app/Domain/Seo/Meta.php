@@ -26,7 +26,8 @@ final class Meta
 
     public static function clip(?string $text, int $max = 160): ?string
     {
-        $t = trim(preg_replace('/\s+/u', ' ', strip_tags((string) $text)));
+        // spațiu înaintea fiecărui tag: altfel blocurile vecine se lipesc („CabanaPoiana MaruluiCabana…”, QA m13)
+        $t = trim(preg_replace(['/\s+/u', '/ ([,.;:!?])/u'], [' ', '$1'], html_entity_decode(strip_tags(str_replace('<', ' <', (string) $text)), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
         if ($t === '') {
             return null;
         }

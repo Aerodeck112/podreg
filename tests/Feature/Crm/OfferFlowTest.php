@@ -23,6 +23,7 @@ use App\Models\Offer;
 use App\Models\OfferTemplate;
 use App\Models\OutboxMessage;
 use App\Models\Task;
+use App\Models\User;
 use Database\Seeders\PilotSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Crypt;
@@ -325,10 +326,24 @@ class OfferFlowTest extends TestCase
         $this->assertSame($lead->assigned_to, $task->user_id);
         $this->assertStringContainsString('cere modificări', $task->title);
         $this->assertSame(1, $lead->activities()->where('type', 'offer.client_response')->count());
+        // QA m17: vânzătorul primește și e-mail (prin outbox), cu mesajul clientului și fără costuri interne
+        $owner = User::find($lead->assigned_to);
+        $mails = OutboxMessage::where('type', 'offer.client_response_internal')->get();
+        $this->assertNotNull($owner);
+        $this->assertContains($owner->email, $mails->pluck('recipient')->all());
+        $mail = new OutboxMail($mails->firstWhere('recipient', $owner->email));
+        $html = $mail->render();
+        $this->assertStringContainsString($offer->number, $mail->envelope()->subject);
+        $this->assertStringContainsString('Clientul cere modificări', $html);
+        $this->assertStringContainsString('Aș vrea terasă mai mare.', $html);
+        $this->assertStringContainsString('nu reprezintă acceptarea ofertei', $html);
+        $this->assertStringNotContainsString('41.234,56', $html);
+        $perResponse = $mails->count();
 
         $this->post('/oferta/'.$token.'/raspuns', ['response' => 'interested'])->assertRedirect();
         $this->post('/oferta/'.$token.'/raspuns', ['response' => 'interested'])->assertRedirect(); // refresh: no duplicate task
         $this->assertSame(2, Task::where('lead_id', $lead->id)->count());
+        $this->assertSame(2 * $perResponse, OutboxMessage::where('type', 'offer.client_response_internal')->count()); // nici e-mail dublu
         $this->assertSame('sent', $offer->fresh()->status);
         $this->get('/oferta/'.$token)->assertSee('Mulțumim! Am notat că ești interesat');
     }

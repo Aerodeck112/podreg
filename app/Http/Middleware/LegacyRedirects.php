@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 /**
  * Redirects from the `redirects` table: one hop only (chains are resolved here, never sent to the browser),
- * 301 for moved content, 410 for content removed on purpose. Counts hits.
+ * 301 for moved content (302/307 when the row says so), 410 for content removed on purpose. Counts hits.
  */
 class LegacyRedirects
 {
@@ -16,6 +16,13 @@ class LegacyRedirects
     {
         if (! in_array($request->method(), ['GET', 'HEAD'], true)) {
             return $next($request);
+        }
+        // /index.php/contact/ ar servi aceeași pagină la a doua adresă (conținut duplicat, QA m14): o singură adresă, 301
+        if (str_ends_with($request->getBaseUrl(), '/index.php') || preg_match('#^/index\.php(/|$)#', $request->getPathInfo())) {
+            $clean = '/'.ltrim((string) preg_replace('#^/index\.php#', '', $request->getPathInfo()), '/');
+            $prefix = (string) preg_replace('#/index\.php$#', '', $request->getBaseUrl());
+
+            return redirect()->away($prefix.$clean.(($qs = $request->getQueryString()) ? '?'.$qs : ''), 301);
         }
         $path = $request->getPathInfo();
         try {
@@ -49,7 +56,12 @@ class LegacyRedirects
             return $next($request); // self-redirect guard
         }
 
-        return redirect()->away($to, 301); // away(): the URL generator would trim the trailing slash
+        $status = in_array((int) $hit->status, [302, 307], true) ? (int) $hit->status : 301; // un rând temporar rămâne temporar (QA m15)
+        if (($qs = $request->getQueryString()) && ! str_contains($to, '?') && ! str_contains($to, '#')) {
+            $to .= '?'.$qs; // parametrii de campanie (utm_*) nu se pierd
+        }
+
+        return redirect()->away($to, $status); // away(): the URL generator would trim the trailing slash
     }
 
     private function find(string $path): ?Redirect

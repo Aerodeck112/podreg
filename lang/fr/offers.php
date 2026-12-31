@@ -27,7 +27,7 @@ return [
         'unit_price' => 'Prix unitaire',
         'line_total' => 'Montant',
         'chapter_total' => 'Total du chapitre',
-        'general_chapter' => 'Articles',
+        'general_chapter' => 'Autres articles',
         'optional' => 'en option',
         'optional_not_included' => 'en option, non compris dans le total',
         'optional_items' => 'Options non comprises dans le total',

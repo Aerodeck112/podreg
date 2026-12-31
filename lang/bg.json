@@ -740,6 +740,7 @@
     "informarea privind datele personale": "информация за личните данни",
     "jud.": "окр.",
     "județul": "област",
+    "județul :county": "област :county",
     "localitate": "населено място",
     "localitatea": "населено място",
     "mesaj": "съобщение",
@@ -813,5 +814,8 @@
     "Țările de Jos": "Нидерландия",
     "țara": "държава",
     "țară": "държава",
-    "„—” înseamnă că valoarea nu este confirmată încă; nu o estimăm.": "„—“ означава, че стойността все още не е потвърдена; не я оценяваме."
+    "„—” înseamnă că valoarea nu este confirmată încă; nu o estimăm.": "„—“ означава, че стойността все още не е потвърдена; не я оценяваме.",
+    "Comanda nu mai este activă: nu este de făcut nicio plată. Pentru o comandă nouă sau pentru lămuriri, sună-ne.": "Поръчката вече не е активна: не се дължи плащане. За нова поръчка или въпроси, обадете ни се.",
+    "Plata este confirmată: nu mai ai nimic de virat.": "Плащането е потвърдено: няма какво повече да превеждате.",
+    "Pune alături modelele salvate: suprafață, camere, preț de pornire și ce include fiecare.": "Сравнете запазените модели един до друг: площ, стаи, начална цена и какво включва всеки."
 }

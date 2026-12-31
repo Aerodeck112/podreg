@@ -8,6 +8,7 @@ return [
     ],
     'offer' => [
         'sent' => ['subject' => 'PODREG quotation :reference'],
+        'client_response_internal' => ['subject' => 'Client response to quotation :reference'],
     ],
     'order' => [
         'placed_client' => ['subject' => 'Your PODREG order :reference – payment instructions'],

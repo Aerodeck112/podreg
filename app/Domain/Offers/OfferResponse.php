@@ -2,8 +2,11 @@
 
 namespace App\Domain\Offers;
 
+use App\Domain\Outbox\Outbox;
 use App\Models\Offer;
 use App\Models\Task;
+use App\Models\User;
+use App\Support\Settings;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -43,6 +46,18 @@ class OfferResponse
                 'due_at' => now()->addDay(),
                 'status' => 'open',
             ]);
+            // vânzătorul află imediat, nu doar când deschide lista de sarcini (QA m17); o singură notificare per răspuns distinct
+            $recipients = array_filter((array) Settings::get('crm.notification_emails', []));
+            if ($lead?->assigned_to && ($owner = User::find($lead->assigned_to))) {
+                $recipients[] = $owner->email;
+            }
+            foreach (array_unique($recipients) as $to) {
+                app(Outbox::class)->queue('offer.client_response_internal', $to, [
+                    'lead_id' => $offer->lead_id, 'offer_id' => $offer->id, 'reference' => $offer->number,
+                    'subject' => "Oferta {$offer->number}: clientul {$label} (pagina privată)",
+                    'offer_number' => $offer->number, 'version_no' => $offer->version_no, 'response' => $response, 'note' => $note ?: null,
+                ], $offer, 'ro', 'offer:'.$offer->id.':response:'.sha1($response.'|'.$note.'|'.$offer->client_responded_at?->timestamp).':'.$to);
+            }
 
             return $offer;
         });

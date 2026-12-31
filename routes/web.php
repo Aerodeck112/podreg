@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\PublishedLocaleOnly;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -8,6 +9,7 @@ use Illuminate\Support\Facades\Route;
  |   routes/localized/*.php   rute publice, înregistrate o dată pentru fiecare limbă:
  |                            ro la rădăcină, /en, /fr, /bg — nume de rută "{locale}.nume"
  |                            (folosește helperul lroute('nume', [...], $locale)).
+ | O limbă care nu e în `site.published_locales` nu servește nimic: PublishedLocaleOnly trimite 302 către echivalentul RO.
  | public.php se încarcă ULTIMUL: conține rezolvarea sluguri-lor moștenite de la rădăcină (ex. /tiny-house-23/).
  */
 foreach (['api', 'crm', 'shop', 'chat', 'ops'] as $module) {
@@ -20,7 +22,7 @@ foreach (['api', 'crm', 'shop', 'chat', 'ops'] as $module) {
 $locales = config('podreg.locales');
 uasort($locales, fn ($a, $b) => strlen($b['prefix']) <=> strlen($a['prefix']));
 foreach ($locales as $locale => $cfg) {
-    Route::prefix($cfg['prefix'])->name($locale.'.')->middleware('locale:'.$locale)->group(function () {
+    Route::prefix($cfg['prefix'])->name($locale.'.')->middleware(['locale:'.$locale, PublishedLocaleOnly::class])->group(function () {
         foreach (['shop', 'chat', 'public'] as $module) {
             if (is_file($f = __DIR__."/localized/{$module}.php")) {
                 require $f;

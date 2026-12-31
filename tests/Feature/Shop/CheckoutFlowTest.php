@@ -157,6 +157,8 @@ class CheckoutFlowTest extends ShopTestCase
         $this->assertSame(1, $this->sku->fresh()->stock_qty);
         $this->get('/finalizare-comanda/')->assertOk()->assertSee('value="Ana Test"', false)->assertSee('Pentru a plasa comanda trebuie să accepți termenii')
             ->assertSee('aria-describedby=company_name-e', false)->assertSee('aria-describedby=company_tax_id-e', false)->assertSee('aria-describedby=email-e', false)
+            ->assertSee('name="terms_accepted" value="1" required  aria-invalid="true" aria-describedby="err-terms-accepted"', false) // QA m10
+            ->assertSee('<p class="shop-err" id="err-terms-accepted">', false)
             ->assertDontSee('validation.');
     }
 
@@ -257,5 +259,27 @@ class CheckoutFlowTest extends ShopTestCase
             $req->setRouteResolver(fn () => (new RoutingRoute('GET', '/x', []))->name($name));
             $this->assertNull($gate->surface($req), $name);
         }
+    }
+
+    /**
+     * QA M7 (partea verificabilă fără browser; comportamentul la 390 px este acoperit de `tests/qa/popup.js`, cu aserțiuni):
+     * închidere cu buton de 44 px și Escape, închiderea reținută în sessionStorage, nimic persistent fără acord,
+     * retragere din fața formularelor și a câmpului activ, butonul de chat ridicat deasupra panoului.
+     */
+    public function test_campaign_popup_assets_close_remember_and_keep_clear_of_forms_and_chat(): void
+    {
+        $js = file_get_contents(public_path('shop-assets/campaign.js'));
+        $css = file_get_contents(public_path('shop-assets/shop.css'));
+        $this->assertStringContainsString("SS_CLOSED = 'podreg_t22_closed'", $js);
+        $this->assertMatchesRegularExpression('/sessionStorage\.setItem\(SS_CLOSED/', $js);
+        $this->assertStringContainsString("if (window.PodregConsent && window.PodregConsent.has('preferences')) ls(LS_CLOSED", $js); // 7 zile numai cu acord
+        $this->assertStringContainsString("document.addEventListener('keydown', onKey, true)", $js); // Escape și cu focusul în pagină
+        $this->assertStringContainsString("e.key === 'Escape'", $js);
+        $this->assertStringContainsString('[data-lead-form]', $js);
+        $this->assertStringContainsString('formDirty', $js);
+        $this->assertStringContainsString('IntersectionObserver', $js);
+        $this->assertStringContainsString('html.t22-open .pchat .pchat__fab', $css);
+        $this->assertSame(1, preg_match('/document\.cookie\s*=/', $js, $m, PREG_OFFSET_CAPTURE)); // singurul cookie: varianta A/B…
+        $this->assertStringContainsString("consent('", substr($js, max(0, $m[0][1] - 400), 400)); // …și numai cu acord
     }
 }

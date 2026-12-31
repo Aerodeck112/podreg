@@ -16,7 +16,7 @@
                 <dl class="stack">
                     <div><dt class="small muted">{{ __('Telefon') }}</dt><dd style="margin:0"><a class="h3" href="tel:{{ $c['phone'] }}" data-track="phone_click" data-track-params='{"place":"contact"}'>{{ $c['phone_display'] }}</a></dd></div>
                     @if($email = setting('company.email'))<div><dt class="small muted">{{ __('E-mail') }}</dt><dd style="margin:0"><a href="mailto:{{ $email }}">{{ $email }}</a></dd></div>@endif
-                    <div><dt class="small muted">{{ __('Atelier') }}</dt><dd style="margin:0">@if($v = setting('company.street')){{ $v }}, @endif{{ $c['locality'] }}, {{ __('județul') }} {{ $c['county'] }}, {{ __('România') }}</dd></div>
+                    <div><dt class="small muted">{{ __('Atelier') }}</dt><dd style="margin:0">@if($v = setting('company.street')){{ $v }}, @endif{{ $c['locality'] }}, {{ __('județul :county', ['county' => $c['county']]) }}, {{ __('România') }}</dd></div>
                     @if($v = setting('company.hours'))<div><dt class="small muted">{{ __('Program') }}</dt><dd style="margin:0">{{ $v }}</dd></div>@endif
                 </dl>
                 <p class="notice small">{{ __('Pentru o estimare pe suprafață, folosește configuratorul: primești cifra pe e-mail.') }} <a href="{{ \App\Domain\Seo\Urls::system('configurator') }}">{{ __('Deschide configuratorul') }}</a></p>

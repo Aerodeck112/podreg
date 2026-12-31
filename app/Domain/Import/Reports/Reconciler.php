@@ -25,6 +25,7 @@ class Reconciler
     /** @param null|callable(string):?int $verifyNew  întoarce statusul HTTP al noii aplicații pentru o cale (opțional) */
     public function run(bool $write = true, ?callable $verifyNew = null): array
     {
+        app(SourceDestinations::class)->sync(); // destinația reală + excepțiile „importat, nepublicat” înainte de raport
         $sources = ImportSource::orderBy('type')->orderBy('locale', 'desc')->orderBy('source_key')->get();
         $pages = $sources->where('type', 'page');
         $byKey = $sources->keyBy('source_key');
@@ -48,6 +49,7 @@ class Reconciler
             }
             $newHttp = ($verifyNew && $src->new_path) ? $verifyNew($src->new_path) : null;
             $resolution = match (true) {
+                SourceDestinations::isException($src) && $src->state === 'imported' => 'importat, nepublicat (excepție)',
                 $src->state === 'imported' => 'importat',
                 $src->state === 'exception' => 'excepție',
                 default => 'NEREZOLVAT',
@@ -210,7 +212,7 @@ class Reconciler
             'csv_imported' => $pages->where('in_csv', true)->where('state', 'imported')->count(),
             'discovered_outside_csv' => $pages->where('in_csv', false)->count(),
             'unresolved' => $unresolved,
-            'exceptions' => $pages->where('state', 'exception')->map(fn ($s) => ['url' => $s->url, 'reason' => $s->exception_reason, 'kind' => $s->meta['exception_kind'] ?? ''])->values()->all(),
+            'exceptions' => $pages->filter(fn ($s) => SourceDestinations::isException($s))->map(fn ($s) => ['url' => $s->url, 'reason' => $s->exception_reason, 'kind' => $s->meta['exception_kind'] ?? ''])->values()->all(),
             'entities' => ['categories' => Category::whereNotNull('source_key')->count(), 'catalog_items' => CatalogItem::whereNotNull('source_key')->count(), 'pages' => Page::whereNotNull('source_key')->count(), 'media' => Media::whereNotNull('source_key')->count(), 'prices' => $priceStats, 'redirects' => Redirect::count(),
                 'revisions_original' => Revision::where('kind', 'original')->count(), 'proposals_pending' => Revision::where('kind', 'editorial_proposal')->where('status', 'pending_review')->count()],
             'published_entities' => CatalogItem::where('source_key', 'like', 'wp:%')->where('status', 'published')->count()

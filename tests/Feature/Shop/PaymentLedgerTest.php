@@ -6,6 +6,7 @@ use App\Domain\Shop\PaymentLedger;
 use App\Domain\Shop\ProofUploader;
 use App\Domain\Shop\ShopException;
 use App\Domain\Shop\ShopReport;
+use App\Mail\OutboxMail;
 use App\Models\AuditLog;
 use App\Models\OutboxMessage;
 use App\Models\Shop\Payment;
@@ -79,6 +80,48 @@ class PaymentLedgerTest extends ShopTestCase
         // audit + notificare client
         $this->assertSame(2, AuditLog::where('action', 'shop.payment.payment')->count());
         $this->assertSame(2, OutboxMessage::where('type', 'order.payment_confirmed')->count());
+    }
+
+    /** QA M5: coada întârzie (SMTP/cron) — e-mailurile arată sumele din clipa evenimentului, nu pe cele de la trimitere. */
+    public function test_order_emails_use_the_amounts_frozen_in_the_outbox_payload_not_the_state_at_send_time(): void
+    {
+        $this->makeSellable();
+        $order = $this->placeOrder();
+        $text = fn (OutboxMessage $m) => preg_replace('/[\x{00A0}\x{202F}\s]+/u', ' ', trim(html_entity_decode(strip_tags(str_replace('<', ' <', (new OutboxMail($m))->render())))));
+
+        $placed = OutboxMessage::where('type', 'order.placed_client')->firstOrFail();
+        $this->assertSame(['total_minor' => 10000000, 'deposit_minor' => 500000, 'paid_minor' => 0, 'due_now_minor' => 500000, 'balance_after_minor' => 9500000],
+            array_intersect_key($placed->payload['amounts'], array_flip(['total_minor', 'deposit_minor', 'paid_minor', 'due_now_minor', 'balance_after_minor'])));
+        $before = $text($placed);
+
+        // nimic nu a plecat încă; între timp se confirmă avansul, apoi restul
+        $this->ledger()->record($order, $this->finance, $this->ron(5000), '2027-01-10', 'M5-EXTRAS-1');
+        $first = OutboxMessage::where('type', 'order.payment_confirmed')->latest('id')->firstOrFail();
+        $this->ledger()->record($order->fresh(), $this->finance, $this->ron(95000), '2027-01-20', 'M5-EXTRAS-2');
+        $this->assertSame(0, $order->fresh()->balance()->minor);
+
+        $late = $text($placed->fresh());
+        $this->assertSame($before, $late, 'e-mailul de plasare nu se schimbă după încasări');
+        $this->assertStringContainsString('Suma de virat acum 5.000,00 lei', $late);
+        $this->assertStringContainsString('Sold după această plată 95.000,00 lei', $late);
+        $this->assertStringContainsString('Scadența', $late);
+        $this->assertStringNotContainsString('Suma de virat acum 95.000,00', $late);
+        $this->assertStringNotContainsString('Sold după această plată 0,00', $late);
+
+        $internal = $text(OutboxMessage::where('type', 'order.placed_internal')->firstOrFail());
+        $this->assertMatchesRegularExpression('/de virat acum \\(avans\\): 5\\.000(,00)? lei/u', $internal);
+        $this->assertMatchesRegularExpression('/Total: 100\\.000(,00)? lei/u', $internal);
+
+        // prima confirmare (avansul), trimisă după a doua încasare, vorbește tot despre avans
+        $confirm = $text($first->fresh());
+        $this->assertMatchesRegularExpression('/încasarea de 5\\.000(,00)? lei/u', $confirm);
+        $this->assertMatchesRegularExpression('/Încasat confirmat: 5\\.000(,00)? lei/u', $confirm);
+        $this->assertMatchesRegularExpression('/Sold: 95\\.000(,00)? lei/u', $confirm);
+
+        // un mesaj vechi, fără snapshot în payload, se redă în continuare (din starea curentă)
+        $legacy = $placed->fresh();
+        $legacy->payload = array_diff_key($legacy->payload, ['amounts' => 1]);
+        $this->assertStringContainsString($order->number, $text($legacy));
     }
 
     public function test_pending_order_is_not_revenue(): void
@@ -239,5 +282,29 @@ class PaymentLedgerTest extends ShopTestCase
         $this->ledger()->refund($order, $this->finance, $this->ron(500), now(), 'REF-OVER-BACK');
         $this->assertSame('resolved', $ex->fresh()->status);
         $this->assertSame('paid', $order->fresh()->financial_status);
+    }
+
+    /** QA m4: „Ce urmează” urmează starea comenzii — nu cere transfer pentru o comandă plătită sau expirată. */
+    public function test_order_page_next_steps_follow_the_order_state(): void
+    {
+        $this->makeSellable();
+        $order = $this->placeOrder(['payment_choice' => 'full']);
+        $url = '/comanda/'.$order->accessToken().'/';
+        $this->get($url)->assertOk()->assertSee('data-next="pay"', false)->assertSee('Faci transferul cu referința comenzii.');
+
+        $this->ledger()->record($order, $this->finance, $this->ron(100000), now(), 'REF-M4-1');
+        $this->get($url)->assertOk()->assertSee('data-next="paid"', false)->assertSee('nu mai ai nimic de virat')
+            ->assertDontSee('Faci transferul cu referința comenzii.');
+    }
+
+    public function test_order_page_does_not_ask_for_a_transfer_after_the_reservation_expired(): void
+    {
+        $this->makeSellable();
+        $second = $this->placeOrder();
+        $this->travel(73)->hours();
+        $this->artisan('shop:expire-reservations')->assertSuccessful();
+        $this->assertSame('expired', $second->fresh()->fulfillment_status);
+        $this->get('/comanda/'.$second->accessToken().'/')->assertOk()->assertSee('data-next="closed"', false)
+            ->assertDontSee('Faci transferul cu referința comenzii.');
     }
 }

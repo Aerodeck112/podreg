@@ -73,7 +73,6 @@ export default function leadForm(form) {
         if (!window.fetch || !window.FormData) return;
         e.preventDefault();
         if (sending) return; // dublu click
-        if (!form.reportValidity()) return;
         sending = true;
         clearErrors();
         submit.setAttribute('aria-disabled', 'true');

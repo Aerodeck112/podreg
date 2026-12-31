@@ -34,6 +34,7 @@ final class ReportWriter
         foreach (array_slice($s['unresolved'], 0, 30) as $u) {
             $md[] = '  - `'.$u['url'].'` — '.$u['state'].': '.$u['reason'];
         }
+        $md[] = '- **Limbi neactivate** (`site.published_locales`, decizia 20): adresele lor nu servesc pagini; răspund **302** către aceeași entitate în română (sau către prima pagină dacă echivalentul nu e publicat). Coloana „URL nou” arată destinația din limba sursei, valabilă din clipa activării limbii; adresele vechi mutate (ex. modele EN de la rădăcină) ajung acolo prin 301.';
         $md[] = '';
         $md[] = '#### Excepții explicite ('.count($s['exceptions']).')';
         $md[] = '';

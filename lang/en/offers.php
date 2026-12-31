@@ -27,7 +27,7 @@ return [
         'unit_price' => 'Unit price',
         'line_total' => 'Amount',
         'chapter_total' => 'Chapter total',
-        'general_chapter' => 'Items',
+        'general_chapter' => 'Other items',
         'optional' => 'optional',
         'optional_not_included' => 'optional, not included in the total',
         'optional_items' => 'Optional items not included in the total',

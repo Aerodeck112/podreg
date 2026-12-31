@@ -28,7 +28,8 @@ enum Role: string
     {
         return match ($this) {
             self::Superadmin => ['*'],
-            self::Admin => ['cms.*', 'crm.*', 'offers.*', 'offers.view_cost', 'shop.*', 'finance.view', 'settings.manage', 'users.manage', 'pricing.approve', 'export.leads', 'ai.manage'],
+            self::Admin => ['cms.*', 'crm.*', 'offers.*', 'offers.view_cost', 'shop.*', 'finance.view', 'settings.manage', 'users.manage', 'pricing.approve', 'export.leads', 'ai.manage',
+                'ops.update', 'ops.backup', 'ops.audit', 'ops.system'], // fără ops.backup_download: descărcarea copiilor rămâne la superadmin
             self::Sales => ['crm.*', 'offers.*', 'shop.view', 'export.leads'],
             self::Finance => ['crm.view', 'shop.view', 'finance.*', 'offers.view', 'offers.view_cost'],
             self::Editor => ['cms.*'],

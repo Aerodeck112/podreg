@@ -7,7 +7,7 @@
 @endphp
 @if($order)
 <p>{{ __('mail.common.greeting', ['name' => $order->customer['name']]) }}</p>
-<p>{{ __('Am înregistrat comanda') }} <strong>{{ $order->number }}</strong>: {{ $order->product_snapshot['title'] }}@if($order->qty > 1) × {{ $order->qty }}@endif. {{ __('Total') }}: <strong>{{ $order->total()->format($l) }}</strong> ({{ __('TVA inclus') }}).</p>
+<p>{{ __('Am înregistrat comanda') }} <strong>{{ $order->number }}</strong>: {{ $order->product_snapshot['title'] }}@if($order->qty > 1) × {{ $order->qty }}@endif. {{ __('Total') }}: <strong>{{ \App\Support\Money::of($order->amountsFor($payload)['total_minor'], $order->amountsFor($payload)['currency'])->format($l) }}</strong> ({{ __('TVA inclus') }}).</p>
 <p>{{ __('Plata se face prin transfer bancar, cu datele de mai jos:') }}</p>
 @include('mail.order._instructions')
 <p>{{ __('Produsul este rezervat pentru tine până la scadență. Rezervarea devine fermă după ce confirmăm încasarea în extrasul bancar.') }}</p>

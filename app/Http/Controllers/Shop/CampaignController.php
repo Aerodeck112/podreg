@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Shop;
 
 use App\Domain\Crm\LeadIntake;
 use App\Domain\Crm\LeadSubmission;
+use App\Domain\Seo\Urls;
 use App\Domain\Shop\CartService;
 use App\Domain\Shop\ShopPdf;
 use App\Domain\Shop\ShopUrl;
@@ -102,7 +103,7 @@ class CampaignController extends ShopController
         $cart = $preview ? null : $this->carts->current($request);
         $alternates = [];
         foreach ($sku->published_locales ?? [] as $l) {
-            if (config("podreg.locales.{$l}")) {
+            if (config("podreg.locales.{$l}") && in_array($l, Urls::siteLocales(), true)) {
                 $alternates[$l] = ShopUrl::product($l);
             }
         }

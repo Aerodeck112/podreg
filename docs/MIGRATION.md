@@ -193,7 +193,7 @@ anonim (`database/fixtures/import/crm_v031_sample.sql`); nu folosesc rețeaua (`
 
 <!-- IMPORT-REPORT:START (generat de `php artisan podreg:import:report --update-docs`; nu edita manual) -->
 
-### Rezultatul ultimei reconcilieri (2026-12-31T06:32 UTC)
+### Rezultatul ultimei reconcilieri (2026-12-31T07:38 UTC)
 
 - Domeniu canonic stabilit din răspunsuri reale: **https://podreg.ro**
 - Surse-pagină descoperite: **133** (din care 44 în inventarul CSV și 89 descoperite suplimentar).
@@ -203,8 +203,9 @@ anonim (`database/fixtures/import/crm_v031_sample.sql`); nu folosesc rețeaua (`
 - Media (surse): excepție = 1, neutilizat în pagini = 271, importat = 441.
 - Pagini /en/: 27 importate ca traducere, 33 netraduse (identice cu RO), 0 blocate de ecran de verificare.
 - **Surse nerezolvate (fără destinație și fără excepție): 0**
+- **Limbi neactivate** (`site.published_locales`, decizia 20): adresele lor nu servesc pagini; răspund **302** către aceeași entitate în română (sau către prima pagină dacă echivalentul nu e publicat). Coloana „URL nou” arată destinația din limba sursei, valabilă din clipa activării limbii; adresele vechi mutate (ex. modele EN de la rădăcină) ajung acolo prin 301.
 
-#### Excepții explicite (46)
+#### Excepții explicite (47)
 
 | URL vechi | Tip | Motiv |
 |---|---|---|
@@ -217,6 +218,7 @@ anonim (`database/fixtures/import/crm_v031_sample.sql`); nu folosesc rețeaua (`
 | `/politica-de-confidentialitate` | redirect | Redirect 301 → https://podreg.ro/politica-de-confidentialitate/ (HTTP final 200) |
 | `/shop/` | rule | Pagină funcțională WooCommerce/wishlist — înlocuită de fluxul nou (magazin/checkout), nu se migrează ca text. |
 | `/termeni-si-conditii` | redirect | Redirect 301 → https://podreg.ro/termeni-si-conditii/ (HTTP final 200) |
+| `/termeni-si-conditii/` | withheld | Importat, dar NEPUBLICAT (decizia 15): textul conține tariful generic pe m², interzis în HTML de mandatul §5. Răspunde 404 până la decizia proprietarului; conținutul literal este păstrat ca ciornă. |
 | `/en/404-page/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
 | `/en/cabana-comandau/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
 | `/en/cabane-case-lemn/cabana-apuseni-zakopane/` | untranslated | Pagina /en/ are text 98% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
@@ -422,7 +424,7 @@ Gazde externe legate din pagini: www.facebook.com (2), x.com (1), dribbble.com (
 | `/terasa-zefirului/` | 200 | importat | CatalogItem#7 (terasa-zefirului) | `/terasa-zefirului/` | ro(publicat) en(publicat) |
 | `/terase-foisoare/` | 200 | importat | Category#4 (terase-foisoare) | `/terase-foisoare/` | ro(publicat) en(publicat) |
 | `/termeni-si-conditii` | 301 | excepție |  | — |  |
-| `/termeni-si-conditii/` | 200 | importat | Page#12 (termeni-si-conditii) | `/termeni-si-conditii/` | ro(draft) |
+| `/termeni-si-conditii/` | 200 | importat, nepublicat (excepție) | Page#12 (termeni-si-conditii) | `/termeni-si-conditii/` | ro(draft) |
 | `/tiny-house-23/` | 200 | importat | CatalogItem#1 (tiny-house-23) | `/tiny-house-23/` | ro(publicat) |
 | `/tiny-house-caransebes/` | 200 | importat | CatalogItem#8 (tiny-house-caransebes) | `/tiny-house-caransebes/` | ro(publicat) |
 | `/en/` | 200 | importat | Page#1 (home) | `/en/` | ro(publicat) en(publicat) |
@@ -453,16 +455,16 @@ Gazde externe legate din pagini: www.facebook.com (2), x.com (1), dribbble.com (
 | `/en/contact-us/` | 404 | excepție |  | — |  |
 | `/en/contact/` | 200 | importat | Page#3 (contact) | `/en/contact/` | ro(publicat) en(publicat) |
 | `/en/despre-noi/` | 200 | excepție | Page#7 (despre-noi) | — | ro(publicat) |
-| `/en/foisor-gradina-medias/` | 200 | importat | CatalogItem#10 (foisor-gradina-medias) | `/en/foisor-gradina-medias/` | ro(publicat) en(publicat) |
-| `/en/foisor-gratar-poiana-marului/` | 200 | importat | CatalogItem#15 (foisor-gratar-poiana-marului) | `/en/foisor-gratar-poiana-marului/` | ro(publicat) en(publicat) |
-| `/en/foisor-podreg-model-salard/` | 200 | importat | CatalogItem#13 (foisor-podreg-model-salard) | `/en/foisor-podreg-model-salard/` | ro(publicat) en(publicat) |
-| `/en/foisor-podreg-solovastru/` | 200 | importat | CatalogItem#12 (foisor-podreg-solovastru) | `/en/foisor-podreg-solovastru/` | ro(publicat) en(publicat) |
+| `/en/foisor-gradina-medias/` | 200 | importat | CatalogItem#10 (foisor-gradina-medias) | `/en/terase-foisoare/foisor-gradina-medias/` | ro(publicat) en(publicat) |
+| `/en/foisor-gratar-poiana-marului/` | 200 | importat | CatalogItem#15 (foisor-gratar-poiana-marului) | `/en/terase-foisoare/foisor-gratar-poiana-marului/` | ro(publicat) en(publicat) |
+| `/en/foisor-podreg-model-salard/` | 200 | importat | CatalogItem#13 (foisor-podreg-model-salard) | `/en/terase-foisoare/foisor-podreg-model-salard/` | ro(publicat) en(publicat) |
+| `/en/foisor-podreg-solovastru/` | 200 | importat | CatalogItem#12 (foisor-podreg-solovastru) | `/en/terase-foisoare/foisor-podreg-solovastru/` | ro(publicat) en(publicat) |
 | `/en/get-a-quote/` | 404 | excepție |  | — |  |
-| `/en/layouts/footer-main-style-1/` | 200 | importat | Page#17 (layouts--footer-main-style-1) | `/en/layouts/footer-main-style-1/` | ro(publicat) en(publicat) |
+| `/en/layouts/footer-main-style-1/` | 200 | importat | Page#17 (layouts--footer-main-style-1) | `/en/footer-main-style-1/` | ro(publicat) en(publicat) |
 | `/en/layouts/header-default-single/` | 200 | excepție | Page#23 (layouts--header-default-single) | — | ro(publicat) |
 | `/en/layouts/header-default/` | 200 | excepție | Page#14 (layouts--header-default) | — | ro(publicat) |
 | `/en/layouts/header-main-sticky/` | 200 | excepție | Page#16 (layouts--header-main-sticky) | — | ro(publicat) |
-| `/en/layouts/header-main-style-1/` | 200 | importat | Page#18 (layouts--header-main-style-1) | `/en/layouts/header-main-style-1/` | ro(publicat) en(publicat) |
+| `/en/layouts/header-main-style-1/` | 200 | importat | Page#18 (layouts--header-main-style-1) | `/en/header-main-style-1/` | ro(publicat) en(publicat) |
 | `/en/layouts/header-main-style-2/` | 200 | excepție | Page#19 (layouts--header-main-style-2) | — | ro(publicat) |
 | `/en/layouts/header-main-style-3/` | 200 | excepție | Page#20 (layouts--header-main-style-3) | — | ro(publicat) |
 | `/en/layouts/header-main-style-4/` | 200 | excepție | Page#21 (layouts--header-main-style-4) | — | ro(publicat) |
@@ -476,15 +478,15 @@ Gazde externe legate din pagini: www.facebook.com (2), x.com (1), dribbble.com (
 | `/en/proces/` | 200 | importat | Page#2 (proces) | `/en/proces/` | ro(publicat) en(publicat) |
 | `/en/scara-gornesti/` | 200 | excepție | CatalogItem#5 (scara-gornesti) | — | ro(publicat) |
 | `/en/scara-si-riflaje-cluj/` | 200 | excepție | CatalogItem#9 (scara-si-riflaje-cluj) | — | ro(publicat) |
-| `/en/scari-interioare-de-lemn-model-rastolita/` | 200 | importat | CatalogItem#27 (scari-interioare-de-lemn-model-rastolita) | `/en/scari-interioare-de-lemn-model-rastolita/` | ro(publicat) en(publicat) |
-| `/en/scari-interioare-de-lemn-model-reghin-barnutiu/` | 200 | importat | CatalogItem#29 (scari-interioare-de-lemn-model-reghin-barnutiu) | `/en/scari-interioare-de-lemn-model-reghin-barnutiu/` | ro(publicat) en(publicat) |
-| `/en/scari-interioare-de-lemn-model-reghin/` | 200 | importat | CatalogItem#23 (scari-interioare-de-lemn-model-reghin) | `/en/scari-interioare-de-lemn-model-reghin/` | ro(publicat) en(publicat) |
+| `/en/scari-interioare-de-lemn-model-rastolita/` | 200 | importat | CatalogItem#27 (scari-interioare-de-lemn-model-rastolita) | `/en/scari-interioare-lemn/scari-interioare-de-lemn-model-rastolita/` | ro(publicat) en(publicat) |
+| `/en/scari-interioare-de-lemn-model-reghin-barnutiu/` | 200 | importat | CatalogItem#29 (scari-interioare-de-lemn-model-reghin-barnutiu) | `/en/scari-interioare-lemn/scari-interioare-de-lemn-model-reghin-barnutiu/` | ro(publicat) en(publicat) |
+| `/en/scari-interioare-de-lemn-model-reghin/` | 200 | importat | CatalogItem#23 (scari-interioare-de-lemn-model-reghin) | `/en/scari-interioare-lemn/scari-interioare-de-lemn-model-reghin/` | ro(publicat) en(publicat) |
 | `/en/scari-interioare-lemn/` | 200 | importat | Category#3 (scari) | `/en/scari-interioare-lemn/` | ro(publicat) en(publicat) |
 | `/en/service-plus/` | 200 | excepție | Page#9 (service-plus) | — | ro(publicat) |
 | `/en/servicii/` | 200 | importat | Page#5 (servicii) | `/en/servicii/` | ro(publicat) en(publicat) |
 | `/en/shop/` |  | excepție |  | — |  |
-| `/en/terasa-budiu/` | 200 | importat | CatalogItem#4 (terasa-budiu) | `/en/terasa-budiu/` | ro(publicat) en(publicat) |
-| `/en/terasa-zefirului/` | 200 | importat | CatalogItem#7 (terasa-zefirului) | `/en/terasa-zefirului/` | ro(publicat) en(publicat) |
+| `/en/terasa-budiu/` | 200 | importat | CatalogItem#4 (terasa-budiu) | `/en/terase-foisoare/terasa-budiu/` | ro(publicat) en(publicat) |
+| `/en/terasa-zefirului/` | 200 | importat | CatalogItem#7 (terasa-zefirului) | `/en/terase-foisoare/terasa-zefirului/` | ro(publicat) en(publicat) |
 | `/en/terase-foisoare/` | 200 | importat | Category#4 (terase-foisoare) | `/en/terase-foisoare/` | ro(publicat) en(publicat) |
 | `/en/termeni-si-conditii/` | 200 | excepție | Page#12 (termeni-si-conditii) | — | ro(draft) |
 | `/en/tiny-house-23/` | 200 | excepție | CatalogItem#1 (tiny-house-23) | — | ro(publicat) |

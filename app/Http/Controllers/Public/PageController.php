@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Public;
 
 use App\Domain\Pricing\PricingService;
 use App\Domain\Seo\JsonLd;
+use App\Domain\Seo\LocaleFallback;
 use App\Domain\Seo\Meta;
 use App\Domain\Seo\Resolver;
 use App\Domain\Seo\Urls;
@@ -181,7 +182,7 @@ class PageController extends Controller
         $ids = array_slice(array_values(array_unique(array_filter(array_map('intval', explode(',', (string) $request->query('m')))))), 0, 3);
         $items = CatalogItem::query()->publishedIn()->with(self::ITEM_WITH)->whereIn('id', $ids)->get()
             ->sortBy(fn ($i) => array_search($i->id, $ids))->values();
-        $meta = new Meta(__('Compară modele'), null, Urls::abs('compara/'), [], true);
+        $meta = new Meta(__('Compară modele'), __('Pune alături modelele salvate: suprafață, camere, preț de pornire și ce include fiecare.'), Urls::abs('compara/'), [], true);
         $meta->crumb(__('Acasă'), Urls::system('home'))->crumb(__('Compară modele'));
         $keys = [];
         foreach ($items as $i) {
@@ -233,7 +234,17 @@ class PageController extends Controller
     /** Catch-all: category / model / CMS page in the current locale. Unpublished-in-locale => 404 (never the homepage). */
     public function resolve(Request $request, Resolver $resolver, PricingService $pricing, string $path = '')
     {
-        $entity = $resolver->resolve($path, app()->getLocale());
+        $locale = app()->getLocale();
+        $entity = $resolver->resolve($path, $locale);
+        if (! $entity && in_array($request->method(), ['GET', 'HEAD'], true)) {
+            // adresă veche a aceleiași entități (ex. /en/foisor-x/ mutat sub categoria lui): 301 către adresa actuală din aceeași limbă
+            $fallback = app(LocaleFallback::class);
+            $legacy = $fallback->entity($path, $locale);
+            $to = $legacy ? $fallback->publicUrl($legacy, $locale) : null;
+            if ($to !== null && trim($to, '/') !== trim(lpath($path, $locale), '/')) {
+                return redirect()->away($request->getBaseUrl().$to, 301);
+            }
+        }
 
         return match (true) {
             $entity instanceof Category => $this->category($request, $entity),

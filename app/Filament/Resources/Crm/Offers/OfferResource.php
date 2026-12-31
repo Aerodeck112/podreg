@@ -123,7 +123,7 @@ class OfferResource extends Resource
                         }),
                 ])
                 ->schema([
-                    Repeater::make('lines')->hiddenLabel()->addActionLabel('Adaugă linie')->reorderable()->cloneable()->collapsible()
+                    Repeater::make('lines')->label('Linii')->hiddenLabel()->addActionLabel('Adaugă linie')->reorderable()->cloneable()->collapsible()
                         ->itemLabel(fn (array $state) => trim(($state['code'] ?? '').' '.Str::limit((string) ($state['description'] ?? ''), 60)) ?: 'Linie nouă')
                         ->columns(12)->defaultItems(0)
                         ->schema([
@@ -158,7 +158,7 @@ class OfferResource extends Resource
             Section::make('Secțiuni de text')->description('Descriere generală, elemente constructive, delimitarea obiectului, condiții, valabilitate, mențiuni finale. Detaliul financiar și recapitularea se inserează după numărul de secțiuni indicat.')
                 ->collapsible()->schema([
                     TextInput::make('financial_after')->label('Detaliul financiar apare după secțiunea nr.')->numeric()->minValue(0)->maxValue(20)->default(3)->maxWidth('xs'),
-                    Repeater::make('sections')->hiddenLabel()->addActionLabel('Adaugă secțiune')->reorderable()->collapsible()->collapsed()
+                    Repeater::make('sections')->label('Secțiuni')->hiddenLabel()->addActionLabel('Adaugă secțiune')->reorderable()->collapsible()->collapsed()
                         ->itemLabel(fn (array $state) => $state['title'] ?? 'Secțiune nouă')->defaultItems(0)
                         ->schema([
                             Hidden::make('id'),

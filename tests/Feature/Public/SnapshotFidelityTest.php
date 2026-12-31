@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\Lead;
 use App\Models\Page;
 use App\Models\Quote;
+use App\Support\Settings;
 use App\View\Content;
 use App\View\ItemPresenter;
 use App\View\Nav;
@@ -316,6 +317,10 @@ class SnapshotFidelityTest extends PublicTestCase
     {
         $en = $this->entity('catalog_items', 'cabana-saint-denis');
         $this->assertContains('en', $en['published_locales']);
+        // EN neactivată la nivel de site (decizia 20): nimic public, 302 către RO
+        $this->assertSame('/cabane-case-lemn/cabana-saint-denis/', $this->get('/en/cabane-case-lemn/cabana-saint-denis/')->assertStatus(302)->headers->get('Location'));
+        $this->assertStringNotContainsString('hreflang="en"', $this->get('/cabane-case-lemn/cabana-saint-denis/')->getContent());
+        Settings::set('site.published_locales', ['ro', 'en']);
         $html = $this->get('/en/cabane-case-lemn/cabana-saint-denis/')->assertOk()->getContent();
         $this->assertStringContainsString('<html lang="en">', $html);
         $this->assertStringContainsString('hreflang="ro"', $html);

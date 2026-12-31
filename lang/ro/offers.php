@@ -28,7 +28,7 @@ return [
         'unit_price' => 'Preț unitar',
         'line_total' => 'Valoare',
         'chapter_total' => 'Total capitol',
-        'general_chapter' => 'Articole',
+        'general_chapter' => 'Alte articole',
         'optional' => 'opțional',
         'optional_not_included' => 'opțional, neinclus în total',
         'optional_items' => 'Opționale neincluse în total',

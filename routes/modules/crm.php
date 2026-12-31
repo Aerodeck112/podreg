@@ -16,9 +16,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware('web')->group(function () {
     Route::prefix('oferta')->name('crm.offer.')->group(function () {
-        Route::get('{token}', [OfferPublicController::class, 'show'])->middleware('throttle:30,1,offer-view')->name('public');
-        Route::get('{token}/pdf', [OfferPublicController::class, 'pdf'])->middleware('throttle:10,1,offer-pdf')->name('public.pdf');
-        Route::post('{token}/raspuns', [OfferPublicController::class, 'respond'])->middleware('throttle:6,1,offer-respond')->name('public.respond');
+        Route::get('{token}', [OfferPublicController::class, 'show'])->middleware(['throttle:private-token', 'throttle:30,1,offer-view'])->name('public');
+        Route::get('{token}/pdf', [OfferPublicController::class, 'pdf'])->middleware(['throttle:private-token', 'throttle:10,1,offer-pdf'])->name('public.pdf');
+        Route::post('{token}/raspuns', [OfferPublicController::class, 'respond'])->middleware(['throttle:private-token', 'throttle:6,1,offer-respond'])->name('public.respond');
     });
 
     Route::prefix('admin/crm')->name('crm.files.')->middleware(FilamentAuthenticate::class)->group(function () {

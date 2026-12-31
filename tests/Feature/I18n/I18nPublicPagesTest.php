@@ -61,8 +61,9 @@ class I18nPublicPagesTest extends PublicTestCase
     {
         $this->assertSame(['ro'], Urls::siteLocales());
         $this->get('/')->assertOk();
-        foreach (['/en/', '/fr/', '/bg/', '/en/contact/', '/fr/contact/', '/bg/kontakt/'] as $url) {
-            $this->get($url)->assertNotFound();
+        // limbă neactivată: nicio pagină; adresele ei merg temporar (302) către echivalentul în română
+        foreach (['/en/' => '/', '/fr/' => '/', '/bg/' => '/', '/en/contact/' => '/contact/', '/fr/contact/' => '/contact/', '/bg/kontakt/' => '/contact/'] as $url => $to) {
+            $this->assertSame($to, $this->get($url)->assertStatus(302)->headers->get('Location'), $url);
         }
     }
 

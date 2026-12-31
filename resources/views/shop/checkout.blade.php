@@ -150,10 +150,10 @@
                         <p class="small muted">{{ $terms->title }} — {{ __('versiunea') }} {{ $terms->version }}@if($terms->approved_at), {{ $terms->approved_at->timezone($tz)->format('d.m.Y') }}@endif</p>
                         <div class="shop-terms" tabindex="0" role="region" aria-label="{{ __('Textul termenilor și condițiilor') }}">{{ $terms->body }}</div>
                         <label class="check">
-                            <input type="checkbox" name="terms_accepted" value="1" required @error('terms_accepted') aria-invalid="true" @enderror>
+                            <input type="checkbox" name="terms_accepted" value="1" required @error('terms_accepted') aria-invalid="true" aria-describedby="err-terms-accepted" @enderror>
                             <span>{{ __('Am citit și accept termenii și condițiile, versiunea :v.', ['v' => $terms->version]) }}</span>
                         </label>
-                        @error('terms_accepted')<p class="shop-err">{{ $message }}</p>@enderror
+                        @error('terms_accepted')<p class="shop-err" id="err-terms-accepted">{{ $message }}</p>@enderror
                     </fieldset>
                 </div>
 

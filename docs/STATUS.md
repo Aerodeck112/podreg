@@ -20,7 +20,7 @@ Actualizat: 2026-12-31. Ramura: `claude/wizardly-hawking-6zb1s5`. Versiune: vezi
 
 ## Verificări
 
-- `php artisan test`: 531 teste, 531 trecute (31 dec. 2026, SQLite in-memory).
+- `php artisan test`: 553 teste, 553 trecute (31 dec. 2026, SQLite in-memory).
 - Instalare curată + actualizare A→B + pachete respinse + rollback: `scripts/test-update.sh sqlite|mysql` (73/73 fiecare), `scripts/test-htaccess.sh` (84/84).
 - Verificarea independentă în browser: `docs/QA-RAPORT.md`.
 

@@ -5,15 +5,18 @@ namespace Tests\Feature\Ops;
 use App\Domain\Ops\Security\Audit;
 use App\Domain\Ops\Security\Filament\Login;
 use App\Domain\Ops\Security\LoginThrottle;
+use App\Domain\Ops\Security\OpsAccess;
 use App\Domain\Ops\Security\Reauth;
 use App\Enums\Role;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SessionIdleTimeout;
 use App\Models\AuditLog;
 use App\Models\User;
+use App\Providers\OpsServiceProvider;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
@@ -59,6 +62,53 @@ class SecurityTest extends TestCase
     {
         $this->assertTrue(config('session.http_only'));
         $this->assertContains(config('session.same_site'), ['lax', 'strict']);
+    }
+
+    /** Drepturile de operare vin din harta de abilități a rolurilor, enumerate explicit; matricea nu s-a schimbat. */
+    public function test_ops_areas_follow_the_role_ability_map_with_unchanged_rights(): void
+    {
+        $expected = [
+            'update' => ['superadmin', 'admin'], 'backup' => ['superadmin', 'admin'], 'backup_download' => ['superadmin'],
+            'audit' => ['superadmin', 'admin'], 'system' => ['superadmin', 'admin'],
+        ];
+        $this->assertSame(array_keys($expected), OpsAccess::AREAS);
+        foreach (Role::cases() as $role) {
+            $user = $this->user($role);
+            foreach ($expected as $area => $roles) {
+                $allowed = in_array($role->value, $roles, true);
+                $this->assertSame($allowed, $role->can('ops.'.$area), "{$role->value} / ops.{$area}");
+                $this->assertSame($allowed, OpsAccess::can($area, $user), "OpsAccess {$role->value} / {$area}");
+                $this->assertSame($allowed, Gate::forUser($user)->allows('ops.'.$area), "Gate {$role->value} / ops.{$area}");
+            }
+        }
+        $inactive = $this->user(Role::Superadmin, extra: ['is_active' => false]);
+        $this->assertFalse(OpsAccess::can('system', $inactive));
+        $this->assertFalse(OpsAccess::can('necunoscut', $this->user(Role::Superadmin)));
+    }
+
+    /** Linkurile private cu token (ofertă, comandă, reluare) au limitatorul comun pe IP și pe token. */
+    public function test_public_token_routes_use_the_private_token_limiter(): void
+    {
+        $seen = 0;
+        foreach (app('router')->getRoutes() as $route) {
+            if (! in_array('token', $route->parameterNames(), true) || str_starts_with($route->uri(), 'admin') || str_starts_with($route->uri(), 'ops')) {
+                continue;
+            }
+            if (! preg_match('#(^|/)(oferta|comanda|tiny-house-22/reluare)/#', $route->uri())) {
+                continue;
+            }
+            $seen++;
+            $this->assertContains('throttle:private-token', $route->gatherMiddleware(), 'fără throttle:private-token: '.$route->uri());
+        }
+        $this->assertGreaterThanOrEqual(7, $seen);
+
+        config(['ops.security.rate_limits.private_token_per_minute' => 3]);
+        (new OpsServiceProvider($this->app))->boot();
+        $codes = [];
+        for ($i = 0; $i < 5; $i++) {
+            $codes[] = $this->get('/oferta/'.str_repeat('a', 40).$i)->getStatusCode(); // tokenuri diferite, același IP
+        }
+        $this->assertSame([404, 404, 404, 429, 429], $codes);
     }
 
     public function test_named_rate_limiters_exist(): void

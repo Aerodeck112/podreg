@@ -9,6 +9,7 @@ return [
     ],
     'offer' => [
         'sent' => ['subject' => 'Оферта от PODREG :reference'],
+        'client_response_internal' => ['subject' => 'Отговор на клиента по оферта :reference'],
     ],
     'order' => [
         'placed_client' => ['subject' => 'Вашата поръчка от PODREG :reference – инструкции за плащане'],

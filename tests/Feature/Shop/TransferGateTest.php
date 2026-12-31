@@ -94,7 +94,8 @@ class TransferGateTest extends ShopTestCase
     public function test_b2b_route_creates_a_dedicated_request_with_its_own_source(): void
     {
         $this->makeSellable();
-        $this->get('/tiny-house-22/pensiuni-comenzi-multiple/')->assertOk()->assertSee('Mai multe case, o singură discuție');
+        $this->get('/tiny-house-22/pensiuni-comenzi-multiple/')->assertOk()->assertSee('Mai multe case, o singură discuție')
+            ->assertSee('<meta name="description" content="Pentru pensiuni, campinguri', false); // QA m13
         $this->post('/tiny-house-22/informare/', ['kind' => 'b2b', 'name' => 'Pensiunea Test', 'phone' => '0752 000 000', 'units' => 4, 'privacy' => '1', 'idempotency_key' => 'b2b-12345678'])
             ->assertRedirect('/tiny-house-22/pensiuni-comenzi-multiple/#cerere');
         $lead = Lead::first();

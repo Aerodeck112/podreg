@@ -5,7 +5,7 @@
 @foreach([
   'Nume' => $lead->name, 'Telefon' => $lead->phone, 'E-mail' => $lead->email, 'Canal preferat' => $lead->preferred_channel,
   'Localitate' => trim(($lead->location ?? '').' '.($lead->country ?? '')), 'Model' => $lead->item?->t('title', 'ro'),
-  'Suprafață' => $lead->sqm ? $lead->sqm.' m²' : null, 'Stadiu' => $lead->project_stage,
+  'Suprafață' => $lead->sqm ? $lead->sqm.' m²' : null, 'Stadiu' => ($lead->project_stage instanceof \App\Enums\ProjectStage ? $lead->project_stage : \App\Enums\ProjectStage::tryFrom((string) $lead->project_stage))?->label() ?? $lead->project_stage,
   'Estimare' => $lead->estimate()?->format('ro'), 'Limbă' => $lead->locale, 'Pagină' => $lead->page_url,
 ] as $k => $v)
   @if($v)<tr><td style="padding:5px 8px;border-bottom:1px solid #DCE5DD;color:#68746B;width:35%">{{ $k }}</td><td style="padding:5px 8px;border-bottom:1px solid #DCE5DD">{{ $v }}</td></tr>@endif

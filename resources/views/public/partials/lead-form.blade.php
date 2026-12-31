@@ -1,6 +1,8 @@
 {{--
   Formular contextual unic. $form: model | contact | configurator. Funcționează fără JS (POST clasic + redirect cu mesaj)
   și păstrează starea la eroare (old()). Cheia de idempotență rămâne aceeași la retrimitere.
+  `novalidate`: validarea o face serverul (mesaje în limba paginii, lângă câmp, cu aria-invalid + aria-describedby și un
+  rezumat role="alert"), nu baloanele native ale browserului, care apar în limba browserului (QA m9).
 --}}
 @use('App\Enums\ProjectStage')
 @use('App\Http\Requests\Public\LeadRequest')
@@ -28,7 +30,7 @@
         @if($ok['note'])<p class="small">{{ $ok['note'] }}</p>@endif
     </div>
 @else
-<form id="{{ $fid }}" class="stack-lg" method="post" action="{{ lpath('cerere/') }}" enctype="multipart/form-data" data-lead-form
+<form id="{{ $fid }}" class="stack-lg" method="post" action="{{ lpath('cerere/') }}" enctype="multipart/form-data" data-lead-form novalidate
       data-txt-sending="{{ __('Se trimite…') }}" data-txt-done="{{ __('Cererea a fost înregistrată.') }}" data-txt-ref="{{ __('Referință') }}"
       data-txt-fix="{{ __('Verifică câmpurile marcate.') }}" data-txt-fail="{{ __('Cererea nu a putut fi trimisă. Încearcă din nou sau sună la :phone.', ['phone' => config('podreg.company.phone_display')]) }}"
       data-txt-offline="{{ __('Nu există conexiune. Datele au rămas în formular: încearcă din nou.') }}"

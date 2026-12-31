@@ -1642,7 +1642,7 @@
         "fetched_at": "2026-12-30 18:18:44",
         "exception_reason": null,
         "exception_kind": null,
-        "new_path": "/en/foisor-gradina-medias/",
+        "new_path": "/en/terase-foisoare/foisor-gradina-medias/",
         "in_csv": false,
         "csv_price_signal": null,
         "discovered_via": [
@@ -1668,7 +1668,7 @@
         "fetched_at": "2026-12-30 18:18:45",
         "exception_reason": null,
         "exception_kind": null,
-        "new_path": "/en/foisor-gratar-poiana-marului/",
+        "new_path": "/en/terase-foisoare/foisor-gratar-poiana-marului/",
         "in_csv": false,
         "csv_price_signal": null,
         "discovered_via": [
@@ -1694,7 +1694,7 @@
         "fetched_at": "2026-12-30 18:18:47",
         "exception_reason": null,
         "exception_kind": null,
-        "new_path": "/en/foisor-podreg-model-salard/",
+        "new_path": "/en/terase-foisoare/foisor-podreg-model-salard/",
         "in_csv": false,
         "csv_price_signal": null,
         "discovered_via": [
@@ -1720,7 +1720,7 @@
         "fetched_at": "2026-12-30 18:18:48",
         "exception_reason": null,
         "exception_kind": null,
-        "new_path": "/en/foisor-podreg-solovastru/",
+        "new_path": "/en/terase-foisoare/foisor-podreg-solovastru/",
         "in_csv": false,
         "csv_price_signal": null,
         "discovered_via": [
@@ -1772,7 +1772,7 @@
         "fetched_at": "2026-12-30 18:19:16",
         "exception_reason": null,
         "exception_kind": null,
-        "new_path": "/en/layouts/footer-main-style-1/",
+        "new_path": "/en/footer-main-style-1/",
         "in_csv": false,
         "csv_price_signal": null,
         "discovered_via": [
@@ -1871,7 +1871,7 @@
         "fetched_at": "2026-12-30 18:19:17",
         "exception_reason": null,
         "exception_kind": null,
-        "new_path": "/en/layouts/header-main-style-1/",
+        "new_path": "/en/header-main-style-1/",
         "in_csv": false,
         "csv_price_signal": null,
         "discovered_via": [
@@ -2231,7 +2231,7 @@
         "fetched_at": "2026-12-30 18:18:36",
         "exception_reason": null,
         "exception_kind": null,
-        "new_path": "/en/scari-interioare-de-lemn-model-rastolita/",
+        "new_path": "/en/scari-interioare-lemn/scari-interioare-de-lemn-model-rastolita/",
         "in_csv": false,
         "csv_price_signal": null,
         "discovered_via": [
@@ -2257,7 +2257,7 @@
         "fetched_at": "2026-12-30 18:18:39",
         "exception_reason": null,
         "exception_kind": null,
-        "new_path": "/en/scari-interioare-de-lemn-model-reghin-barnutiu/",
+        "new_path": "/en/scari-interioare-lemn/scari-interioare-de-lemn-model-reghin-barnutiu/",
         "in_csv": false,
         "csv_price_signal": null,
         "discovered_via": [
@@ -2283,7 +2283,7 @@
         "fetched_at": "2026-12-30 18:18:37",
         "exception_reason": null,
         "exception_kind": null,
-        "new_path": "/en/scari-interioare-de-lemn-model-reghin/",
+        "new_path": "/en/scari-interioare-lemn/scari-interioare-de-lemn-model-reghin/",
         "in_csv": false,
         "csv_price_signal": null,
         "discovered_via": [
@@ -2422,7 +2422,7 @@
         "fetched_at": "2026-12-31 05:50:46",
         "exception_reason": null,
         "exception_kind": null,
-        "new_path": "/en/terasa-budiu/",
+        "new_path": "/en/terase-foisoare/terasa-budiu/",
         "in_csv": false,
         "csv_price_signal": null,
         "discovered_via": [
@@ -2448,7 +2448,7 @@
         "fetched_at": "2026-12-31 05:50:53",
         "exception_reason": null,
         "exception_kind": null,
-        "new_path": "/en/terasa-zefirului/",
+        "new_path": "/en/terase-foisoare/terasa-zefirului/",
         "in_csv": false,
         "csv_price_signal": null,
         "discovered_via": [
@@ -3568,8 +3568,8 @@
         "content_hash": "19523527500cfdb85e1d24f2797f8a36b664599d5f04c67551d6db126dbf7a58",
         "extract_hash": "41ef24ac8e3b923c305c9463f5b9e1ee651279edc4bb95fe750bbdc95d93140d",
         "fetched_at": "2026-12-30 18:17:33",
-        "exception_reason": null,
-        "exception_kind": null,
+        "exception_reason": "Importat, dar NEPUBLICAT (decizia 15): textul conține tariful generic pe m², interzis în HTML de mandatul §5. Răspunde 404 până la decizia proprietarului; conținutul literal este păstrat ca ciornă.",
+        "exception_kind": "withheld",
         "new_path": "/termeni-si-conditii/",
         "in_csv": false,
         "csv_price_signal": null,

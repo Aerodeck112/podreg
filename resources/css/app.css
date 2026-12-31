@@ -314,7 +314,11 @@
         text-decoration: underline;
         text-underline-offset: 0.18em;
         cursor: pointer;
-        min-height: 24px;
+        /* țintă tactilă de 44 px fără a schimba aspectul textului (QA m12) */
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        min-width: 44px;
     }
     .link-btn:hover {
         color: var(--c-fir);
@@ -573,10 +577,16 @@
         margin-right: 0.4em;
         color: var(--c-line-strong);
     }
+    .crumbs li {
+        display: inline-flex;
+        align-items: center;
+    }
     .crumbs a {
         color: var(--c-muted);
-        display: inline-block;
-        padding-block: 0.3rem;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px; /* țintă tactilă (QA m12) */
+        min-width: 44px;
     }
 
     /* ---------- imagini ---------- */
@@ -2105,13 +2115,19 @@
 
 /* WCAG 2.5.8: standalone links keep a 24px minimum target */
 @layer components {
-    .site-footer p > a,
-    .site-footer li > a,
-    .prose p > a:only-child,
-    .stack p > a:only-child {
+    .site-footer p > a:not(.btn),
+    .site-footer li > a:not(.btn) {
         display: inline-block;
         min-height: 1.5rem;
         padding-block: 0.15rem;
+    }
+    /* linkul singur pe rând este o acțiune: țintă de 44 px. `:not(.btn)` — regula strivea butoanele la 27 px (QA m12). */
+    .prose p > a:only-child:not(.btn),
+    .stack p > a:only-child:not(.btn) {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--tap);
+        min-width: var(--tap);
     }
 }
 

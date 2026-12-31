@@ -127,7 +127,7 @@ final class Urls
     public static function alternates(Model $e): array
     {
         $out = [];
-        foreach (array_keys(config('podreg.locales')) as $l) {
+        foreach (self::siteLocales() as $l) { // o limbă neactivată la nivel de site nu apare în hreflang / sitemap / selectorul de limbă
             if (method_exists($e, 'isPublishedIn') && $e->isPublishedIn($l) && ($u = self::url($e, $l, true))) {
                 $out[$l] = $u;
             }

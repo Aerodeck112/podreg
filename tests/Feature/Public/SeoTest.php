@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Public;
 
+use App\Domain\Seo\Meta;
 use App\Models\Category;
 use App\Models\Page;
 use App\Models\Redirect;
@@ -9,8 +10,11 @@ use App\Support\Settings;
 
 class SeoTest extends PublicTestCase
 {
-    private function publishPoianaInEnglish(): void
+    private function publishPoianaInEnglish(bool $activateSiteLocale = true): void
     {
+        if ($activateSiteLocale) {
+            Settings::set('site.published_locales', ['ro', 'en']); // o limbă apare public doar dacă e activată la nivel de site
+        }
         $item = $this->item('poiana-marului');
         $item->update(['slug' => ['ro' => 'poiana-marului', 'en' => 'poiana-marului-cabin'], 'title' => ['ro' => 'Cabana Poiana Mărului', 'en' => 'Poiana Mărului Cabin'], 'published_locales' => ['ro', 'en']]);
         Category::where('code', 'cabane-case')->first()->update(['slug' => ['ro' => 'cabane-case-lemn', 'en' => 'log-cabins'], 'title' => ['ro' => 'Cabane și case din lemn', 'en' => 'Log cabins and houses'], 'published_locales' => ['ro', 'en']]);
@@ -68,24 +72,42 @@ class SeoTest extends PublicTestCase
         $this->assertStringContainsString('<link rel="canonical" href="'.config('app.url').'/en/log-cabins/poiana-marului-cabin/">', $en);
     }
 
-    public function test_unpublished_locale_is_404_not_homepage(): void
+    /** Decizia lead-ului după QA M2/M3: limba neactivată nu servește nimic; adresele ei merg 302 către echivalentul RO. */
+    public function test_unpublished_site_locale_redirects_temporarily_to_the_romanian_equivalent(): void
     {
-        $this->get('/en/')->assertNotFound();
-        $this->get('/en/contact/')->assertNotFound();
-        $this->get('/en/cabane-case-lemn/poiana-marului/')->assertNotFound();
-        $this->get('/fr/tiny-house-23/')->assertNotFound();
+        foreach (['/en/' => '/', '/en/contact/' => '/contact/', '/en/cabane-case-lemn/poiana-marului/' => '/cabane-case-lemn/poiana-marului/',
+            '/fr/tiny-house-23/' => '/tiny-house-23/', '/bg/kontakt/' => '/contact/', '/en/log-cabin-configurator/' => '/configurator-cabane-lemn/',
+            '/en/cabane-case-lemn/' => '/cabane-case-lemn/', '/en' => '/'] as $from => $to) {
+            $res = $this->get($from)->assertStatus(302);
+            $this->assertSame($to, $res->headers->get('Location'), $from);
+            $this->get($to)->assertOk();
+        }
+        $html = $this->get('/en/nu-exista/')->assertNotFound()->getContent(); // cale necunoscută: 404, nu prima pagină
+        $this->assertStringContainsString('<html lang="ro">', $html);
+        $this->assertDoesNotMatchRegularExpression('#(href|data-contact|action)="/(en|fr|bg)(/[^"]*)?"#', $html); // nici măcar pagina 404 nu leagă spre limba neactivată
+        $this->assertStringContainsString('data-locale="ro"', $html);
+        $this->post('/en/cerere/', [])->assertNotFound(); // nimic nu se trimite într-o limbă neactivată
         $this->get('/nu-exista/')->assertNotFound()->assertSee('Pagina aceasta nu există');
 
-        $this->publishPoianaInEnglish();
-        $this->get('/en/log-cabins/poiana-marului-cabin/')->assertOk();
-        $this->get('/en/log-cabins/')->assertOk();
-        $this->get('/en/cabane-case-lemn/poiana-marului/')->assertNotFound(); // slug RO sub /en/
-        $this->get('/en/')->assertNotFound();                                // paginile de sistem EN nu sunt încă publicate
-        $this->get('/fr/log-cabins/poiana-marului-cabin/')->assertNotFound();
+        // publicarea entității NU ajunge: limba trebuie activată la nivel de site
+        $this->publishPoianaInEnglish(false);
+        $res = $this->get('/en/log-cabins/poiana-marului-cabin/')->assertStatus(302);
+        $this->assertSame('/cabane-case-lemn/poiana-marului/', $res->headers->get('Location'));
+        $this->assertStringNotContainsString('hreflang="en"', $this->get('/cabane-case-lemn/poiana-marului/')->getContent());
+        $this->assertStringNotContainsString('/en/', $this->get('/cabane-case-lemn/poiana-marului/')->getContent());
+        $this->get('/sitemap-en.xml')->assertNotFound();
 
+        // la activare, redirecționarea dispare singură
         Settings::set('site.published_locales', ['ro', 'en']);
         $this->get('/en/')->assertOk();
         $this->get('/en/contact/')->assertOk();
+        $this->get('/en/log-cabins/poiana-marului-cabin/')->assertOk();
+        $this->get('/en/log-cabins/')->assertOk();
+        $res = $this->get('/en/cabane-case-lemn/poiana-marului/')->assertStatus(301); // adresa veche EN → adresa actuală EN
+        $this->assertSame('/en/log-cabins/poiana-marului-cabin/', $res->headers->get('Location'));
+        $this->get('/en/tiny-house-23/')->assertNotFound(); // netradus: fără pagină EN
+        $res = $this->get('/fr/log-cabins/poiana-marului-cabin/');
+        $this->assertContains($res->status(), [302, 404]);
     }
 
     public function test_draft_and_scheduled_items_are_not_public(): void
@@ -257,5 +279,13 @@ class SeoTest extends PublicTestCase
         }
         Settings::set('process.study_fee_confirmed', true);
         $this->assertStringNotContainsString('de confirmat', $this->get('/proces/')->getContent());
+    }
+
+    /** QA m13: descrierile generate din conținut nu lipesc cuvintele blocurilor vecine; paginile indexabile au descriere. */
+    public function test_generated_descriptions_keep_word_boundaries_and_key_pages_have_one(): void
+    {
+        $this->assertSame('Cabana Poiana Marului Cabana familiala, din grinzi.', Meta::clip('<h2>Cabana</h2><h3>Poiana Marului</h3><p>Cabana familiala<span>, din grinzi</span>.</p>'));
+        $this->assertSame('Lemn & piatră', Meta::clip('<p>Lemn &amp; piatră</p>'));
+        $this->assertMatchesRegularExpression('/<meta name="description" content="[^"]{40,}"/', $this->get('/compara/')->assertOk()->getContent());
     }
 }

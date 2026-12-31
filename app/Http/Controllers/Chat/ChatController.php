@@ -55,6 +55,7 @@ class ChatController extends Controller
             'sources' => $reply['sources'],
             'answered' => $reply['answered'],
             'handoff' => $reply['handoff'],
+            'handoff_open' => $reply['handoff_open'] ?? null, // ofertă de transfer încă deschisă (răspunsul curent e unul normal)
             'lead_reference' => $reply['lead_reference'],
             'context' => $conversation->item && $conversation->item->isPublishedIn($locale) ? (string) $conversation->item->t('title', $locale) : null,
             'contact' => $contact,

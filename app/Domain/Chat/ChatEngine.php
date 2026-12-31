@@ -64,7 +64,7 @@ class ChatEngine
 
     /**
      * @param  array<string,?string>  $fields  câmpuri din mini-formularul de transfer (nume, telefon, e-mail)
-     * @return array{text:string, sources:array, answered:bool, handoff:?array, lead_reference:?string, intent:?string, provider:string}
+     * @return array{text:string, sources:array, answered:bool, handoff:?array, handoff_open:?array, lead_reference:?string, intent:?string, provider:string}
      */
     public function handle(Conversation $c, string $text, ?string $action = null, array $fields = []): array
     {
@@ -97,6 +97,10 @@ class ChatEngine
 
         $reply += ['sources' => [], 'answered' => true, 'handoff' => null, 'lead_reference' => null, 'provider' => 'rules', 'flags' => [], 'tokens' => [0, 0, 0]];
         $reply['intent'] = $detected['intent'];
+        // oferta de transfer făcută mai devreme rămâne disponibilă lângă un răspuns normal, fără să-l înlocuiască (QA M4)
+        $open = $c->stateGet('handoff.stage');
+        $reply['handoff_open'] = $reply['handoff'] === null && ! $c->lead_id && in_array($open, ['offered', 'collecting'], true)
+            ? ['stage' => $open, 'fields' => $this->handoff->missing($c)] : null;
         if ($user) {
             $user->forceFill(['answered' => $reply['answered']])->save();
         }

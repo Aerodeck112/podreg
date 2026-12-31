@@ -211,7 +211,7 @@
     display: none;
 }
 .pchat__chip {
-    min-height: 2.25rem;
+    min-height: 2.75rem; /* 44 px: țintă tactilă (QA m12) */
     padding: 0.3rem 0.65rem;
     border: 1px solid var(--c-line-strong, #727d75);
     border-radius: 999px;
@@ -238,14 +238,14 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 1rem;
-    padding: 0.5rem 1rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
+    padding: 0.15rem 1rem calc(0.25rem + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid var(--c-line, #d0d5d1);
     font-size: var(--fs-xs, 0.8125rem);
 }
 .pchat__contact a {
     display: inline-flex;
     align-items: center;
-    min-height: 2rem;
+    min-height: 2.75rem; /* 44 px (QA m12) */
     color: var(--c-forest, #173f2d);
     font-weight: 700;
     text-underline-offset: 2px;

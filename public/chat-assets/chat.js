@@ -206,9 +206,16 @@
         log.scrollTop = node ? Math.max(0, node.offsetTop - log.offsetTop - 8) : log.scrollHeight;
     }
 
-    function handoffForm(h) {
+    // quiet = oferta făcută mai devreme rămâne sub un răspuns normal: nu mută derularea și păstrează ce s-a tastat deja
+    function handoffForm(h, quiet) {
         var old = log.querySelector('.pchat__form');
-        if (old) old.remove();
+        var kept = {};
+        if (old) {
+            Array.prototype.forEach.call(old.querySelectorAll('input'), function (i) {
+                kept[i.name] = i.value;
+            });
+            old.remove();
+        }
         if (!h || h.stage === 'done') return;
         var f = el('form', 'pchat__form');
         f.noValidate = true;
@@ -222,6 +229,7 @@
             i.name = name;
             i.autocomplete = auto;
             i.maxLength = name === 'email' ? 190 : 120;
+            if (quiet && kept[name]) i.value = kept[name];
             l.appendChild(i);
             f.appendChild(l);
             inputs[name] = i;
@@ -254,7 +262,8 @@
             var missingName = inputs.name && !v.name;
             var missingContact = inputs.phone && !(v.phone.replace(/\D/g, '').length >= 9 || /^\S+@\S+\.\S+$/.test(v.email));
             if (missingName || missingContact) {
-                err.textContent = form.invalid;
+                // cere doar ce lipsește (numele poate fi deja cunoscut din conversație)
+                err.textContent = (missingName && missingContact ? form.invalid : missingName ? form.invalid_name : form.invalid_contact) || form.invalid;
                 err.hidden = false;
                 (missingName ? inputs.name : inputs.phone).focus();
                 return;
@@ -268,6 +277,7 @@
             request({ action: 'handoff_cancel' });
         });
         log.appendChild(f);
+        if (quiet) return;
         reveal(f.previousElementSibling || f);
         track('chat_handoff_offer', {});
     }
@@ -315,7 +325,7 @@
                     contextEl.textContent = (ui.context || ':title').replace(':title', d.context);
                     contextEl.hidden = false;
                 }
-                handoffForm(d.handoff);
+                handoffForm(d.handoff || d.handoff_open, !d.handoff);
                 if (d.lead_reference && d.handoff && d.handoff.stage === 'done') track('chat_lead_created', {});
             })
             .catch(function () {

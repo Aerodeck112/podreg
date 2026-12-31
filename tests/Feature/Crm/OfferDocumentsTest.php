@@ -15,6 +15,7 @@ use App\Mail\OutboxMail;
 use App\Models\Offer;
 use App\Support\Settings;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
 use PhpOffice\PhpSpreadsheet\Calculation\Calculation;
 use PhpOffice\PhpSpreadsheet\IOFactory as SheetIO;
@@ -222,6 +223,37 @@ class OfferDocumentsTest extends TestCase
         app()->setLocale('ro');
     }
 
+    /** QA M1: e-mailul arată aceleași trei cifre ca PDF-ul (fără TVA, TVA, cu TVA), fără nota „Prețurile nu includ TVA” sub totalul brut. */
+    public function test_offer_email_shows_net_vat_and_gross_exactly_like_the_pdf(): void
+    {
+        $offer = $this->fullOffer('ro');
+        $m = app(OfferSender::class)->send($offer);
+        $html = $this->norm((new OutboxMail($m))->render());
+        $text = $this->norm(html_entity_decode(strip_tags($html)));
+        $pdf = $this->norm($this->pdfText(Storage::disk('local')->get($m->payload['attachments'][0]['path'])));
+        foreach (['Total fără TVA 14.550,84 EUR', 'TVA 21% 3.055,68 EUR', 'Total cu TVA 17.606,52 EUR'] as $row) {
+            $this->assertStringContainsString($row, $text, 'e-mail');
+            $this->assertStringContainsString($row, $pdf, 'PDF');
+        }
+        $this->assertStringNotContainsString('Prețurile nu includ TVA', $text);
+
+        // cifrele vin din snapshotul înghețat: o modificare ulterioară a rândului din bază nu schimbă e-mailul
+        Offer::whereKey($offer->id)->update(['total_minor' => 1, 'vat_minor' => 1, 'vat_rate_bp' => 900]);
+        $again = $this->norm(html_entity_decode(strip_tags((new OutboxMail($m->fresh()))->render())));
+        $this->assertStringContainsString('Total cu TVA 17.606,52 EUR', $again);
+        $this->assertStringContainsString('TVA 21% 3.055,68 EUR', $again);
+    }
+
+    public function test_offer_email_without_a_vat_figure_keeps_one_total_and_the_vat_note(): void
+    {
+        $offer = $this->offer($this->standardLines(), ['locale' => 'ro', 'vat_mode' => 'unknown', 'vat_rate_bp' => null]);
+        $m = app(OfferSender::class)->send($offer);
+        $text = $this->norm(html_entity_decode(strip_tags((new OutboxMail($m))->render())));
+        $this->assertStringContainsString('Regimul TVA se confirmă la contractare', $text);
+        $this->assertStringNotContainsString('Total cu TVA', $text);
+        $this->assertStringNotContainsString('Total fără TVA', $text);
+    }
+
     public function test_quick_orientative_quote_pdf_from_lead_snapshot_can_be_sent_locally_without_the_rate(): void
     {
         config(['podreg.pricing.generic_test_mode' => true]);
@@ -250,5 +282,15 @@ class OfferDocumentsTest extends TestCase
         $this->actingAs($sales)->get("/admin/crm/oferte/{$offer->id}/docx")->assertOk();
         $this->actingAs($sales)->get("/admin/crm/oferte/{$offer->id}/xlsx")->assertOk();
         $this->assertNotSame(200, $this->actingAs($sales)->get("/admin/crm/oferte/{$offer->id}/exe")->status());
+    }
+
+    /** QA m16: liniile fără capitol, într-o ofertă cu capitole, stau sub „Alte articole” (nu sub un „Articole” care pare titlul întregului tabel). */
+    public function test_lines_without_a_chapter_are_grouped_under_other_items(): void
+    {
+        $expected = ['ro' => 'Alte articole', 'en' => 'Other items', 'fr' => 'Autres articles', 'bg' => 'Други позиции'];
+        foreach ($expected as $locale => $label) {
+            $flat = Arr::dot(require lang_path("{$locale}/offers.php"));
+            $this->assertSame([$label], array_values(array_filter($flat, fn ($k) => str_ends_with($k, 'general_chapter'), ARRAY_FILTER_USE_KEY)), $locale);
+        }
     }
 }

@@ -83,10 +83,11 @@ class SeoController extends Controller
     private function entries(string $locale): array
     {
         $out = [];
-        if (in_array($locale, Urls::siteLocales(), true)) {
-            foreach (['home', 'configurator', 'contact', 'process', 'services', 'about', 'projects'] as $name) {
-                $out[] = ['loc' => Urls::system($name, $locale, true), 'lastmod' => null, 'alternates' => Urls::systemAlternates($name), 'images' => []];
-            }
+        if (! in_array($locale, Urls::siteLocales(), true)) {
+            return $out; // limbă neactivată: niciun URL în sitemap, indiferent de starea entităților
+        }
+        foreach (['home', 'configurator', 'contact', 'process', 'services', 'about', 'projects'] as $name) {
+            $out[] = ['loc' => Urls::system($name, $locale, true), 'lastmod' => null, 'alternates' => Urls::systemAlternates($name), 'images' => []];
         }
         foreach (Category::query()->publishedIn($locale)->orderBy('position')->get() as $c) {
             if ($c->isPublishedIn($locale) && ($u = Urls::url($c, $locale, true)) && empty(((array) $c->t('seo', $locale, false))['noindex'])) {

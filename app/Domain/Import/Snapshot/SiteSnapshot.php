@@ -2,6 +2,7 @@
 
 namespace App\Domain\Import\Snapshot;
 
+use App\Domain\Import\Reports\SourceDestinations;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
@@ -253,6 +254,9 @@ final class SiteSnapshot
                 $stats['revisions']++;
             }
         }
+
+        // destinația reală a fiecărui URL sursă + excepțiile explicite pentru conținutul importat și nepublicat (QA M2)
+        $stats['destinations'] = array_sum(app(SourceDestinations::class)->sync());
 
         return $stats;
     }

@@ -124,6 +124,39 @@ class Order extends Model
         return Money::of(max(0, $this->deposit_minor - $this->paid_minor), $this->currency);
     }
 
+    /**
+     * Sumele comenzii așa cum sunt ACUM, pentru payloadul unui e-mail din outbox (QA M5): mesajul se redă mai târziu
+     * (coadă, cron, reîncercări) și trebuie să arate starea din clipa evenimentului, nu pe cea de la trimitere.
+     *
+     * @return array<string,mixed>
+     */
+    public function amountsSnapshot(): array
+    {
+        $due = $this->dueNow()->minor > 0 ? $this->dueNow()->minor : $this->balance()->minor;
+
+        return [
+            'currency' => $this->currency,
+            'total_minor' => (int) $this->total_minor,
+            'deposit_minor' => (int) $this->deposit_minor,
+            'paid_minor' => (int) $this->paid_minor,
+            'balance_minor' => $this->balance()->minor,
+            'due_now_minor' => $due,
+            'balance_after_minor' => max(0, $this->balance()->minor - $due),
+            'payment_choice' => $this->payment_choice,
+            'fulfillment_status' => $this->fulfillment_status,
+            'reserved_until' => $this->reserved_until?->toIso8601String(),
+            'taken_at' => now()->toIso8601String(),
+        ];
+    }
+
+    /** Snapshotul din payload, completat (pentru mesajele vechi, fără snapshot) cu starea curentă. */
+    public function amountsFor(array $payload): array
+    {
+        $a = $payload['amounts'] ?? null;
+
+        return is_array($a) && isset($a['total_minor'], $a['currency']) ? $a + $this->amountsSnapshot() : $this->amountsSnapshot();
+    }
+
     public function overpaid(): Money
     {
         return Money::of(max(0, $this->paid_minor - $this->total_minor), $this->currency);

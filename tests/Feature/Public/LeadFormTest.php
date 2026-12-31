@@ -153,4 +153,35 @@ class LeadFormTest extends PublicTestCase
         $this->assertSame('contact', Lead::first()->source);
         $this->assertSame(0, Quote::count());
     }
+
+    /**
+     * QA m9: validarea formularului de cerere este a serverului, cu mesaje vizibile și anunțate (rezumat role="alert",
+     * aria-invalid + aria-describedby pe câmp), în limba paginii — nu baloanele native ale browserului.
+     */
+    public function test_request_form_shows_and_announces_server_side_validation_messages(): void
+    {
+        $from = '/cabane-case-lemn/poiana-marului/';
+        $html = $this->get($from)->assertOk()->getContent();
+        $this->assertMatchesRegularExpression('/<form id="cerere-model"[^>]*\sdata-lead-form novalidate/s', $html);
+        $this->assertMatchesRegularExpression('/<div data-form-status role="alert"\s+hidden/', $html);
+
+        $bad = $this->modelPayload(['name' => '', 'email' => 'nu-e-adresa', 'privacy' => '']);
+        $this->from($from)->post('/cerere/', $bad)->assertRedirect();
+        $html = $this->get($from)->getContent();
+        $this->assertMatchesRegularExpression('/<div data-form-status role="alert"\s+class="notice notice--error">\s*Verifică câmpurile marcate\./', $html);
+        foreach (['name', 'email', 'privacy'] as $field) {
+            $this->assertMatchesRegularExpression('/name="'.$field.'"[^>]*aria-invalid=true aria-describedby=err-cerere-model-'.$field.'[\s>]/', $html, $field);
+            $this->assertMatchesRegularExpression('/<p class="error" id="err-cerere-model-'.$field.'">[^<]{8,}<\/p>/u', $html, $field);
+        }
+        $this->assertStringNotContainsString('validation.', $html);
+        $this->assertSame(0, Lead::count());
+
+        // același răspuns pentru calea cu JavaScript (mesajele pe care scriptul le pune lângă câmpuri)
+        $json = $this->postJson('/api/leads', $bad)->assertStatus(422)->json('errors');
+        $this->assertStringNotContainsString('validation.', json_encode($json));
+        $this->assertNotEmpty($json['name'][0]);
+        // succesul este anunțat (role="status") și primește focus
+        $this->from($from)->post('/cerere/', ['name' => 'Ion Test', 'email' => 'ion@example.test', 'privacy' => '1'] + $bad)->assertSessionHas('lead_ok');
+        $this->assertMatchesRegularExpression('/<div class="notice notice--ok stack" role="status" id="cerere-model" tabindex="-1">/', $this->get($from)->getContent());
+    }
 }
