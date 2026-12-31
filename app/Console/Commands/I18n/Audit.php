@@ -4,6 +4,7 @@ namespace App\Console\Commands\I18n;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Arr;
+use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Finder\Finder;
 
 /**
@@ -56,7 +57,7 @@ class Audit extends Command
         $report = $this->analyse($locales);
 
         if ($this->option('json')) {
-            $this->line(json_encode($report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+            $this->output->writeln(json_encode($report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), OutputInterface::OUTPUT_RAW);
         } else {
             $this->render($report);
         }
@@ -156,6 +157,9 @@ class Audit extends Command
         $dynamic = [];
         $calls = 0;
         $add = function (string $key, string $rel) use (&$keys) {
+            if ($key === '' || preg_match('/\{\w+\}/', $key)) {
+                return; // exemple din comentarii: __("mail.{type}.subject")
+            }
             $keys[$key] ??= ['public' => false, 'files' => []];
             $keys[$key]['public'] = $keys[$key]['public'] || ! self::isAdmin($rel);
             if (! in_array($rel, $keys[$key]['files'], true) && count($keys[$key]['files']) < 5) {

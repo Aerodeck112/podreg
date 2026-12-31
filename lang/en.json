@@ -667,7 +667,7 @@
     "Transportul la amplasament și montajul pe teren.": "Transport to the site and on-site assembly.",
     "Transportul și amplasarea se calculează separat, după adresa ta.": "Transport and positioning are calculated separately, based on your address.",
     "Tranzacția cu referința :ref este deja înregistrată. Aceeași tranzacție nu se înregistrează de două ori.": "The transaction with reference :ref is already recorded. The same transaction is not recorded twice.",
-    "Tranziția :from :to nu este permisă.": "The transition :from → :to is not allowed.",
+    "Tranziția :from → :to nu este permisă.": "The transition :from → :to is not allowed.",
     "Trei niveluri": "Three storeys",
     "Trei răspunsuri despre locul casei. Dacă nu știi ceva, alege „Nu știu” — verificăm noi.": "Three answers about where the house will stand. If there is something you do not know, choose ‘I don’t know’ — we will check.",
     "Trei răspunsuri. Dacă putem calcula, vezi separat transportul, macaraua și amplasarea. Dacă nu, îți cerem acordul să verificăm și revenim cu o cotație.": "Three answers. If we can calculate, you see transport, crane and positioning separately. If not, we ask for your consent to check and come back with a quote.",
