@@ -1,11 +1,42 @@
-# STATUS — PODREG 2027
+# PODREG 2027 — stare
 
-Actualizat: 2026-12-30 (sesiunea 1). Legendă: ✅ implementat și testat · 🟡 în lucru · ⏳ în așteptare (date/acces) · 🧪 simulat.
+Actualizat: 2026-12-31. Ramura: `claude/wizardly-hawking-6zb1s5`. Versiune: vezi `VERSION`.
+**Producția NU este declarată gata.** Lista a ceea ce lipsește este la final. Criteriile de acceptare, cu dovezi: `docs/ACCEPTANCE.md`.
 
-## Fundație (lead tehnic)
-- ✅ Laravel 13 + Filament 5, structură modulară, rute pe limbi (ro rădăcină, /en, /fr, /bg).
-- ✅ Contracte comune: catalog/CMS, prețuri versionate cu aprobare, oferte, lead-uri, outbox, audit, revizii, redirecturi, hărți ID vechi.
-- ✅ `Money`, `LegacyPriceParser`, `PricingService`, `QuoteRecorder`, `LeadIntake`, `LeadScorer`, `Outbox` + `outbox:process`.
-- ✅ Teste de regresie comercială (§5 și §12 Configurator) și fluxul model → deviz → lead → outbox → e-mail local.
+## Module
 
-## Module (vezi secțiunile completate de fiecare agent mai jos)
+| Modul | Stare | Unde | Documentație |
+|---|---|---|---|
+| Fundație (bani, preț, cereri, outbox, roluri, traduceri) | implementat, testat | `app/Support`, `app/Domain/{Pricing,Crm,Outbox}` | `docs/DECISIONS.md` |
+| Site public (SSR, configurator inline, SEO) | implementat, testat; conținut importat identic cu site-ul | `app/Http/Controllers/Public`, `resources/views/public`, `app/Domain/Seo` | `docs/DESIGN.md`, `docs/SEO-PLAN.md` |
+| CMS | implementat, testat; parțial: salvare automată în wizard, subtitrări video | `app/Filament/Resources/Cms`, `app/Domain/Cms` | `docs/MANUAL-PATRON.md`, `docs/CMS-BLOCURI.md` |
+| CRM și ofertare (PDF/DOCX/XLSX) | implementat, testat | `app/Filament/{Resources,Pages}/Crm`, `app/Domain/Offers` | — |
+| Magazin Tiny House 22 m² | implementat, testat; SKU real în ciornă, fără date comerciale | `app/Domain/Shop`, `resources/views/shop` | `docs/CHECKLIST-TINY22.md` |
+| Import WordPress + CRM vechi | site-ul public importat din pagini; CRM-ul real NEimportat (doar date de probă) | `app/Domain/Import` | `docs/MIGRATION.md` |
+| Asistent AI | implementat, testat; furnizor extern doar simulat | `app/Domain/Chat` | `docs/AI-ASISTENT.md` |
+| Instalare, actualizări, backup, securitate | implementat; demonstrat pe SQLite și MariaDB 10.11; cPanel real netestat | `app/Domain/Ops`, `public/install.php`, `scripts/` | `docs/INSTALARE-CPANEL.md`, `docs/UPDATE-ROLLBACK.md`, `docs/RECUPERARE.md`, `docs/SECURITATE.md` |
+| Localizare EN/FR/BG | interfața publică tradusă; nicio limbă activată | `lang/` | `docs/TRADUCERI.md` |
+| Conținut, concurență, campanie | propuneri, neaprobate | `docs/{CONCURENTA,COPY-REVIZUIT,CAMPANIE-IANUARIE}.md` | — |
+
+## Verificări
+
+- `php artisan test`: 531 teste, 531 trecute (31 dec. 2026, SQLite in-memory).
+- Instalare curată + actualizare A→B + pachete respinse + rollback: `scripts/test-update.sh sqlite|mysql` (73/73 fiecare), `scripts/test-htaccess.sh` (84/84).
+- Verificarea independentă în browser: `docs/QA-RAPORT.md`.
+
+## Ce lipsește pentru producție
+
+De la proprietar:
+- exporturile site-ului (WXR, dump SQL WordPress, `uploads`, Elementor, TranslatePress, SEO, redirecturi, formulare) și dump-ul + `storage/` al CRM-ului vechi;
+- confirmarea prețurilor (toate cele 26 de pe site au separator ambiguu), a cotei de TVA și a tarifului generic;
+- datele Tiny House 22 m² (preț, suprafețe, dotări, stoc, termen, zone de livrare, IBAN, termeni) — `docs/CHECKLIST-TINY22.md`;
+- datele firmei (CUI, Reg. Com., adresă, e-mail), conturile sociale reale, politica taxei de studiu;
+- textele legale validate de un jurist; șablonul de proformă validat de contabil;
+- revizia nativă a traducerilor FR și BG (și recitirea EN);
+- decizii: paginile demo ale temei, `/termeni-si-conditii/`, prețul neconfirmat în chat, devizul trimis automat, modelul AI extern și limitele de cost.
+
+Tehnic, neverificat în acest mediu:
+- un cont cPanel real (File Manager, Cron Jobs, limitele găzduirii), HTTPS real, SMTP real;
+- MySQL (Oracle) și alte versiuni de MariaDB decât 10.11; baze mari;
+- concurența reală la ultima unitate din stoc;
+- cheia de semnare a pachetelor trebuie generată și păstrată de proprietar (`php scripts/generate-signing-key.php`).
