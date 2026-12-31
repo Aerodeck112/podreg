@@ -64,6 +64,7 @@ class SkuReadiness
     public function transferBlockers(Sku $sku, ?string $locale = null, bool $ignoreStatus = false): array
     {
         $b = [];
+        $detail = [];
         if (! $ignoreStatus && $sku->status !== 'active') {
             $b[] = 'sku_not_active';
         }
@@ -85,10 +86,12 @@ class SkuReadiness
                     PaymentPlan::for($sku, $gross);
                 } catch (ShopException $e) {
                     $b[] = $e->reason;
+                    $detail[$e->reason] = $e->getMessage(); // spune și moneda contului care lipsește
                 }
             }
         }
-        if (! $sku->reservation_hours) {
+        // „fără termen” este valid numai dacă e ales explicit; ore necompletate = neconfigurat
+        if (! $sku->reservation_hours && ! $sku->reservation_no_expiry) {
             $b[] = 'reservation_hours_missing';
         }
         if (! TermsVersion::current('shop_terms', $locale)) {
@@ -100,7 +103,7 @@ class SkuReadiness
         }
         $out = [];
         foreach (array_unique($b) as $code) {
-            $out[$code] = __(self::MESSAGES[$code] ?? $code);
+            $out[$code] = $detail[$code] ?? __(self::MESSAGES[$code] ?? $code);
         }
 
         return $out;

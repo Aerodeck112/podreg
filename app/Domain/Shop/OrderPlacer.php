@@ -113,7 +113,9 @@ class OrderPlacer
                     'company_reg_no' => $isCompany ? ($d['company_reg_no'] ?? null) : null,
                 ], fn ($v) => $v !== null && $v !== '');
                 $title = $sku->c('name', $locale) ?: $sku->item?->t('title', $locale) ?: $sku->code;
-                $reservedUntil = now()->addHours($sku->reservation_hours);
+                // „fără termen de rezervare”: nicio scadență; rezervarea se eliberează numai manual (anulare din admin)
+                $reservedUntil = $sku->reservationOpenEnded() ? null : now()->addHours($sku->reservation_hours);
+                $followUpAt = $reservedUntil ?? now()->addDays(Order::STALE_UNPAID_DAYS);
 
                 $lead = $this->intake->submit(new LeadSubmission(
                     source: 'checkout', name: $d['name'], email: $d['email'], phone: $d['phone'],
@@ -122,11 +124,12 @@ class OrderPlacer
                     catalogItemId: $sku->catalog_item_id, landStatus: 'confirmed',
                     accessNotes: $d['site']['notes'] ?? null, locale: $locale, pageUrl: $d['page_url'] ?? null, utm: $cart->utm ?? [],
                     privacyAcknowledged: true, idempotencyKey: $idempotencyKey ? 'order:'.$idempotencyKey : null,
-                    estimateTotalMinor: $plan->total->minor, estimateCurrency: $plan->total->currency,
+                    estimateTotalMinor: ($plan->balanceByContract ? $plan->totalPrice : $plan->total)->minor,
+                    estimateCurrency: ($plan->balanceByContract ? $plan->totalPrice : $plan->total)->currency,
                     notifyClient: false, // clientul primește e-mailul comenzii, nu confirmarea generică
                 ));
                 // comanda intră la om indiferent de scor
-                $lead->forceFill(['needs_human' => true, 'next_action' => 'Verifică plata comenzii '.$number, 'next_action_at' => $reservedUntil])->save();
+                $lead->forceFill(['needs_human' => true, 'next_action' => 'Verifică plata comenzii '.$number, 'next_action_at' => $followUpAt])->save();
                 if ($isCompany && $lead->contact && ! $lead->contact->company_name) {
                     $lead->contact->forceFill(['type' => 'company', 'company_name' => $customer['company_name'] ?? null,
                         'company_tax_id' => $customer['company_tax_id'] ?? null, 'company_reg_no' => $customer['company_reg_no'] ?? null])->save();
@@ -146,6 +149,7 @@ class OrderPlacer
                     'price_currency' => $plan->totalPrice->currency, 'total_price_minor' => $plan->totalPrice->minor,
                     'currency' => $plan->total->currency, 'total_minor' => $plan->total->minor,
                     'deposit_minor' => $dueNow->minor, 'paid_minor' => 0, 'payment_choice' => $d['payment_choice'],
+                    'balance_mode' => $plan->balanceByContract ? 'contract' : 'ledger',
                     'product_snapshot' => [
                         'sku_id' => $sku->id, 'sku_code' => $sku->code, 'catalog_item_id' => $sku->catalog_item_id, 'title' => $title,
                         'sheet' => $sku->content[$locale] ?? null,
@@ -170,7 +174,10 @@ class OrderPlacer
                     'ab_variant' => $cart->ab_variant, 'utm' => $cart->utm, 'idempotency_key' => $idempotencyKey,
                 ]);
 
-                if ($d['payment_choice'] === 'deposit') {
+                if ($plan->balanceByContract) {
+                    // restul nu are cifră în moneda avansului: există o singură tranșă, avansul
+                    $order->installments()->create(['position' => 1, 'kind' => 'deposit', 'amount_minor' => $dueNow->minor, 'currency' => $dueNow->currency, 'due_at' => $reservedUntil]);
+                } elseif ($d['payment_choice'] === 'deposit') {
                     $order->installments()->create(['position' => 1, 'kind' => 'deposit', 'amount_minor' => $dueNow->minor, 'currency' => $dueNow->currency, 'due_at' => $reservedUntil]);
                     $order->installments()->create(['position' => 2, 'kind' => 'balance', 'amount_minor' => $plan->total->minus($dueNow)->minor, 'currency' => $dueNow->currency, 'due_at' => null]);
                 } else {
@@ -180,8 +187,9 @@ class OrderPlacer
                 StockReservation::create(['order_id' => $order->id, 'sku_id' => $sku->id, 'qty' => $order->stockQty(), 'status' => 'active', 'expires_at' => $reservedUntil]);
                 $cart->forceFill(['status' => 'converted', 'lead_id' => $lead->id])->save();
 
-                $lead->log('order_placed', "Comandă {$number} plasată (în așteptarea plății). Rezervare până la ".$reservedUntil->timezone(config('podreg.display_timezone'))->format('d.m.Y H:i').'.', ['order_id' => $order->id], null);
-                Audit::log('shop.order.placed', $order, null, ['number' => $number, 'total_minor' => $order->total_minor, 'currency' => $order->currency, 'deposit_minor' => $order->deposit_minor]);
+                $lead->log('order_placed', "Comandă {$number} plasată (în așteptarea plății). ".($reservedUntil ? 'Rezervare până la '.$reservedUntil->timezone(config('podreg.display_timezone'))->format('d.m.Y H:i').'.' : 'Rezervare fără termen: se eliberează numai prin anulare manuală.'), ['order_id' => $order->id], null);
+                Audit::log('shop.order.placed', $order, null, ['number' => $number, 'total_minor' => $order->total_minor, 'currency' => $order->currency, 'deposit_minor' => $order->deposit_minor,
+                    'price_currency' => $order->price_currency, 'total_price_minor' => $order->total_price_minor, 'balance_mode' => $order->balance_mode]);
 
                 $amounts = $order->fresh()->amountsSnapshot(); // sumele de la plasare călătoresc cu mesajul (QA M5)
                 $this->outbox->queue('order.placed_client', $d['email'], ['order_id' => $order->id, 'reference' => $number, 'amounts' => $amounts], $order, $locale, "order:{$order->id}:placed:client");

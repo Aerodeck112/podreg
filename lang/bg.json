@@ -890,5 +890,19 @@
     "a mai rămas un loc": "остава едно място",
     "locuri rămase: :n": "оставащи места: :n",
     "În stoc": "В наличност",
-    "Politica de cookies": "Политика за бисквитки"
+    "Politica de cookies": "Политика за бисквитки",
+    "Avans încasat": "Авансът е получен",
+    "Avansul este confirmat: prin această comandă nu mai ai nimic de virat.": "Авансът е потвърден: по тази поръчка няма какво повече да превеждате.",
+    "Avansul este încasat și confirmat.": "Авансът е получен и потвърден.",
+    "Conform contractului, după scăderea avansului": "Съгласно договора, след приспадане на аванса",
+    "De virat acum": "За превод сега",
+    "De virat acum: :sum, în contul în :cur.": "За превод сега: :sum, по сметката в :cur.",
+    "Preț fără TVA": "Цена без ДДС",
+    "Restul de plată": "Остатък за плащане",
+    "Restul de plată se achită conform contractului, după scăderea avansului.": "Остатъкът се плаща съгласно договора, след приспадане на аванса.",
+    "Rezervarea devine fermă după ce confirmăm încasarea în extras.": "Резервацията става окончателна, след като потвърдим постъпването по банковото извлечение.",
+    "Rezervarea devine fermă după ce confirmăm încasarea în extrasul bancar.": "Резервацията става окончателна, след като потвърдим постъпването по банковото извлечение.",
+    "Rezervarea rămâne valabilă până la confirmarea plății; o putem anula doar după ce te contactăm.": "Резервацията остава валидна до потвърждаване на плащането; можем да я отменим само след като се свържем с вас.",
+    "Se achită conform contractului, după scăderea avansului.": "Плаща се съгласно договора, след приспадане на аванса.",
+    "Total cu TVA": "Общо с ДДС"
 }

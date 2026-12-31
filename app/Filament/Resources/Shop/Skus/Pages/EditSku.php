@@ -34,7 +34,7 @@ class EditSku extends EditRecord
         foreach (array_keys(SkuResource::LIST_FIELDS) as $key) {
             $sheet[$key] = implode("\n", (array) ($sheet[$key] ?? []));
         }
-        $sheet['faq'] = implode("\n", array_map(fn ($f) => (empty($f['launch']) ? '' : '[lansare] ').($f['q'] ?? '').' | '.($f['a'] ?? ''), array_filter((array) ($sheet['faq'] ?? []), 'is_array')));
+        $sheet['faq'] = implode("\n", array_map(fn ($f) => (empty($f['launch']) ? '' : '[lansare] ').(empty($f['transfer']) ? '' : '[transfer] ').($f['q'] ?? '').' | '.($f['a'] ?? ''), array_filter((array) ($sheet['faq'] ?? []), 'is_array')));
         $data['sheet'] = $sheet;
         $data['deposit_fixed'] = MoneyInput::fromMinor($data['deposit_fixed_minor'] ?? null);
         $data['deposit_percent'] = isset($data['deposit_percent_bp']) ? rtrim(rtrim(number_format($data['deposit_percent_bp'] / 100, 2, ',', ''), '0'), ',') : null;
@@ -44,7 +44,7 @@ class EditSku extends EditRecord
 
     protected function handleRecordUpdate(Model $record, array $data): Model
     {
-        $before = $record->only(['launch_limit', 'launch_offline_contracts', 'launch_show_remaining', 'backorder_enabled', 'lead_time_days', 'delivery_mode', 'content', 'stock_qty', 'deposit_type', 'deposit_fixed_minor', 'deposit_percent_bp', 'payment_currency', 'reservation_hours', 'published_locales', 'allow_full_payment']);
+        $before = $record->only(['deposit_type', 'deposit_fixed_minor', 'deposit_currency', 'reservation_hours', 'reservation_no_expiry', 'launch_limit', 'launch_offline_contracts', 'launch_show_remaining', 'backorder_enabled', 'lead_time_days', 'delivery_mode', 'content', 'stock_qty', 'deposit_type', 'deposit_fixed_minor', 'deposit_percent_bp', 'payment_currency', 'reservation_hours', 'published_locales', 'allow_full_payment']);
         $sheet = [];
         foreach (array_keys(SkuResource::TEXT_FIELDS) as $key) {
             $value = trim((string) ($data['sheet'][$key] ?? ''));
@@ -61,10 +61,11 @@ class EditSku extends EditRecord
         $faq = [];
         foreach (preg_split('/\R/', (string) ($data['sheet']['faq'] ?? '')) as $line) {
             [$q, $a] = array_map('trim', explode('|', $line, 2) + [1 => '']);
-            $launchOnly = str_starts_with($q, '[lansare]');
-            $q = trim($launchOnly ? substr($q, strlen('[lansare]')) : $q);
+            $launchOnly = str_contains($q, '[lansare]');
+            $transferOnly = str_contains($q, '[transfer]');
+            $q = trim(str_replace(['[lansare]', '[transfer]'], '', $q));
             if ($q !== '' && $a !== '') {
-                $faq[] = ($launchOnly ? ['launch' => true] : []) + ['q' => $q, 'a' => $a];
+                $faq[] = ($launchOnly ? ['launch' => true] : []) + ($transferOnly ? ['transfer' => true] : []) + ['q' => $q, 'a' => $a];
             }
         }
         if ($faq !== []) {
@@ -92,7 +93,9 @@ class EditSku extends EditRecord
             'deposit_percent_bp' => $type === 'percent' ? MoneyInput::percentToBp($data['deposit_percent'] ?? '', 'data.deposit_percent') : null,
             'allow_full_payment' => (bool) ($data['allow_full_payment'] ?? true),
             'payment_currency' => $data['payment_currency'] ?? null,
-            'reservation_hours' => ($data['reservation_hours'] ?? null) === null || $data['reservation_hours'] === '' ? null : (int) $data['reservation_hours'],
+            'deposit_currency' => $type === 'fixed' ? ($data['deposit_currency'] ?? null) : null,
+            'reservation_no_expiry' => (bool) ($data['reservation_no_expiry'] ?? false),
+            'reservation_hours' => ! empty($data['reservation_no_expiry']) || ($data['reservation_hours'] ?? null) === null || $data['reservation_hours'] === '' ? null : (int) $data['reservation_hours'],
         ])->save();
 
         Audit::log('shop.sku.updated', $record, $before, $record->only(array_keys($before)), auth()->id());

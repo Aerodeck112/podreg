@@ -158,7 +158,11 @@
                     <fieldset>
                         <legend>4. {{ __('Cum plătești') }}</legend>
                         <div class="shop-radio">
-                            @if(in_array('deposit', $choices, true))
+                            @if($plan->balanceByContract)
+                            <label><input type="radio" name="payment_choice" value="deposit" checked required>
+                                <span><strong>{{ __('Avans') }} {{ $plan->deposit->format($l, true) }}</strong> {{ __('prin transfer bancar') }}
+                                <small>{{ __('De virat acum: :sum, în contul în :cur.', ['sum' => $plan->deposit->format($l, true), 'cur' => $plan->deposit->currency]) }} {{ __('Restul de plată se achită conform contractului, după scăderea avansului.') }}</small></span></label>
+                            @elseif(in_array('deposit', $choices, true))
                             <label><input type="radio" name="payment_choice" value="deposit" @checked($choice === 'deposit') required>
                                 <span><strong>{{ __('Avans') }} {{ $plan->deposit->format($l) }}</strong> {{ __('prin transfer bancar') }}
                                 <small>{{ __('Restul de :rest se achită conform termenilor.', ['rest' => $plan->total->minus($plan->deposit)->format($l)]) }}</small></span></label>
@@ -173,7 +177,9 @@
                         @if($plan->fx)
                             <p class="small notice">{{ __('Prețul este în :from, iar plata în :to, la cursul :rate (:source, din :date).', ['from' => $plan->fx['from'], 'to' => $plan->fx['to'], 'rate' => $plan->fx['rate'], 'source' => $plan->fx['source'], 'date' => \Illuminate\Support\Carbon::parse($plan->fx['rate_date'])->format('d.m.Y')]) }}</p>
                         @endif
-                        @if($totals->supply === 'made_to_order')
+                        @if($sku->reservationOpenEnded())
+                        <p class="small muted">{{ __('Rezervarea rămâne valabilă până la confirmarea plății; o putem anula doar după ce te contactăm.') }}</p>
+                        @elseif($totals->supply === 'made_to_order')
                         <p class="small muted">{{ __('Comanda rămâne rezervată :h ore de la plasare. Dacă plata nu este confirmată în acest interval, comanda expiră.', ['h' => $sku->reservation_hours]) }}</p>
                         @else
                         <p class="small muted">{{ __('Produsul se rezervă pentru tine :h ore de la plasarea comenzii. Dacă plata nu este confirmată în acest interval, rezervarea expiră.', ['h' => $sku->reservation_hours]) }}</p>
@@ -198,6 +204,12 @@
                         @include('shop.partials.breakdown')
                         @if($availability)<p class="small"><strong>{{ __('Disponibilitate') }}:</strong> {{ $availability }}</p>@endif
                         @if($plan->fx)<p class="small"><strong>{{ __('Total de plată') }}: {{ $plan->total->format($l) }}</strong></p>@endif
+                        @if($plan->balanceByContract)
+                        <dl class="shop-facts" data-due-now>
+                            <div><dt>{{ __('De virat acum') }}</dt><dd class="nums"><strong>{{ $plan->deposit->format($l, true) }}</strong></dd></div>
+                            <div><dt>{{ __('Restul de plată') }}</dt><dd>{{ __('Conform contractului, după scăderea avansului') }}</dd></div>
+                        </dl>
+                        @endif
                     </div>
                     <button type="submit" class="btn btn--block">{{ __('Comandă cu obligație de plată') }}</button>
                     <p class="small muted">{{ __('Datele tale sunt folosite pentru încheierea și derularea comenzii.') }} {{ __('Primești pe e-mail beneficiarul, IBAN-ul și referința de trecut pe ordinul de plată.') }}</p>

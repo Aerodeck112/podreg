@@ -21,15 +21,25 @@ use Illuminate\Support\Facades\Storage;
  * (reaplicare completă numai cu TINY22_LAUNCH_FORCE=1). Nu conține nicio cifră sau dotare care nu apare în ofertă:
  * ce nu a fost furnizat rămâne NULL și nu apare pe pagină (vezi docs/CHECKLIST-TINY22.md).
  *
- * NU introduce: cont bancar / IBAN, regulă de avans, termen de rezervare, termeni aprobați, garanție, tarife de
- * transport, prețul de după lansare. Până când acestea sunt introduse și aprobate în admin, pagina arată prețul și
- * primește cereri (LeadIntake), fără comandă cu transfer.
+ * Regula de plată (decizia proprietarului, 2026-12-31: „Avans 5000 RON, fără termen de rezervare”): avans fix de
+ * 5.000 RON, fără conversie valutară (prețul rămâne în EUR), rezervare care nu expiră automat. Se aplică o singură dată
+ * (`tiny22.payment_rule_seeded_at`), și pe o bază în care datele de lansare existau deja.
+ *
+ * NU introduce: cont bancar / IBAN, termeni aprobați, garanție, tarife de transport, prețul de după lansare. Până când
+ * contul în RON și termenii sunt introduși și aprobați în admin, pagina arată prețul și primește cereri (LeadIntake),
+ * fără comandă cu transfer.
  */
 class Tiny22LaunchSeeder extends Seeder
 {
     public const SOURCE = 'ofertă proprietar 2026-12-31';
 
     public const NAME = 'Tiny House PODREG – 22 m²';
+
+    public const PAYMENT_SOURCE = 'decizie proprietar 2026-12-31: „Avans 5000 RON, fără termen de rezervare”';
+
+    /** Apare pe pagină numai cât timp comanda cu transfer este deschisă; „:avans” vine din fișa produsului. */
+    public const FAQ_RESERVE = ['transfer' => true, 'q' => 'Cum rezerv?',
+        'a' => 'Plasezi comanda pe site și virezi avansul de :avans prin transfer bancar, cu referința comenzii. Rezervarea devine fermă după ce confirmăm încasarea. Restul de plată se achită conform contractului, după scăderea avansului.'];
 
     /** fișier => [colecție, cheie stabilă, focal_y, alt] — texte alternative descriptive; imaginile sunt „de prezentare”. */
     private const IMAGES = [
@@ -56,12 +66,32 @@ class Tiny22LaunchSeeder extends Seeder
         } else {
             $this->command?->info('Tiny 22: datele de lansare au fost deja aplicate; fișa, prețul și stocul se administrează din admin (nu le suprascriu).');
         }
+        if ($first || ! Settings::get('tiny22.payment_rule_seeded_at')) {
+            $this->paymentRule($sku->fresh());
+            Settings::set('tiny22.payment_rule_seeded_at', now()->toIso8601String(), 'shop');
+        }
         $media = $this->media($sku);
         if ($first) {
             $this->campaign($sku, $media['hero'] ?? null);
             Settings::set('tiny22.launch_seeded_at', now()->toIso8601String(), 'shop');
         }
         app(CampaignGate::class)->sync();
+    }
+
+    /** Avans fix 5.000 RON (fără curs, fără conversie) și rezervare fără termen. Contul bancar în RON NU se creează aici. */
+    private function paymentRule(Sku $sku): void
+    {
+        $content = $sku->content ?? [];
+        $faq = array_values(array_filter((array) ($content['ro']['faq'] ?? []), fn ($f) => is_array($f) && ($f['q'] ?? null) !== self::FAQ_RESERVE['q']));
+        $faq[] = self::FAQ_RESERVE;
+        $content['ro']['faq'] = $faq;
+        $sku->forceFill([
+            'deposit_type' => 'fixed', 'deposit_fixed_minor' => 500000, 'deposit_currency' => 'RON', 'deposit_percent_bp' => null,
+            'reservation_no_expiry' => true, 'reservation_hours' => null, 'content' => $content,
+        ])->save();
+        $sku->checklist()->where('key', 'deposit')->update(['value_note' => 'Avans fix 5.000 RON prin transfer, fără conversie valutară (prețul rămâne în EUR; restul se achită conform contractului). Fără termen de rezervare: rezervarea nu expiră automat, se eliberează numai prin anulare manuală — '.self::PAYMENT_SOURCE.'. Verificat automat de sistem.']);
+        $sku->checklist()->where('key', 'iban')->update(['value_note' => 'NEFURNIZAT. Verificat automat: fără cont bancar activ și aprobat în RON (moneda avansului) nu se acceptă transfer.']);
+        $sku->checklist()->where('key', 'beneficiary')->update(['value_note' => 'Se introduce de rolul Financiar odată cu contul bancar în RON. Verificat automat de sistem (cont activ și aprobat).']);
     }
 
     private function product(Sku $sku): void
@@ -210,7 +240,8 @@ class Tiny22LaunchSeeder extends Seeder
             '3. Nu sunt incluse în preț: obiectele sanitare (WC și chiuvetă); transportul și descărcarea, care se calculează separat, în funcție de locație.',
             '4. Amplasare: pe șasiu mobil, piloni sau fundație, în funcție de soluția aleasă și de condițiile terenului.',
             '5. Disponibilitate: din stoc sau la comandă, cu termen de execuție de 25 de zile.',
-            '6. DE COMPLETAT: avans și termen de plată, anulare și restituire, garanție, predare-primire, răspunderi, date de identificare ale vânzătorului.',
+            '6. Avans: 5.000 RON prin transfer bancar; restul se achită conform contractului, după scăderea avansului.',
+            '7. DE COMPLETAT: termenele de plată a restului, anulare și restituire, garanție, predare-primire, răspunderi, date de identificare ale vânzătorului.',
         ]);
         TermsVersion::create(['code' => 'shop_terms', 'version' => 1, 'locale' => 'ro', 'title' => 'Condiții de vânzare — Tiny House PODREG 22 m² (ciornă)',
             'body' => $body, 'body_sha256' => hash('sha256', $body), 'status' => 'draft']);

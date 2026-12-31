@@ -2,8 +2,9 @@
 
 Stare la 2026-12-31: **publicată în română** la `/tiny-house-22/` (indexabilă), cu datele reale din oferta proprietarului
 („TINY HOUSE PODREG – 22 m² | OFERTĂ DE LANSARE 2027”). Pagina arată prețul și primește **cereri** („Cere planurile și
-detaliile”, prin `LeadIntake`); **comanda cu transfer bancar este închisă** până când sunt introduse și aprobate datele
-care lipsesc (secțiunea „Ce lipsește”). Nimic din ce nu apare în ofertă nu a fost presupus: rămâne gol și nu apare pe site.
+detaliile”, prin `LeadIntake`); **comanda cu transfer bancar este închisă** până când există contul bancar în RON
+(IBAN + beneficiar, aprobat) și termenii de vânzare aprobați (secțiunea „Ce lipsește”). Regula de plată este completată:
+**avans 5.000 RON, fără termen de rezervare** (decizia proprietarului, 2026-12-31). Nimic din ce nu apare în ofertă nu a fost presupus: rămâne gol și nu apare pe site.
 
 Datele au fost încărcate cu `php artisan db:seed --class=Tiny22LaunchSeeder` (sigur în producție, idempotent: la a doua
 rulare nu suprascrie ce s-a schimbat din admin). Sursa fiecărei valori: „ofertă proprietar 2026-12-31”.
@@ -26,19 +27,32 @@ sistemul verifică la fiecare comandă condiția reală din secțiunea C.
 | Disponibilitate | stoc inițial **2**; cu stoc 0: „La comandă — termen de execuție **25 de zile**” (nu consumă stoc) | „Stoc și capacitate” |
 | Livrare | „Transportul și descărcarea se calculează separat, în funcție de locație” — fără tarif automat | „Livrare” |
 | Imagini | copertă, 4 imagini în galerie, plan; nota „Imagini de prezentare…” sub galerie | Media / Fișa de prezentare |
+| Avans | **5.000 RON** prin transfer bancar, în contul în RON; **fără conversie valutară** — prețul rămâne în EUR, restul „se achită conform contractului, după scăderea avansului” | „Plată” |
+| Rezervare | **fără termen**: nu expiră automat; se eliberează numai prin anularea comenzii din admin | „Plată” |
 | Campanie | card pe prima pagină + pop-up „Tiny House PODREG – 22 m² \| Ofertă de lansare 2027”, fără numărătoare | Magazin → Campanie |
 
 ### Cum funcționează regulile noi
 
 - **Preț de lansare pentru primele 10 contracte.** Se numără contractele *confirmate de om*: comenzi cu încasarea
   confirmată de rolul financiar + contractele semnate în afara site-ului, pe care le treci în câmpul „Contracte semnate
-  în afara site-ului”. O comandă plasată și neplătită ține un loc doar până îi expiră rezervarea. După al 10-lea contract
+  în afara site-ului”. O comandă plasată și neplătită ține un loc până la plată sau până la anularea ei manuală (rezervarea nu are termen). După al 10-lea contract
   confirmat pagina trece singură pe **„Necesită ofertă”** (fără preț, doar cerere) și campania se oprește. Pentru a
   continua vânzarea: aprobă un preț nou în fila „Prețuri” și golește câmpul „Număr de contracte la preț de lansare”.
 - **Câte au rămas** nu se afișează public decât dacă bifezi „Afișează public câte au rămas” (implicit ascuns).
 - **Stoc / la comandă.** Cât există stoc, pagina arată „În stoc” și comanda rezervă o bucată. La stoc 0 produsul rămâne
   comandabil „la comandă”, cu termenul de execuție din fișă; aceste comenzi nu ating stocul. Actualizează stocul de mână
   când intră o bucată nouă în stoc.
+- **Avans fix în altă monedă decât prețul (5.000 RON la un preț în EUR).** Nu există curs și nu se convertește nimic.
+  Comanda înregistrează „de virat acum: 5.000,00 lei”, pe contul bancar în RON; totalul rămâne afișat în EUR (fără
+  TVA / TVA / cu TVA); restul de plată nu are nicio cifră pe site — „se achită conform contractului, după scăderea
+  avansului”. Registrul de plăți al comenzii este în RON și ține numai avansul. Confirmarea încasării avansului (rol
+  Financiar, din extras) face comanda fermă („Avans încasat”) și numără contractul de lansare. Restul încasat prin
+  contract NU se înregistrează pe această comandă.
+- **Fără termen de rezervare.** Comanda neplătită nu expiră: ține unitatea din stoc și locul la prețul de lansare până la
+  plată sau până o anulezi. Clientul vede: „Rezervarea rămâne valabilă până la confirmarea plății; o putem anula doar
+  după ce te contactăm.” Ca stocul să nu rămână blocat pe nevăzute, comenzile neplătite mai vechi de 7 zile apar
+  evidențiate în **Magazin → Comenzi** (filtrul „Neplătite de peste 7 zile”), pe panoul Magazin și în pagina comenzii;
+  de acolo se folosește „Anulează comanda”, care eliberează stocul și locul de lansare.
 - **Transport calculat separat.** Totalul comenzii este al casei (cu TVA). Clientul indică localitatea și soluția de
   amplasare (șasiu mobil / piloni / fundație / „nu știu încă”), fără niciun cost; transportul se cotează și se confirmă
   separat.
@@ -47,9 +61,8 @@ sistemul verifică la fiecare comandă condiția reală din secțiunea C.
 
 | Lipsă | Efect acum | Cine / unde |
 |---|---|---|
-| **IBAN + beneficiar** (cont în EUR) | Nu se acceptă transfer: pagina are doar „Cere planurile și detaliile” și telefon | rol Financiar → Magazin → Conturi bancare (introducere + aprobare) |
+| **IBAN + beneficiar** (cont în **RON**, moneda avansului) | Nu se acceptă transfer: pagina are doar „Cere planurile și detaliile” și telefon | rol Financiar → Magazin → Conturi bancare (introducere + aprobare) |
 | **Termeni de vânzare aprobați** (anulare, retur/restituire, garanție, predare) — există doar o ciornă nevalidată juridic | Nu se acceptă transfer | Magazin → Termeni și condiții, după validare juridică |
-| **Regula de avans și termenul de rezervare** (nefurnizate) | Nu se acceptă transfer | Produse de vânzare → „Plată” |
 | **Tarife de transport / descărcare** | Niciun cost de transport pe site; fiecare cerere se cotează de mână | — (sau Magazin → Zone de livrare + „Livrare: cost pe zone”) |
 | **Garanție** | Pagina nu menționează garanția | Fișa de prezentare, după document |
 | **Prețul de după lansare** | După 10 contracte: „Necesită ofertă”, fără preț | fila „Prețuri” |
@@ -59,8 +72,9 @@ sistemul verifică la fiecare comandă condiția reală din secțiunea C.
 | **Traduceri EN/FR/BG** ale fișei și ale termenilor | Pagina există doar în română | Produse de vânzare → limbi |
 | **Șablon de proformă** aprobat de contabilitate | Clientul primește „Instrucțiuni de plată”, nu proformă | — |
 
-**Când se deschide comanda cu transfer:** singură, în clipa în care există simultan cont bancar activ și aprobat în EUR,
-termeni aprobați în română, regulă de plată și termen de rezervare. Nu mai trebuie apăsat nimic. Dacă una dintre ele
+**Când se deschide comanda cu transfer:** singură, în clipa în care există simultan cont bancar activ și aprobat **în RON**
+și termeni aprobați în română (regula de avans și rezervarea sunt deja completate). Un cont doar în EUR nu deschide
+comanda: avansul se virează în lei. Nu mai trebuie apăsat nimic. Dacă una dintre ele
 dispare, pagina revine singură la cerere.
 
 ## Reguli care nu se negociază
@@ -106,10 +120,10 @@ dispare, pagina revine singură la cerere.
 | 17 | **Disponibilitate** (`availability`) | Stocul curent și termenul primei etape. | ☑ validat — stoc 2 / la comandă, termen de execuție 25 de zile |
 | 18 | **Preț** (`price`) | Preț aprobat, cu valabilitate. | ☑ validat — 14.000 EUR + TVA, primele 10 contracte; prețul de după lansare lipsește |
 | 19 | **Tratament fiscal** (`tax`) | TVA inclus/exclus și cota aplicabilă, confirmate de contabilitate. | ☑ validat — fără TVA („+ TVA”), cota din setări |
-| 20 | **Avans** (`deposit`) | Regula de avans (fix/procentual/integral) și termenul de rezervare. | ⚙ verificat automat — NEFURNIZAT; blochează transferul până la completare |
+| 20 | **Avans** (`deposit`) | Regula de avans (fix/procentual/integral) și termenul de rezervare. | ⚙ completat — avans fix 5.000 RON, fără termen de rezervare (decizie proprietar 2026-12-31); verificat automat |
 | 21 | **Condiții** (`terms`) | Termeni și condiții de vânzare, versiune aprobată. | ⚙ verificat automat — doar ciornă; blochează transferul până la aprobare |
-| 22 | **Beneficiar** (`beneficiary`) | Denumirea exactă a beneficiarului plății. | ⚙ verificat automat — se introduce odată cu contul bancar |
-| 23 | **IBAN** (`iban`) | Cont bancar activ, aprobat, în moneda de plată. | ⚙ verificat automat — NEFURNIZAT; fără cont aprobat nu se acceptă transfer |
+| 22 | **Beneficiar** (`beneficiary`) | Denumirea exactă a beneficiarului plății. | ⚙ verificat automat — se introduce odată cu contul bancar în RON |
+| 23 | **IBAN** (`iban`) | Cont bancar activ, aprobat, în moneda de plată. | ⚙ verificat automat — NEFURNIZAT; fără cont aprobat în RON nu se acceptă transfer |
 
 ## C. Condiții de sistem verificate automat la activare
 
@@ -120,7 +134,7 @@ Pe lângă punctele validate de mai sus, „Activează vânzarea” este refuzat
 | Preț aprobat, valabil, fără valoare ambiguă | Magazin → Produse de vânzare → Tiny 22 → fila „Prețuri” (aprobare: `pricing.approve`) |
 | TVA explicit (inclus sau exclus cu cotă) | același preț |
 | Regulă de avans (fix / procent / doar integral), avans mai mic decât totalul | Produse de vânzare → „Plată” |
-| Termen de rezervare (ore) | Produse de vânzare → „Plată” |
+| Termen de rezervare (ore) sau „Fără termen de rezervare” bifat explicit | Produse de vânzare → „Plată” |
 | Stoc confirmat ≥ 1 **sau** „la comandă” activ, cu termen de execuție | Produse de vânzare → „Stoc și capacitate” |
 | Preț de lansare încă disponibil (dacă există limită de contracte) | Produse de vânzare → „Preț de lansare limitat” |
 | Cont bancar activ și aprobat **în moneda de plată** | Magazin → Conturi bancare (rol financiar, parolă reconfirmată) |
@@ -133,9 +147,9 @@ epuizate, punct invalidat), pagina revine singură la modul informativ; comenzil
 ## D. Decizii rămase la proprietar
 
 - [x] Numele comercial, natura celor 22 m², prețul de lansare și condiția „primele 10 contracte”, stocul și termenul de execuție.
-- [ ] Beneficiarul, banca și IBAN-ul în EUR (rol Financiar).
-- [ ] Avansul (sumă fixă, procent sau doar plată integrală) și termenul de rezervare în ore.
-- [ ] Termenii de vânzare: anulare, restituire, livrare, garanție, răspunderi — validați juridic, apoi aprobați.
+- [x] Avansul: 5.000 RON, fără termen de rezervare.
+- [ ] Beneficiarul, banca și IBAN-ul contului în RON (rol Financiar).
+- [ ] Termenii de vânzare (inclusiv când și cum se achită restul după avans, și ce se întâmplă cu avansul la renunțare): anulare, restituire, livrare, garanție, răspunderi — validați juridic, apoi aprobați.
 - [ ] Prețul de după cele 10 contracte.
 - [ ] Garanția și fișa tehnică detaliată (izolație, tâmplărie, instalații, încălzire, racorduri, consumuri).
 - [ ] Dacă se afișează public câte contracte la preț de lansare au rămas (acum: nu).
@@ -145,9 +159,9 @@ epuizate, punct invalidat), pagina revine singură la modul informativ; comenzil
 
 ## E. Pașii pentru deschiderea comenzii cu transfer
 
-1. Financiar: Magazin → Conturi bancare → cont în EUR, introdus și aprobat.
-2. Produse de vânzare → „Plată”: regula de avans și termenul de rezervare.
-3. Magazin → Termeni și condiții: textul validat juridic, aprobat.
+1. Financiar: Magazin → Conturi bancare → cont în RON, introdus și aprobat.
+2. Magazin → Termeni și condiții: textul validat juridic, aprobat.
+3. (Făcut) Produse de vânzare → „Plată”: avans fix 5.000 RON, „Fără termen de rezervare”.
 4. Verifică pagina (butonul „Comandă cu transfer bancar” apare singur). Fă o comandă de probă cu cineva din echipă,
    confirm-o din extras și apoi anuleaz-o — o comandă de probă confirmată ar ocupa unul dintre cele 10 contracte.
 5. Treci în „Contracte semnate în afara site-ului” orice contract la preț de lansare încheiat prin telefon sau ofertă.

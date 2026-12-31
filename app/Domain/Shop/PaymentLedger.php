@@ -115,7 +115,7 @@ class PaymentLedger
 
         $cancelled = $order->fulfillment_status === 'cancelled';
         $order->financial_status = match (true) {
-            $paid >= $order->total_minor && $paid > 0 => 'paid',
+            $paid >= $order->total_minor && $paid > 0 => $order->balanceByContract() ? 'deposit_paid' : 'paid',
             $paid > 0 => 'partially_paid',
             $payments->where('type', 'refund')->isNotEmpty() => 'refunded',
             $cancelled => 'cancelled',

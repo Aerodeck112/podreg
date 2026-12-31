@@ -890,5 +890,19 @@
     "a mai rămas un loc": "one place left",
     "locuri rămase: :n": "places left: :n",
     "În stoc": "In stock",
-    "Politica de cookies": "Cookie policy"
+    "Politica de cookies": "Cookie policy",
+    "Avans încasat": "Deposit received",
+    "Avansul este confirmat: prin această comandă nu mai ai nimic de virat.": "The deposit is confirmed: there is nothing more to transfer through this order.",
+    "Avansul este încasat și confirmat.": "The deposit has been received and confirmed.",
+    "Conform contractului, după scăderea avansului": "As per the contract, after deducting the deposit",
+    "De virat acum": "To transfer now",
+    "De virat acum: :sum, în contul în :cur.": "To transfer now: :sum, to the :cur account.",
+    "Preț fără TVA": "Price excluding VAT",
+    "Restul de plată": "Remaining balance",
+    "Restul de plată se achită conform contractului, după scăderea avansului.": "The remaining balance is paid as per the contract, after deducting the deposit.",
+    "Rezervarea devine fermă după ce confirmăm încasarea în extras.": "The reservation becomes firm once we confirm the payment on our bank statement.",
+    "Rezervarea devine fermă după ce confirmăm încasarea în extrasul bancar.": "The reservation becomes firm once we confirm the payment on our bank statement.",
+    "Rezervarea rămâne valabilă până la confirmarea plății; o putem anula doar după ce te contactăm.": "The reservation stays valid until the payment is confirmed; we can cancel it only after contacting you.",
+    "Se achită conform contractului, după scăderea avansului.": "Paid as per the contract, after deducting the deposit.",
+    "Total cu TVA": "Total including VAT"
 }

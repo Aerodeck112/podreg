@@ -36,7 +36,7 @@ class ProofUploader
     /** @throws ShopException */
     public function store(Order $order, UploadedFile $file): PaymentProof
     {
-        if (in_array($order->fulfillment_status, ['cancelled'], true) || $order->financial_status === 'paid') {
+        if (in_array($order->fulfillment_status, ['cancelled'], true) || in_array($order->financial_status, ['paid', 'deposit_paid'], true)) {
             throw new ShopException('proof_not_needed', __('Pentru această comandă nu mai este necesară o dovadă de plată.'));
         }
         if ($order->proofs()->count() >= self::MAX_PER_ORDER) {

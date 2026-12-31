@@ -51,6 +51,8 @@ class ShopDashboard extends Page
             'mode' => $sku ? app(SkuReadiness::class)->mode($sku, 'ro') : 'off',
             'campaignLive' => app(CampaignGate::class)->isLive('ro'),
             'expiring' => Order::where('fulfillment_status', 'reserved')->whereNotNull('reserved_until')->where('reserved_until', '<=', now()->addDay())->orderBy('reserved_until')->limit(10)->get(),
+            'stale' => Order::staleUnpaid()->orderBy('created_at')->limit(10)->get(),
+            'staleCount' => Order::staleUnpaid()->count(),
             'toVerify' => Order::where('financial_status', 'in_verification')->orderBy('updated_at')->limit(10)->get(),
         ];
     }

@@ -19,6 +19,7 @@ class Order extends Model
         'in_verification' => 'În verificare',
         'partially_paid' => 'Plătită parțial',
         'paid' => 'Plătită integral',
+        'deposit_paid' => 'Avans încasat',
         'refunded' => 'Restituită',
         'cancelled' => 'Anulată',
     ];
@@ -43,6 +44,9 @@ class Order extends Model
         'transport_scheduled' => ['delivered'],
         'delivered' => ['handed_over'],
     ];
+
+    /** O comandă neplătită mai veche de atâtea zile este evidențiată în admin (rezervările fără termen nu expiră singure). */
+    public const STALE_UNPAID_DAYS = 7;
 
     protected $guarded = ['id'];
 
@@ -98,11 +102,37 @@ class Order extends Model
     }
 
     /** Unități luate efectiv din stoc (0 pentru comenzile „la comandă”). */
+    /** Neplătită, încă rezervată, mai veche de STALE_UNPAID_DAYS: cere o decizie manuală (contactare / anulare). */
+    public function isStaleUnpaid(): bool
+    {
+        return $this->fulfillment_status === 'reserved' && $this->paid_minor < $this->deposit_minor
+            && $this->created_at && $this->created_at->lt(now()->subDays(self::STALE_UNPAID_DAYS));
+    }
+
+    public function scopeStaleUnpaid($q)
+    {
+        return $q->where('fulfillment_status', 'reserved')->whereColumn('paid_minor', '<', 'deposit_minor')
+            ->where('created_at', '<', now()->subDays(self::STALE_UNPAID_DAYS));
+    }
+
     public function stockQty(): int
     {
         return $this->supply === 'made_to_order' ? 0 : (int) $this->qty;
     }
 
+    /** Restul se achită conform contractului: registrul comenzii ține numai avansul, în moneda lui. */
+    public function balanceByContract(): bool
+    {
+        return $this->balance_mode === 'contract';
+    }
+
+    /** Totalul produsului în moneda prețului (cu TVA), așa cum a fost la plasare. */
+    public function totalPrice(): Money
+    {
+        return Money::of($this->total_price_minor, $this->price_currency);
+    }
+
+    /** Suma urmărită în registru; la „rest conform contractului” este avansul, nu prețul casei. */
     public function total(): Money
     {
         return Money::of($this->total_minor, $this->currency);
@@ -142,6 +172,12 @@ class Order extends Model
 
         return [
             'currency' => $this->currency,
+            'balance_mode' => $this->balance_mode ?: 'ledger',
+            'price_currency' => $this->price_currency,
+            'total_price_minor' => (int) $this->total_price_minor,
+            'net_price_minor' => $this->price_snapshot['net_minor'] ?? null,
+            'vat_price_minor' => $this->price_snapshot['vat_minor'] ?? null,
+            'vat_rate_bp' => $this->price_snapshot['vat_rate_bp'] ?? null,
             'total_minor' => (int) $this->total_minor,
             'deposit_minor' => (int) $this->deposit_minor,
             'paid_minor' => (int) $this->paid_minor,

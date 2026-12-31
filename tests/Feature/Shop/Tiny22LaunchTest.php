@@ -51,12 +51,16 @@ class Tiny22LaunchTest extends ShopTestCase
         $this->sku = Sku::tiny22();
     }
 
-    /** Ce NU a venit de la proprietar și trebuie introdus în admin: termeni aprobați, regulă de plată, termen de rezervare. */
+    /**
+     * Termeni aprobați (de test) + regula clasică „plată integrală în moneda prețului, rezervare 72 h”, ca testele din
+     * acest fișier să acopere prețul de lansare, stocul și livrarea. Regula reală (avans 5.000 RON, fără termen) este
+     * testată în Tiny22DepositTest.
+     */
     private function completeCommercialRules(): void
     {
         TermsVersion::where('code', 'shop_terms')->delete();
         TermsVersion::create(['code' => 'shop_terms', 'version' => 1, 'locale' => 'ro', 'title' => 'Termeni TEST', 'body' => 'Text de test.', 'status' => 'approved', 'approved_by' => $this->admin->id, 'approved_at' => now()]);
-        $this->sku->forceFill(['deposit_type' => 'none', 'reservation_hours' => 72])->save();
+        $this->sku->forceFill(['deposit_type' => 'none', 'deposit_fixed_minor' => null, 'deposit_currency' => null, 'reservation_hours' => 72, 'reservation_no_expiry' => false])->save();
     }
 
     private function approveBankAccount(): void
@@ -358,7 +362,7 @@ class Tiny22LaunchTest extends ShopTestCase
         foreach (['heating', 'sleeping', 'kitchen', 'bathroom', 'you_prepare', 'transport_dimensions', 'first_stage'] as $unknown) {
             $this->assertArrayNotHasKey($unknown, $sheet, "„{$unknown}” nu a fost furnizat și nu se inventează");
         }
-        foreach (['deposit_type', 'deposit_fixed_minor', 'deposit_percent_bp', 'reservation_hours', 'payment_currency', 'capacity_per_month'] as $f) {
+        foreach (['deposit_percent_bp', 'reservation_hours', 'payment_currency', 'capacity_per_month'] as $f) {
             $this->assertNull($this->sku->getAttribute($f), "skus.{$f} nu a fost furnizat");
         }
         $this->assertSame(0, BankAccount::count(), 'seederul nu creează niciun cont bancar');

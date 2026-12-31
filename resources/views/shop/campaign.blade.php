@@ -14,8 +14,12 @@
     $launchOpen = $launch && $launch['available'];
     $launchClosed = $launch && ! $launch['available'];
     $days = $sku->lead_time_days ? \App\Models\Shop\Sku::daysLabel($sku->lead_time_days) : null;
-    $faq = collect($sku->c('faq') ?? [])->filter(fn ($f) => is_array($f) && ! empty($f['q']) && ! empty($f['a']) && (empty($f['launch']) || $launchOpen) && ($days || ! str_contains($f['a'], ':termen')))
-        ->map(fn ($f) => ['q' => $f['q'], 'a' => str_replace(':termen', (string) $days, $f['a'])])->values();
+    // avansul din fișă (în moneda lui); apare în răspunsuri numai când comanda cu transfer este deschisă
+    $advance = $sku->deposit_type === 'fixed' && $sku->deposit_fixed_minor
+        ? \App\Support\Money::of($sku->deposit_fixed_minor, $sku->deposit_currency ?: ($sku->payment_currency ?: ($price['currency'] ?? 'RON')))->format($l) : null;
+    $faq = collect($sku->c('faq') ?? [])->filter(fn ($f) => is_array($f) && ! empty($f['q']) && ! empty($f['a']) && (empty($f['launch']) || $launchOpen)
+            && (empty($f['transfer']) || $sales) && ($days || ! str_contains($f['a'], ':termen')) && ($advance || ! str_contains($f['a'], ':avans')))
+        ->map(fn ($f) => ['q' => $f['q'], 'a' => str_replace([':termen', ':avans'], [(string) $days, (string) $advance], $f['a'])])->values();
     $facts = array_filter([
         __('Disponibilitate') => $availability,
         __('Dimensiuni') => $sku->c('dimensions'),

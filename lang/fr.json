@@ -890,5 +890,19 @@
     "a mai rămas un loc": "il reste une place",
     "locuri rămase: :n": "places restantes : :n",
     "În stoc": "En stock",
-    "Politica de cookies": "Politique de cookies"
+    "Politica de cookies": "Politique de cookies",
+    "Avans încasat": "Acompte encaissé",
+    "Avansul este confirmat: prin această comandă nu mai ai nimic de virat.": "L’acompte est confirmé : vous n’avez plus rien à virer au titre de cette commande.",
+    "Avansul este încasat și confirmat.": "L’acompte a été encaissé et confirmé.",
+    "Conform contractului, după scăderea avansului": "Selon le contrat, après déduction de l’acompte",
+    "De virat acum": "À virer maintenant",
+    "De virat acum: :sum, în contul în :cur.": "À virer maintenant : :sum, sur le compte en :cur.",
+    "Preț fără TVA": "Prix hors TVA",
+    "Restul de plată": "Solde restant",
+    "Restul de plată se achită conform contractului, după scăderea avansului.": "Le solde restant est réglé selon le contrat, après déduction de l’acompte.",
+    "Rezervarea devine fermă după ce confirmăm încasarea în extras.": "La réservation devient ferme une fois l’encaissement confirmé sur notre relevé bancaire.",
+    "Rezervarea devine fermă după ce confirmăm încasarea în extrasul bancar.": "La réservation devient ferme une fois l’encaissement confirmé sur notre relevé bancaire.",
+    "Rezervarea rămâne valabilă până la confirmarea plății; o putem anula doar după ce te contactăm.": "La réservation reste valable jusqu’à la confirmation du paiement ; nous ne pouvons l’annuler qu’après vous avoir contacté.",
+    "Se achită conform contractului, după scăderea avansului.": "Réglé selon le contrat, après déduction de l’acompte.",
+    "Total cu TVA": "Total TTC"
 }

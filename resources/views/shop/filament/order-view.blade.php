@@ -17,15 +17,18 @@
         @foreach($openExceptions as $ex)
             <div class="shp-alert" role="alert"><strong>Excepție deschisă: {{ PaymentException::KINDS[$ex->kind] ?? $ex->kind }}.</strong> {{ $ex->note }} — se rezolvă din „Magazin → Excepții de plată”.</div>
         @endforeach
+        @if($order->isStaleUnpaid())
+            <div class="shp-alert" role="alert"><strong>Comandă neplătită de peste {{ \App\Models\Shop\Order::STALE_UNPAID_DAYS }} zile.</strong> Rezervarea {{ $order->reserved_until ? 'este încă activă' : 'nu are termen și nu expiră automat' }}: ține {{ $order->stockQty() > 0 ? 'o unitate din stoc' : 'un loc de producție' }}{{ $order->launch_price ? ' și un loc la prețul de lansare' : '' }}. Contactează clientul; dacă renunță, folosește „Anulează comanda” ca să le eliberezi.</div>
+        @endif
         @if($order->financial_status === 'in_verification')
             <div class="shp-note" style="margin-bottom:1rem"><strong>Clientul a încărcat o dovadă.</strong> Dovada nu este o încasare: caută transferul în extras (referința {{ $order->payment_reference }}) și abia apoi folosește „Confirmă încasare”.</div>
         @endif
 
         <div class="shp-grid shp-grid--4" style="margin-bottom:1rem">
-            <x-filament::section><p class="shp-kpi-label">Total comandă</p><p class="shp-kpi">{{ $m($order->total_minor) }}</p></x-filament::section>
+            <x-filament::section><p class="shp-kpi-label">{{ $order->balanceByContract() ? 'Total produs (cu TVA)' : 'Total comandă' }}</p><p class="shp-kpi">{{ $order->balanceByContract() ? $m($order->total_price_minor, $order->price_currency) : $m($order->total_minor) }}</p>@if($order->balanceByContract())<p class="shp-muted">Avans prin comandă: {{ $m($order->deposit_minor) }}. Restul: conform contractului (fără conversie valutară).</p>@endif</x-filament::section>
             <x-filament::section><p class="shp-kpi-label">Încasat confirmat (din extras)</p><p class="shp-kpi">{{ $m($order->paid_minor) }}</p></x-filament::section>
-            <x-filament::section><p class="shp-kpi-label">Sold de încasat</p><p class="shp-kpi">{{ $m($order->balance()->minor) }}</p></x-filament::section>
-            <x-filament::section><p class="shp-kpi-label">{{ $order->fulfillment_status === 'reserved' ? 'Rezervare valabilă până la' : 'Sumă de confirmare' }}</p><p class="shp-kpi" style="font-size:1.1rem">{{ $order->fulfillment_status === 'reserved' ? Shop::dt($order->reserved_until) : $m($order->deposit_minor) }}</p></x-filament::section>
+            <x-filament::section><p class="shp-kpi-label">{{ $order->balanceByContract() ? 'Avans de încasat' : 'Sold de încasat' }}</p><p class="shp-kpi">{{ $m($order->balance()->minor) }}</p></x-filament::section>
+            <x-filament::section><p class="shp-kpi-label">{{ $order->fulfillment_status === 'reserved' ? 'Rezervare valabilă până la' : 'Sumă de confirmare' }}</p><p class="shp-kpi" style="font-size:1.1rem">{{ $order->fulfillment_status === 'reserved' ? ($order->reserved_until ? Shop::dt($order->reserved_until) : 'fără termen (anulare manuală)') : $m($order->deposit_minor) }}</p></x-filament::section>
         </div>
 
         <div class="shp-grid shp-grid--2">
@@ -51,7 +54,7 @@
                     <dt>IBAN</dt><dd class="shp-mono">{{ trim(chunk_split($bank['iban'] ?? '', 4, ' ')) }}</dd>
                     <dt>Monedă</dt><dd>{{ $bank['currency'] ?? $cur }} · cont v{{ $bank['version'] ?? '?' }}</dd>
                     <dt>Referință</dt><dd class="shp-mono">{{ $order->payment_reference }}</dd>
-                    <dt>Mod de plată ales</dt><dd>{{ $order->payment_choice === 'full' ? 'Integral' : 'Avans, apoi rest' }}</dd>
+                    <dt>Mod de plată ales</dt><dd>{{ $order->payment_choice === 'full' ? 'Integral' : ($order->balanceByContract() ? 'Avans; restul conform contractului' : 'Avans, apoi rest') }}</dd>
                     <dt>Termeni acceptați</dt><dd>{{ $order->terms_snapshot['title'] ?? '' }} — v{{ $order->terms_snapshot['version'] ?? '?' }}, acceptați la {{ Shop::dt($order->created_at) }}</dd>
                 </dl>
                 <p class="shp-muted" style="margin-top:.6rem">Schimbarea ulterioară a contului bancar nu modifică aceste instrucțiuni.</p>

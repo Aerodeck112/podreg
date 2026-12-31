@@ -48,9 +48,16 @@
 
     <h2>{{ __('Situația comenzii') }}</h2>
     <table>
+        @if($order->balanceByContract())
+        <tr><th>{{ __('Total') }} ({{ __('TVA inclus') }})</th><td>{{ $order->totalPrice()->format($l, true) }}</td></tr>
+        <tr><th>{{ __('Avans') }}</th><td>{{ $order->deposit()->format($l, true) }}</td></tr>
+        <tr><th>{{ __('Încasat confirmat') }}</th><td>{{ $order->paid()->format($l, true) }}</td></tr>
+        <tr><th>{{ __('Restul de plată') }}</th><td>{{ __('Se achită conform contractului, după scăderea avansului.') }}</td></tr>
+        @else
         <tr><th>{{ __('Total comandă') }} ({{ __('TVA inclus') }})</th><td>{{ $order->total()->format($l, true) }}</td></tr>
         <tr><th>{{ __('Încasat confirmat') }}</th><td>{{ $order->paid()->format($l, true) }}</td></tr>
         <tr><th>{{ __('Sold după această plată') }}</th><td>{{ \App\Support\Money::of(max(0, $order->balance()->minor - $due->minor), $order->currency)->format($l, true) }}</td></tr>
+        @endif
         @if($order->fx_snapshot)<tr><th>{{ __('Curs aplicat') }}</th><td>1 {{ $order->fx_snapshot['from'] }} = {{ $order->fx_snapshot['rate'] }} {{ $order->fx_snapshot['to'] }} ({{ $order->fx_snapshot['source'] }}, {{ \Illuminate\Support\Carbon::parse($order->fx_snapshot['rate_date'])->format('d.m.Y') }})</td></tr>@endif
     </table>
 

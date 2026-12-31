@@ -20,7 +20,7 @@ Actualizat: 2026-12-31. Ramura: `claude/wizardly-hawking-6zb1s5`. Versiune: vezi
 
 ## Verificări
 
-- `php artisan test`: 595 teste, 595 trecute (31 dec. 2026, SQLite in-memory).
+- `php artisan test`: 603 teste, 603 trecute (31 dec. 2026, SQLite in-memory).
 - Instalare curată + actualizare A→B + pachete respinse + rollback: `scripts/test-update.sh sqlite|mysql` (73/73 fiecare), `scripts/test-htaccess.sh` (84/84).
 - Verificarea independentă în browser: `docs/QA-RAPORT.md`.
 
@@ -29,7 +29,7 @@ Actualizat: 2026-12-31. Ramura: `claude/wizardly-hawking-6zb1s5`. Versiune: vezi
 Decizii luate de proprietar la 2026-12-31 (vezi `docs/DECISIONS.md` 24–31): fără exporturi, prețurile de pe site aprobate ca atare, Tiny House 22 m² cu date reale, pagini demo eliminate, devizul pleacă doar cu „Aprob trimiterea”.
 
 De la proprietar:
-- pentru comanda online Tiny House 22 m²: IBAN și beneficiar (din panou, rol Financiar), regula de avans, termenul de rezervare, aprobarea termenilor de vânzare — `docs/CHECKLIST-TINY22.md`;
+- pentru comanda online Tiny House 22 m²: IBAN și beneficiar (din panou, rol Financiar), contul în RON și aprobarea termenilor de vânzare (avansul de 5.000 RON și rezervarea fără termen sunt setate) — `docs/CHECKLIST-TINY22.md`;
 - fișa tehnică Tiny House 22 m², tarifele de transport, prețul de după cele 10 contracte de lansare;
 - e-mail oficial, statutul de plătitor de TVA, reprezentant legal, conturi sociale;
 - confirmarea cotei de TVA (21% în setări) și a șablonului de proformă de către contabil;

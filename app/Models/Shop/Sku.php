@@ -40,7 +40,7 @@ class Sku extends Model
             'activated_at' => 'datetime',
             'launch_limit' => 'integer',
             'launch_offline_contracts' => 'integer',
-            'launch_show_remaining' => 'boolean',
+            'launch_show_remaining' => 'boolean', 'reservation_no_expiry' => 'boolean',
             'backorder_enabled' => 'boolean',
             'lead_time_days' => 'integer',
         ];
@@ -89,6 +89,12 @@ class Sku extends Model
     }
 
     /** Transportul se calculează separat (nu intră în totalul comenzii)? */
+    /** Rezervarea nu expiră automat (ales explicit în fișă); se eliberează numai manual. */
+    public function reservationOpenEnded(): bool
+    {
+        return (bool) $this->reservation_no_expiry;
+    }
+
     public function deliverySeparate(): bool
     {
         return $this->delivery_mode === 'separate';

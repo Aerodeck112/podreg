@@ -41,7 +41,13 @@
                 @empty
                     <p class="shp-muted">Nicio rezervare nu expiră în următoarele 24 de ore.</p>
                 @endforelse
-                <p class="shp-muted" style="margin-top:.5rem">Rezervările neplătite expiră automat, iar stocul se eliberează (job la 5 minute).</p>
+                <p class="shp-muted" style="margin-top:.5rem">Rezervările cu termen expiră automat, iar stocul se eliberează (job la 5 minute). Cele fără termen se eliberează numai prin anulare manuală.</p>
+                @if($staleCount)
+                    <div class="shp-alert" role="alert" style="margin-top:.75rem"><strong>Comenzi neplătite de peste {{ \App\Models\Shop\Order::STALE_UNPAID_DAYS }} zile: {{ $staleCount }}.</strong> Țin stoc și locuri la prețul de lansare. Contactează clientul sau anulează comanda.</div>
+                    @foreach($stale as $o)
+                        <p><a class="shp-link" href="{{ OrderResource::getUrl('view', ['record' => $o]) }}">{{ $o->number }}</a> — plasată la {{ Shop::dt($o->created_at) }} · {{ $o->customer['name'] ?? '' }} · {{ $o->financialLabel() }}</p>
+                    @endforeach
+                @endif
             </x-filament::section>
         </div>
 

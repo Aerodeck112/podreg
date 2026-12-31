@@ -84,7 +84,7 @@ class SkuResource extends Resource
             $sheet[] = Textarea::make("sheet.{$key}")->label($label)->rows(4)->helperText('Un element pe rând.');
         }
         $sheet[] = Textarea::make('sheet.faq')->label('Întrebări frecvente')->rows(8)->columnSpanFull()
-            ->helperText('O întrebare pe rând, în forma: Întrebare | Răspuns. Numai din date confirmate. „:termen” se înlocuiește cu termenul de execuție de mai jos. Un rând care începe cu [lansare] apare numai cât timp prețul de lansare este disponibil.');
+            ->helperText('O întrebare pe rând, în forma: Întrebare | Răspuns. Numai din date confirmate. „:termen” se înlocuiește cu termenul de execuție de mai jos. Un rând care începe cu [lansare] apare numai cât timp prețul de lansare este disponibil; unul cu [transfer] numai cât timp comanda cu transfer este deschisă („:avans” = avansul din secțiunea Plată).');
 
         return $schema->components([
             Section::make('Stare')->columns(2)->schema([
@@ -129,15 +129,21 @@ class SkuResource extends Resource
             Section::make('Plată')->columns(3)->schema([
                 Select::make('deposit_type')->label('Regula de avans')->live()
                     ->options(['fixed' => 'Avans fix', 'percent' => 'Avans procentual', 'none' => 'Doar plată integrală'])->placeholder('Neconfigurat — blochează comanda'),
-                TextInput::make('deposit_fixed')->label('Avans fix (în moneda de plată)')->regex(MoneyInput::PATTERN)->helperText(MoneyInput::HELP)
+                TextInput::make('deposit_fixed')->label('Avans fix')->regex(MoneyInput::PATTERN)->helperText(MoneyInput::HELP)
                     ->visible(fn (Get $get) => $get('deposit_type') === 'fixed')->requiredIf('deposit_type', 'fixed'),
+                Select::make('deposit_currency')->label('Moneda avansului fix')->options(Shop::CURRENCIES)->placeholder('Moneda de plată')
+                    ->visible(fn (Get $get) => $get('deposit_type') === 'fixed')
+                    ->helperText('Dacă diferă de moneda prețului, NU se face conversie: comanda cere doar avansul, în această monedă, pe contul bancar din aceeași monedă. Totalul rămâne în moneda prețului, iar restul se achită conform contractului.'),
                 TextInput::make('deposit_percent')->label('Avans (%)')->regex('/^\d{1,3}([.,]\d{1,2})?$/')
                     ->visible(fn (Get $get) => $get('deposit_type') === 'percent')->requiredIf('deposit_type', 'percent'),
                 Toggle::make('allow_full_payment')->label('Permite plata integrală')->inline(false),
                 Select::make('payment_currency')->label('Moneda de plată')->options(Shop::CURRENCIES)->placeholder('Aceeași cu a prețului')
                     ->helperText('Dacă diferă de moneda prețului, este nevoie de o regulă de curs aprobată.'),
+                Toggle::make('reservation_no_expiry')->label('Fără termen de rezervare')->inline(false)->live()
+                    ->helperText('Rezervarea nu expiră automat: stocul și locul la prețul de lansare rămân ținute până la plată sau până anulezi comanda. Comenzile neplătite mai vechi de 7 zile apar evidențiate în Magazin → Comenzi.'),
                 TextInput::make('reservation_hours')->label('Termen de rezervare (ore)')->integer()->minValue(1)->maxValue(720)
-                    ->helperText('Cât rămâne rezervat produsul până la confirmarea încasării.'),
+                    ->visible(fn (Get $get) => ! $get('reservation_no_expiry'))
+                    ->helperText('Cât rămâne rezervat produsul până la confirmarea încasării. Necompletat = comanda rămâne închisă.'),
                 Toggle::make('proforma_enabled')->label('Proformă PDF')->inline(false)->disabled()
                     ->helperText('Oprită: necesită un șablon de proformă aprobat de contabilitate.'),
             ]),
