@@ -38,6 +38,13 @@ class LeadRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
+        // Formularul cu JS trimite la /api/leads (fără prefix de limbă): mesajele de validare urmează limba paginii.
+        $locale = $this->input('locale');
+        $known = array_is_list($all = (array) config('podreg.locales', [])) ? $all : array_keys($all);
+        if (is_string($locale) && in_array($locale, $known, true)) {
+            app()->setLocale($locale);
+        }
+
         $this->merge([
             'option_ids' => array_values(array_filter(array_map('intval', (array) $this->input('option_ids', [])))),
             'budget_unknown' => $this->boolean('budget_unknown'),
