@@ -900,5 +900,21 @@
     "Montajul": "Le montage",
     "Pe șantier, grinzile se așază în ordinea marcajelor, rând peste rând, până la cosoroabă.": "Sur le chantier, les madriers sont posés dans l’ordre des marquages, rang après rang, jusqu’à la sablière.",
     "Meșteri PODREG montând pereții din grinzi ai unei cabane": "Artisans PODREG montant les murs en madriers d’un chalet",
-    "Rezultatul: o casă din lemn masiv făcută să rămână.": "Le résultat : une maison en bois massif faite pour durer."
+    "Rezultatul: o casă din lemn masiv făcută să rămână.": "Le résultat : une maison en bois massif faite pour durer.",
+    "Cât costă :name?": "Combien coûte :name ?",
+    "Prețul afișat pornește de la :sum, :vat.": "Le prix affiché commence à :sum, :vat.",
+    "Prețul afișat este :sum, :vat.": "Le prix affiché est de :sum, :vat.",
+    "Condiția de livrare: :terms.": "Condition de livraison : :terms.",
+    "Suma finală se stabilește prin ofertă, după configurația aleasă și locul construcției.": "Le montant final est fixé par une offre, selon la configuration choisie et le lieu de construction.",
+    ":m construiți": ":m construits",
+    ":m utili": ":m utiles",
+    "Ce suprafață are :name?": "Quelle est la surface de :name ?",
+    "Prețurile afișate pornesc de la :low (:a) și ajung la :high (:b), :vat.": "Les prix affichés vont de :low (:a) à :high (:b), :vat.",
+    "Cât costă modelele din categoria „:name”?": "Combien coûtent les modèles de la catégorie « :name » ?",
+    "Fiecare pagină de model arată ce cuprinde prețul.": "Chaque page de modèle indique ce que comprend le prix.",
+    "Ce suprafețe au modelele din categoria „:name”?": "Quelles sont les surfaces des modèles de la catégorie « :name » ?",
+    "Între :min (:a) și :max (:b), suprafață construită.": "Entre :min (:a) et :max (:b), surface construite.",
+    "Realizare PODREG, Răstolița. Vezi fotografii, detalii și devizul orientativ.": "Réalisation PODREG, Răstolița. Voir les photos, les détails et le devis indicatif.",
+    "Realizare PODREG, Răstolița. Vezi fotografiile și cere o ofertă.": "Réalisation PODREG, Răstolița. Voir les photos et demander une offre.",
+    "Folosim cookies necesare pentru funcționarea site-ului. Cu acordul tău, folosim și cookies Google de măsurare și de publicitate, ca să îmbunătățim paginile și reclamele. Poți schimba alegerea oricând din subsol.": "Nous utilisons des cookies nécessaires au fonctionnement du site. Avec votre accord, nous utilisons aussi des cookies Google de mesure et de publicité, afin d’améliorer les pages et les annonces. Vous pouvez modifier votre choix à tout moment depuis le pied de page."
 }

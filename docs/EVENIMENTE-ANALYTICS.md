@@ -6,6 +6,9 @@ Taxonomia de evenimente pentru site, magazin și CRM. Varianta structurată: `da
 
 Maparea către evenimentele standard GA4 și Meta este făcută din cunoștințele noastre despre cele două platforme, **fără** reverificarea documentației lor în această sesiune; numele standard (`view_item`, `generate_lead`, `add_to_cart`, `begin_checkout`, `purchase`; `ViewContent`, `Lead`, `AddToCart`, `InitiateCheckout`, `Purchase`, `CustomizeProduct`, `FindLocation`, `SubmitApplication`, `AddPaymentInfo`) trebuie confirmate la implementare.
 
+
+> **Implementat în 0.1.2** (`resources/js/core/google.js`): `view_item`, `generate_lead`, `phone_click` și restul evenimentelor din browser, către GA4, Ads sau Tag Manager, după acord. Neimplementat: Meta, `purchase` trimis de pe server și `order_placed` către Google (pagina comenzii este privată).
+
 ## De confirmat cu proprietarul
 
 1. Există proprietate GA4 și Pixel Meta pentru podreg.ro? Cine le administrează? (ID-urile și tokenul CAPI nu se pun în repository.)

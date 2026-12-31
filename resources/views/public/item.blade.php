@@ -30,6 +30,7 @@
     ];
 @endphp
 <x-layouts.public :seo="$meta" body-class="page-item page-item--{{ $template }}">
+    <div hidden data-track-view="view_model" data-track-params="{{ json_encode(['item_id' => $item->id, 'item_name' => $title] + ($price['state'] === 'public' ? ['value' => $standard['known_minor'] / 100, 'currency' => $standard['currency']] : [])) }}"></div>
     <div class="wrap" style="padding-top:var(--s-4)">
         <header class="stack" style="margin-bottom:var(--s-5)">
             <div class="chips">
@@ -105,16 +106,7 @@
                     </section>
                 @endif
 
-                @if($item->faqs->where('is_active', true)->isNotEmpty())
-                    <section class="faq stack" aria-labelledby="faq-title">
-                        <h2 class="h2" id="faq-title">{{ __('Întrebări frecvente') }}</h2>
-                        @foreach($item->faqs->where('is_active', true) as $faq)
-                            @if($faq->t('question', null, false) || app()->getLocale() === 'ro')
-                                <details><summary>{{ $faq->t('question') }}</summary><div class="prose">{!! class_exists(\App\Domain\Cms\HtmlSanitizer::class) ? \App\Domain\Cms\HtmlSanitizer::clean($faq->t('answer')) : e($faq->t('answer')) !!}</div></details>
-                            @endif
-                        @endforeach
-                    </section>
-                @endif
+                @include('public.partials.faq')
             </div>
 
             {{-- Configurator inline: rezumat permanent, opțiuni compatibile, deviz rapid în pagină --}}

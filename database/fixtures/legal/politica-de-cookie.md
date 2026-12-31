@@ -4,7 +4,7 @@ Această pagină îți arată exact ce cookie-uri și ce date păstrează site-u
 
 - Cookie-urile necesare fac site-ul să funcționeze și nu pot fi oprite din banner.
 - Cookie-urile de măsurare pornesc numai dacă alegi „Accept toate”.
-- Nu folosim cookie-uri de publicitate.
+- Cookie-urile de publicitate Google apar numai dacă folosim reclame Google și numai cu acordul tău; în acest caz bannerul spune clar și „publicitate”.
 - Îți poți schimba alegerea oricând, din linkul „Setări cookies” din subsolul fiecărei pagini.
 
 ## 1. Ce sunt cookie-urile și stocarea locală
@@ -33,6 +33,7 @@ Pornesc doar dacă alegi „Accept toate”. Dacă alegi „Doar necesare” sau
 | Nume | Tip | La ce folosește | Durată |
 |---|---|---|---|
 | `_ga`, `_ga_*` | cookie (Google Analytics 4) | Statistici de trafic: câte vizite are fiecare pagină și din ce surse. Adresa IP este anonimizată. Aceste cookie-uri există numai dacă PODREG a configurat serviciul de măsurare și numai după acordul tău. | până la 2 ani (stabilită de Google) |
+| `_gcl_*` | cookie (Google Ads) | Arată dacă o cerere trimisă sau un apel vine dintr-o reclamă Google. Există numai dacă PODREG folosește reclame Google și numai după acordul tău pentru publicitate. | până la 90 de zile (stabilită de Google) |
 | `podreg_ab_t22` | cookie | Reține ce variantă a unei ferestre de campanie ți-a fost afișată, ca să putem compara variantele. | 90 de zile |
 | `podreg_t22_closed` | stocare locală | Reține pentru mai multe zile că ai închis fereastra campaniei, ca să nu o revezi la fiecare vizită. | 7 zile |
 
@@ -40,13 +41,13 @@ Evenimentele de măsurare pe care le trimitem nu conțin numele, e-mailul, telef
 
 ## 4. Conținut de la alte servicii
 
-Materialele video (de exemplu, de pe YouTube) și harta lucrărilor (OpenStreetMap) nu se încarcă odată cu pagina. Ele pornesc numai după ce apeși pe butonul de redare sau pe „Arată harta”. Din acel moment, serviciul respectiv primește adresa ta IP și poate salva propriile cookie-uri, potrivit politicilor sale.
+Materialele video (de exemplu, de pe YouTube), tururile virtuale (CloudPano) și harta lucrărilor (OpenStreetMap) nu se încarcă odată cu pagina. Ele pornesc numai după ce apeși pe butonul de redare sau pe „Arată harta”. Din acel moment, serviciul respectiv primește adresa ta IP și poate salva propriile cookie-uri, potrivit politicilor sale.
 
 ## 5. Cum îți dai, schimbi sau retragi acordul
 
 - **La prima vizită** apare un banner cu două butoane: „Doar necesare” și „Accept toate”. Cât timp nu alegi, nu pornește nimic opțional.
-- **Oricând după aceea,** apasă „Setări cookies” în subsolul paginii și alege din nou. Dacă treci la „Doar necesare”, scripturile de măsurare nu mai sunt încărcate la paginile următoare.
-- **Din browser** poți șterge cookie-urile și datele site-ului sau le poți bloca. Dacă blochezi cookie-urile necesare, formularele și comanda online nu vor mai funcționa. După retragerea acordului, cookie-urile de măsurare deja salvate pot fi șterse din setările browserului.
+- **Oricând după aceea,** apasă „Setări cookies” în subsolul paginii și alege din nou. Dacă treci la „Doar necesare”, scripturile Google nu mai sunt încărcate la paginile următoare, iar cookie-urile lor se șterg.
+- **Din browser** poți șterge cookie-urile și datele site-ului sau le poți bloca. Dacă blochezi cookie-urile necesare, formularele și comanda online nu vor mai funcționa.
 
 Retragerea acordului nu afectează prelucrările făcute înainte de retragere.
 

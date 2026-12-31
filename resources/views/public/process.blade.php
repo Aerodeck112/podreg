@@ -51,5 +51,6 @@
                 <a class="btn" href="{{ Urls::system('contact') }}">{{ __('Trimite-ne planurile') }}</a>
             </aside>
         </div>
+        <div style="margin-top:var(--s-7);max-width:48rem">@include('public.partials.faq', ['answers' => []])</div>
     </div>
 </x-layouts.public>

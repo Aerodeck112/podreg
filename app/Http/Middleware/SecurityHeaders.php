@@ -2,6 +2,8 @@
 
 namespace App\Http\Middleware;
 
+use App\Domain\Google\GoogleTags;
+use App\View\Content;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -66,6 +68,13 @@ class SecurityHeaders
             $connect[] = preg_replace('#^http#', 'ws', $vite);
         }
 
+        // gc.360-data.com: imaginile de pornire ale tururilor CloudPano.
+        // Pe paginile publice: furnizorii de tur virtual (porniți la click), harta proiectelor și serviciile Google configurate în panou.
+        $tours = array_map(fn ($host) => 'https://'.$host, array_keys(Content::SCRIPT_EMBEDS));
+        $public = $admin ? [] : array_merge_recursive([
+            'script-src' => $tours, 'connect-src' => $tours, 'frame-src' => $tours, 'img-src' => [...$tours, 'https://gc.360-data.com', 'https://tile.openstreetmap.org'],
+        ], GoogleTags::csp());
+
         $directives = [
             'default-src' => ["'self'"],
             'base-uri' => ["'self'"],
@@ -85,7 +94,7 @@ class SecurityHeaders
 
         $out = [];
         foreach ($directives as $name => $values) {
-            $out[] = $name.' '.implode(' ', array_unique(array_filter($values)));
+            $out[] = $name.' '.implode(' ', array_unique(array_filter([...$values, ...($public[$name] ?? [])])));
         }
         if ($request->isSecure()) {
             $out[] = 'upgrade-insecure-requests';

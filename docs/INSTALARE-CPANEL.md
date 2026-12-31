@@ -18,7 +18,7 @@ Durată: circa 30–45 de minute, în funcție de viteza de încărcare. Pachetu
    utilizatorul la bază cu **ALL PRIVILEGES**. Notează numele bazei, utilizatorul și parola.
 
 > **Ai instalat deja versiunea 0.1.0 pe un subdomeniu de probă?** Conținutul se încarcă o singură dată, la instalare, deci textele
-> curățate din 0.1.1 nu apar prin actualizare. Instalează 0.1.1 de la zero, într-un director nou și cu o bază de date nouă, goală.
+> curățate din 0.1.1 nu apar prin actualizare. Instalează 0.1.2 de la zero, într-un director nou și cu o bază de date nouă, goală.
 
 ## 1. Urcă și dezarhivează
 

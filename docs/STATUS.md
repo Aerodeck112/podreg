@@ -9,6 +9,7 @@ Actualizat: 2026-12-31. Ramura: `claude/wizardly-hawking-6zb1s5`. Versiune: vezi
 |---|---|---|---|
 | Fundație (bani, preț, cereri, outbox, roluri, traduceri) | implementat, testat | `app/Support`, `app/Domain/{Pricing,Crm,Outbox}` | `docs/DECISIONS.md` |
 | Site public (SSR, configurator inline, SEO) | implementat, testat; conținutul site-ului vechi, curățat și rearanjat (decizia 33) | `app/Http/Controllers/Public`, `resources/views/public`, `app/Domain/Seo` | `docs/DESIGN.md`, `docs/SEO-PLAN.md` |
+| Google și SEO (panou, acord, Search Console, întrebări) | implementat, testat cu răspunsuri Google simulate; neprobat cu conturi reale | `app/Domain/Google`, `app/Domain/Seo`, `resources/js/core/google.js` | `docs/MANUAL-PATRON.md` |
 | CMS | implementat, testat; parțial: salvare automată în wizard, subtitrări video | `app/Filament/Resources/Cms`, `app/Domain/Cms` | `docs/MANUAL-PATRON.md`, `docs/CMS-BLOCURI.md` |
 | CRM și ofertare (PDF/DOCX/XLSX), devize cu „Aprob trimiterea” | implementat, testat | `app/Filament/{Resources,Pages}/Crm`, `app/Domain/Offers` | — |
 | Magazin Tiny House 22 m² | publicat cu datele reale; comanda cu transfer închisă până la IBAN, avans, termen de rezervare și termeni aprobați | `app/Domain/Shop`, `resources/views/shop` | `docs/CHECKLIST-TINY22.md` |
@@ -20,7 +21,7 @@ Actualizat: 2026-12-31. Ramura: `claude/wizardly-hawking-6zb1s5`. Versiune: vezi
 
 ## Verificări
 
-- `php artisan test`: 606 teste, 606 trecute (31 dec. 2026, SQLite in-memory).
+- `php artisan test`: 618 teste, 618 trecute (31 dec. 2026, SQLite in-memory).
 - Instalare curată + actualizare A→B + pachete respinse + rollback: `scripts/test-update.sh sqlite|mysql` (73/73 fiecare), `scripts/test-htaccess.sh` (84/84).
 - Verificarea independentă în browser: `docs/QA-RAPORT.md`.
 

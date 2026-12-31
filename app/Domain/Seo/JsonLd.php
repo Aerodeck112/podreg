@@ -33,6 +33,7 @@ final class JsonLd
             'email' => setting('company.email'),
             'foundingDate' => setting('company.founding_year'),
             'address' => count($address) > 1 ? $address : null,
+            'hasMap' => setting('company.map_url'),
             'sameAs' => array_values(array_filter((array) setting('company.social_urls', []))) ?: null,
         ]);
 

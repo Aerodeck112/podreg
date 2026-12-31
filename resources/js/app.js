@@ -5,9 +5,13 @@
 import surfaces from './core/surfaces';
 import './core/track';
 import './core/consent';
+import './core/google';
 import './core/shortlist';
 
 document.documentElement.classList.add('js');
+
+// eveniment la afișarea paginii (ex. pagina unui model)
+document.querySelectorAll('[data-track-view]').forEach((el) => window.podregTrack(el.dataset.trackView, JSON.parse(el.dataset.trackParams || '{}')));
 
 // <details> din antet: Escape și click în afară le închid; focusul revine pe declanșator
 const popups = () => document.querySelectorAll('details[data-popup][open]');

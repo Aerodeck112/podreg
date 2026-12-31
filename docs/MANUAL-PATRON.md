@@ -69,7 +69,21 @@ Dacă se închide pagina din greșeală: modificările nesalvate se păstrează 
 | **Recenzii** | O recenzie se poate aproba doar cu link către sursa reală (Google, Facebook). Nu există steluțe inventate. |
 | **Bannere** | Anunțuri și campanii, cu dată de început și de sfârșit. |
 | **Redirecturi** | Când schimbi adresa unei pagini, vechea adresă trimite la cea nouă. Butonul „Testează o adresă” îți arată unde ajunge. |
+| **Google și SEO** | Codurile Google (Analytics, Ads, Tag Manager), verificarea site-ului, raportul de căutări și lista paginilor cu titluri sau descrieri slabe. Vezi pașii de mai jos. Doar administratorul. |
 | **Date firmă și subsol** | Denumire, CUI, adresă, telefon, program, butonul principal, textul din subsol. Câmpurile goale nu apar pe site. |
+
+### Conectarea la Google
+
+Totul se face din **Conținut → Google și SEO**, după ce site-ul este publicat pe adresa finală. Nu trimite nimănui parole sau chei prin mesaje.
+
+1. **Verificarea.** În Google Search Console adaugă site-ul ca „prefix URL”, alege metoda „etichetă HTML” și lipește eticheta în panou. Salvează, apoi apasă „Verifică” la Google.
+2. **Harta site-ului.** În Search Console, la „Sitemap-uri”, trimite adresa afișată în panou.
+3. **Analytics.** Creează o proprietate Google Analytics 4 și lipește codul care începe cu `G-`. Se numără doar vizitatorii care acceptă cookies, deci cifrele sunt mai mici decât traficul real. Cererile reale se citesc din Vânzări.
+4. **Google Ads**, dacă faci reclame: codul `AW-` și cele două etichete de conversie. Bara de cookies cere atunci acordul și pentru publicitate.
+5. **Raportul de căutări.** Urmează pașii din secțiunea „Căutări Google”. Unele conturi Google Workspace nu permit crearea cheilor; atunci raportul se citește direct din Search Console.
+6. **Profilul firmei.** Se administrează la Google. În panou pui doar linkul hărții, la „Date firmă și subsol”.
+
+Pagina privată a comenzii nu trimite nimic la Google, pentru că adresa ei este secretă.
 
 ### Dacă ceva nu merge
 

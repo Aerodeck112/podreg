@@ -11,11 +11,13 @@
     :image="..."            imagine Open Graph (URL absolut)
     <x-slot:actionBar>      conținutul barei unice de acțiune de pe mobil (implicit: telefon + estimare)
     :action-bar="false"     pagina nu vrea bară (ex. checkout)
+    :tracking="false"      pagină privată (cod secret în adresă): niciun script Google, pentru că ar trimite adresa mai departe
     @push('head') / @push('scripts')   stive pentru module
   JS global: window.PodregSurfaces (straturi/suprafețe fixe), window.PodregConsent, window.podregTrack(event, params).
   CSS: tokens în resources/css/tokens.css (var(--c-forest) …) + utilitare Tailwind (bg-forest, text-muted …).
 --}}
-@props(['title' => null, 'description' => null, 'noindex' => false, 'canonical' => null, 'alternates' => [], 'bodyClass' => '', 'seo' => null, 'image' => null, 'actionBar' => null, 'barHideOver' => '[data-lead-form]'])
+@props(['title' => null, 'description' => null, 'noindex' => false, 'canonical' => null, 'alternates' => [], 'bodyClass' => '', 'seo' => null, 'image' => null, 'actionBar' => null, 'tracking' => true, 'barHideOver' => '[data-lead-form]'])
+@use('App\Domain\Google\GoogleTags')
 @use('App\Domain\Seo\Meta')
 @use('App\Domain\Seo\Urls')
 @use('App\View\Nav')
@@ -44,7 +46,8 @@
     $here = $here === '//' ? '/' : $here;
     $query = request()->only(['opt']);
     $showBar = $actionBar !== false;
-    $ga4 = setting('analytics.ga4_id');
+    $googleTags = $tracking ? GoogleTags::client() : null;
+    $marketing = GoogleTags::needsMarketing();
     $legal = Nav::legal();
 @endphp
 <!doctype html>
@@ -76,17 +79,15 @@
         <meta name="twitter:card" content="summary_large_image">
     @endif
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    @if($v = GoogleTags::verificationCode(setting('google.site_verification')))<meta name="google-site-verification" content="{{ $v }}">@endif
+    @if($v = GoogleTags::verificationCode(setting('bing.site_verification')))<meta name="msvalidate.01" content="{{ $v }}">@endif
     <meta name="theme-color" content="#173F2D">
     <link rel="icon" href="/favicon.png" type="image/png">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @foreach(($seo?->allJsonLd() ?? []) as $node)
         <script type="application/ld+json">{!! Meta::encode($node) !!}</script>
     @endforeach
-    @if($ga4 && app()->environment('production'))
-        {{-- analytics: inert până la acord (vezi resources/js/core/consent.js) --}}
-        <script type="text/plain" data-consent="analytics" data-async data-src="https://www.googletagmanager.com/gtag/js?id={{ $ga4 }}"></script>
-        <script type="text/plain" data-consent="analytics">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',@json($ga4),{anonymize_ip:true});</script>
-    @endif
+    @if($googleTags)<script type="application/json" id="google-tags">@json($googleTags)</script>@endif{{-- pornit doar după acord: resources/js/core/google.js --}}
     @stack('head')
     {{ $head ?? '' }}
 </head>
@@ -237,9 +238,9 @@
         <button type="button" class="icon-btn" style="color:inherit" data-compare-clear aria-label="{{ __('Golește comparația') }}">✕</button>
     </div>
 
-    <div class="cookie on-dark" data-cookie-banner role="region" aria-label="{{ __('Cookies') }}" hidden>
+    <div class="cookie on-dark" data-cookie-banner @if($marketing) data-marketing @endif role="region" aria-label="{{ __('Cookies') }}" hidden>
         <div class="cookie__row">
-            <p class="small">{{ __('Folosim cookies necesare pentru funcționarea site-ului. Cu acordul tău, folosim și cookies de măsurare, ca să îmbunătățim paginile. Poți schimba alegerea oricând din subsol.') }} <a href="{{ url('/politica-de-cookie/') }}" style="color:inherit;text-decoration:underline">{{ __('Politica de cookies') }}</a></p>
+            <p class="small">{{ $marketing ? __('Folosim cookies necesare pentru funcționarea site-ului. Cu acordul tău, folosim și cookies Google de măsurare și de publicitate, ca să îmbunătățim paginile și reclamele. Poți schimba alegerea oricând din subsol.') : __('Folosim cookies necesare pentru funcționarea site-ului. Cu acordul tău, folosim și cookies de măsurare, ca să îmbunătățim paginile. Poți schimba alegerea oricând din subsol.') }} <a href="{{ url('/politica-de-cookie/') }}" style="color:inherit;text-decoration:underline">{{ __('Politica de cookies') }}</a></p>
             <div class="cookie__actions">
                 <button type="button" class="btn btn--on-dark" data-consent-choice="necessary">{{ __('Doar necesare') }}</button>
                 <button type="button" class="btn btn--lime" data-consent-choice="all">{{ __('Accept toate') }}</button>

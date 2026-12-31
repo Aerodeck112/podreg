@@ -1,0 +1,15 @@
+{
+    "meta": {"actualizat": "2026-12-31", "nota": "Întrebări generale publicate pe pagina Proces. Răspunsurile reiau numai ce scrie pe paginile site-ului (sursa e notată); se editează din panou, Conținut → Întrebări frecvente."},
+    "intrebari": [
+        {"tema": "kit și preț", "sursa": "/", "q": "Ce înseamnă kit de automontaj?", "a": "Primești elementele din lemn pregătite și premontate în atelier, pe care le montezi tu sau echipa ta. Kitul se predă la Răstolița, județul Mureș."},
+        {"tema": "kit și preț", "sursa": "/", "q": "Ce se adaugă la prețul kitului până la casa terminată?", "a": "De regulă fundația, transportul, montajul pe teren, învelitoarea, tâmplăria, instalațiile și finisajele. Unele modele includ o parte dintre ele; pagina fiecărui model arată ce cuprinde prețul. Restul se calculează prin ofertă, pe proiectul tău."},
+        {"tema": "kit și preț", "sursa": "fișele de model", "q": "Prețurile afișate au TVA?", "a": "Prețurile modelelor sunt afișate fără TVA. Mențiunea apare lângă sumă, pe pagina fiecărui model."},
+        {"tema": "kit și preț", "sursa": "fișele de model", "q": "Ce înseamnă EXW Răstolița?", "a": "Preiei marfa de la atelierul nostru din Răstolița, județul Mureș. Transportul până la tine nu este inclus în preț și se calculează separat."},
+        {"tema": "proiect", "sursa": "/proces/", "q": "Cum aflu cât costă proiectul meu?", "a": "Începi cu estimarea preliminară din configurator, gratuită și fără obligații. Pentru un deviz detaliat facem apoi un studiu tehnico-financiar, pe baza planurilor, a secțiunilor și a memoriului tehnic."},
+        {"tema": "proiect", "sursa": "/proces/", "q": "Cât costă studiul tehnico-financiar?", "a": "Între 500 și 1.000 RON, în funcție de complexitatea proiectului și de volumul documentației. Dacă semnezi contractul de execuție cu PODREG, suma se scade integral din avans."},
+        {"tema": "proiect", "sursa": "/proces/", "q": "Pot modifica un model sau pot veni cu proiectul meu?", "a": "Da. Construcțiile PODREG se configurează individual. Trimite-ne planurile sau spune-ne ce vrei să schimbi, iar prețul îl calculăm prin ofertă."},
+        {"tema": "întreținere", "sursa": "/servicii/", "q": "Oferiți întreținere după finalizare?", "a": "Da. Oferim, contra cost, servicii de tratare și protejare a lemnului, ca să își păstreze aspectul și durabilitatea."},
+        {"tema": "livrare", "sursa": "/despre-noi/; fișele de model", "q": "Lucrați și în afara României?", "a": "Am realizat lucrări în Franța. Pentru o altă țară verificăm separat traseul, costul și condițiile, așa că spune-ne de la început unde se află terenul."},
+        {"tema": "firmă", "sursa": "/despre-noi/; /contact/", "q": "Cine este PODREG și unde se află atelierul?", "a": "PODREG este o afacere de familie care lucrează cu lemnul din 1994 și a ajuns la a doua generație. Atelierul este în Răstolița nr. 345/B, județul Mureș."}
+    ]
+}

@@ -900,5 +900,21 @@
     "Montajul": "Assembly on site",
     "Pe șantier, grinzile se așază în ordinea marcajelor, rând peste rând, până la cosoroabă.": "On site, the beams are laid in the order of the markings, course upon course, up to the wall plate.",
     "Meșteri PODREG montând pereții din grinzi ai unei cabane": "PODREG craftsmen assembling the log walls of a cabin",
-    "Rezultatul: o casă din lemn masiv făcută să rămână.": "The result: a solid timber house made to last."
+    "Rezultatul: o casă din lemn masiv făcută să rămână.": "The result: a solid timber house made to last.",
+    "Cât costă :name?": "How much does :name cost?",
+    "Prețul afișat pornește de la :sum, :vat.": "The listed price starts at :sum, :vat.",
+    "Prețul afișat este :sum, :vat.": "The listed price is :sum, :vat.",
+    "Condiția de livrare: :terms.": "Delivery terms: :terms.",
+    "Suma finală se stabilește prin ofertă, după configurația aleasă și locul construcției.": "The final amount is set in a quotation, based on the chosen configuration and the building site.",
+    ":m construiți": ":m built area",
+    ":m utili": ":m usable area",
+    "Ce suprafață are :name?": "What is the area of :name?",
+    "Prețurile afișate pornesc de la :low (:a) și ajung la :high (:b), :vat.": "Listed prices range from :low (:a) to :high (:b), :vat.",
+    "Cât costă modelele din categoria „:name”?": "How much do the models in “:name” cost?",
+    "Fiecare pagină de model arată ce cuprinde prețul.": "Each model page shows what the price covers.",
+    "Ce suprafețe au modelele din categoria „:name”?": "What sizes are the models in “:name”?",
+    "Între :min (:a) și :max (:b), suprafață construită.": "Between :min (:a) and :max (:b), built area.",
+    "Realizare PODREG, Răstolița. Vezi fotografii, detalii și devizul orientativ.": "Made by PODREG, Răstolița. See photos, details and the indicative estimate.",
+    "Realizare PODREG, Răstolița. Vezi fotografiile și cere o ofertă.": "Made by PODREG, Răstolița. See the photos and ask for a quotation.",
+    "Folosim cookies necesare pentru funcționarea site-ului. Cu acordul tău, folosim și cookies Google de măsurare și de publicitate, ca să îmbunătățim paginile și reclamele. Poți schimba alegerea oricând din subsol.": "We use cookies that are necessary for the site to work. With your consent, we also use Google measurement and advertising cookies to improve our pages and ads. You can change your choice at any time from the footer."
 }

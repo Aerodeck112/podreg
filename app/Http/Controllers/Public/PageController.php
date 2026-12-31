@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Public;
 
 use App\Domain\Pricing\PricingService;
+use App\Domain\Seo\Answers;
 use App\Domain\Seo\JsonLd;
 use App\Domain\Seo\LocaleFallback;
 use App\Domain\Seo\Meta;
@@ -299,11 +300,13 @@ class PageController extends Controller
         }
         $rank = array_flip(array_values(array_unique($order)));
         $shown = $shown->sortBy(fn ($i) => $rank[$i->id] ?? PHP_INT_MAX)->values();
+        $answers = $stage === '' ? Answers::forCategory($name, $items) : [];
+        $meta->ld(Answers::jsonLd($answers, collect()));
 
         return view('public.category', [
             'meta' => $meta, 'category' => $category, 'name' => $name, 'items' => $shown, 'total' => $items->count(),
             'stages' => $items->filter(fn ($i) => ItemPresenter::stageConfirmed($i))->map(fn ($i) => $i->delivery_stage)->filter()->unique(fn ($s) => $s->value)->values(), 'activeStage' => $stage,
-            'intro' => $stage === '' ? $intro : [], 'leads' => $leads,
+            'intro' => $stage === '' ? $intro : [], 'leads' => $leads, 'answers' => $answers,
         ]);
     }
 
@@ -341,10 +344,9 @@ class PageController extends Controller
         $seo = (array) $item->t('seo', null, false);
         $price = ItemPresenter::price($item, $standard);
         $area = ItemPresenter::headlineArea($item);
-        $autoDesc = trim(($item->t('summary') ?: $item->t('title')).' '.($price['state'] === 'public' ? Str::ucfirst($price['label']).' '.$price['vat'].($price['terms'] ? ', '.$price['terms'] : '').'.' : ''));
         $meta = new Meta(
             $seo['title'] ?? trim($item->t('title').($area ? ', '.$area['value'] : '')),
-            isset($seo['description']) ? $this->legacyDescription($seo['description']) : $autoDesc,
+            isset($seo['description']) ? $this->legacyDescription($seo['description']) : Answers::description($item),
             $url, Urls::alternates($item), (bool) ($seo['noindex'] ?? false), $cover?->absolute(), 'product',
         );
         $meta->crumb(__('Acasă'), Urls::system('home'));
@@ -358,9 +360,14 @@ class PageController extends Controller
             $meta->ld(JsonLd::video($v, (string) $item->t('title'), $item->t('summary')));
         }
 
+        $answers = Answers::forItem($item);
+        $faqs = Answers::visible($item->faqs);
+        $meta->ld(Answers::jsonLd($answers, $faqs));
+
         $template = in_array($item->template, ['premium_project', 'kit', 'case_study'], true) ? $item->template : 'premium_project';
 
         return view('public.item', [
+            'answers' => $answers, 'faqs' => $faqs,
             'meta' => $meta, 'item' => $item, 'template' => $template, 'gallery' => $gallery, 'cover' => $cover, 'videos' => $videos, 'tours' => $tours,
             'quote' => $quote, 'standard' => $standard, 'price' => $price, 'selected' => $selected,
             'options' => $selectable->values(), 'specs' => ItemPresenter::specs($item), 'h1' => $contentMode ? $h1 : (string) $item->t('title'), 'sections' => $sections, 'contentMode' => $contentMode,
@@ -385,7 +392,10 @@ class PageController extends Controller
             $meta->image = $img->absolute();
         }
 
-        return view('public.page', ['meta' => $meta, 'page' => $page, 'h1' => $h1, 'sections' => $sections] + $this->formState());
+        $faqs = $systemName === 'process' ? Answers::general() : collect();
+        $meta->ld(Answers::jsonLd([], $faqs));
+
+        return view('public.page', ['faqs' => $faqs, 'meta' => $meta, 'page' => $page, 'h1' => $h1, 'sections' => $sections] + $this->formState());
     }
 
     private function cmsOr(string $name, string $view, string $title, string $description, string $crumb, array $data = [])
@@ -397,6 +407,8 @@ class PageController extends Controller
         abort_unless(in_array(app()->getLocale(), Urls::siteLocales(), true), 404);
         $meta = $this->systemMeta($name, $title, $description);
         $meta->crumb(__('Acasă'), Urls::system('home'))->crumb($crumb);
+        $data['faqs'] = $name === 'process' ? Answers::general() : collect();
+        $meta->ld(Answers::jsonLd([], $data['faqs']));
 
         return view($view, ['meta' => $meta] + $data + $this->formState());
     }

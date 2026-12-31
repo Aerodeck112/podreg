@@ -1,6 +1,6 @@
 /*
  | window.podregTrack(event, params) — strat unic de evenimente, FĂRĂ date personale.
- | Emite mereu CustomEvent('podreg:track'); împinge în dataLayer (GA4/Meta se leagă ulterior) doar cu acord „analytics”.
+ | Emite CustomEvent('podreg:track'); core/google.js îl trimite mai departe, numai după acord.
  */
 const PII = /^(name|nume|email|e-?mail|phone|telefon|tel|message|mesaj|address|adresa|location|localitate)$/i;
 
@@ -17,9 +17,6 @@ function clean(params) {
 window.podregTrack = function (event, params) {
     const detail = { event: String(event), params: clean(params), locale: document.documentElement.lang };
     document.dispatchEvent(new CustomEvent('podreg:track', { detail }));
-    if (window.PodregConsent?.has('analytics')) {
-        (window.dataLayer = window.dataLayer || []).push({ event: detail.event, ...detail.params });
-    }
     return detail;
 };
 

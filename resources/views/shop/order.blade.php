@@ -12,7 +12,7 @@
     $iban = trim(chunk_split($bank['iban'], 4, ' '));
     $copied = __('Copiat');
 @endphp
-<x-layouts.public :action-bar="false" :title="__('Comanda').' '.$order->number" :noindex="true" body-class="shop-page shop-order">
+<x-layouts.public :tracking="false" :action-bar="false" :title="__('Comanda').' '.$order->number" :noindex="true" body-class="shop-page shop-order">
     <x-slot:head>@include('shop.partials.head')<meta name="referrer" content="no-referrer"></x-slot:head>
     <div class="shop">
     <section class="section section--paper section--tight">

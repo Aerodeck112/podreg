@@ -49,7 +49,7 @@ class FaqResource extends Resource
             Translatable::make('answer', 'Răspuns', fn (string $l) => RichEditor::make($l)->toolbarButtons([['bold', 'italic', 'link'], ['bulletList', 'orderedList']])->maxLength(20000), required: true),
             Translatable::editorOnly([
                 TextInput::make('topic')->label('Temă')->maxLength(60)->placeholder('ex. livrare, preț, montaj')->datalist(fn () => Faq::query()->whereNotNull('topic')->distinct()->pluck('topic')->all()),
-                Select::make('catalog_item_id')->label('Legată de modelul')->placeholder('Generală (toate paginile)')->searchable()
+                Select::make('catalog_item_id')->label('Legată de modelul')->placeholder('Generală (pagina Proces)')->searchable()
                     ->options(fn () => CatalogItem::all()->mapWithKeys(fn ($i) => [$i->id => (string) $i->t('title', 'ro')])->all()),
                 Toggle::make('is_active')->label('Afișată pe site')->default(true)->inline(false),
                 Toggle::make('approved_for_ai')->label('Aprobată pentru asistentul AI')->inline(false)

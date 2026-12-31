@@ -29,5 +29,6 @@
                 <p>{{ __('Spune-ne ce cauți și îți trimitem exemple de lucrări apropiate.') }} <a href="{{ Urls::system('contact') }}">{{ __('Scrie-ne') }}</a></p>
             </div>
         @endif
+        <div style="margin-top:var(--s-7);max-width:48rem">@include('public.partials.faq', ['faqs' => collect()])</div>
     </div>
 </x-layouts.public>

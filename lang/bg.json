@@ -900,5 +900,21 @@
     "Montajul": "Монтажът",
     "Pe șantier, grinzile se așază în ordinea marcajelor, rând peste rând, până la cosoroabă.": "На строителната площадка гредите се нареждат по реда на маркировките, ред върху ред, до мауерлата.",
     "Meșteri PODREG montând pereții din grinzi ai unei cabane": "Майстори на PODREG сглобяват стените от греди на хижа",
-    "Rezultatul: o casă din lemn masiv făcută să rămână.": "Резултатът: къща от масивно дърво, направена да остане."
+    "Rezultatul: o casă din lemn masiv făcută să rămână.": "Резултатът: къща от масивно дърво, направена да остане.",
+    "Cât costă :name?": "Колко струва :name?",
+    "Prețul afișat pornește de la :sum, :vat.": "Посочената цена започва от :sum, :vat.",
+    "Prețul afișat este :sum, :vat.": "Посочената цена е :sum, :vat.",
+    "Condiția de livrare: :terms.": "Условие на доставка: :terms.",
+    "Suma finală se stabilește prin ofertă, după configurația aleasă și locul construcției.": "Крайната сума се определя с оферта според избраната конфигурация и мястото на строежа.",
+    ":m construiți": ":m застроена площ",
+    ":m utili": ":m полезна площ",
+    "Ce suprafață are :name?": "Каква е площта на :name?",
+    "Prețurile afișate pornesc de la :low (:a) și ajung la :high (:b), :vat.": "Посочените цени са от :low (:a) до :high (:b), :vat.",
+    "Cât costă modelele din categoria „:name”?": "Колко струват моделите в категория „:name“?",
+    "Fiecare pagină de model arată ce cuprinde prețul.": "Страницата на всеки модел показва какво включва цената.",
+    "Ce suprafețe au modelele din categoria „:name”?": "Каква площ имат моделите в категория „:name“?",
+    "Între :min (:a) și :max (:b), suprafață construită.": "Между :min (:a) и :max (:b) застроена площ.",
+    "Realizare PODREG, Răstolița. Vezi fotografii, detalii și devizul orientativ.": "Изработено от PODREG, Răstolița. Вижте снимки, детайли и ориентировъчна сметка.",
+    "Realizare PODREG, Răstolița. Vezi fotografiile și cere o ofertă.": "Изработено от PODREG, Răstolița. Вижте снимките и поискайте оферта.",
+    "Folosim cookies necesare pentru funcționarea site-ului. Cu acordul tău, folosim și cookies Google de măsurare și de publicitate, ca să îmbunătățim paginile și reclamele. Poți schimba alegerea oricând din subsol.": "Използваме бисквитки, необходими за работата на сайта. С ваше съгласие използваме и бисквитки на Google за измерване и реклама, за да подобряваме страниците и рекламите. Можете да промените избора си по всяко време от долната част на страницата."
 }

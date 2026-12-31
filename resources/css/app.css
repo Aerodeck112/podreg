@@ -2297,6 +2297,7 @@
         min-height: 12rem;
     }
     .embed.is-loaded {
+        aspect-ratio: auto; /* înălțimea o dă playerul (500px); cu raport fix ar ieși din coloană */
         min-height: 500px;
         background: var(--c-paper);
     }

@@ -6,6 +6,7 @@ use App\Models\CatalogItem;
 use App\Support\Settings;
 use Database\Seeders\CompanySeeder;
 use Database\Seeders\LegalPagesSeeder;
+use Database\Seeders\PublicFaqSeeder;
 use Database\Seeders\Tiny22LaunchSeeder;
 use Illuminate\Console\Command;
 
@@ -33,7 +34,7 @@ class InstallContent extends Command
         if (! CatalogItem::query()->exists()) {
             $steps[] = ['podreg:import:load-snapshot', []];
         }
-        foreach ([CompanySeeder::class, LegalPagesSeeder::class, Tiny22LaunchSeeder::class] as $seeder) {
+        foreach ([CompanySeeder::class, LegalPagesSeeder::class, PublicFaqSeeder::class, Tiny22LaunchSeeder::class] as $seeder) {
             $steps[] = ['db:seed', ['--class' => $seeder, '--force' => true]];
         }
         $steps[] = ['chat:reindex', []];
