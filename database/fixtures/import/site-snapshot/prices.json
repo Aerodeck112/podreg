@@ -1,14 +1,14 @@
 [
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 2385600,
         "currency": "EUR",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
-        "is_from": 0,
-        "is_public": 0,
-        "delivery_terms": null,
+        "vat_rate_bp": 2100,
+        "is_from": 1,
+        "is_public": 1,
+        "delivery_terms": "EXW Răstolița",
         "conditions": {
             "ro": {
                 "context": "are a tasării Terasă acoperită opțională: 16,50 m², neinclusă în prețul afișat Preț pornind de la: 23.856 euro, fără TVA Prețul se referă la furnizarea kitului constructiv, cu livrare EXW Răstolița, județul Mureș",
@@ -17,27 +17,32 @@
                     2386
                 ],
                 "asterisk_notes": []
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "23.856 euro"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "23.856 euro",
-        "ambiguity": "Separator ambiguu „.” în „23.856”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/cabana-comandau/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/cabana-comandau/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 3837500,
         "currency": "EUR",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
-        "is_from": 0,
-        "is_public": 0,
+        "vat_rate_bp": 2100,
+        "is_from": 1,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -49,27 +54,32 @@
                 "asterisk_notes": [
                     "*Prezenta ofertă vizează exclusiv livrarea construcției în regim de automontaj, în condiții EXW Răstolița, și este supusă respectării integrale a termenilor și condițiilor comerciale și contractuale aplicabile."
                 ]
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "38.375 Euro*"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "38.375 Euro*",
-        "ambiguity": "Separator ambiguu „.” în „38.375”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/cabane-case-lemn/cabana-apuseni-zakopane/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/cabane-case-lemn/cabana-apuseni-zakopane/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 1952500,
         "currency": "EUR",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
-        "is_from": 0,
-        "is_public": 0,
+        "vat_rate_bp": 2100,
+        "is_from": 1,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -79,27 +89,32 @@
                     1953
                 ],
                 "asterisk_notes": []
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "19.525 EUR"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "19.525 EUR",
-        "ambiguity": "Separator ambiguu „.” în „19.525”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/cabane-case-lemn/cabana-enchastrayes/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/cabane-case-lemn/cabana-enchastrayes/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 2895000,
         "currency": "EUR",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
-        "is_from": 0,
-        "is_public": 0,
+        "vat_rate_bp": 2100,
+        "is_from": 1,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -109,27 +124,32 @@
                     2895
                 ],
                 "asterisk_notes": []
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "28.950 EUR"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "28.950 EUR",
-        "ambiguity": "Separator ambiguu „.” în „28.950”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/cabane-case-lemn/cabana-ibanesti/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/cabane-case-lemn/cabana-ibanesti/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 8728100,
         "currency": "EUR",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
-        "is_from": 0,
-        "is_public": 0,
+        "vat_rate_bp": 2100,
+        "is_from": 1,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -139,27 +159,32 @@
                     8728
                 ],
                 "asterisk_notes": []
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "87.281 EUR"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "87.281 EUR",
-        "ambiguity": "Separator ambiguu „.” în „87.281”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/cabane-case-lemn/cabana-les-thuiles/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/cabane-case-lemn/cabana-les-thuiles/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 4093100,
         "currency": "EUR",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
-        "is_from": 0,
-        "is_public": 0,
+        "vat_rate_bp": 2100,
+        "is_from": 1,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -169,27 +194,32 @@
                     4093
                 ],
                 "asterisk_notes": []
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "40.931 EUR"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "40.931 EUR",
-        "ambiguity": "Separator ambiguu „.” în „40.931”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/cabane-case-lemn/cabana-pont-de-fosse/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/cabane-case-lemn/cabana-pont-de-fosse/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 3497000,
         "currency": "EUR",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
-        "is_from": 0,
-        "is_public": 0,
+        "vat_rate_bp": 2100,
+        "is_from": 1,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -199,27 +229,32 @@
                     3497
                 ],
                 "asterisk_notes": []
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "34.970 Euro*"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "34.970 Euro*",
-        "ambiguity": "Separator ambiguu „.” în „34.970”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/cabane-case-lemn/cabana-posaga/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/cabane-case-lemn/cabana-posaga/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 4487500,
         "currency": "EUR",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
-        "is_from": 0,
-        "is_public": 0,
+        "vat_rate_bp": 2100,
+        "is_from": 1,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -231,27 +266,32 @@
                 "asterisk_notes": [
                     "*Oferta se referă la o livrare în kit la sediul firmei și este supusă unor termene și condiții"
                 ]
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "44,875 Euro*"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "44,875 Euro*",
-        "ambiguity": "Separator ambiguu „,” în „44,875”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/cabane-case-lemn/cabana-saint-denis/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/cabane-case-lemn/cabana-saint-denis/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 5897000,
         "currency": "EUR",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
+        "vat_rate_bp": 2100,
         "is_from": 0,
-        "is_public": 0,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -261,27 +301,32 @@
                     5897
                 ],
                 "asterisk_notes": []
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "58.970 Euro"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "58.970 Euro",
-        "ambiguity": "Separator ambiguu „.” în „58.970”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/cabane-case-lemn/cabana-valea-doftanei/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/cabane-case-lemn/cabana-valea-doftanei/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 4129300,
         "currency": "EUR",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
-        "is_from": 0,
-        "is_public": 0,
+        "vat_rate_bp": 2100,
+        "is_from": 1,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -293,27 +338,32 @@
                 "asterisk_notes": [
                     "**Oferta se referă la o livrare în kit la sediul firmei și este supusă unor termene și condiții"
                 ]
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "41,293 Euro**"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "41,293 Euro**",
-        "ambiguity": "Separator ambiguu „,” în „41,293”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/cabane-case-lemn/casa-carcassonne/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/cabane-case-lemn/casa-carcassonne/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 4701700,
         "currency": "EUR",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
-        "is_from": 0,
-        "is_public": 0,
+        "vat_rate_bp": 2100,
+        "is_from": 1,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -325,27 +375,32 @@
                 "asterisk_notes": [
                     "*Oferta se referă la o livrare în kit la sediul firmei și este supusă unor termene și condiții"
                 ]
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "47,017 Euro*"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "47,017 Euro*",
-        "ambiguity": "Separator ambiguu „,” în „47,017”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/cabane-case-lemn/casa-din-lemn-saissac/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/cabane-case-lemn/casa-din-lemn-saissac/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 5696000,
         "currency": "EUR",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
-        "is_from": 0,
-        "is_public": 0,
+        "vat_rate_bp": 2100,
+        "is_from": 1,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -355,27 +410,32 @@
                     5696
                 ],
                 "asterisk_notes": []
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "56.960 EUR"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "56.960 EUR",
-        "ambiguity": "Separator ambiguu „.” în „56.960”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/cabane-case-lemn/poiana-marului/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/cabane-case-lemn/poiana-marului/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 1424500,
         "currency": "EUR",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
-        "is_from": 0,
-        "is_public": 0,
+        "vat_rate_bp": 2100,
+        "is_from": 1,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -388,27 +448,32 @@
                     "* Suprafata construita difera de suprafata utila.",
                     "**Oferta se referă la o livrare în kit la sediul firmei și este supusă unor termene și condiții."
                 ]
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "14,245 Euro*"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "14,245 Euro*",
-        "ambiguity": "Separator ambiguu „,” în „14,245”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-cahute/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/casute-de-lemn/cabana-din-lemn-masiv-model-cahute/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 1497000,
         "currency": "EUR",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
+        "vat_rate_bp": 2100,
         "is_from": 1,
-        "is_public": 0,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -418,27 +483,32 @@
                     1497
                 ],
                 "asterisk_notes": []
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "14.970 Euro"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "14.970 Euro",
-        "ambiguity": "Separator ambiguu „.” în „14.970”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-cassine/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/casute-de-lemn/cabana-din-lemn-masiv-model-cassine/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 1005800,
         "currency": "EUR",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
-        "is_from": 0,
-        "is_public": 0,
+        "vat_rate_bp": 2100,
+        "is_from": 1,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -451,27 +521,32 @@
                     "* Suprafata construita difera de suprafata utila.",
                     "**Oferta se referă la o livrare fara montaj la sediul firmei și este supusă unor termene și condiții."
                 ]
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "10,058 Euro*"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "10,058 Euro*",
-        "ambiguity": "Separator ambiguu „,” în „10,058”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-fuste/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/casute-de-lemn/cabana-din-lemn-masiv-model-fuste/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 1315800,
         "currency": "EUR",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
+        "vat_rate_bp": 2100,
         "is_from": 0,
-        "is_public": 0,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -483,27 +558,32 @@
                 "asterisk_notes": [
                     "*Oferta se referă la o livrare fara montaj la sediul firmei și este supusă unor termene și condiții."
                 ]
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "13,158 Euro*"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "13,158 Euro*",
-        "ambiguity": "Separator ambiguu „,” în „13,158”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-la-chaup/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/casute-de-lemn/cabana-din-lemn-masiv-model-la-chaup/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 1197000,
         "currency": "EUR",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
+        "vat_rate_bp": 2100,
         "is_from": 0,
-        "is_public": 0,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -513,27 +593,32 @@
                     1197
                 ],
                 "asterisk_notes": []
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "11.970 Euro"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "11.970 Euro",
-        "ambiguity": "Separator ambiguu „.” în „11.970”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/casute-de-lemn/cabana-disney/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/casute-de-lemn/cabana-disney/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 410000,
         "currency": "EUR",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
+        "vat_rate_bp": 2100,
         "is_from": 0,
-        "is_public": 0,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -543,27 +628,32 @@
                     410
                 ],
                 "asterisk_notes": []
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "4.100 Euro"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "4.100 Euro",
-        "ambiguity": "Separator ambiguu „.” în „4.100”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/casute-de-lemn/casuta-de-gradina-din-lemn-profilat/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/casute-de-lemn/casuta-de-gradina-din-lemn-profilat/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 319900,
         "currency": "EUR",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
-        "is_from": 0,
-        "is_public": 0,
+        "vat_rate_bp": 2100,
+        "is_from": 1,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -575,27 +665,32 @@
                 "asterisk_notes": [
                     "*Oferta se referă la o livrare fara montaj la sediul firmei și este supusă unor termene și condiții."
                 ]
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "3,199 €*"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "3,199 €*",
-        "ambiguity": "Separator ambiguu „,” în „3,199”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/casute-de-lemn/observator-vanatoare-fancel/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/casute-de-lemn/observator-vanatoare-fancel/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 1173700,
         "currency": "RON",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
-        "is_from": 0,
-        "is_public": 0,
+        "vat_rate_bp": 2100,
+        "is_from": 1,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -607,27 +702,32 @@
                 "asterisk_notes": [
                     "*Oferta supusa unor termene si conditii, ea nu cuprinde transportul si montajul pe fundatia din beton realizata de beneficiar, vopsirea si invelitoarea acoperisului."
                 ]
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "11,737 lei*"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "11,737 lei*",
-        "ambiguity": "Separator ambiguu „,” în „11,737”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/foisor-gradina-medias/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/foisor-gradina-medias/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 533900,
         "currency": "EUR",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
+        "vat_rate_bp": 2100,
         "is_from": 0,
-        "is_public": 0,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -637,27 +737,32 @@
                     534
                 ],
                 "asterisk_notes": []
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "5,339 €"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "5,339 €",
-        "ambiguity": "Separator ambiguu „,” în „5,339”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/foisor-gratar-poiana-marului/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/foisor-gratar-poiana-marului/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 746800,
         "currency": "RON",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
-        "is_from": 0,
-        "is_public": 0,
+        "vat_rate_bp": 2100,
+        "is_from": 1,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -669,27 +774,32 @@
                 "asterisk_notes": [
                     "*Oferta supusa unor termene si conditii, ea nu cuprinde transportul si montajul pe fundatia din beton realizata de beneficiar, vopsirea si invelitoarea acoperisului."
                 ]
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "7,468 lei*"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "7,468 lei*",
-        "ambiguity": "Separator ambiguu „,” în „7,468”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/foisor-podreg-model-salard/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/foisor-podreg-model-salard/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 778900,
         "currency": "RON",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
-        "is_from": 0,
-        "is_public": 0,
+        "vat_rate_bp": 2100,
+        "is_from": 1,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -701,27 +811,32 @@
                 "asterisk_notes": [
                     "*Oferta supusa unor termene si conditii, ea nu cuprinde transportul si montajul pe fundatia din beton realizata de beneficiar, vopsirea si invelitoarea acoperisului."
                 ]
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "7,789 lei*"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "7,789 lei*",
-        "ambiguity": "Separator ambiguu „,” în „7,789”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/foisor-podreg-solovastru/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/foisor-podreg-solovastru/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 671900,
         "currency": "RON",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
-        "is_from": 0,
-        "is_public": 0,
+        "vat_rate_bp": 2100,
+        "is_from": 1,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -733,27 +848,32 @@
                 "asterisk_notes": [
                     "*Oferta supusa unor termene si conditii, ea nu cuprinde transportul si montajul pe fundatia din beton realizata de beneficiar, vopsirea si invelitoarea acoperisului."
                 ]
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "6,719 lei*"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "6,719 lei*",
-        "ambiguity": "Separator ambiguu „,” în „6,719”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/terasa-budiu/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/terasa-budiu/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 1170000,
         "currency": "EUR",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
-        "is_from": 0,
-        "is_public": 0,
+        "vat_rate_bp": 2100,
+        "is_from": 1,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -763,27 +883,32 @@
                     1170
                 ],
                 "asterisk_notes": []
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "11.700 Euro*"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "11.700 Euro*",
-        "ambiguity": "Separator ambiguu „.” în „11.700”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/tiny-house-23/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/tiny-house-23/"
     },
     {
         "kind": "base",
-        "amount_minor": null,
+        "amount_minor": 1097000,
         "currency": "EUR",
         "basis": "fixed",
         "vat_mode": "excluded",
-        "vat_rate_bp": null,
-        "is_from": 0,
-        "is_public": 0,
+        "vat_rate_bp": 2100,
+        "is_from": 1,
+        "is_public": 1,
         "delivery_terms": null,
         "conditions": {
             "ro": {
@@ -793,14 +918,19 @@
                     1097
                 ],
                 "asterisk_notes": []
+            },
+            "approval": {
+                "note": "confirmare proprietar 2026-12-31: valorile de pe site, separator de mii",
+                "rule": "thousands_separator",
+                "raw": "10.970 €"
             }
         },
         "valid_from": null,
         "valid_until": null,
         "version": 1,
-        "approval_status": "draft",
+        "approval_status": "approved",
         "raw_source_value": "10.970 €",
-        "ambiguity": "Separator ambiguu „.” în „10.970”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
+        "ambiguity": null,
         "source": "https://podreg.ro/tiny-house-caransebes/",
         "entity_type": "App\\Models\\CatalogItem",
         "entity_key": "wp:/tiny-house-caransebes/"

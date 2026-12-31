@@ -3,6 +3,7 @@
 namespace App\Filament\Pages\Crm;
 
 use App\Domain\Crm\LeadPipeline;
+use App\Domain\Offers\QuoteApproval;
 use App\Filament\Resources\Crm\Support\Crm;
 use App\Filament\Resources\Shop\Orders\OrderResource;
 use App\Models\Lead;
@@ -87,7 +88,15 @@ class Today extends Page
         $unassigned = Lead::whereNull('quarantine')->whereNull('assigned_to')->whereNotIn('status', ['won', 'lost'])->latest('id')->limit(10)->get();
         $studyToVerify = StudyFeeCredit::whereIn('status', ['pending_payment', 'needs_review'])->whereNotNull('accepted_at')->with(['lead', 'offer'])->latest('id')->limit(10)->get();
 
+        $toApprove = collect();
+        if (Gate::allows('offers.view')) {
+            app(QuoteApproval::class)->prepareMissing(); // catch-up for drafts that could not be prepared at intake
+            $toApprove = QuoteApproval::pending()->when($this->mine, fn ($q) => $q->whereHas('lead', fn ($l) => $l->where('assigned_to', $uid)))->with('lead.item')->limit(25)->get();
+        }
+
         return [
+            'toApprove' => $toApprove,
+            'canSend' => Gate::allows('offers.send'),
             'followDays' => $followDays,
             'newLeads' => $newLeads,
             'newCount' => $mine(Lead::whereNull('quarantine')->where('status', 'new'))->count(),

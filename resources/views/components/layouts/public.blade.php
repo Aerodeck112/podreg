@@ -239,7 +239,7 @@
 
     <div class="cookie on-dark" data-cookie-banner role="region" aria-label="{{ __('Cookies') }}" hidden>
         <div class="cookie__row">
-            <p class="small">{{ __('Folosim cookies necesare pentru funcționarea site-ului. Cu acordul tău, folosim și cookies de măsurare, ca să îmbunătățim paginile. Poți schimba alegerea oricând din subsol.') }}</p>
+            <p class="small">{{ __('Folosim cookies necesare pentru funcționarea site-ului. Cu acordul tău, folosim și cookies de măsurare, ca să îmbunătățim paginile. Poți schimba alegerea oricând din subsol.') }} <a href="{{ url('/politica-de-cookie/') }}" style="color:inherit;text-decoration:underline">{{ __('Politica de cookies') }}</a></p>
             <div class="cookie__actions">
                 <button type="button" class="btn btn--on-dark" data-consent-choice="necessary">{{ __('Doar necesare') }}</button>
                 <button type="button" class="btn btn--lime" data-consent-choice="all">{{ __('Accept toate') }}</button>

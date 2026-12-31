@@ -19,7 +19,7 @@ return [
         'Nu promitem locuire imediată: depinde de racorduri și de avizele locale.',
         'Nu livrăm oriunde fără verificare: accesul și zona se confirmă pentru fiecare amplasament.',
         'Nu putem garanta că amplasarea nu cere autorizații: regulile diferă de la o localitate la alta.',
-        'Racordările nu sunt incluse dacă nu apar explicit la „Vine cu casa”.',
+        'Racordările la utilități nu sunt incluse dacă nu apar explicit în lista cu ce include prețul.',
     ],
     'guide_photos' => [
         'Drumul de acces, de la șoseaua principală până la teren (porțiunile înguste, curbele, pantele).',

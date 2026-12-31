@@ -79,6 +79,7 @@ return [
     ],
     'financial_titles' => ['detail' => '4. DETALIU FINANCIAR', 'summary' => '5. RECAPITULARE'],
     'mail' => [
+        'quote_after_review' => 'Devizul cerut îl primești pe e-mail după ce este verificat de echipa noastră.',
         'greeting' => 'Bună ziua, :name.',
         'subject' => 'Oferta PODREG :number',
         'subject_study' => 'Oferta de studiu tehnico-financiar PODREG :number',

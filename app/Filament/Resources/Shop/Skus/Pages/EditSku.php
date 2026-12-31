@@ -34,6 +34,7 @@ class EditSku extends EditRecord
         foreach (array_keys(SkuResource::LIST_FIELDS) as $key) {
             $sheet[$key] = implode("\n", (array) ($sheet[$key] ?? []));
         }
+        $sheet['faq'] = implode("\n", array_map(fn ($f) => (empty($f['launch']) ? '' : '[lansare] ').($f['q'] ?? '').' | '.($f['a'] ?? ''), array_filter((array) ($sheet['faq'] ?? []), 'is_array')));
         $data['sheet'] = $sheet;
         $data['deposit_fixed'] = MoneyInput::fromMinor($data['deposit_fixed_minor'] ?? null);
         $data['deposit_percent'] = isset($data['deposit_percent_bp']) ? rtrim(rtrim(number_format($data['deposit_percent_bp'] / 100, 2, ',', ''), '0'), ',') : null;
@@ -43,7 +44,7 @@ class EditSku extends EditRecord
 
     protected function handleRecordUpdate(Model $record, array $data): Model
     {
-        $before = $record->only(['content', 'stock_qty', 'deposit_type', 'deposit_fixed_minor', 'deposit_percent_bp', 'payment_currency', 'reservation_hours', 'published_locales', 'allow_full_payment']);
+        $before = $record->only(['launch_limit', 'launch_offline_contracts', 'launch_show_remaining', 'backorder_enabled', 'lead_time_days', 'delivery_mode', 'content', 'stock_qty', 'deposit_type', 'deposit_fixed_minor', 'deposit_percent_bp', 'payment_currency', 'reservation_hours', 'published_locales', 'allow_full_payment']);
         $sheet = [];
         foreach (array_keys(SkuResource::TEXT_FIELDS) as $key) {
             $value = trim((string) ($data['sheet'][$key] ?? ''));
@@ -57,6 +58,19 @@ class EditSku extends EditRecord
                 $sheet[$key] = $lines;
             }
         }
+        $faq = [];
+        foreach (preg_split('/\R/', (string) ($data['sheet']['faq'] ?? '')) as $line) {
+            [$q, $a] = array_map('trim', explode('|', $line, 2) + [1 => '']);
+            $launchOnly = str_starts_with($q, '[lansare]');
+            $q = trim($launchOnly ? substr($q, strlen('[lansare]')) : $q);
+            if ($q !== '' && $a !== '') {
+                $faq[] = ($launchOnly ? ['launch' => true] : []) + ['q' => $q, 'a' => $a];
+            }
+        }
+        if ($faq !== []) {
+            $sheet['faq'] = $faq;
+        }
+        $int = fn (string $key) => ($data[$key] ?? null) === null || $data[$key] === '' ? null : (int) $data[$key];
         $content = $record->content ?? [];
         $content['ro'] = $sheet;
         $type = $data['deposit_type'] ?? null;
@@ -64,6 +78,12 @@ class EditSku extends EditRecord
         $record->forceFill([
             'content' => $content,
             'published_locales' => array_values($data['published_locales'] ?? []),
+            'launch_limit' => $int('launch_limit'),
+            'launch_offline_contracts' => $int('launch_offline_contracts') ?? 0,
+            'launch_show_remaining' => (bool) ($data['launch_show_remaining'] ?? false),
+            'backorder_enabled' => (bool) ($data['backorder_enabled'] ?? false),
+            'lead_time_days' => $int('lead_time_days'),
+            'delivery_mode' => array_key_exists($data['delivery_mode'] ?? '', SkuResource::DELIVERY_MODES) ? $data['delivery_mode'] : 'zones',
             'stock_qty' => ($data['stock_qty'] ?? '') === '' || $data['stock_qty'] === null ? null : (int) $data['stock_qty'],
             'capacity_per_month' => ($data['capacity_per_month'] ?? null) === null || $data['capacity_per_month'] === '' ? null : (int) $data['capacity_per_month'],
             'capacity_note' => $data['capacity_note'] ?? null,

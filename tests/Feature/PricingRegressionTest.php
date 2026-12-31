@@ -2,12 +2,16 @@
 
 namespace Tests\Feature;
 
+use App\Domain\Import\Wp\ConfirmedPrices;
 use App\Domain\Pricing\PricingService;
 use App\Domain\Pricing\QuoteLine;
 use App\Models\CatalogItem;
 use App\Models\ItemOption;
 use App\Models\Price;
+use App\Models\Setting;
+use App\Support\LegacyPriceParser;
 use App\Support\Settings;
+use Database\Seeders\BaselineSeeder;
 use Database\Seeders\PilotSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
@@ -84,13 +88,52 @@ class PricingRegressionTest extends TestCase
         $this->assertNull($this->item('tiny-house-23')->sku); // never feeds the new 22 m² SKU
     }
 
-    public function test_ambiguous_value_blocks_automatic_calculation(): void
+    public function test_new_ambiguous_value_still_blocks_automatic_calculation(): void
     {
-        $q = $this->pricing->quoteForItem($this->item('cabana-saint-denis'));
-        $this->assertNull($q->known);
-        $this->assertTrue($q->requiresOffer);
-        $this->assertContains($q->blockedReason, ['ambiguous', 'not_approved']);
-        $this->assertNull($q->toPublicArray()['known']);
+        // o valoare NOUĂ, neconfirmată de nimeni: „12,345 EUR” poate fi 12.345 sau 12,345 → nu se calculează nimic automat
+        $item = $this->item('cabana-saint-denis');
+        Price::where(['priceable_type' => $item->getMorphClass(), 'priceable_id' => $item->id])->delete();
+        $parsed = LegacyPriceParser::parse('12,345 EUR');
+        $this->assertNull($parsed['amount_minor']);
+        $this->assertNotNull($parsed['ambiguity']);
+        foreach (['draft', 'approved'] as $status) {
+            Price::query()->delete();
+            Price::create(['priceable_type' => $item->getMorphClass(), 'priceable_id' => $item->id, 'kind' => 'base', 'amount_minor' => $parsed['amount_minor'], 'currency' => 'EUR',
+                'vat_mode' => 'excluded', 'approval_status' => $status, 'raw_source_value' => '12,345 EUR', 'ambiguity' => $parsed['ambiguity'], 'source' => 'introdus manual']);
+            $q = $this->pricing->quoteForItem($item->fresh());
+            $this->assertNull($q->known, $status);
+            $this->assertTrue($q->requiresOffer);
+            $this->assertContains($q->blockedReason, ['ambiguous', 'not_approved']);
+            $this->assertNull($q->toPublicArray()['known']);
+        }
+    }
+
+    public function test_owner_confirmed_site_values_use_the_thousands_separator(): void
+    {
+        // decizia proprietarului (2026-12-31) privește doar valorile deja afișate pe site; modul este explicit
+        $this->assertSame(4487500, LegacyPriceParser::parse('44,875 Euro*', true)['amount_minor']);
+        $this->assertSame(5696000, LegacyPriceParser::parse('56.960 EUR', true)['amount_minor']);
+        $this->assertSame(1173700, LegacyPriceParser::parse('11,737 lei*', true)['amount_minor']);
+        $this->assertSame('RON', LegacyPriceParser::parse('11,737 lei*', true)['currency']);
+        $this->assertNull(LegacyPriceParser::parse('44,875', true)['amount_minor'], 'fără monedă nu se aprobă nimic nici în modul confirmat');
+        $this->assertNull(LegacyPriceParser::parse('44,875 Euro*')['amount_minor'], 'implicit parserul rămâne strict');
+
+        $item = $this->item('cabana-saint-denis');
+        Price::where(['priceable_type' => $item->getMorphClass(), 'priceable_id' => $item->id])->delete();
+        $price = Price::create(['priceable_type' => $item->getMorphClass(), 'priceable_id' => $item->id, 'kind' => 'base', 'amount_minor' => null, 'currency' => 'EUR', 'vat_mode' => 'excluded',
+            'approval_status' => 'draft', 'is_public' => false, 'raw_source_value' => '44,875 Euro*', 'ambiguity' => 'Separator ambiguu', 'source' => 'https://podreg.ro/cabane-case-lemn/cabana-saint-denis/',
+            'conditions' => ['ro' => ['context' => 'Pret*pornind de la (fara TVA): 44,875 Euro *Oferta se referă la o livrare în kit']]]);
+        $this->assertTrue((new ConfirmedPrices)->approve($price));
+        $q = $this->pricing->quoteForItem($item->fresh());
+        $this->assertSame(4487500, $q->known->minor);
+        $this->assertSame('EUR', $q->known->currency);
+        $this->assertTrue($q->isFrom);
+        $this->assertSame('excluded', $q->vatMode);
+        $this->assertSame('44,875 Euro*', $price->fresh()->raw_source_value, 'șirul de pe site rămâne neschimbat');
+        // un preț introdus de om (altă sursă) nu este atins de regula de import
+        $manual = Price::create(['priceable_type' => $item->getMorphClass(), 'priceable_id' => $item->id, 'kind' => 'option', 'currency' => 'EUR', 'vat_mode' => 'unknown',
+            'approval_status' => 'draft', 'raw_source_value' => '1,250 EUR', 'ambiguity' => 'Separator ambiguu', 'source' => 'introdus manual']);
+        $this->assertFalse((new ConfirmedPrices)->approve($manual));
     }
 
     public function test_options_with_known_cost_and_included_items(): void
@@ -190,6 +233,7 @@ class PricingRegressionTest extends TestCase
         config(['podreg.pricing.generic_test_mode' => false]);
         Settings::set('pricing.generic_rate_minor', 37500, 'pricing', true);
         Settings::set('pricing.generic_currency', 'EUR', 'pricing');
+        Settings::set('pricing.generic_confirmed', false, 'pricing');
         $q = $this->pricing->quoteGeneric('60');
         $this->assertNull($q->known);
         $this->assertSame('rate_not_confirmed', $q->blockedReason);
@@ -197,5 +241,30 @@ class PricingRegressionTest extends TestCase
         Settings::set('pricing.generic_confirmed', true, 'pricing');
         Settings::set('pricing.generic_vat_mode', 'excluded', 'pricing');
         $this->assertSame(2250000, $this->pricing->quoteGeneric('60')->known->minor);
+    }
+
+    public function test_owner_confirmed_generic_rate_is_seeded_and_stays_server_side(): void
+    {
+        // decizia proprietarului (2026-12-31): tariful generic rămâne cel de pe site; e confirmat, dar strict confidențial
+        config(['podreg.pricing.generic_test_mode' => false]);
+        Setting::whereIn('key', ['pricing.generic_rate_minor', 'pricing.generic_confirmed', 'pricing.generic_currency', 'pricing.generic_vat_mode', 'pricing.generic_vat_rate_bp', 'pricing.default_vat_rate_bp'])->delete();
+        $this->seed(BaselineSeeder::class);
+
+        $this->assertTrue((bool) Settings::get('pricing.generic_confirmed'));
+        $this->assertSame(2100, (int) Settings::get('pricing.default_vat_rate_bp'));
+        $this->assertTrue((bool) Setting::where('key', 'pricing.generic_rate_minor')->value('is_secret'));
+        $q = $this->pricing->quoteGeneric('60');
+        $this->assertSame(2250000, $q->known->minor);
+        $this->assertSame('excluded', $q->vatMode);
+        $this->assertSame(472500, $q->vat->minor);
+        $this->assertSame('email_only', $q->visibility);
+        $public = json_encode($q->toPublicArray('ro'));
+        foreach (['375', '37500', '22500', '22.500', '2250000', '4725', 'rate_minor'] as $needle) {
+            $this->assertStringNotContainsString($needle, $public);
+        }
+        // o valoare schimbată din administrare nu este suprascrisă de seeder
+        Settings::set('pricing.generic_confirmed', false, 'pricing');
+        $this->seed(BaselineSeeder::class);
+        $this->assertFalse((bool) Settings::get('pricing.generic_confirmed'));
     }
 }

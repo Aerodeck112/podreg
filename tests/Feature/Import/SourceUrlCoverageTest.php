@@ -68,22 +68,21 @@ class SourceUrlCoverageTest extends PublicTestCase
             }
         }
         $this->assertSame([], $lost, 'URL-uri sursă fără destinație și fără excepție explicită');
-        $this->assertGreaterThanOrEqual(110, $served);
+        $this->assertGreaterThanOrEqual(90, $served); // fără paginile demo ale temei, eliminate la cererea proprietarului (410)
 
         // cazurile numite în raportul QA
         $this->assertSame([200, '/', [302]], $this->follow('/en/'));
         $this->assertSame([200, '/contact/', [302]], $this->follow('/en/contact/'));
         $this->assertSame([200, '/foisor-gradina-medias/', [302]], $this->follow('/en/foisor-gradina-medias/'));
-        $this->assertSame([200, '/layouts/footer-main-style-1/', [302]], $this->follow('/en/layouts/footer-main-style-1/'));
-        $this->assertSame([200, '/', [302]], $this->follow('/en/termeni-si-conditii/')); // echivalentul RO nu e publicat ⇒ prima pagină
-
-        // decizia 15: singura pagină importată fără adresă publică este o excepție listată, cu motiv
+        $this->assertSame(410, $this->follow('/layouts/footer-main-style-1/')[0]); // pagină demo a temei: eliminată
+        $this->assertSame(410, $this->follow('/our-clients/')[0]);
+        // vechii termeni nu se mai preiau: pagina este rescrisă (alt modul); sursa rămâne o excepție explicită, fără 410
         $terms = $sources->firstWhere('source_key', 'wp:/termeni-si-conditii/');
         $this->assertTrue(SourceDestinations::isException($terms));
-        $this->assertStringContainsString('decizia 15', $terms->exception_reason);
-        $this->get('/termeni-si-conditii/')->assertNotFound();
+        $this->assertStringContainsString('Înlocuită cu text nou la cererea proprietarului', $terms->exception_reason);
+        $this->assertNotSame(410, $this->get('/termeni-si-conditii/')->status());
         $withheld = $sources->filter(fn ($s) => $s->state === 'imported' && SourceDestinations::isException($s))->map->path()->values()->all();
-        $this->assertSame(['/termeni-si-conditii/'], $withheld);
+        $this->assertSame([], $withheld);
     }
 
     public function test_no_sitemap_hreflang_or_internal_link_points_to_an_unpublished_locale(): void

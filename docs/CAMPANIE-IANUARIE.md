@@ -1,6 +1,15 @@
 # Campania Tiny House 22 m² — ianuarie 2027
 
-Stare: propunere pentru validare · Actualizat: 2026-12-30
+Stare: propunere pentru validare · Actualizat: 2026-12-31
+
+> **Actualizare 2026-12-31 — oferta reală a sosit.** Produsul se numește „Tiny House PODREG – 22 m²”, pagina
+> `/tiny-house-22/` este publicată în română: **14.000 € + TVA pentru primele 10 contracte**, 22 m² suprafață construită,
+> 7,60 × 2,90 m, 2 bucăți pe stoc, apoi la comandă în 25 de zile, transport și descărcare calculate separat, obiectele
+> sanitare neincluse. Punctele 1, 2 (parțial) și 7 de mai jos sunt astfel rezolvate; textele din acest plan care spun
+> „fișa lipsește” sau propun alt nume/preț sunt depășite și trebuie aliniate la ofertă înainte de postare.
+> Comanda online cu transfer rămâne închisă până la IBAN, termeni aprobați și regula de avans
+> (`docs/CHECKLIST-TINY22.md`); destinația campaniei este deci cererea „Cere planurile și detaliile” și telefonul.
+> Imaginile primite sunt imagini de prezentare: în postări nu se afirmă că terasa, scările, soba sau mobilierul sunt incluse.
 
 Plan de campanie pentru produsul nou „Tiny House 22 m²” (casă gata de livrare, SKU separat, în draft). Tot ce ține de produs — plan, dotări, preț, zone, termene — lipsește încă din fișa validată; textele de mai jos sunt scrise astfel încât **să nu depindă de date neconfirmate**. Câmpurile `{…}` se completează din fișa aprobată; până atunci rămân ascunse, nu se înlocuiesc cu estimări.
 

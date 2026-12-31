@@ -99,7 +99,7 @@
                             <div class="field">
                                 <label for="billing-country">{{ __('Țara') }}</label>
                                 <select class="select" id="billing-country" name="billing[country]" autocomplete="billing country" required>
-                                    @foreach(DeliveryCheckRequest::COUNTRIES as $code => $label)<option value="{{ $code }}" @selected(old('billing.country', $check->country) === $code)>{{ __($label) }}</option>@endforeach
+                                    @foreach(DeliveryCheckRequest::COUNTRIES as $code => $label)<option value="{{ $code }}" @selected(old('billing.country', $check?->country ?? 'RO') === $code)>{{ __($label) }}</option>@endforeach
                                 </select>
                             </div>
                         </div>
@@ -107,7 +107,38 @@
 
                     <fieldset>
                         <legend>3. {{ __('Amplasamentul casei') }}</legend>
+                        @if($totals->deliverySeparate)
+                        <p class="notice">{{ __('Transportul și descărcarea nu sunt incluse în această comandă. Se calculează separat, în funcție de locație, și ți le confirmăm înainte de a le plăti.') }}</p>
+                        <div class="shop-row shop-row--3">
+                            <div class="field">
+                                <label for="site-locality">{{ __('Localitatea') }}</label>
+                                <input class="input" id="site-locality" name="site[locality]" type="text" required maxlength="120" value="{{ old('site.locality') }}" {{ $err('site.locality') }}>
+                                @error('site.locality')<p class="shop-err" id="site-locality-e">{{ $message }}</p>@enderror
+                            </div>
+                            <div class="field">
+                                <label for="site-postal">{{ __('Cod poștal') }} <span class="optional">({{ __('opțional') }})</span></label>
+                                <input class="input" id="site-postal" name="site[postal_code]" type="text" maxlength="12" value="{{ old('site.postal_code') }}">
+                            </div>
+                            <div class="field">
+                                <label for="site-country">{{ __('Țara') }}</label>
+                                <select class="select" id="site-country" name="site[country]" required>
+                                    @foreach(DeliveryCheckRequest::COUNTRIES as $code => $label)<option value="{{ $code }}" @selected(old('site.country', 'RO') === $code)>{{ __($label) }}</option>@endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <span class="shop-label" id="site-placement-l">{{ __('Cum va fi amplasată casa') }}</span>
+                            <div class="shop-radio shop-row shop-row--2" role="radiogroup" aria-labelledby="site-placement-l">
+                                @foreach(\App\Models\Shop\Sku::PLACEMENTS as $code => $label)
+                                <label><input type="radio" name="site[placement]" value="{{ $code }}" @checked(old('site.placement') === $code) required><span>{{ __($label) }}</span></label>
+                                @endforeach
+                            </div>
+                            <p class="hint">{{ __('Alegerea nu schimbă prețul: soluția se stabilește împreună, în funcție de condițiile terenului.') }}</p>
+                            @error('site.placement')<p class="shop-err" id="site-placement-e">{{ $message }}</p>@enderror
+                        </div>
+                        @else
                         <p class="notice">{{ __('Livrare verificată pentru') }} <strong>{{ $check->locality }}@if($check->postal_code), {{ $check->postal_code }}@endif, {{ __(DeliveryCheckRequest::COUNTRIES[$check->country] ?? $check->country) }}</strong>. <a href="{{ lpath('tiny-house-22/livrare/') }}">{{ __('Schimbă locul') }}</a></p>
+                        @endif
                         <div class="field">
                             <label for="site-address">{{ __('Adresa sau reperele terenului') }}</label>
                             <input class="input" id="site-address" name="site[address]" type="text" required maxlength="255" value="{{ old('site.address') }}" {{ $err('site.address') }}>
@@ -142,7 +173,11 @@
                         @if($plan->fx)
                             <p class="small notice">{{ __('Prețul este în :from, iar plata în :to, la cursul :rate (:source, din :date).', ['from' => $plan->fx['from'], 'to' => $plan->fx['to'], 'rate' => $plan->fx['rate'], 'source' => $plan->fx['source'], 'date' => \Illuminate\Support\Carbon::parse($plan->fx['rate_date'])->format('d.m.Y')]) }}</p>
                         @endif
+                        @if($totals->supply === 'made_to_order')
+                        <p class="small muted">{{ __('Comanda rămâne rezervată :h ore de la plasare. Dacă plata nu este confirmată în acest interval, comanda expiră.', ['h' => $sku->reservation_hours]) }}</p>
+                        @else
                         <p class="small muted">{{ __('Produsul se rezervă pentru tine :h ore de la plasarea comenzii. Dacă plata nu este confirmată în acest interval, rezervarea expiră.', ['h' => $sku->reservation_hours]) }}</p>
+                        @endif
                     </fieldset>
 
                     <fieldset>
@@ -161,6 +196,7 @@
                     <div class="shop-box stack">
                         <h2 class="shop-h3">{{ __('Rezumatul comenzii') }}</h2>
                         @include('shop.partials.breakdown')
+                        @if($availability)<p class="small"><strong>{{ __('Disponibilitate') }}:</strong> {{ $availability }}</p>@endif
                         @if($plan->fx)<p class="small"><strong>{{ __('Total de plată') }}: {{ $plan->total->format($l) }}</strong></p>@endif
                     </div>
                     <button type="submit" class="btn btn--block">{{ __('Comandă cu obligație de plată') }}</button>

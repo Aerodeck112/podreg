@@ -18,10 +18,10 @@
                 <dt>Pagina publică</dt>
                 <dd>
                     @if($mode === 'sales')<span class="shp-ok">Vânzare: se pot plasa comenzi cu transfer bancar.</span>
-                    @elseif($mode === 'info')<span class="shp-warn">Campanie informativă: prezentare și cereri, fără comandă și fără date de plată.</span>
+                    @elseif($mode === 'info')<span class="shp-warn">Prezentare și cereri (prețul apare dacă este aprobat și public), fără comandă online și fără date de plată. Comanda cu transfer se deschide singură când dispar blocajele de mai jos.</span>
                     @else<span class="shp-muted">Nu este publică.</span>@endif
                 </dd>
-                <dt>Checklist</dt><dd>{{ $done }} din {{ $items->count() }} puncte validate</dd>
+                <dt>Checklist</dt><dd>{{ $done }} din {{ $items->count() }} puncte validate @if($items->where('is_required', false)->whereNull('validated_at')->count()) · {{ $items->where('is_required', false)->whereNull('validated_at')->count() }} nefurnizate (nu blochează, dar lipsesc de pe pagină)@endif</dd>
             </dl>
             @if($blockers)
                 <p style="margin-top:.8rem"><strong>Ce blochează acum comanda cu transfer:</strong></p>
@@ -59,6 +59,7 @@
                         <td>
                             @if($item->validated_at)<span class="shp-ok">Validat</span><br><span class="shp-muted">{{ $item->validatedBy?->name }} · {{ Shop::dt($item->validated_at) }}</span>
                             @elseif($item->completed_at)<span class="shp-warn">Completat, de validat</span><br><span class="shp-muted">{{ $item->completedBy?->name }} · {{ Shop::dt($item->completed_at) }}</span>
+                            @elseif(! $item->is_required)<span class="shp-muted">Nefurnizat — nu blochează</span><br><span class="shp-muted">Secțiunea nu apare pe pagină până la completare.</span>
                             @else<span class="shp-bad">Lipsește</span>@endif
                         </td>
                     </tr>

@@ -75,7 +75,12 @@
                     </tbody>
                 </table>
             </div>
+            @if(($del['mode'] ?? null) === 'separate')
+            <p class="shp-muted" style="margin-top:.5rem">Livrare: transport și descărcare calculate separat (nu sunt în total) · {{ $del['locality'] ?? '—' }} {{ $del['country'] ?? '' }} · amplasare: {{ \App\Models\Shop\Sku::PLACEMENTS[$del['placement'] ?? ''] ?? '—' }}</p>
+            @else
             <p class="shp-muted" style="margin-top:.5rem">Livrare: {{ $del['locality'] ?? '—' }} {{ $del['postal_code'] ?? '' }} {{ $del['country'] ?? '' }} · zonă: {{ $del['zone'] ?? '—' }}@if(!empty($del['quoted'])) · cotație manuală @endif</p>
+            @endif
+            <p class="shp-muted">Aprovizionare: {{ $order->supply === 'made_to_order' ? 'la comandă (nu consumă stoc), termen de execuție '.($order->lead_time_days ?? '—').' zile' : 'din stoc' }}@if($order->launch_price) · preț de lansare @endif</p>
         </x-filament::section>
 
         <div class="shp-grid shp-grid--2" style="margin-top:1rem">

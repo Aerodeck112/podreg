@@ -95,7 +95,7 @@ class Reconciler
                         'ambiguitate' => mb_substr(implode(' ‖ ', array_filter(array_column($x['prices'], 'ambiguity'))), 0, 250),
                         'verdict' => match (true) {
                             ! $src->in_csv => 'pagină în afara inventarului CSV',
-                            $match === true => 'coincide cu CSV (ca text); valoarea rămâne de confirmat',
+                            $match === true => 'coincide cu CSV (ca text)',
                             $match === false && ! $pageRaw => 'CSV are semnal, pagina nu are preț',
                             $match === false => 'DIFERĂ de CSV',
                             $pageRaw !== [] => 'preț în pagină, CSV fără semnal',

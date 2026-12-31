@@ -84,7 +84,10 @@
                             <div><dt>{{ __('Total comandă') }}</dt><dd class="nums">{{ $order->total()->format($l) }}</dd></div>
                             <div><dt>{{ __('Încasat confirmat') }}</dt><dd class="nums">{{ $order->paid()->format($l) }}</dd></div>
                             <div><dt>{{ __('Sold') }}</dt><dd class="nums">{{ $order->balance()->format($l) }}</dd></div>
+                            @if($order->supply === 'made_to_order' && $order->lead_time_days)<div><dt>{{ __('Disponibilitate') }}</dt><dd>{{ __('La comandă — termen de execuție :days', ['days' => \App\Models\Shop\Sku::daysLabel($order->lead_time_days)]) }}</dd></div>
+                            @elseif(($order->delivery_snapshot['mode'] ?? null) === 'separate')<div><dt>{{ __('Disponibilitate') }}</dt><dd>{{ __('În stoc') }}</dd></div>@endif
                         </dl>
+                        @if(($order->delivery_snapshot['mode'] ?? null) === 'separate')<p class="small muted">{{ __('Transportul și descărcarea nu sunt incluse în acest total: se calculează separat, în funcție de locație.') }}</p>@endif
                         <table class="breakdown">
                             <caption class="sr-only">{{ __('Etape de plată') }}</caption>
                             <tbody>

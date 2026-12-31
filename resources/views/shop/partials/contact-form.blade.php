@@ -44,6 +44,22 @@
         </div>
     </div>
     @endif
+    @if(($site ?? false) && $kind === 'info')
+    <div class="shop-row shop-row--2">
+        <div class="field">
+            <label for="{{ $p }}-locality">{{ __('Localitatea amplasamentului') }} <span class="optional">({{ __('opțional') }})</span></label>
+            <input class="input" id="{{ $p }}-locality" name="locality" type="text" autocomplete="address-level2" maxlength="120" value="{{ old('locality') }}">
+            <p class="hint">{{ __('Ne ajută să calculăm transportul și descărcarea.') }}</p>
+        </div>
+        <div class="field">
+            <label for="{{ $p }}-placement">{{ __('Amplasare') }} <span class="optional">({{ __('opțional') }})</span></label>
+            <select class="select" id="{{ $p }}-placement" name="placement">
+                <option value="">{{ __('Alege') }}</option>
+                @foreach(\App\Models\Shop\Sku::PLACEMENTS as $code => $label)<option value="{{ $code }}" @selected(old('placement') === $code)>{{ __($label) }}</option>@endforeach
+            </select>
+        </div>
+    </div>
+    @endif
     <div class="field">
         <label for="{{ $p }}-message">{{ $messageLabel ?? __('Ce vrei să afli?') }} <span class="optional">({{ __('opțional') }})</span></label>
         <textarea class="textarea" id="{{ $p }}-message" name="message" maxlength="3000" rows="4">{{ old('message') }}</textarea>

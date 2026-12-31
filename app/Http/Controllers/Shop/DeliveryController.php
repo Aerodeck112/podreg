@@ -17,6 +17,9 @@ class DeliveryController extends ShopController
     {
         $sku = $this->sku();
         $mode = $this->mode($sku);
+        if ($sku->deliverySeparate()) {
+            return $this->separate();
+        }
         $cart = $this->carts->current($request);
         $check = $cart?->deliveryCheck;
         $totals = $check ? $this->pricing->totals($sku, $cart->items->first()?->qty ?? 1, $check) : null;
@@ -29,10 +32,19 @@ class DeliveryController extends ShopController
         ]);
     }
 
+    /** Livrare „calculată separat”: nu există calculator pe zone; transportul se cere prin formularul paginii. */
+    private function separate()
+    {
+        return redirect()->away($this->campaignUrl('#livrare'), 303);
+    }
+
     public function check(DeliveryCheckRequest $request, DeliveryResolver $resolver, ShopTracker $tracker)
     {
         $sku = $this->sku();
         $this->mode($sku);
+        if ($sku->deliverySeparate()) {
+            return $this->separate();
+        }
         $cart = $this->carts->getOrCreate($request);
         $check = $resolver->check($sku, $request->input('country'), $request->input('locality'), $request->input('postal_code'),
             $request->input('access'), $request->input('ground'), $cart);
@@ -47,6 +59,9 @@ class DeliveryController extends ShopController
     {
         $sku = $this->sku();
         $this->mode($sku);
+        if ($sku->deliverySeparate()) {
+            return $this->separate();
+        }
         $cart = $this->carts->current($request);
         $check = $cart?->deliveryCheck;
         if (! $cart || ! $check || $check->result === 'known') {

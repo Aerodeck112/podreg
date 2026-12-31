@@ -21,6 +21,12 @@
             <div class="crm-alert" style="margin-bottom:1rem" role="alert">Cererea nu are responsabil. Alege unul din „Mai multe → Responsabil”.</div>
         @endif
 
+        @if($pendingQuote)
+            <div class="crm-warn" style="margin-bottom:1rem"><strong>Deviz de aprobat.</strong> Clientul a cerut devizul pe e-mail; {{ $pendingQuote->number }} ({{ $pendingQuote->money('total')->format('ro', true) }}) a fost pregătit automat acum {{ $pendingQuote->approval_requested_at?->diffForHumans(null, true) }} și <strong>nu a fost trimis</strong>. Folosește „Aprob trimiterea”, „Modifică înainte de trimitere” sau „Nu trimite”.</div>
+        @elseif($quoteBlocker)
+            <div class="crm-warn" style="margin-bottom:1rem"><strong>Clientul a cerut devizul pe e-mail,</strong> dar nu s-a pregătit unul automat: {{ $quoteBlocker }}. Pregătește oferta cu „Creează deviz”.</div>
+        @endif
+
         <div class="crm-grid">
             <div class="crm-col">
                 <section class="crm-card">
@@ -76,7 +82,7 @@
                             <tr>
                                 <td><a class="crm-link" href="{{ OfferResource::getUrl('view', ['record' => $o]) }}">{{ $o->number }} v{{ $o->version_no }}</a></td>
                                 <td>{{ OfferBuilder::TYPES[$o->type] ?? $o->type }}</td>
-                                <td><span class="crm-pill {{ ['accepted' => 'is-green', 'sent' => 'is-blue', 'rejected' => 'is-red'][$o->status] ?? '' }}">{{ OfferEditor::STATUSES[$o->status] ?? $o->status }}</span></td>
+                                <td><span class="crm-pill {{ ['accepted' => 'is-green', 'sent' => 'is-blue', 'rejected' => 'is-red'][$o->status] ?? '' }}">{{ OfferEditor::STATUSES[$o->status] ?? $o->status }}</span>@if($o->status === 'draft' && $o->approval_status) <span class="crm-pill {{ $o->approval_status === 'pending' ? 'is-amber' : 'is-red' }}">{{ \App\Domain\Offers\QuoteApproval::LABELS[$o->approval_status] ?? '' }}</span>@endif</td>
                                 <td class="r">{{ $o->money('total')->format('ro', true) }}</td>
                                 <td>{{ Crm::dt($o->sent_at) }}</td>
                                 <td>{{ ['interested' => 'Interesat', 'changes_requested' => 'Cere modificări'][$o->client_response] ?? '—' }}</td>

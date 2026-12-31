@@ -120,3 +120,24 @@
 @media (min-width: 62rem) { .shop-hero.shop-hero--solo { grid-template-columns: minmax(0, 46rem); } }
 .shop-hero__media .pic--missing { display: grid; place-items: center; border: 2px dashed currentColor; border-radius: .5rem; padding: 1rem; text-align: center; opacity: .7; }
 .shop ul:not([class]) { list-style: disc; padding-left: 1.2rem; }
+
+/* Oferta de lansare / livrare calculată separat (Tiny House 22 m²) */
+.shop-hero__media .shop-hero__pic { aspect-ratio: 4 / 5; display: block; }
+.shop-launch { font-weight: 700; margin-top: .35rem; }
+.shop-list { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; list-style: disc; }
+.shop-phone { font-size: var(--fs-lg, 1.5rem); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.shop-plan { display: block; aspect-ratio: 4 / 5; max-height: 34rem; margin-inline: auto; background: transparent; }
+.shop-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-2, .5rem); }
+.shop-gallery a { display: block; }
+.shop-gallery .pic { display: block; aspect-ratio: 3 / 4; }
+.shop .faq p { color: var(--sm); }
+@media (min-width: 48rem) {
+  .shop-gallery { grid-template-columns: repeat(4, 1fr); gap: var(--s-3, .75rem); }
+  .shop-grid-3--n2 { grid-template-columns: repeat(2, 1fr); }
+  .shop-grid-3--n4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 62rem) {
+  .shop-hero__media .shop-hero__pic { aspect-ratio: 1 / 1; }
+  .shop-grid-3--n4 { grid-template-columns: repeat(4, 1fr); }
+  .shop-grid-2--plan { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; }
+}

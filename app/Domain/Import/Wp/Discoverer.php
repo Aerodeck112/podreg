@@ -269,6 +269,9 @@ class Discoverer
     {
         $p = parse_url($url) ?: [];
         $target = UrlTool::pathWithoutLocale($url).(isset($p['query']) ? '?'.$p['query'] : '');
+        if ($exclusion = OwnerDecisions::exclusion($url)) {
+            return $exclusion['reason'];
+        }
         foreach (config('import.exceptions', []) as $pattern => $reason) {
             if (preg_match($pattern, $target)) {
                 return $reason;

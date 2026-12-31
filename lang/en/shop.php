@@ -19,7 +19,7 @@ return [
         'We do not promise immediate occupation: it depends on the connections and on local approvals.',
         'We do not deliver anywhere without a check: access and area are confirmed for each location.',
         'We cannot guarantee that siting requires no permits: the rules differ from one place to another.',
-        'Connections are not included unless they are explicitly listed under ‘Comes with the house’.',
+        'Utility connections are not included unless they are explicitly listed in what the price includes.',
     ],
     'guide_photos' => [
         'The access road, from the main road to the plot (narrow sections, bends, slopes).',

@@ -20,6 +20,10 @@ use Illuminate\Support\Str;
  * Crearea ATOMICĂ a comenzii: stoc (update condiționat — ultima unitate nu se vinde de două ori), număr unic,
  * snapshot produs+preț+livrare+termeni+cont bancar, lead (LeadIntake, sursa „checkout”), tranșe, rezervare cu
  * termen, notificări (outbox). Serverul recalculează tot; clientul trimite doar alegeri și date de identificare.
+ *
+ * Comanda „la comandă” (stoc 0, produs cu termen de execuție) NU consumă stoc: are o rezervare de 0 unități, numai
+ * pentru termenul de plată. Prețul de lansare limitat se verifică sub blocare: al (N+1)-lea contract nu îl primește.
+ * La livrarea „calculată separat” nu există verificare de livrare: transportul nu intră în totalul comenzii.
  */
 class OrderPlacer
 {
@@ -29,6 +33,7 @@ class OrderPlacer
         private LeadIntake $intake,
         private Outbox $outbox,
         private ShopTracker $tracker,
+        private LaunchOffer $launch,
     ) {}
 
     /**
@@ -50,13 +55,16 @@ class OrderPlacer
         $qty = $line->qty;
 
         if ($blockers = $this->readiness->transferBlockers($sku, $locale)) {
+            if (array_keys($blockers) === ['launch_exhausted']) {
+                throw new ShopException('launch_exhausted', __('Contractele la preț de lansare au fost ocupate între timp. Trimite-ne o cerere și revenim cu o ofertă.'), ['blockers' => ['launch_exhausted']]);
+            }
             throw new ShopException(array_key_exists('out_of_stock', $blockers) && count($blockers) === 1 ? 'out_of_stock' : 'transfer_not_available',
                 array_key_exists('out_of_stock', $blockers) && count($blockers) === 1
                     ? __('Ne pare rău, produsul nu mai este disponibil. Ultima unitate a fost rezervată de altă comandă.')
                     : __('Comanda prin transfer bancar nu este disponibilă momentan. Poți trimite o cerere de informare.'),
                 ['blockers' => array_keys($blockers)]);
         }
-        $check = $cart->deliveryCheck;
+        $check = $sku->deliverySeparate() ? null : $cart->deliveryCheck;
         $totals = $this->pricing->totals($sku, $qty, $check);
         if (! $totals->isComplete || ! $totals->payable()) {
             throw new ShopException('total_incomplete', __('Costul livrării nu este încă confirmat. Fără toate costurile obligatorii nu putem emite instrucțiuni de plată.'));
@@ -70,14 +78,30 @@ class OrderPlacer
         }
         $plan = PaymentPlan::for($sku, $totals->payable());
         $dueNow = $plan->dueNow((string) $d['payment_choice']);
+        $supply = $totals->supply ?? 'stock'; // fără stoc și fără „la comandă”: UPDATE-ul condiționat de mai jos refuză comanda
+        $launchPrice = $totals->launchPrice;
 
         try {
-            return DB::transaction(function () use ($cart, $d, $locale, $idempotencyKey, $sku, $qty, $check, $totals, $terms, $plan, $dueNow) {
-                // ultima unitate: un singur UPDATE condiționat — a doua comandă simultană nu găsește rând
-                $taken = DB::table('skus')->where('id', $sku->id)->where('status', 'active')->where('stock_qty', '>=', $qty)
-                    ->update(['stock_qty' => DB::raw('stock_qty - '.(int) $qty), 'updated_at' => now()]);
-                if ($taken !== 1) {
-                    throw new ShopException('out_of_stock', __('Ne pare rău, produsul nu mai este disponibil. Ultima unitate a fost rezervată de altă comandă.'));
+            return DB::transaction(function () use ($cart, $d, $locale, $idempotencyKey, $sku, $qty, $check, $totals, $terms, $plan, $dueNow, $supply, $launchPrice) {
+                if ($supply === 'stock') {
+                    // ultima unitate: un singur UPDATE condiționat — a doua comandă simultană nu găsește rând
+                    $taken = DB::table('skus')->where('id', $sku->id)->where('status', 'active')->where('stock_qty', '>=', $qty)
+                        ->update(['stock_qty' => DB::raw('stock_qty - '.(int) $qty), 'updated_at' => now()]);
+                    if ($taken !== 1) {
+                        // stocul s-a terminat între timp: dacă produsul se face și la comandă, clientul reconfirmă noul termen
+                        throw $sku->madeToOrderAvailable()
+                            ? new ShopException('price_changed', __('Ultima bucată din stoc tocmai a fost rezervată. Produsul rămâne disponibil la comandă: verifică termenul de execuție și confirmă din nou.'))
+                            : new ShopException('out_of_stock', __('Ne pare rău, produsul nu mai este disponibil. Ultima unitate a fost rezervată de altă comandă.'));
+                    }
+                } else {
+                    // la comandă: nu se atinge stocul; blocăm rândul doar ca verificările de mai jos să fie seriale
+                    if (! DB::table('skus')->where('id', $sku->id)->where('status', 'active')->lockForUpdate()->exists()) {
+                        throw new ShopException('transfer_not_available', __('Comanda prin transfer bancar nu este disponibilă momentan. Poți trimite o cerere de informare.'));
+                    }
+                }
+                // preț de lansare: recitit sub blocarea rândului SKU, ca două comenzi simultane să nu ia același ultim loc
+                if ($launchPrice && ! $this->launch->available($sku->fresh(), $qty)) {
+                    throw new ShopException('launch_exhausted', __('Contractele la preț de lansare au fost ocupate între timp. Trimite-ne o cerere și revenim cu o ofertă.'));
                 }
 
                 $number = Reference::next('order', 'CMD');
@@ -116,7 +140,8 @@ class OrderPlacer
                     'uuid' => $uuid, 'number' => $number, 'token_version' => 1,
                     'access_token_hash' => hash('sha256', Order::makeToken($uuid, 1)),
                     'sku_id' => $sku->id, 'qty' => $qty, 'lead_id' => $lead->id, 'contact_id' => $lead->contact_id,
-                    'cart_id' => $cart->id, 'delivery_check_id' => $check->id,
+                    'cart_id' => $cart->id, 'delivery_check_id' => $check?->id,
+                    'supply' => $supply, 'lead_time_days' => $supply === 'made_to_order' ? $sku->lead_time_days : null, 'launch_price' => $launchPrice,
                     'customer_type' => $d['customer_type'], 'customer' => $customer, 'billing' => $d['billing'], 'site' => $d['site'], 'locale' => $locale,
                     'price_currency' => $plan->totalPrice->currency, 'total_price_minor' => $plan->totalPrice->minor,
                     'currency' => $plan->total->currency, 'total_minor' => $plan->total->minor,
@@ -126,10 +151,14 @@ class OrderPlacer
                         'sheet' => $sku->content[$locale] ?? null,
                     ],
                     'price_snapshot' => $totals->toSnapshot($locale),
-                    'delivery_snapshot' => [
+                    'delivery_snapshot' => $check && ! $totals->deliverySeparate ? [
                         'delivery_check_id' => $check->id, 'zone' => $check->zone?->name, 'country' => $check->country, 'locality' => $check->locality,
                         'postal_code' => $check->postal_code, 'access' => $check->access, 'ground' => $check->ground,
                         'quoted' => $check->quoted_at !== null, 'quote_note' => $check->quote_note,
+                    ] : [
+                        // transport și descărcare calculate separat: nu există cost în această comandă
+                        'mode' => 'separate', 'delivery_check_id' => null, 'country' => $d['site']['country'] ?? null, 'locality' => $d['site']['locality'] ?? null,
+                        'postal_code' => $d['site']['postal_code'] ?? null, 'placement' => $d['site']['placement'] ?? null, 'quoted' => false,
                     ],
                     'terms_snapshot' => ['terms_version_id' => $terms->id, 'code' => $terms->code, 'version' => $terms->version, 'title' => $terms->title,
                         'body_sha256' => $terms->body_sha256, 'accepted_at' => now()->toIso8601String()],
@@ -147,7 +176,8 @@ class OrderPlacer
                 } else {
                     $order->installments()->create(['position' => 1, 'kind' => 'full', 'amount_minor' => $dueNow->minor, 'currency' => $dueNow->currency, 'due_at' => $reservedUntil]);
                 }
-                StockReservation::create(['order_id' => $order->id, 'sku_id' => $sku->id, 'qty' => $qty, 'status' => 'active', 'expires_at' => $reservedUntil]);
+                // rezervarea ține termenul de plată; pentru „la comandă” are 0 unități (nu blochează și nu eliberează stoc)
+                StockReservation::create(['order_id' => $order->id, 'sku_id' => $sku->id, 'qty' => $order->stockQty(), 'status' => 'active', 'expires_at' => $reservedUntil]);
                 $cart->forceFill(['status' => 'converted', 'lead_id' => $lead->id])->save();
 
                 $lead->log('order_placed', "Comandă {$number} plasată (în așteptarea plății). Rezervare până la ".$reservedUntil->timezone(config('podreg.display_timezone'))->format('d.m.Y H:i').'.', ['order_id' => $order->id], null);
@@ -160,8 +190,8 @@ class OrderPlacer
                 }
                 // comandă în așteptare ≠ venit
                 $this->tracker->record('order_placed', ['sku_id' => $sku->id, 'order_id' => $order->id, 'cart_id' => $cart->id, 'ab_variant' => $cart->ab_variant,
-                    'country' => $check->country, 'utm_source' => $cart->utm['utm_source'] ?? null, 'value_minor' => $order->total_minor, 'currency' => $order->currency,
-                    'is_revenue' => false, 'meta' => ['payment_choice' => $order->payment_choice]]);
+                    'country' => $check?->country ?? ($d['site']['country'] ?? null), 'utm_source' => $cart->utm['utm_source'] ?? null, 'value_minor' => $order->total_minor, 'currency' => $order->currency,
+                    'is_revenue' => false, 'meta' => ['payment_choice' => $order->payment_choice, 'supply' => $supply]]);
 
                 return $order;
             });

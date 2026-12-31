@@ -53,7 +53,7 @@ class Order extends Model
             'product_snapshot' => 'array', 'price_snapshot' => 'array', 'delivery_snapshot' => 'array',
             'terms_snapshot' => 'array', 'bank_snapshot' => 'array', 'fx_snapshot' => 'array',
             'total_price_minor' => 'integer', 'total_minor' => 'integer', 'deposit_minor' => 'integer', 'paid_minor' => 'integer',
-            'qty' => 'integer', 'reserved_until' => 'datetime', 'cancelled_at' => 'datetime',
+            'qty' => 'integer', 'lead_time_days' => 'integer', 'launch_price' => 'boolean', 'reserved_until' => 'datetime', 'cancelled_at' => 'datetime',
         ];
     }
 
@@ -95,6 +95,12 @@ class Order extends Model
     public function exceptions()
     {
         return $this->hasMany(PaymentException::class);
+    }
+
+    /** Unități luate efectiv din stoc (0 pentru comenzile „la comandă”). */
+    public function stockQty(): int
+    {
+        return $this->supply === 'made_to_order' ? 0 : (int) $this->qty;
     }
 
     public function total(): Money

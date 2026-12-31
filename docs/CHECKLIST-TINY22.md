@@ -1,11 +1,67 @@
 # Checklist de publicare — Casa de 22 m² (produs finit, SKU `tiny-house-22`)
 
-Stare la predare: **ciornă, nepublică**. Niciun punct de mai jos nu este completat. Nimic din această listă nu a fost
-presupus sau copiat din alte produse; ce nu este confirmat prin documente rămâne gol și nu apare pe site.
+Stare la 2026-12-31: **publicată în română** la `/tiny-house-22/` (indexabilă), cu datele reale din oferta proprietarului
+(„TINY HOUSE PODREG – 22 m² | OFERTĂ DE LANSARE 2027”). Pagina arată prețul și primește **cereri** („Cere planurile și
+detaliile”, prin `LeadIntake`); **comanda cu transfer bancar este închisă** până când sunt introduse și aprobate datele
+care lipsesc (secțiunea „Ce lipsește”). Nimic din ce nu apare în ofertă nu a fost presupus: rămâne gol și nu apare pe site.
 
-Unde se lucrează: **Admin → Magazin → „Tiny 22 — checklist”**. Fiecare punct se *completează* (o notă: valoarea
-confirmată + documentul-sursă), apoi se *validează* de un utilizator cu drept de administrare a magazinului.
-Modificarea notei retrage validarea. Pagina arată și condițiile de sistem care blochează comanda.
+Datele au fost încărcate cu `php artisan db:seed --class=Tiny22LaunchSeeder` (sigur în producție, idempotent: la a doua
+rulare nu suprascrie ce s-a schimbat din admin). Sursa fiecărei valori: „ofertă proprietar 2026-12-31”.
+
+Unde se lucrează: **Admin → Magazin → „Tiny 22 — checklist”** și **Magazin → Produse de vânzare → Tiny House PODREG – 22 m²**.
+Un punct *validat* a fost confirmat prin ofertă. Un punct *nefurnizat* nu blochează pagina, dar secțiunea lui lipsește de
+pe site până la completare. Punctele *verificate automat* (avans, termeni, beneficiar, IBAN) nu se validează de mână:
+sistemul verifică la fiecare comandă condiția reală din secțiunea C.
+
+## Ce este publicat acum (din ofertă, literal)
+
+| Element | Valoare | Unde se editează |
+|---|---|---|
+| Nume | Tiny House PODREG – 22 m² · eticheta „Ofertă de lansare 2027” | Produse de vânzare → Fișa de prezentare |
+| Preț | **14.000 EUR + TVA** (fără TVA; cota din setarea `pricing.default_vat_rate_bp`, acum 21% ⇒ 16.940 EUR cu TVA) | fila „Prețuri” |
+| Condiție | preț de lansare pentru **primele 10 contracte** | „Preț de lansare limitat” |
+| Suprafață / dimensiuni | 22 m² suprafață construită · 7,60 m × 2,90 m (din plan) | Fișa de prezentare |
+| Ce include | suprafață construită 22 m²; structură Timber Frame izolată pentru utilizare pe tot parcursul anului; finisaje interioare; construit integral în fabrica PODREG; livrat gata asamblat, pentru amplasare cu macara pe șasiu mobil, piloni sau fundație | Fișa de prezentare |
+| Ce nu include | obiectele sanitare (WC și chiuvetă) — spațiul băii este pregătit pentru instalare; transportul și descărcarea | Fișa de prezentare |
+| Disponibilitate | stoc inițial **2**; cu stoc 0: „La comandă — termen de execuție **25 de zile**” (nu consumă stoc) | „Stoc și capacitate” |
+| Livrare | „Transportul și descărcarea se calculează separat, în funcție de locație” — fără tarif automat | „Livrare” |
+| Imagini | copertă, 4 imagini în galerie, plan; nota „Imagini de prezentare…” sub galerie | Media / Fișa de prezentare |
+| Campanie | card pe prima pagină + pop-up „Tiny House PODREG – 22 m² \| Ofertă de lansare 2027”, fără numărătoare | Magazin → Campanie |
+
+### Cum funcționează regulile noi
+
+- **Preț de lansare pentru primele 10 contracte.** Se numără contractele *confirmate de om*: comenzi cu încasarea
+  confirmată de rolul financiar + contractele semnate în afara site-ului, pe care le treci în câmpul „Contracte semnate
+  în afara site-ului”. O comandă plasată și neplătită ține un loc doar până îi expiră rezervarea. După al 10-lea contract
+  confirmat pagina trece singură pe **„Necesită ofertă”** (fără preț, doar cerere) și campania se oprește. Pentru a
+  continua vânzarea: aprobă un preț nou în fila „Prețuri” și golește câmpul „Număr de contracte la preț de lansare”.
+- **Câte au rămas** nu se afișează public decât dacă bifezi „Afișează public câte au rămas” (implicit ascuns).
+- **Stoc / la comandă.** Cât există stoc, pagina arată „În stoc” și comanda rezervă o bucată. La stoc 0 produsul rămâne
+  comandabil „la comandă”, cu termenul de execuție din fișă; aceste comenzi nu ating stocul. Actualizează stocul de mână
+  când intră o bucată nouă în stoc.
+- **Transport calculat separat.** Totalul comenzii este al casei (cu TVA). Clientul indică localitatea și soluția de
+  amplasare (șasiu mobil / piloni / fundație / „nu știu încă”), fără niciun cost; transportul se cotează și se confirmă
+  separat.
+
+## Ce lipsește și ce efect are
+
+| Lipsă | Efect acum | Cine / unde |
+|---|---|---|
+| **IBAN + beneficiar** (cont în EUR) | Nu se acceptă transfer: pagina are doar „Cere planurile și detaliile” și telefon | rol Financiar → Magazin → Conturi bancare (introducere + aprobare) |
+| **Termeni de vânzare aprobați** (anulare, retur/restituire, garanție, predare) — există doar o ciornă nevalidată juridic | Nu se acceptă transfer | Magazin → Termeni și condiții, după validare juridică |
+| **Regula de avans și termenul de rezervare** (nefurnizate) | Nu se acceptă transfer | Produse de vânzare → „Plată” |
+| **Tarife de transport / descărcare** | Niciun cost de transport pe site; fiecare cerere se cotează de mână | — (sau Magazin → Zone de livrare + „Livrare: cost pe zone”) |
+| **Garanție** | Pagina nu menționează garanția | Fișa de prezentare, după document |
+| **Prețul de după lansare** | După 10 contracte: „Necesită ofertă”, fără preț | fila „Prețuri” |
+| **Fișa tehnică detaliată** (grosimi, izolație, tâmplărie, instalații, încălzire, consumuri, racorduri) | Secțiunile lipsesc de pe pagină; întrebările se rezolvă prin cerere | Fișa de prezentare |
+| **Înălțimea și masa la transport** | Pagina nu afișează „Dimensiuni de transport” | Fișa de prezentare |
+| **Fotografii confirmate ale produsului livrat** | Imaginile primite par vizualizări: sunt numite „imagini de prezentare”, cu nota că terasa, scările, soba, mobilierul și obiectele sanitare nu fac parte din preț | Media |
+| **Traduceri EN/FR/BG** ale fișei și ale termenilor | Pagina există doar în română | Produse de vânzare → limbi |
+| **Șablon de proformă** aprobat de contabilitate | Clientul primește „Instrucțiuni de plată”, nu proformă | — |
+
+**Când se deschide comanda cu transfer:** singură, în clipa în care există simultan cont bancar activ și aprobat în EUR,
+termeni aprobați în română, regulă de plată și termen de rezervare. Nu mai trebuie apăsat nimic. Dacă una dintre ele
+dispare, pagina revine singură la cerere.
 
 ## Reguli care nu se negociază
 
@@ -15,7 +71,7 @@ Modificarea notei retrage validarea. Pagina arată și condițiile de sistem car
 
    Nu preia de la ele suprafață, preț, imagini, dotări sau texte. Teste: `tests/Feature/Shop/SkuSeparationTest.php`.
 2. **Fără IBAN aprobat sau fără preț confirmat nu se acceptă transfer.** Pagina funcționează atunci doar ca informare
-   (prezentare, verificare de livrare, cerere de informare) — fără coș, fără comandă, fără date de plată.
+   (prezentare, preț dacă este aprobat și public, cerere) — fără coș, fără comandă, fără date de plată.
 3. Exemplul „avans 5.000 lei / total 100.000 lei” este **dată de test** (teste automate și seederul local
    `Tiny22LocalDemoSeeder`, care refuză mediul de producție). Nu este prețul produsului.
 4. Pagina nu promite locuire imediată, livrare oriunde, lipsa autorizațiilor sau includerea racordărilor și nu folosește
@@ -26,34 +82,34 @@ Modificarea notei retrage validarea. Pagina arată și condițiile de sistem car
 
 | # | Punct | Ce trebuie adus | Stare |
 |---|---|---|---|
-| 1 | **Numele produsului** (`name`) | Denumirea comercială aprobată a casei de 22 m². | ☐ lipsește |
-| 2 | **Nume distinct față de celelalte case mici** (`distinct_name`) | Numele se deosebește clar de „Tiny House Caransebeș” (kit de automontaj, 22,04 m²) și de „Tiny House 23” — de decis de proprietar. | ☐ lipsește |
-| 3 | **Natura celor 22 m²** (`area_nature`) | Suprafață utilă sau construită — conform planului semnat. | ☐ lipsește |
-| 4 | **Planul** (`plan`) | Plan real, cu cote, al produsului livrat. | ☐ lipsește |
-| 5 | **Dimensiunile de transport** (`transport_dimensions`) | Lungime, lățime, înălțime și masă la transport. | ☐ lipsește |
-| 6 | **Imagini reale** (`images`) | Fotografii ale produsului real (fără randări prezentate ca fotografii), cu drepturi de folosire. | ☐ lipsește |
-| 7 | **Dotări** (`equipment`) | Lista exactă a ceea ce vine cu casa. | ☐ lipsește |
-| 8 | **Izolație** (`insulation`) | Alcătuirea pereților, pardoselii și acoperișului. | ☐ lipsește |
-| 9 | **Încălzire** (`heating`) | Soluția de încălzire livrată sau pregătită. | ☐ lipsește |
-| 10 | **Mobilier** (`furniture`) | Ce mobilier este inclus și ce nu. | ☐ lipsește |
-| 11 | **Consumuri validate** (`consumption`) | Consumuri măsurate sau calculate, cu sursă. | ☐ lipsește |
-| 12 | **Cerințe de racordare validate** (`connections`) | Apă, curent, evacuare: ce pregătește clientul. | ☐ lipsește |
+| 1 | **Numele produsului** (`name`) | Denumirea comercială aprobată a casei de 22 m². | ☑ validat — „Tiny House PODREG – 22 m²” |
+| 2 | **Nume distinct față de celelalte case mici** (`distinct_name`) | Numele se deosebește clar de „Tiny House Caransebeș” (kit de automontaj, 22,04 m²) și de „Tiny House 23” — de decis de proprietar. | ☑ validat — produs finit, livrat asamblat; separat de kitul Caransebeș și de Tiny House 23 |
+| 3 | **Natura celor 22 m²** (`area_nature`) | Suprafață utilă sau construită — conform planului semnat. | ☑ validat — suprafață construită |
+| 4 | **Planul** (`plan`) | Plan real, cu cote, al produsului livrat. | ☑ validat — plan 3D cu cote 7,60 × 2,90 m, compartimentare orientativă (nu plan tehnic semnat) |
+| 5 | **Dimensiunile de transport** (`transport_dimensions`) | Lungime, lățime, înălțime și masă la transport. | ◐ nefurnizat — există doar 7,60 × 2,90 m; lipsesc înălțimea și masa ⇒ nu apare pe pagină |
+| 6 | **Imagini reale** (`images`) | Fotografii ale produsului real (fără randări prezentate ca fotografii), cu drepturi de folosire. | ☑ validat cu rezervă — 6 imagini de la proprietar, prezentate ca „imagini de prezentare” |
+| 7 | **Dotări** (`equipment`) | Lista exactă a ceea ce vine cu casa. | ☑ validat — lista din ofertă; obiectele sanitare nu sunt incluse |
+| 8 | **Izolație** (`insulation`) | Alcătuirea pereților, pardoselii și acoperișului. | ◐ nefurnizat — doar „izolată pentru utilizare pe tot parcursul anului”; lipsește alcătuirea |
+| 9 | **Încălzire** (`heating`) | Soluția de încălzire livrată sau pregătită. | ☐ nefurnizat — soba din imagini nu este declarată inclusă |
+| 10 | **Mobilier** (`furniture`) | Ce mobilier este inclus și ce nu. | ☐ nefurnizat — mobilierul din imagini nu este declarat inclus |
+| 11 | **Consumuri validate** (`consumption`) | Consumuri măsurate sau calculate, cu sursă. | ☐ nefurnizat |
+| 12 | **Cerințe de racordare validate** (`connections`) | Apă, curent, evacuare: ce pregătește clientul. | ◐ nefurnizat — doar „spațiul destinat băii este pregătit pentru instalare” |
 
 ## B. Date comerciale (necesare pentru comanda cu transfer)
 
 | # | Punct | Ce trebuie adus | Stare |
 |---|---|---|---|
-| 13 | **Garanție** (`warranty`) | Durată și condiții, conform documentelor. | ☐ lipsește |
-| 14 | **Zone de livrare** (`zones`) | Țări/zone deservite, definite în „Zone de livrare”. | ☐ lipsește |
-| 15 | **Costuri de transport, macara și montaj** (`costs`) | Costuri pe zonă sau „necesită cotare”. | ☐ lipsește |
-| 16 | **Capacitate** (`capacity`) | Câte unități pot fi livrate și în ce ritm. | ☐ lipsește |
-| 17 | **Disponibilitate** (`availability`) | Stocul curent și termenul primei etape. | ☐ lipsește |
-| 18 | **Preț** (`price`) | Preț aprobat, cu valabilitate. | ☐ lipsește |
-| 19 | **Tratament fiscal** (`tax`) | TVA inclus/exclus și cota aplicabilă, confirmate de contabilitate. | ☐ lipsește |
-| 20 | **Avans** (`deposit`) | Regula de avans (fix/procentual/integral) și termenul de rezervare. | ☐ lipsește |
-| 21 | **Condiții** (`terms`) | Termeni și condiții de vânzare, versiune aprobată. | ☐ lipsește |
-| 22 | **Beneficiar** (`beneficiary`) | Denumirea exactă a beneficiarului plății. | ☐ lipsește |
-| 23 | **IBAN** (`iban`) | Cont bancar activ, aprobat, în moneda de plată. | ☐ lipsește |
+| 13 | **Garanție** (`warranty`) | Durată și condiții, conform documentelor. | ☐ nefurnizat ⇒ pagina nu menționează garanția |
+| 14 | **Zone de livrare** (`zones`) | Țări/zone deservite, definite în „Zone de livrare”. | ☑ validat — fără zone: transport calculat separat, în funcție de locație |
+| 15 | **Costuri de transport, macara și montaj** (`costs`) | Costuri pe zonă sau „necesită cotare”. | ☑ validat — „necesită cotare” pentru fiecare locație; fără tarif automat |
+| 16 | **Capacitate** (`capacity`) | Câte unități pot fi livrate și în ce ritm. | ☑ validat — 2 bucăți pe stoc; la comandă în 25 de zile |
+| 17 | **Disponibilitate** (`availability`) | Stocul curent și termenul primei etape. | ☑ validat — stoc 2 / la comandă, termen de execuție 25 de zile |
+| 18 | **Preț** (`price`) | Preț aprobat, cu valabilitate. | ☑ validat — 14.000 EUR + TVA, primele 10 contracte; prețul de după lansare lipsește |
+| 19 | **Tratament fiscal** (`tax`) | TVA inclus/exclus și cota aplicabilă, confirmate de contabilitate. | ☑ validat — fără TVA („+ TVA”), cota din setări |
+| 20 | **Avans** (`deposit`) | Regula de avans (fix/procentual/integral) și termenul de rezervare. | ⚙ verificat automat — NEFURNIZAT; blochează transferul până la completare |
+| 21 | **Condiții** (`terms`) | Termeni și condiții de vânzare, versiune aprobată. | ⚙ verificat automat — doar ciornă; blochează transferul până la aprobare |
+| 22 | **Beneficiar** (`beneficiary`) | Denumirea exactă a beneficiarului plății. | ⚙ verificat automat — se introduce odată cu contul bancar |
+| 23 | **IBAN** (`iban`) | Cont bancar activ, aprobat, în moneda de plată. | ⚙ verificat automat — NEFURNIZAT; fără cont aprobat nu se acceptă transfer |
 
 ## C. Condiții de sistem verificate automat la activare
 
@@ -65,34 +121,33 @@ Pe lângă punctele validate de mai sus, „Activează vânzarea” este refuzat
 | TVA explicit (inclus sau exclus cu cotă) | același preț |
 | Regulă de avans (fix / procent / doar integral), avans mai mic decât totalul | Produse de vânzare → „Plată” |
 | Termen de rezervare (ore) | Produse de vânzare → „Plată” |
-| Stoc confirmat ≥ 1 | Produse de vânzare → „Stoc și capacitate” |
+| Stoc confirmat ≥ 1 **sau** „la comandă” activ, cu termen de execuție | Produse de vânzare → „Stoc și capacitate” |
+| Preț de lansare încă disponibil (dacă există limită de contracte) | Produse de vânzare → „Preț de lansare limitat” |
 | Cont bancar activ și aprobat **în moneda de plată** | Magazin → Conturi bancare (rol financiar, parolă reconfirmată) |
 | Termeni și condiții aprobați, în limba paginii | Magazin → Termeni și condiții |
 | Regulă de curs aprobată și valabilă — **numai** dacă prețul și plata sunt în monede diferite | Magazin → Reguli de curs |
 
-Dacă o condiție dispare după activare (cont dezactivat, preț expirat, stoc 0, punct invalidat), pagina revine singură
-la modul informativ; comenzile deja plasate nu se schimbă.
+Dacă o condiție dispare după activare (cont dezactivat, preț expirat, stoc 0 fără „la comandă”, contracte de lansare
+epuizate, punct invalidat), pagina revine singură la modul informativ; comenzile deja plasate nu se schimbă.
 
-## D. Decizii pe care le poate lua doar proprietarul
+## D. Decizii rămase la proprietar
 
-- [ ] **Numele comercial**, distinct de „Tiny House Caransebeș” și „Tiny House 23” (acum: titlu de lucru „Tiny House 22 m²”).
-- [ ] Ce înseamnă „22 m²”: suprafață utilă sau construită (conform planului semnat).
-- [ ] Prețul, moneda, regimul de TVA (confirmat de contabilitate) și valabilitatea prețului.
-- [ ] Avansul (sumă fixă sau procent), termenul de rezervare și dacă se permite plata integrală.
-- [ ] Beneficiarul, banca și IBAN-ul pentru transfer (per monedă).
-- [ ] Termenii de vânzare: anulare, restituire, livrare, garanție, răspunderi — text juridic redactat și aprobat.
-- [ ] Zonele de livrare și costurile de transport / macara / amplasare (sau „necesită cotare” pe zonă).
-- [ ] Stocul inițial și capacitatea lunară.
-- [ ] Fotografii reale ale produsului, cu drept de folosire (fără randări prezentate ca fotografii).
-- [ ] Șablonul de proformă aprobat de contabilitate (până atunci proforma PDF rămâne oprită; clientul primește
-      doar „Instrucțiuni de plată”, care nu sunt document fiscal).
-- [ ] Textul și, opțional, beneficiul verificat din campanie (card / pop-up) și intervalul campaniei.
-- [ ] Traducerile EN/FR/BG ale fișei și ale termenilor (până atunci pagina există doar în română).
+- [x] Numele comercial, natura celor 22 m², prețul de lansare și condiția „primele 10 contracte”, stocul și termenul de execuție.
+- [ ] Beneficiarul, banca și IBAN-ul în EUR (rol Financiar).
+- [ ] Avansul (sumă fixă, procent sau doar plată integrală) și termenul de rezervare în ore.
+- [ ] Termenii de vânzare: anulare, restituire, livrare, garanție, răspunderi — validați juridic, apoi aprobați.
+- [ ] Prețul de după cele 10 contracte.
+- [ ] Garanția și fișa tehnică detaliată (izolație, tâmplărie, instalații, încălzire, racorduri, consumuri).
+- [ ] Dacă se afișează public câte contracte la preț de lansare au rămas (acum: nu).
+- [ ] Fotografii ale produsului construit, când există (acum: imagini de prezentare).
+- [ ] Șablonul de proformă aprobat de contabilitate.
+- [ ] Traducerile EN/FR/BG ale fișei și ale termenilor.
 
-## E. Ordinea recomandată
+## E. Pașii pentru deschiderea comenzii cu transfer
 
-1. Completează și validează secțiunea A → se poate porni **campania informativă** (fără încasare).
-2. Introdu prețul, regula de avans, stocul, zonele, termenii și contul bancar; validează secțiunea B.
-3. Verifică pagina cu „Previzualizare” (link semnat, numai pentru utilizatori autentificați, neindexat).
-4. „Activează vânzarea”. Fă o comandă de probă cu o persoană din echipă și confirm-o din extras.
-5. Pornește campania (Magazin → Campanie) pentru intervalul dorit.
+1. Financiar: Magazin → Conturi bancare → cont în EUR, introdus și aprobat.
+2. Produse de vânzare → „Plată”: regula de avans și termenul de rezervare.
+3. Magazin → Termeni și condiții: textul validat juridic, aprobat.
+4. Verifică pagina (butonul „Comandă cu transfer bancar” apare singur). Fă o comandă de probă cu cineva din echipă,
+   confirm-o din extras și apoi anuleaz-o — o comandă de probă confirmată ar ocupa unul dintre cele 10 contracte.
+5. Treci în „Contracte semnate în afara site-ului” orice contract la preț de lansare încheiat prin telefon sau ofertă.

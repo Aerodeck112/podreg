@@ -10,15 +10,16 @@ Cifre din `php artisan podreg:i18n:audit` (2026-12-31).
 
 | | EN | FR | BG |
 |---|---|---|---|
-| Chei text (`lang/<limbă>.json`) | 815 | 815 | 815 |
-| Chei publice folosite în cod / traduse | 815 / 815 | 815 / 815 | 815 / 815 |
+| Chei text (`lang/<limbă>.json`) | 891 | 891 | 891 |
+| Chei publice folosite în cod / traduse | 891 / 891 | 891 / 891 | 891 / 891 |
 | Acoperire interfață publică | 100 % | 100 % | 100 % |
-| Chei în fișierele PHP (`lang/<limbă>/*.php`) | 465 | 465 | 465 |
+| Chei în fișierele PHP (`lang/<limbă>/*.php`) | 469 | 469 | 469 |
 | Chei lipsă · în plus · placeholdere diferite · goale | 0 · 0 · 0 · 0 | 0 · 0 · 0 · 0 | 0 · 0 · 0 · 0 |
+| A doua trecere critică (alt cititor, tot AI) | făcută | făcută | făcută |
 | Revizie nativă | de recitit | **obligatorie** | **obligatorie** |
 | Publicată | nu | nu | nu |
 
-Fișiere PHP pe limbă (aceleași chei în `ro`, `en`, `fr`, `bg`): `validation` (182), `offers` (111), `chat` (99), `shop` (37), `mail` (26), `passwords` (5), `auth` (3), `pagination` (2).
+Fișiere PHP pe limbă (aceleași chei în `ro`, `en`, `fr`, `bg`): `validation` (181), `offers` (112), `chat` (101), `shop` (37), `mail` (27), `passwords` (5), `auth` (3), `pagination` (2).
 
 Ce acoperă: paginile publice, configuratorul, formularele și validările, coșul / verificarea livrării / comanda, e-mailurile către client, documentele de ofertă și de comandă, ghidul de amplasare (PDF), asistentul, bannerul de cookies, 404 / 410, textele alternative de interfață.
 
@@ -83,17 +84,17 @@ Etichetele care ajung în `__()` printr-o variabilă (țări, stările comenzii,
 
 | RO | Folosit acum | De hotărât |
 |---|---|---|
-| avans | acompte | „acompte” sau „arrhes” — regim juridic diferit; validare juridică |
-| ofertă | offre | „offre” sau „devis” — în Franța „devis” acoperă și oferta fermă |
-| deviz | devis détaillé | se suprapune cu „devis” = ofertă; vezi rândul de sus |
-| deviz orientativ / estimare | estimation indicative | — |
-| necesită ofertă | sur devis | folosește „devis” deși oferta este „offre”; de aliniat |
+| avans | acompte | **hotărât: „acompte”, niciodată „arrhes”.** „Arrhes” permit renunțarea prin pierderea sumei (art. L214-1 Code de la consommation); „acompte” înseamnă plată parțială dintr-un angajament ferm — exact sensul avansului PODREG. De confirmat de jurist doar dacă se vinde efectiv în Franța |
+| ofertă (documentul) | offre | hotărât: documentul scris rămâne „offre”; cererea și prețul „prin ofertă” se spun „demander un devis”, „sur devis” |
+| deviz (detaliat, după studiu) | devis détaillé | — |
+| deviz rapid / orientativ (pe pagina modelului) | estimation (indicative) | corectat: nu se mai numește „devis détaillé” |
+| necesită ofertă | sur devis | aliniat: „prix sur devis”, „établi sur devis” |
 | necesită cotare (logistică) | cotation nécessaire / nécessite une cotation | termen de transport; de confirmat |
-| fără TVA / TVA inclus | HT / TVA incluse | „TTC” în loc de „TVA incluse”, dacă se preferă |
+| fără TVA / TVA inclus | HT / TTC | unificat peste tot („Total HT”, „Total TTC”) |
 | suprafață construită | emprise au sol | definiție legală proprie în Franța |
-| suprafață utilă | surface habitable | definiție legală proprie; alternativă „surface utile” |
+| suprafață utilă | surface utile | schimbat din „surface habitable”: noțiunea franceză (Code de la construction) exclude spații pe care suprafața utilă românească le include |
 | suprafață desfășurată | surface de plancher | definiție legală proprie |
-| „114 m² construiți / utili / desfășurați” | „d’emprise au sol / habitables / de surface de plancher” | sufixe după cifră; de recitit în context |
+| „114 m² construiți / utili / desfășurați” | „d’emprise au sol / utiles / de surface de plancher” | sufixe după cifră; de recitit în context |
 | pachet (de automontaj) | kit (en auto-montage) | „pachet” și „kit” sunt redate la fel |
 | automontaj | auto-montage | alternativă „à monter soi-même” |
 | asamblare de probă | montée à blanc | termen de atelier; de confirmat |
@@ -107,7 +108,9 @@ Etichetele care ajung în `__()` printr-o variabilă (țări, stările comenzii,
 | predare | remise | la EXW: „remise à l’atelier” |
 | instalații | réseaux | alternativă „installations techniques” |
 | persoană fizică / juridică | particulier / personne morale | — |
-| județ | département | echivalare aproximativă; în adresă rămâne „jud.” |
+| județ | département | echivalare aproximativă; în adresă rămâne „jud.” („județ” nu poate fi scris în FR: testul interzice ț/ș în afara numelor proprii) |
+| CUI (în documentul de ofertă) | N° d’identification fiscale (CUI) | corectat din „N° TVA”: CUI nu este cod de TVA |
+| Nr. Reg. Com. (în documentul de ofertă) | N° au registre du commerce | corectat din „N° RCS”, care este registrul francez |
 | storno / stornare | annulation d’écriture | termen contabil; vizibil doar echipei |
 | termeni și condiții | conditions générales | „CGV” dacă textul juridic se numește așa |
 | dovada transferului | justificatif de virement | — |
@@ -118,15 +121,15 @@ Etichetele care ajung în `__()` printr-o variabilă (țări, stările comenzii,
 
 | RO | Folosit acum | De hotărât |
 |---|---|---|
-| avans | авансово плащане | alternativă „капаро” — regim juridic diferit |
+| avans | авансово плащане | **hotărât: nu „капаро”.** „Капаро” (задатък, чл. 93 ЗЗД) este arvună: se pierde sau se restituie dublu la neexecutare; avansul PODREG este plată parțială |
 | fără TVA / TVA inclus | без ДДС / с включен ДДС | — |
-| CUI / cod fiscal | ЕИК (CUI) / данъчен номер (ЕИК) | echivalare aproximativă între sisteme fiscale |
+| CUI / cod fiscal | ЕИК (CUI) / данъчен номер (ЕИК) | echivalare aproximativă între sisteme fiscale; în documentul de ofertă era „ДДС №” — corectat |
 | Nr. Registrul Comerțului | № в Търговския регистър | — |
 | suprafață construită | застроена площ | definiție legală proprie |
 | suprafață desfășurată | разгъната застроена площ (РЗП) | definiție legală proprie |
 | suprafață utilă | полезна площ | — |
 | deviz | сметка / подробна сметка | dicționarul propune „количествено-стойностна сметка”; forma scurtă e folosită în interfață |
-| estimare | ориентировъчна оценка / оценка | — |
+| estimare / deviz rapid | ориентировъчна оценка / оценка | corectat: nu se mai numește „оферта” și nici „сметка” |
 | necesită ofertă | по запитване | — |
 | necesită cotare | изисква оферта | se suprapune cu „ofertă” |
 | kit | комплект | — |
@@ -142,18 +145,20 @@ Etichetele care ajung în `__()` printr-o variabilă (țări, stările comenzii,
 | amplasare | поставяне | — |
 | suport (al casei) | основа | — |
 | racordare | присъединяване | — |
-| județ | окръг (în text) / област (în formular) / окр. (în adresă) | de unificat |
+| județ | окръг, окр. (județul Mureș, în text și adresă) / област (câmpul de facturare al clientului) | regulă fixată: unitatea românească = „окръг”; câmpul din formular = „област”, fiindcă îl completează un client din Bulgaria |
 | Răstolița, Mureș, Călimani | lăsate în alfabet latin | transliterarea (Ръстолица, Муреш) — de hotărât de proprietar |
 | la cheie | „до ключ“ | apare doar în negație („nu este casa la cheie”) |
-| butoane | forma de politețe („Изпратете”, „Запазете”) | unele interfețe folosesc forma scurtă; de confirmat |
-| Вие / Ви / Вашият | cu majusculă | uzual în corespondență; în interfață se poate scrie cu literă mică |
+| butoane | forma de politețe („Изпратете”, „Запазете”) | unificat și în asistent și pe pagina ofertei. Excepție: „Отвори офертата” din e-mailul de ofertă, fixat de `tests/Feature/Crm/OfferDocumentsTest.php` |
+| Вие / Ви / Вашият | cu majusculă | unificat și în textele asistentului (10 texte aveau literă mică) |
 | storno | сторниране | vizibil doar echipei |
 
 ### Engleză (de recitit de un vorbitor nativ)
 
 - „timber / log / beam”: „solid timber”, „beam” (element), „log” doar pentru buștean.
 - „built footprint area”, „usable floor area”, „gross floor area”.
-- „quotation” (ofertă), „indicative estimate” (estimare), „cost breakdown” (deviz), „Quote required” (eticheta „Necesită ofertă”).
+- „quotation” (ofertă), „indicative estimate” / „estimate” (estimare și devizul rapid de pe pagina modelului), „cost breakdown” (devizul detaliat de după studiu), „Quote required” (eticheta „Necesită ofertă”).
+- Rămase cu „offer” din cauza unui test al modulului de oferte (`OfferDocumentsTest`): titlul documentului „Technical and financial offer”, subiectul „PODREG offer :number”, butonul „Open the offer”. Recomandare: „quotation” în toate trei, cu actualizarea testului.
+- „Tax ID (CUI)”, nu „VAT ID”: CUI nu este cod de TVA.
 - „deposit” (avans), „balance due” (rest de plată), „receipt” (încasare), „reversal” (storno).
 - „cabin” (cabană), „garden cabin”, „gazebo”, „observation tower”.
 - „county Mureș” în adresa atelierului (cheia „județul” servește și ca nume de câmp).
@@ -172,3 +177,45 @@ Etichetele care ajung în `__()` printr-o variabilă (țări, stările comenzii,
 
 - `I18nLangFilesTest`: JSON valid; aceleași chei în EN / FR / BG; nicio valoare goală; placeholdere și HTML identice cu sursa; fișierele PHP oglindesc `lang/ro`; `lang/ro/validation.php` acoperă toate regulile Laravel 13; BG este în chirilice; EN și FR nu conțin resturi românești; numele proprii și toponimele sunt păstrate; condițiile comerciale ferme; auditul nu raportează chei lipsă și eșuează pentru o limbă fără traduceri.
 - `I18nPublicPagesTest`: implicit `/en/`, `/fr/`, `/bg/` răspund 404; cu cele patru limbi activate în test, șapte pagini de sistem pe limbă răspund 200, au `lang` corect și nu conțin texte românești de interfață (listă de control și diacritice românești în afara numelor proprii); termenii din dicționar apar în configurator; tariful generic nu apare; validarea formularului clasic răspunde în limba paginii; mesajele generale Laravel sunt localizate; e-mailul de confirmare se randează în limba cererii, cu subiect și condiții ferme traduse.
+
+## 8. A doua trecere critică (2026-12-31)
+
+Făcută de un al doilea cititor, tot AI, pe `lang/{en,fr,bg}.json` și `lang/{en,fr,bg}/{mail,shop,offers,chat,validation}.php`. **Nu înlocuiește revizia nativă.**
+
+Ce s-a schimbat:
+
+| | EN | FR | BG |
+|---|---|---|---|
+| Texte corectate | 37 | 53 (din care 27 doar apostrof tipografic) | 31 |
+| Chei noi traduse (Tiny House 22 m², proformă, coș) | 72 | 72 | 72 |
+
+Corecturi de fond:
+
+1. **Devizul rapid de pe pagina modelului** era redat cu termenul devizului detaliat („cost breakdown”, „devis détaillé”, „сметка”). Un client putea crede că a primit devizul plătit. Acum: „estimate”, „estimation”, „оценка” (8 texte pe limbă, plus titlul și subiectul e-mailului din `offers.php`).
+2. **CUI prezentat drept cod de TVA** în antetul documentelor de ofertă („VAT ID”, „N° TVA”, „ДДС №”). Corectat în toate trei limbile; „N° RCS” (registrul francez) a devenit „N° au registre du commerce”.
+3. **FR**: „sur offre” → „sur devis”; „Demander une offre” → „Demander un devis”; „TVA incluse” / „hors TVA” → „TTC” / „HT”; „surface habitable” → „surface utile”; apostrof tipografic în textele asistentului.
+4. **EN**: „set by an offer” → „set by quotation”; „advance payment” → „deposit”; etichetele de suprafață din asistent aliniate cu pagina („Built footprint area”, „Usable floor area”); „Requires a quote” → „Delivery quote required”.
+5. **BG**: „Ви / Вас / Вашата” cu majusculă și butoane la forma de politețe în asistent; „Разгъната застроена площ (РЗП)” peste tot; „окръг :county” pentru adresa atelierului.
+6. Nota din `shop.php` despre racordări urmează noul text românesc („lista cu ce include prețul”).
+
+Termeni rămași cu nesiguranță reală (de hotărât de un nativ sau de proprietar):
+
+- FR: „emprise au sol” și „surface de plancher” au definiții legale franceze care nu se suprapun exact pe „suprafață construită” / „desfășurată”; „montée à blanc”; „madrier” sau „poutre” la fiecare apariție; „mise en place” pentru amplasare; „Total maison” (sună telegrafic).
+- BG: „вила” sau „хижа” pentru cabană; „сметка” pentru devizul detaliat (dicționarul propune „количествено-стойностна сметка”); transliterarea toponimelor; „Стартова цена” pentru prețul de lansare; „места” pentru contractele rămase la preț de lansare.
+- EN: „positioning” pentru amplasare (alternativă „siting”); „Made to order — production time”; cele trei texte rămase cu „offer”.
+- Toate: forma de plural („:n zile” / „:n de zile”, „primele :n contracte”) — bulgara cere forma numărabilă („договора”) doar pentru 2 și peste; pentru 1 există cheie separată.
+
+### Recomandare: EN, FR și BG rămân neactivate
+
+Motive, în ordinea importanței:
+
+1. **Textele legale există doar în română.** Termenii, politica de confidențialitate și politica de cookie-uri nu sunt traduse și nici validate de un jurist. Un site în franceză sau bulgară care vinde consumatorilor fără condiții în limba lor este un risc direct (informare precontractuală, Regulamentul Roma I art. 6).
+2. **Conținutul din baza de date nu este tradus** (modele, pagini, proiecte) — vezi §2. Interfața tradusă peste conținut românesc arată a site stricat.
+3. **Nicio limbă nu a fost citită de un vorbitor nativ.** Termenii cu efect juridic sau comercial (avans, ofertă, suprafețe, TVA) sunt aleși argumentat, dar nevalidați.
+4. **Problema nr. 1 din §6** (validarea `/api/leads` răspunde în română) este nerezolvată.
+
+Ce mai trebuie fiecărei limbi:
+
+- **EN** — cea mai aproape: recitire nativă (2–3 ore), traducerea conținutului și a textelor legale, remedierea `/api/leads`. Poate fi activată prima.
+- **FR** — revizie nativă obligatorie, ideal de cineva care cunoaște vocabularul construcțiilor din lemn; hotărât dacă se vinde consumatorilor din Franța (atunci textele legale trebuie adaptate, nu doar traduse).
+- **BG** — revizie nativă obligatorie; decizia despre toponime; verificarea formelor de politețe în context; aceleași cerințe legale ca la FR.

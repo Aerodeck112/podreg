@@ -21,6 +21,10 @@
 <p><strong>{{ __('mail.common.requires_offer') }}</strong></p>
 @endif
 
+@if(($lead->intent ?? null) === 'send_quote' && $q && ! $q->requires_offer)
+<p>{{ __('offers.mail.quote_after_review') }}</p>
+@endif
+
 <p>{{ __('mail.common.reference') }}: <strong>{{ $lead->reference }}</strong></p>
 <p><a href="tel:{{ config('podreg.company.phone') }}" style="color:#2D6548;font-weight:bold">{{ __('mail.common.call') }} {{ config('podreg.company.phone_display') }}</a></p>
 @endsection

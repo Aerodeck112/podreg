@@ -3,8 +3,10 @@
 namespace App\Filament\Resources\Crm\Leads\Pages;
 
 use App\Domain\Crm\LeadPipeline;
+use App\Domain\Offers\QuoteApproval;
 use App\Filament\Resources\Crm\Leads\LeadResource;
 use App\Filament\Resources\Crm\Support\LeadActions;
+use App\Filament\Resources\Crm\Support\QuoteApprovalActions;
 use App\Models\Contract;
 use App\Models\Lead;
 use App\Models\Offer;
@@ -42,6 +44,7 @@ class ViewLead extends Page
     protected function getHeaderActions(): array
     {
         return [
+            ...QuoteApprovalActions::all(fn () => QuoteApproval::pending()->where('lead_id', $this->record->id)->first()),
             LeadActions::notSpam(),
             LeadActions::discardSpam()->after(fn () => $this->redirect(LeadResource::getUrl())),
             LeadActions::createOffer(),
@@ -100,6 +103,8 @@ class ViewLead extends Page
             'credits' => StudyFeeCredit::where('lead_id', $lead->id)->with(['offer', 'contract'])->get(),
             'related' => $lead->contact_id ? Lead::where('contact_id', $lead->contact_id)->where('id', '!=', $lead->id)->with('item')->latest('id')->get() : collect(),
             'order' => $order,
+            'pendingQuote' => Gate::allows('offers.view') ? QuoteApproval::pending()->where('lead_id', $lead->id)->first() : null,
+            'quoteBlocker' => $lead->intent === 'send_quote' && ! $lead->offers()->exists() ? app(QuoteApproval::class)->blocker($lead) : null,
             'canEdit' => Gate::allows('crm.edit'),
             'canOffers' => Gate::allows('offers.view'),
         ];

@@ -13,6 +13,7 @@ use App\Models\Shop\FxRule;
 use App\Models\Shop\Order;
 use App\Models\Shop\TermsVersion;
 use App\Support\Money;
+use App\Support\Settings;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /** Fără IBAN sau preț confirmat nu se acceptă transfer: pagina funcționează ca o campanie informativă, fără încasare. */
@@ -116,7 +117,12 @@ class TransferGateTest extends ShopTestCase
             'preț expirat' => ['price_not_confirmed', fn (self $t) => $t->makeSellable(price: ['valid_until' => now()->subDay()->toDateString()])],
             'preț ambiguu' => ['price_not_confirmed', fn (self $t) => $t->makeSellable(price: ['ambiguity' => '44,875?'])],
             'TVA necunoscut' => ['vat_unknown', fn (self $t) => $t->makeSellable(price: ['vat_mode' => 'unknown'])],
-            'TVA exclus fără cotă' => ['vat_rate_missing', fn (self $t) => $t->makeSellable(price: ['vat_mode' => 'excluded', 'vat_rate_bp' => null])],
+            // prețul „fără TVA” fără cotă proprie folosește cota implicită din setări; blochează numai dacă lipsește și aceea
+            'TVA exclus fără cotă' => ['vat_rate_missing', function (self $t) {
+                Settings::set('pricing.default_vat_rate_bp', null, 'pricing');
+
+                return $t->makeSellable(price: ['vat_mode' => 'excluded', 'vat_rate_bp' => null]);
+            }],
             'fără termeni aprobați' => ['terms_missing', fn (self $t) => $t->makeSellable(terms: false)],
             'fără stoc' => ['out_of_stock', fn (self $t) => $t->makeSellable(sku: ['stock_qty' => 0])],
             'stoc neconfirmat' => ['out_of_stock', fn (self $t) => $t->makeSellable(sku: ['stock_qty' => null])],

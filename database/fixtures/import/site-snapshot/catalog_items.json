@@ -309,8 +309,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 10,
@@ -588,8 +588,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 4,
@@ -866,8 +866,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 5,
@@ -1560,8 +1560,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 6,
@@ -1934,8 +1934,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 7,
@@ -2276,8 +2276,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 8,
@@ -2537,8 +2537,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 9,
@@ -2886,8 +2886,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 11,
@@ -3250,8 +3250,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 3,
@@ -3579,8 +3579,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 12,
@@ -4029,8 +4029,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 13,
@@ -4388,8 +4388,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 2,
@@ -4870,8 +4870,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 15,
@@ -5263,8 +5263,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 16,
@@ -5876,8 +5876,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 17,
@@ -6396,8 +6396,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 18,
@@ -6773,8 +6773,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 19,
@@ -7128,8 +7128,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 21,
@@ -7476,8 +7476,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 23,
@@ -7718,8 +7718,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 31,
@@ -7954,8 +7954,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 32,
@@ -8210,8 +8210,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 33,
@@ -8466,8 +8466,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 34,
@@ -9645,8 +9645,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 35,
@@ -10119,8 +10119,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 22,
@@ -10414,8 +10414,8 @@
                 "checked_at": null
             }
         },
-        "price_display": "none",
-        "configurator_enabled": 0,
+        "price_display": "public",
+        "configurator_enabled": 1,
         "sku": null,
         "is_featured": 0,
         "position": 20,

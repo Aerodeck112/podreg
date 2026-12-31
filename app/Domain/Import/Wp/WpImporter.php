@@ -47,6 +47,9 @@ class WpImporter
         if ($src->type !== 'page') {
             return 'skipped';
         }
+        if ($exclusion = OwnerDecisions::exclusion($src->url)) {
+            return $this->exclude($src, $exclusion);
+        }
         if ($src->state === 'exception' && ! ($opts['refetch'] ?? false)) {
             $this->redirectFor($src);
 
@@ -448,7 +451,7 @@ class WpImporter
                 $ambiguity = trim(($ambiguity ? $ambiguity.' ' : '').implode(' ', $notes));
                 $amount = null;
             }
-            Price::create([
+            $price = Price::create([
                 'priceable_type' => $item->getMorphClass(), 'priceable_id' => $item->id, 'kind' => 'base',
                 'amount_minor' => $ambiguity ? null : $amount,
                 'currency' => $p['currency'] ?? 'XXX',
@@ -458,7 +461,45 @@ class WpImporter
                 'conditions' => ['ro' => ['context' => $p['context'], 'candidates_minor' => $p['candidates'], 'asterisk_notes' => $p['has_asterisk'] ? $x['asterisk_notes'] : []]],
             ]);
             $this->journal->count('prices');
+            // decizia proprietarului (2026-12-31): valorile de pe site, separator de mii → aprobat; restul cer în continuare un om
+            $confirmed = new ConfirmedPrices;
+            if ($confirmed->approve($price)) {
+                $this->journal->count('prices_approved');
+                $confirmed->showOn($item);
+            }
         }
+    }
+
+    /**
+     * Pagină exclusă prin decizia proprietarului: nu se importă; dacă a fost importată anterior, entitatea creată de import se
+     * șterge (cu legăturile ei), iar pentru paginile demo adresa veche primește 410 Gone. Fișierele media rămân în bibliotecă.
+     *
+     * @param  array{kind:string, reason:string}  $exclusion
+     */
+    private function exclude(ImportSource $src, array $exclusion): string
+    {
+        $map = LegacyIdMap::where(['system' => self::SYSTEM, 'legacy_table' => 'url', 'legacy_id' => $src->source_key])->first();
+        $model = $map?->model;
+        if ($model && $model->source_key === 'wp:'.UrlTool::pathWithoutLocale($src->url)) {
+            if ($src->locale === 'ro') {
+                DB::table('mediables')->where(['mediable_type' => $model->getMorphClass(), 'mediable_id' => $model->id])->delete();
+                Revision::where(['revisable_type' => $model->getMorphClass(), 'revisable_id' => $model->id])->delete();
+                Price::where(['priceable_type' => $model->getMorphClass(), 'priceable_id' => $model->id])->delete();
+                LegacyIdMap::where(['system' => self::SYSTEM, 'model_type' => $model->getMorphClass(), 'model_id' => $model->id])->delete();
+                method_exists($model, 'forceDelete') ? $model->forceDelete() : $model->delete();
+                $this->journal->count('entities_removed');
+            } else {
+                $map->delete();
+            }
+        }
+        $src->fill(['state' => 'exception', 'exception_reason' => $exclusion['reason'], 'entity_type' => null, 'entity_id' => null, 'new_path' => null, 'imported_at' => now(),
+            'meta' => ['exception_kind' => $exclusion['kind']] + (array) $src->meta])->save();
+        if ($exclusion['kind'] === 'removed') {
+            $from = rtrim($src->path(), '/').'/';
+            Redirect::updateOrCreate(['from_path' => $from], ['to_path' => null, 'status' => 410, 'is_active' => true, 'note' => OwnerDecisions::REDIRECT_NOTE_410]);
+        }
+
+        return 'exception';
     }
 
     private function redirectFor(ImportSource $src): void

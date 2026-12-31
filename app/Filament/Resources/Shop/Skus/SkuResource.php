@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Shop\Skus;
 
 use App\Domain\Offers\MoneyInput;
+use App\Domain\Shop\LaunchOffer;
 use App\Filament\Resources\Cms\CatalogItems\RelationManagers\PricesRelationManager;
 use App\Filament\Resources\Shop\Support\Shop;
 use App\Filament\Resources\Shop\Support\ShopAccess;
@@ -51,9 +52,20 @@ class SkuResource extends Resource
         'name' => ['Numele afișat', 1], 'headline' => ['Titlul paginii (opțional)', 1], 'intro' => ['Introducere', 3], 'version' => ['Versiune / configurație', 1],
         'availability' => ['Disponibilitate (text afișat)', 1], 'first_stage' => ['Prima etapă după comandă', 2], 'plan' => ['Planul — descriere', 3],
         'sleeping' => ['Loc de dormit', 2], 'kitchen' => ['Bucătărie', 2], 'bathroom' => ['Baie', 2], 'transport_dimensions' => ['Dimensiuni de transport', 2],
+        'badge' => ['Eticheta ofertei (ex. „Ofertă de lansare 2027”)', 1], 'dimensions' => ['Dimensiuni (text afișat)', 1], 'area' => ['Suprafață construită (text afișat)', 1],
+        'usage' => ['Pentru cine este', 3], 'delivery' => ['Livrare și amplasare — descriere', 3], 'gallery_note' => ['Nota de sub galerie', 2],
+        'contact_note' => ['Text la formularul de cerere', 2], 'tagline' => ['Semnătură (sub telefon)', 1],
     ];
 
-    public const LIST_FIELDS = ['comes_with' => 'Vine cu casa', 'you_prepare' => 'Pregătești tu', 'confirm_together' => 'Confirmăm împreună'];
+    public const LIST_FIELDS = [
+        'comes_with' => 'Vine cu casa / Ce include oferta', 'not_included' => 'Nu este inclus în preț', 'you_prepare' => 'Pregătești tu',
+        'confirm_together' => 'Confirmăm împreună', 'details' => 'Câteva detalii importante',
+    ];
+
+    public const DELIVERY_MODES = [
+        'zones' => 'Cost pe zone de livrare, inclus în totalul comenzii',
+        'separate' => 'Calculat separat, în funcție de locație (nu intră în totalul comenzii)',
+    ];
 
     public static function canCreate(): bool
     {
@@ -71,6 +83,8 @@ class SkuResource extends Resource
         foreach (self::LIST_FIELDS as $key => $label) {
             $sheet[] = Textarea::make("sheet.{$key}")->label($label)->rows(4)->helperText('Un element pe rând.');
         }
+        $sheet[] = Textarea::make('sheet.faq')->label('Întrebări frecvente')->rows(8)->columnSpanFull()
+            ->helperText('O întrebare pe rând, în forma: Întrebare | Răspuns. Numai din date confirmate. „:termen” se înlocuiește cu termenul de execuție de mai jos. Un rând care începe cu [lansare] apare numai cât timp prețul de lansare este disponibil.');
 
         return $schema->components([
             Section::make('Stare')->columns(2)->schema([
@@ -82,11 +96,35 @@ class SkuResource extends Resource
             Section::make('Fișa de prezentare (română)')
                 ->description('Completează numai date confirmate prin documente. Câmpurile goale nu se afișează pe site și rămân în checklist.')
                 ->columns(2)->schema($sheet),
+            Section::make('Preț de lansare limitat')
+                ->description('Prețul aprobat din fila „Prețuri” este preț de lansare pentru un număr limitat de contracte. Se numără contractele CONFIRMATE: comenzi cu încasarea confirmată de rolul financiar + contractele semnate în afara site-ului, introduse aici. După epuizare, pagina trece singură pe „Necesită ofertă” (fără preț) până aprobi un preț nou și golești limita.')
+                ->columns(4)->schema([
+                    TextInput::make('launch_limit')->label('Număr de contracte la preț de lansare')->integer()->minValue(1)->maxValue(10000)
+                        ->helperText('Gol = prețul nu este limitat la un număr de contracte.'),
+                    TextInput::make('launch_offline_contracts')->label('Contracte semnate în afara site-ului')->integer()->minValue(0)->maxValue(10000)->default(0)
+                        ->helperText('Contracte la preț de lansare încheiate prin telefon / ofertă.'),
+                    Placeholder::make('launch_state')->label('Confirmate acum')->content(function (?Sku $record) {
+                        $launch = app(LaunchOffer::class);
+
+                        return ! $record || ! $launch->applies($record) ? '—'
+                            : $launch->confirmed($record).' din '.$record->launch_limit.' confirmate · '.$launch->held($record).' în așteptarea plății';
+                    }),
+                    Toggle::make('launch_show_remaining')->label('Afișează public câte au rămas')->inline(false)
+                        ->helperText('Implicit ascuns. Pagina arată oricum „Preț de lansare pentru primele N contracte”.'),
+                ]),
             Section::make('Stoc și capacitate')->columns(3)->schema([
                 TextInput::make('stock_qty')->label('Unități disponibile acum')->integer()->minValue(0)->maxValue(1000)
                     ->helperText('Gol = neconfirmat (nu se pot plasa comenzi). Rezervările scad stocul automat.'),
+                Toggle::make('backorder_enabled')->label('Comandabil „la comandă” când stocul e 0')->inline(false)
+                    ->helperText('Comenzile „la comandă” nu consumă stoc. Pagina arată „În stoc” sau „La comandă — termen de execuție …”.'),
+                TextInput::make('lead_time_days')->label('Termen de execuție (zile)')->integer()->minValue(1)->maxValue(730)
+                    ->helperText('Obligatoriu pentru „la comandă”.')->requiredIf('backorder_enabled', true),
                 TextInput::make('capacity_per_month')->label('Capacitate pe lună')->integer()->minValue(0)->maxValue(1000),
                 TextInput::make('capacity_note')->label('Notă capacitate (intern)')->maxLength(255),
+            ]),
+            Section::make('Livrare')->schema([
+                Select::make('delivery_mode')->label('Cum se tratează transportul')->options(self::DELIVERY_MODES)->required()->default('zones')
+                    ->helperText('La „calculat separat” nu există tarif automat: checkoutul cere localitatea și soluția de amplasare, iar transportul se confirmă separat, înainte de plata lui.'),
             ]),
             Section::make('Plată')->columns(3)->schema([
                 Select::make('deposit_type')->label('Regula de avans')->live()

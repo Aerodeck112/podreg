@@ -115,12 +115,13 @@ class OrderLifecycle
                 if ($order->paid_minor < $order->deposit_minor) {
                     throw new ShopException('deposit_not_covered', __('Suma încasată nu acoperă suma de confirmare.'));
                 }
-                $taken = DB::table('skus')->where('id', $order->sku_id)->where('stock_qty', '>=', $order->qty)
+                // comenzile „la comandă” nu iau din stoc: se reconfirmă direct
+                $taken = $order->stockQty() === 0 ? 1 : DB::table('skus')->where('id', $order->sku_id)->where('stock_qty', '>=', $order->qty)
                     ->update(['stock_qty' => DB::raw('stock_qty - '.(int) $order->qty), 'updated_at' => now()]);
                 if ($taken !== 1) {
                     throw new ShopException('out_of_stock', __('Nu mai există stoc pentru această comandă. Alege restituirea sau reprogramarea.'));
                 }
-                StockReservation::create(['order_id' => $order->id, 'sku_id' => $order->sku_id, 'qty' => $order->qty, 'status' => 'converted']);
+                StockReservation::create(['order_id' => $order->id, 'sku_id' => $order->sku_id, 'qty' => $order->stockQty(), 'status' => 'converted']);
                 $order->forceFill(['fulfillment_status' => 'confirmed'])->save();
             }
             $ex->forceFill(['status' => 'resolved', 'resolution' => $resolution === 'reassign' ? 'stock_reassigned' : $resolution, 'note' => trim($ex->note."\n".$note), 'resolved_by' => $user->id, 'resolved_at' => now()])->save();
@@ -133,8 +134,8 @@ class OrderLifecycle
     {
         $claimed = DB::table('stock_reservations')->where('order_id', $order->id)->whereIn('status', ['active', 'converted'])
             ->update(['status' => 'released', 'released_at' => now(), 'release_reason' => $reason, 'updated_at' => now()]);
-        if ($claimed) {
-            DB::table('skus')->where('id', $order->sku_id)->update(['stock_qty' => DB::raw('stock_qty + '.(int) $order->qty), 'updated_at' => now()]);
+        if ($claimed && $order->stockQty() > 0) {
+            DB::table('skus')->where('id', $order->sku_id)->update(['stock_qty' => DB::raw('stock_qty + '.(int) $order->stockQty()), 'updated_at' => now()]);
         }
     }
 }

@@ -2,7 +2,6 @@
 
 namespace App\Domain\Shop;
 
-use App\Domain\Pricing\PricingService;
 use App\Models\Shop\Sku;
 use App\Models\Shop\TermsVersion;
 use App\Models\User;
@@ -26,9 +25,10 @@ class SkuReadiness
         'bank_account_missing' => 'Nu există cont bancar activ și aprobat în moneda de plată.',
         'terms_missing' => 'Nu există termeni aprobați pentru această limbă.',
         'out_of_stock' => 'Stoc neconfirmat sau epuizat.',
+        'launch_exhausted' => 'Contractele la preț de lansare s-au epuizat; produsul necesită ofertă până la aprobarea unui preț nou.',
     ];
 
-    public function __construct(private SkuPricing $pricing, private SkuChecklist $checklist) {}
+    public function __construct(private SkuPricing $pricing, private SkuChecklist $checklist, private LaunchOffer $launch) {}
 
     public function presentationReady(Sku $sku): bool
     {
@@ -72,15 +72,15 @@ class SkuReadiness
         }
         $price = $this->pricing->confirmedPrice($sku);
         if (! $price) {
-            $b[] = 'price_not_confirmed';
+            $b[] = $this->pricing->blockReason($this->pricing->basePrice($sku)) === null && ! $this->launch->available($sku) ? 'launch_exhausted' : 'price_not_confirmed';
         } else {
             if ($price->vat_mode === 'unknown') {
                 $b[] = 'vat_unknown';
-            } elseif ($price->vat_mode === 'excluded' && $price->vat_rate_bp === null) {
+            } elseif ($price->vat_mode === 'excluded' && $this->pricing->vatRateBp($price) === null) {
                 $b[] = 'vat_rate_missing';
             } else {
                 // regula de avans, cursul și contul se verifică pe prețul produsului (fără livrare)
-                [, , $gross] = app(PricingService::class)->vat($price->money(), $price->vat_mode, $price->vat_rate_bp);
+                [, , $gross] = $this->pricing->vat($price, $price->money());
                 try {
                     PaymentPlan::for($sku, $gross);
                 } catch (ShopException $e) {
@@ -94,7 +94,8 @@ class SkuReadiness
         if (! TermsVersion::current('shop_terms', $locale)) {
             $b[] = 'terms_missing';
         }
-        if ($sku->stock_qty === null || $sku->stock_qty < 1) {
+        // fără stoc se poate comanda numai dacă produsul e „la comandă”, cu termen de execuție definit
+        if ($sku->supplyFor(1) === null) {
             $b[] = 'out_of_stock';
         }
         $out = [];
@@ -113,7 +114,7 @@ class SkuReadiness
         }
         $blockers = $this->transferBlockers($sku, 'ro', ignoreStatus: true);
         unset($blockers['out_of_stock']); // stocul zero nu blochează activarea, doar comanda
-        if ($sku->stock_qty === null) {
+        if ($sku->stock_qty === null && ! $sku->madeToOrderAvailable()) {
             $blockers['out_of_stock'] = __(self::MESSAGES['out_of_stock']);
         }
         if ($blockers !== []) {

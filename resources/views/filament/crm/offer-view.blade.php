@@ -22,6 +22,11 @@
 <x-filament-panels::page>
     @include('filament.crm._styles')
     <div class="crm">
+        @if(\App\Domain\Offers\QuoteApproval::isPending($offer))
+            <div class="crm-warn" style="margin-bottom:1rem"><strong>Așteaptă aprobarea trimiterii.</strong> Deviz pregătit automat din estimarea cererii (clientul a ales „Trimite-mi devizul”), acum {{ $offer->approval_requested_at?->diffForHumans(null, true) }}. Clientul nu a primit nimic. Verifică cifrele, apoi „Aprob trimiterea”, „Modifică înainte de trimitere” sau „Nu trimite”.</div>
+        @elseif($offer->approval_status === 'declined' && $offer->status === 'draft')
+            <div class="crm-alert" style="margin-bottom:1rem"><strong>Decizie: nu se trimite.</strong> {{ $offer->approval_note }} ({{ Crm::dt($offer->approval_decided_at) }})</div>
+        @endif
         @if($offer->isLocked())
             <div class="crm-warn" style="margin-bottom:1rem"><strong>Versiune blocată.</strong> A fost trimisă la {{ Crm::dt($offer->sent_at) }} și nu mai poate fi modificată. Pentru schimbări, creează o „Versiune nouă”.</div>
         @endif

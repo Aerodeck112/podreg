@@ -3,6 +3,7 @@
 namespace App\Domain\Import\Snapshot;
 
 use App\Domain\Import\Reports\SourceDestinations;
+use App\Domain\Import\Wp\OwnerDecisions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
@@ -63,7 +64,7 @@ final class SiteSnapshot
             ->filter(fn ($r) => isset($keys[$r->priceable_type][$r->priceable_id]))
             ->map(fn ($r) => $this->row($r, ['id', 'priceable_type', 'priceable_id', 'author_id', 'approved_by', 'approved_at', 'created_at', 'updated_at'])
                 + ['entity_type' => $r->priceable_type, 'entity_key' => $keys[$r->priceable_type][$r->priceable_id]])->values()->all();
-        $data['redirects'] = DB::table('redirects')->where('note', self::REDIRECT_NOTE)->orderBy('from_path')->get()
+        $data['redirects'] = DB::table('redirects')->whereIn('note', [self::REDIRECT_NOTE, OwnerDecisions::REDIRECT_NOTE_410])->orderBy('from_path')->get()
             ->map(fn ($r) => $this->row($r, ['id', 'hits', 'created_at', 'updated_at']))->all();
 
         $maps = DB::table('legacy_id_maps')->where(['system' => 'wordpress', 'legacy_table' => 'url'])->get()->keyBy('legacy_id');
@@ -210,8 +211,12 @@ final class SiteSnapshot
             if (! $entityId) {
                 continue;
             }
+            // un preț aprobat deja existent pe model (date pilot, CMS sau o încărcare anterioară) are întâietate: nu adăugăm al doilea
+            if (DB::table('prices')->where(['priceable_type' => $row['entity_type'], 'priceable_id' => $entityId, 'kind' => $row['kind'] ?? 'base', 'approval_status' => 'approved'])->exists()) {
+                continue;
+            }
             $row = ['priceable_type' => $row['entity_type'], 'priceable_id' => $entityId] + array_diff_key($row, ['entity_type' => 1, 'entity_key' => 1]);
-            DB::table('prices')->insert($this->encode($this->known('prices', $row)) + ['created_at' => $now, 'updated_at' => $now]);
+            DB::table('prices')->insert($this->encode($this->known('prices', $row)) + ['approved_at' => ($row['approval_status'] ?? '') === 'approved' ? $now : null, 'created_at' => $now, 'updated_at' => $now]);
             $stats['prices']++;
         }
         foreach ($read('redirects') as $row) {
@@ -267,7 +272,12 @@ final class SiteSnapshot
      */
     private function keepLocalItemFields(array $row, object $existing): array
     {
+        // model încă neatins de un om (afișare implicită, nicio editare în CMS): afișarea prețului urmează importul
+        $untouched = ($existing->price_display ?? 'none') === 'none' && ! ($existing->configurator_enabled ?? false) && ($existing->updated_by ?? null) === null;
         foreach (self::LOCAL_ITEM_FIELDS as $field) {
+            if (in_array($field, ['price_display', 'configurator_enabled'], true) && $untouched) {
+                continue;
+            }
             unset($row[$field]);
         }
         $sources = json_decode((string) ($existing->spec_sources ?? ''), true) ?: [];

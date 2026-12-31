@@ -6,11 +6,13 @@ use App\Domain\Crm\LeadIntake;
 use App\Domain\Crm\LeadSubmission;
 use App\Domain\Seo\Urls;
 use App\Domain\Shop\CartService;
+use App\Domain\Shop\LaunchOffer;
 use App\Domain\Shop\ShopPdf;
 use App\Domain\Shop\ShopUrl;
 use App\Domain\Shop\SkuChecklist;
 use App\Http\Requests\Shop\ContactRequest;
 use App\Models\Shop\Sku;
+use App\Support\Money;
 use Illuminate\Http\Request;
 
 class CampaignController extends ShopController
@@ -66,8 +68,10 @@ class CampaignController extends ShopController
         $sku = $this->sku();
         $this->mode($sku);
         $b2b = $request->input('kind') === 'b2b';
+        $placement = Sku::PLACEMENTS[(string) $request->input('placement')] ?? null;
         $lines = array_filter([
-            $b2b ? '[Pensiuni / comenzi multiple]' : '[Cerere de informare — casa de 22 m²]',
+            $b2b ? '[Pensiuni / comenzi multiple]' : '[Cerere de informare — '.$this->displayName($sku).']',
+            $placement ? 'Amplasare dorită: '.$placement : null,
             $request->input('company_name') ? 'Firmă: '.$request->input('company_name') : null,
             $request->input('units') ? 'Unități dorite: '.$request->integer('units') : null,
             trim((string) $request->input('message')) ?: null,
@@ -77,7 +81,7 @@ class CampaignController extends ShopController
             name: trim((string) $request->input('name')),
             email: $request->input('email') ?: null,
             phone: $request->input('phone') ?: null,
-            location: $request->input('locality'),
+            location: $request->input('locality') ? mb_substr((string) $request->input('locality'), 0, 120) : null,
             country: $request->input('country'),
             message: implode("\n", $lines),
             catalogItemId: $sku->catalog_item_id,
@@ -108,16 +112,25 @@ class CampaignController extends ShopController
             }
         }
         $name = $this->displayName($sku);
+        $supply = $sku->supplyFor(1);
         $jsonLd = null;
-        if (! $preview && $mode === 'sales' && $price) {
+        // Product/Offer numai cu date reale: preț aprobat și public (cu regimul TVA declarat) și disponibilitate configurată
+        if (! $preview && $price) {
             $hero = $item?->mediaIn('hero')->first();
+            $amount = Money::of($price['minor'], $price['currency'])->decimal();
+            $vatIncluded = $price['vat_mode'] === 'included';
             $jsonLd = array_filter([
                 '@context' => 'https://schema.org', '@type' => 'Product', 'name' => $name, 'sku' => $sku->code,
                 'description' => $sku->c('intro'), 'image' => $hero ? [url($hero->url())] : null,
                 'brand' => ['@type' => 'Brand', 'name' => 'PODREG'],
                 'offers' => array_filter([
-                    '@type' => 'Offer', 'url' => ShopUrl::product(), 'price' => number_format($price['minor'] / 100, 2, '.', ''),
-                    'priceCurrency' => $price['currency'], 'availability' => 'https://schema.org/InStock', 'priceValidUntil' => $price['valid_until'],
+                    '@type' => 'Offer', 'url' => ShopUrl::product(), 'price' => $amount, 'priceCurrency' => $price['currency'],
+                    'priceSpecification' => ['@type' => 'UnitPriceSpecification', 'price' => $amount, 'priceCurrency' => $price['currency'], 'valueAddedTaxIncluded' => $vatIncluded],
+                    'availability' => match ($supply) {
+                        'stock' => 'https://schema.org/InStock', 'made_to_order' => 'https://schema.org/PreOrder', default => null
+                    },
+                    'priceValidUntil' => $price['valid_until'],
+                    'seller' => ['@id' => Urls::base().'/#organization'],
                 ]),
             ]);
         }
@@ -128,11 +141,8 @@ class CampaignController extends ShopController
             'canonical' => ShopUrl::product(), 'alternates' => $alternates, 'jsonLd' => $jsonLd,
             'cart' => $cart, 'check' => $cart?->deliveryCheck, 'idem' => bin2hex(random_bytes(12)),
             'previewNotes' => [], 'previewPending' => [],
+            'launch' => app(LaunchOffer::class)->publicState($sku), 'availability' => $sku->availabilityLabel() ?: $sku->c('availability'),
+            'separate' => $sku->deliverySeparate(),
         ];
-    }
-
-    private function displayName(Sku $sku): string
-    {
-        return $sku->c('name') ?: __('Casa de 22 m²');
     }
 }

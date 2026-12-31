@@ -7,10 +7,13 @@ use App\Domain\Shop\PaymentPlan;
 use App\Domain\Shop\ShopException;
 use App\Domain\Shop\ShopTracker;
 use App\Http\Requests\Shop\CheckoutRequest;
+use App\Http\Requests\Shop\DeliveryCheckRequest;
 use App\Models\Shop\Order;
 use App\Models\Shop\ShopEvent;
+use App\Models\Shop\Sku;
 use App\Models\Shop\TermsVersion;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class CheckoutController extends ShopController
 {
@@ -26,8 +29,11 @@ class CheckoutController extends ShopController
         if (! $line) {
             return redirect()->away(lpath('cos/'), 303);
         }
-        $check = $cart->deliveryCheck;
+        $check = $sku->deliverySeparate() ? null : $cart->deliveryCheck;
         $totals = $this->pricing->totals($sku, $line->qty, $check);
+        if ($totals->blockedReason !== null) {
+            return redirect()->away($this->campaignUrl('#informare'), 303)->with('shop_notice', __('Comanda online nu este deschisă încă. Poți trimite o cerere de informare.'));
+        }
         if (! $totals->isComplete) {
             // fără toate costurile obligatorii nu există total final și nici instrucțiuni de plată
             return redirect()->away(lpath('tiny-house-22/livrare/'), 303)->with('shop_notice', __('Înainte de comandă verificăm livrarea la amplasamentul tău.'));
@@ -38,7 +44,7 @@ class CheckoutController extends ShopController
             return redirect()->away($this->campaignUrl('#informare'), 303)->with('shop_notice', $e->getMessage());
         }
         if (! ShopEvent::where('name', 'begin_checkout')->where('cart_id', $cart->id)->exists()) {
-            $tracker->record('begin_checkout', ['sku_id' => $sku->id, 'cart_id' => $cart->id, 'ab_variant' => $cart->ab_variant, 'country' => $check->country,
+            $tracker->record('begin_checkout', ['sku_id' => $sku->id, 'cart_id' => $cart->id, 'ab_variant' => $cart->ab_variant, 'country' => $check?->country,
                 'utm_source' => $cart->utm['utm_source'] ?? null, 'value_minor' => $plan->total->minor, 'currency' => $plan->total->currency]);
         }
 
@@ -46,6 +52,7 @@ class CheckoutController extends ShopController
             'sku' => $sku, 'cart' => $cart, 'line' => $line, 'check' => $check, 'totals' => $totals, 'plan' => $plan,
             'terms' => TermsVersion::current('shop_terms'), 'name' => $sku->c('name') ?: __('Casa de 22 m²'),
             'idem' => old('idempotency_key') ?: bin2hex(random_bytes(12)),
+            'availability' => $sku->availabilityLabel(),
         ])->header('X-Robots-Tag', 'noindex, nofollow')->header('Cache-Control', 'no-store, private');
     }
 
@@ -61,10 +68,25 @@ class CheckoutController extends ShopController
         if (! $cart) {
             return redirect()->away(lpath('cos/'), 303);
         }
-        $check = $cart->deliveryCheck;
         $data = $request->validated();
-        // amplasamentul vine din verificarea de livrare (pe ea s-au calculat costurile)
-        $data['site'] = array_merge($data['site'], ['locality' => $check?->locality, 'postal_code' => $check?->postal_code, 'country' => $check?->country]);
+        if ($sku->deliverySeparate()) {
+            // transport calculat separat: amplasamentul și soluția de amplasare se declară aici (fără niciun cost)
+            $site = $request->validate([
+                'site.locality' => ['required', 'string', 'min:2', 'max:120'],
+                'site.postal_code' => ['nullable', 'string', 'max:12'],
+                'site.country' => ['required', Rule::in(array_keys(DeliveryCheckRequest::COUNTRIES))],
+                'site.placement' => ['required', Rule::in(array_keys(Sku::PLACEMENTS))],
+            ], [
+                'site.locality.required' => __('Scrie localitatea în care va fi amplasată casa.'),
+                'site.placement.required' => __('Alege soluția de amplasare. Dacă nu ești sigur, alege „Nu știu încă”.'),
+                'site.placement.in' => __('Alege soluția de amplasare. Dacă nu ești sigur, alege „Nu știu încă”.'),
+            ])['site'];
+            $data['site'] = array_merge($data['site'], $site);
+        } else {
+            $check = $cart->deliveryCheck;
+            // amplasamentul vine din verificarea de livrare (pe ea s-au calculat costurile)
+            $data['site'] = array_merge($data['site'], ['locality' => $check?->locality, 'postal_code' => $check?->postal_code, 'country' => $check?->country]);
+        }
         $data['page_url'] = url()->previous();
 
         try {
@@ -73,6 +95,7 @@ class CheckoutController extends ShopController
             $input = $request->except(['price_hash', 'terms_accepted', 'idempotency_key']);
 
             return match ($e->reason) {
+                'launch_exhausted' => redirect()->away($this->campaignUrl('#informare'), 303)->with('shop_notice', $e->getMessage()),
                 'price_changed', 'terms_changed' => redirect()->away(lpath('finalizare-comanda/').'#rezumat', 303)->withInput($input)->with('shop_reconfirm', $e->getMessage()),
                 'out_of_stock' => redirect()->away($this->campaignUrl('#informare'), 303)->with('shop_notice', $e->getMessage()),
                 'total_incomplete' => redirect()->away(lpath('tiny-house-22/livrare/'), 303)->with('shop_notice', $e->getMessage()),

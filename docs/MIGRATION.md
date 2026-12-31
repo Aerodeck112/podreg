@@ -1,10 +1,10 @@
 # PODREG 2027 — Migrarea conținutului și a CRM-ului vechi
 
-> **Stare reală (nu „migrare completă”)**: tot ce se află acum în aplicație provine dintr-un **crawl public, politicos
-> (doar GET)** al site-ului https://podreg.ro și dintr-un **fixture anonim** pentru CRM. Migrarea se poate declara
-> completă abia după ce proprietarul livrează exporturile din secțiunea 3 și reconcilierea se reface pe ele.
-> Implicit tot conținutul importat este **draft**; publicarea „ca pe site” se face doar explicit, cu `--publish-as-is`
-> (folosită în baza de import și în snapshot, pentru comparație 1:1). Niciun preț nu este aprobat automat.
+> **Stare (decizia proprietarului, 2026-12-31)**: proprietarul **nu furnizează exporturi** (WXR, SQL, `uploads`, CRM vechi).
+> Migrarea site-ului este, definitiv, cea făcută din **paginile publice** ale https://podreg.ro (crawl politicos, doar GET).
+> CRM-ul vechi **nu se importă**. Limitele acestei migrări sunt în secțiunea 3.
+> Conținutul este preluat literal și publicat „ca pe site”; prețurile de pe site sunt aprobate cu separatorul interpretat
+> ca separator de mii (secțiunea 1, „Deciziile proprietarului”).
 
 ## 1. Ce face importatorul
 
@@ -17,7 +17,7 @@
 | `php artisan podreg:import:delta` | Reimport incremental după hash; nu suprascrie editările locale. |
 | `php artisan podreg:import:crm` | Importul CRM-ului vechi v0.3.1 din dump SQL (fără server MySQL) sau dintr-o conexiune secundară. |
 | `php artisan podreg:import:snapshot` | Exportă rezultatul importului în `database/fixtures/import/site-snapshot/*.json` (chei stabile, fără ID-uri, fără fișiere media). |
-| `php artisan podreg:import:load-snapshot` | Încarcă snapshotul comis într-o bază nouă, fără re-crawl. Idempotent; `--as-draft`, `--dry-run`. |
+| `php artisan podreg:import:load-snapshot` | Încarcă snapshotul comis într-o bază nouă, fără re-crawl. Idempotent; `--as-draft`, `--dry-run`, `--legal` (pune la loc termenii și politicile scrise în proiect — folosește-l la instalare). |
 | `php artisan podreg:import:site-facts` | Fișă pentru echipa de UI: domeniu, meniu, subsol, logo, culori, fonturi, contact. |
 
 Toate comenzile au `--dry-run` (tranzacție anulată la final; jurnalul JSONL rămâne în `storage/app/import/logs/`),
@@ -38,17 +38,41 @@ Configurare: `config/import.php` (variabile `IMPORT_BASE_URL`, `IMPORT_DELAY_MS`
 trimite un singur fir, cu pauză ≥ 1,1 s, `User-Agent: PodregMigrationBot/1.0`, respectă `robots.txt`, nu trimite formulare
 și nu face POST. După trei ecrane de verificare consecutive rularea se oprește singură.
 
+### Deciziile proprietarului din 2026-12-31 aplicate de import
+
+- **Prețurile rămân cum sunt pe site, cu separator de mii.** Toate cele 26 de prețuri importate au `raw_source_value`
+  neschimbat, `amount_minor` calculat cu separatorul ca separator de mii (56.960 = 56 960; 44,875 = 44 875), moneda de pe
+  site (EUR sau lei — fără conversie) și sunt **aprobate și publice**; nota aprobării: „confirmare proprietar 2026-12-31:
+  valorile de pe site, separator de mii” (`prices.conditions.approval`). „De la” și regimul de TVA se iau din formularea de
+  pe site („+ TVA” / „fără TVA” ⇒ `excluded`; „TVA inclus” ⇒ `included`; nimic ⇒ `unknown`, fără cifră de TVA); asteriscul
+  și nota lui rămân în conținut. Comandă idempotentă: `php artisan podreg:import:approve-prices` (`--dry-run`).
+- **Cota de TVA**: setarea `pricing.default_vat_rate_bp = 2100` (cota standard în România), folosită doar unde regimul e
+  cunoscut. **De confirmat cu contabilul**; se schimbă din setări, seederul nu o suprascrie.
+- **Parserul rămâne strict pentru date noi**: `LegacyPriceParser::parse($raw)` tratează în continuare „12,345 EUR” ca
+  ambiguu. Modul explicit `parse($raw, thousandsConfirmed: true)` este folosit numai de import, numai pentru prețuri cu
+  sursa pe site. Un preț cu altă problemă (mai multe sume în pagină, diferență față de inventar) rămâne ciornă.
+- **Afișare și deviz rapid**: modelele importate cu preț aprobat primesc `price_display = public` și
+  `configurator_enabled = true` doar dacă sunt noi sau neatinse de un om (`updated_by` gol); altfel setările locale rămân.
+- **Tariful generic pe m²** este cel de pe site (citit din pagina veche de termeni, arhivată local): confirmat în `settings`
+  (`pricing.generic_*`, valoarea marcată secret), folosit numai pe server, vizibilitate `email_only`. Nu apare în
+  HTML/JS/API/PDF/chat și nici în fișierele comise ale importului.
+- **Paginile demo ale temei se elimină**: `/our-clients/`, `/service-plus/`, `/privacy-policy/`, `/404-page/`, `/layouts/*`
+  și linkurile demo `/contact-us/`, `/get-a-quote/`, `/our-process/` (plus variantele `/en/`). Nu se importă; în
+  reconciliere sunt excepții „eliminat la cererea proprietarului”, iar adresele răspund **410 Gone** (tabelul `redirects`,
+  status 410, citit de `App\Http\Middleware\LegacyRedirects`, care suporta deja 410).
+- **`/termeni-si-conditii/`** nu se preia: pagina este scrisă din nou (alt modul). În reconciliere: „înlocuită cu text nou
+  la cererea proprietarului”; adresa se păstrează, textul vechi nu există în snapshot.
+
+Regulile stau în `App\Domain\Import\Wp\OwnerDecisions` și `ConfirmedPrices`.
+
 ### „Datele identic cum sunt pe site” (instrucțiunea proprietarului)
 
 - Textele, titlurile, denumirile, ordinea secțiunilor și a galeriilor, imaginile, alt-urile, legendele și cifrele se preiau
   **literal**. Importatorul nu rescrie, nu corectează și nu rezumă; elimină doar scripturile și marcajul builder-ului.
-- Prețul se păstrează exact cum e afișat (`prices.raw_source_value`, plus blocul `price_note` în poziția lui din pagină), ca să
-  poată fi afișat identic. Regula de siguranță rămâne: valoarea ambiguă nu primește `amount_minor`, nu se aprobă și nu intră
-  în calcul automat.
+- Prețul se păstrează exact cum e afișat (`prices.raw_source_value`, plus blocul `price_note` în poziția lui din pagină).
 - Anomaliile (secțiunea 7) **nu sunt corectate în date**; sunt doar propuneri editoriale pentru proprietar.
 - `podreg:import:run --publish-as-is` publică exact ce s-a importat (`status = published`, limba în `published_locales`):
-  RO pentru toate paginile, EN doar unde `/en/` are traducere reală. Prețurile rămân neaprobate și nepublice. Excepție de
-  siguranță: o pagină care conține un tarif generic pe m² rămâne draft (acum: `/termeni-si-conditii/`) până la decizia editorială.
+  RO pentru toate paginile, EN doar unde `/en/` are traducere reală.
 - Reproducere fără crawl: `php artisan podreg:import:load-snapshot` (apoi fișierele media din `storage/app/public/media/import`;
   snapshotul conține doar `source_url` + `path`). Conținutul din snapshot înlocuiește textele locale de rezervă ale
   entităților cu același `source_key` / `code`.
@@ -93,9 +117,9 @@ trimite un singur fir, cu pauză ≥ 1,1 s, `User-Agent: PodregMigrationBot/1.0`
   cu `sha256`, deduplicare după cheie și după conținut, variante 480/960/1600 px + WebP (GD). Colecții: `hero`, `gallery`,
   `plan`, `video`, `document`. O imagine lipsă **nu** se înlocuiește cu alta; apare în `media.csv`.
 - **Prețuri**: textul original se păstrează în `raw_source_value`. Interpretarea trece prin `App\Support\LegacyPriceParser`;
-  un format ambiguu (ex. `56.960 EUR`, `44,875 Euro*`) dă `amount_minor = NULL` + `ambiguity`. Toate prețurile importate
-  sunt `approval_status = draft`, `is_public = false`. Lei și EUR nu se convertesc între ele.
-- **Totul este draft**, cu o `Revision` de tip `original` (text, blocuri, URL sursă, sha256 al HTML-ului arhivat) —
+  prețurile cu sursa pe site se citesc cu separatorul de mii confirmat de proprietar și se aprobă (vezi „Deciziile
+  proprietarului”); un preț nou, din altă sursă, cu format ambiguu dă în continuare `amount_minor = NULL` + `ambiguity`. Lei și EUR nu se convertesc între ele.
+- Fiecare import păstrează o `Revision` de tip `original` (text, blocuri, URL sursă, sha256 al HTML-ului arhivat) —
   originalul rămâne recuperabil.
 - **Traduceri**: `/en/…` se importă ca limba `en` a aceleiași entități doar dacă textul diferă de română; paginile `/en/`
   cu ≥ 90 % rânduri identice cu RO (netraduse de TranslatePress) devin excepții „de tradus în CMS”.
@@ -125,59 +149,51 @@ neatinse local, iar cele editate local apar la „conflicte”. Raportul de reco
 (`storage/app/import/reports/crm-reconcile.{json,md}`) compară numărul pe tabel și pe status, totalurile pe monedă și pe
 versiune, fișierele și orfanii.
 
-## 2. Ce provine din crawl-ul public și ce NU se poate obține așa
+## 2. Ce provine din paginile publice
 
-| Din crawl-ul public (făcut) | Necesită exportul proprietarului |
-|---|---|
-| HTML-ul randat al paginilor publice RO și EN, arhivat integral | Conținutul sursă din baza de date (Elementor JSON, revizii, ciorne, pagini private sau protejate) |
-| Structura meniului și a subsolului, titluri, meta SEO vizibile, canonical, hreflang | Setările complete SEO (plugin), redirecturile configurate în server/plugin, `.htaccess` |
-| Imaginile referite în pagini, la rezoluția maximă disponibilă public | Biblioteca media completă (`wp-content/uploads`), inclusiv fișierele nefolosite în pagini și originalele necomprimate |
-| Textele EN afișate de TranslatePress | Tabelele de traduceri TranslatePress (inclusiv șiruri de interfață și traduceri nepublicate) |
-| Existența și câmpurile formularelor (niciun formular trimis) | Mesajele primite prin formulare, abonații, exporturile din pluginurile de formulare |
-| Lista publică a tipurilor de conținut din REST | Produse/comenzi/clienți WooCommerce, utilizatori WordPress |
-| — | CRM-ul vechi: dump SQL real + directorul `storage/` (documente, PDF-uri de ofertă) |
+HTML-ul randat al paginilor publice RO și EN (arhivat integral în `storage/app/import/raw/`), structura meniului și a
+subsolului, titlurile și meta-datele SEO vizibile, canonical și hreflang, imaginile referite în pagini la rezoluția maximă
+disponibilă public, textele EN afișate de TranslatePress, existența și câmpurile formularelor (niciun formular trimis).
+Câteva pagini au răspuns sporadic cu ecranul de verificare al serverului (HTTP 403); ecranul nu a fost arhivat ca pagină,
+iar la o reîncercare ulterioară, rară, toate au fost preluate în original. Redirectul `http → https` nu a putut fi
+verificat din mediul de lucru.
 
-Câteva pagini au răspuns sporadic cu ecranul de verificare al serverului (HTTP 403); ecranul nu a fost arhivat ca pagină, iar la o reîncercare ulterioară, rară, toate au fost preluate în original.
-Redirectul `http → https` nu a putut fi verificat din acest mediu (doar HTTPS prin proxy).
+## 3. Limitele migrării fără exporturi
 
-## 3. Ce trebuie cerut proprietarului (pe canal privat, niciodată în repo)
+Proprietarul a decis să nu furnizeze exporturi. Din paginile publice **nu pot fi recuperate**:
 
-1. **Export WordPress WXR** complet (Unelte → Export → „Tot conținutul”).
-2. **Dump SQL** al bazei WordPress (toate tabelele, inclusiv `wp_postmeta`, `wp_trp_*`, `wp_options`, tabelele WooCommerce).
-3. **Arhiva `wp-content/uploads/`** (integral, cu structura de directoare).
-4. **Configurația builder-ului**: șabloane Elementor (antet/subsol/layouts), kit-ul global (culori, fonturi), setările temei.
-5. **Traducerile**: exportul TranslatePress (șiruri + traduceri de conținut) și limbile active.
-6. **SEO**: exportul pluginului SEO (titluri, descrieri, canonical, noindex), Search Console (pagini indexate, interogări), sitemap-urile.
-7. **Redirecturi**: `.htaccess`, regulile din pluginuri și din cPanel.
-8. **Formulare**: definițiile și exporturile de mesaje (cu acordul GDPR aferent), adresele de notificare.
-9. **CRM v0.3.1**: dump SQL al bazei CRM și directorul `storage/` (documente, PDF-uri), plus versiunea exactă instalată.
-10. **Confirmări editoriale**: lista de prețuri valabilă (valoare, monedă, TVA, ce include), stadiul livrării pe fiecare model,
-    conturile reale de social media, deciziile pentru anomaliile din secțiunea 7.
+- **Istoricul formularelor**: mesajele primite prin formularele site-ului vechi, abonații, exporturile pluginurilor.
+- **Cererile și ofertele din CRM-ul vechi** (v0.3.1): lead-uri, note, sarcini, oferte, documente. CRM-ul vechi nu se importă;
+  noul CRM pornește de la zero. Numerotarea referințelor începe din nou.
+- **Redirecturile interne** configurate în server sau în pluginuri (`.htaccess`, cPanel): se cunosc doar cele observate
+  la crawl (variantele fără bară finală, `www`).
+- **Imaginile nefolosite în pagini**: 271 de fișiere listate de REST-ul public nu apar în nicio pagină și nu au fost
+  descărcate; originalele necomprimate și restul bibliotecii `uploads` nu sunt accesibile.
+- **Conținutul nepublicat**: ciorne, pagini private sau protejate, revizii, șabloanele și setările Elementor, traducerile
+  TranslatePress nepublicate, setările complete ale pluginului SEO, produsele/comenzile WooCommerce, utilizatorii WordPress.
 
-După primirea lor: se rulează `podreg:import:crm --dump=… --storage=… --dry-run`, se verifică reconcilierea, apoi importul real;
-pentru site se compară WXR/SQL cu arhiva crawl-ului (URL-uri lipsă, pagini private, media nefolosită) și se reface `reconcile`.
+Consecințe practice: paginile `/en/` netraduse pe site (33) se traduc din CMS; mesajele vechi din formulare rămân doar în
+căsuța de e-mail a firmei; după lansare se urmăresc 404-urile ca să se adauge eventualele redirecturi lipsă.
 
-**De rotit după migrare** (valorile nu au fost și nu vor fi importate): tokenul API al CRM-ului vechi, parola SMTP, toate
-tokenurile publice de ofertă, parolele utilizatorilor (resetare obligatorie la prima autentificare), cheile din `wp-config.php`.
+**Dacă proprietarul se răzgândește**, importatorul rămâne disponibil: `podreg:import:crm --dump=… --storage=… --dry-run`
+(dump SQL citit fără server MySQL; testat doar pe fixture anonim) și comparația unui export WXR/SQL cu arhiva crawl-ului.
+Secretele vechi (token API al CRM-ului, parola SMTP, tokenurile publice de ofertă, parolele utilizatorilor) nu au fost și
+nu sunt importate; se rotesc oricum la scoaterea din uz a sistemelor vechi.
 
 ## 4. Procedura de tranziție (§3.6)
 
-1. **T-14 zile — repetiție**: restaurare într-un mediu de probă, `discover` + `run` + `crm --dry-run` pe exporturile reale;
-   se rezolvă toate „NEREZOLVATE” și conflictele; echipa revizuiește ciornele și aprobă prețurile.
-2. **T-2 zile — sincronizare**: `podreg:import:delta --discover` (site) și `podreg:import:crm` cu un dump proaspăt.
-   Cheile de idempotență (`source_key`, `legacy_id_maps`) garantează că se adaugă doar ce e nou sau schimbat; editările
-   locale rămân, diferențele apar ca propuneri editoriale / conflicte.
-3. **Înghețare**: proprietarul oprește editările pe site-ul vechi și în CRM-ul vechi (interval anunțat).
-4. **Ultimul delta**: aceleași două comenzi; `podreg:import:reconcile --strict` trebuie să dea 0 nerezolvate, iar
-   reconcilierea CRM „OK” pe toate liniile. Lead-urile apărute între ultimul export și lansare intră prin acest pas
-   (rânduri noi → create; nimic dublat).
-5. **Lansare**: comutarea DNS/document root o face proprietarul; se verifică harta URL vechi → nou
-   (`reports/url-map.csv`, `podreg:import:reconcile --verify-base=https://…`), redirecturile și canonicalele.
-6. **Rollback**: înainte de fiecare import real se face backup la baza nouă și la `storage/`; site-ul și CRM-ul vechi rămân
-   neatinse (importul doar citește) și pot fi repuse în funcțiune prin revenirea DNS/document root. Un import greșit se
-   anulează prin restaurarea backupului; arhiva brută (`storage/app/import/raw/`) și reviziile `original` permit refacerea.
-7. **După lansare**: rotirea secretelor din secțiunea 3, reemiterea linkurilor de ofertă active, dezactivarea accesului la
-   CRM-ul vechi după perioada de păstrare.
+1. **Repetiție**: `podreg:import:load-snapshot` într-un mediu de probă (sau `discover` + `run` pe site), apoi
+   `podreg:import:reconcile --strict` (0 nerezolvate); echipa revizuiește conținutul.
+2. **Sincronizare înainte de lansare**: `podreg:import:delta --discover`. Cheile de idempotență (`source_key`,
+   `legacy_id_maps`) garantează că se adaugă doar ce e nou sau schimbat; editările locale rămân, diferențele apar ca
+   propuneri editoriale.
+3. **Înghețare**: proprietarul oprește editările pe site-ul vechi (interval anunțat), apoi un ultim delta și o reconciliere.
+4. **Lansare**: comutarea DNS/document root o face proprietarul; se verifică harta URL vechi → nou
+   (`reports/url-map.csv`, `podreg:import:reconcile --verify-base=https://…`), redirecturile, răspunsurile 410 și canonicalele.
+5. **Rollback**: înainte de fiecare import real se face backup la baza nouă și la `storage/`; site-ul vechi rămâne neatins
+   (importul doar citește) și poate fi repus în funcțiune prin revenirea DNS/document root. Arhiva brută și reviziile
+   `original` permit refacerea conținutului.
+6. **După lansare**: urmărirea 404-urilor, rotirea secretelor sistemelor vechi.
 
 ## 5. Migrări adăugate de importator
 
@@ -193,33 +209,47 @@ anonim (`database/fixtures/import/crm_v031_sample.sql`); nu folosesc rețeaua (`
 
 <!-- IMPORT-REPORT:START (generat de `php artisan podreg:import:report --update-docs`; nu edita manual) -->
 
-### Rezultatul ultimei reconcilieri (2026-12-31T07:38 UTC)
+### Rezultatul ultimei reconcilieri (2026-12-31T12:04 UTC)
 
 - Domeniu canonic stabilit din răspunsuri reale: **https://podreg.ro**
 - Surse-pagină descoperite: **133** (din care 44 în inventarul CSV și 89 descoperite suplimentar).
 - Din inventarul CSV: 44 / 44 importate.
-- Stare pe limbă: ro:imported = 60, ro:exception = 9, en:imported = 27, en:exception = 37.
-- Entități create/actualizate (**59 publicate „ca pe site” cu --publish-as-is**, restul draft): 4 categorii, 33 modele de catalog, 23 pagini, 406 fișiere media (194.4 MB), 26 prețuri (26 cu ambiguitate, 0 publice, 0 aprobate), 0 redirecturi, 110 revizii „original”, 0 propuneri editoriale în așteptare.
+- Stare pe limbă: ro:imported = 45, ro:exception = 24, en:imported = 25, en:exception = 39.
+- Entități create/actualizate (**45 publicate „ca pe site” cu --publish-as-is**, restul draft): 4 categorii, 33 modele de catalog, 8 pagini, 406 fișiere media (194.4 MB), 26 prețuri (0 cu ambiguitate, 26 publice, 26 aprobate), 34 redirecturi, 89 revizii „original”, 0 propuneri editoriale în așteptare.
 - Media (surse): excepție = 1, neutilizat în pagini = 271, importat = 441.
-- Pagini /en/: 27 importate ca traducere, 33 netraduse (identice cu RO), 0 blocate de ecran de verificare.
+- Pagini /en/: 25 importate ca traducere, 20 netraduse (identice cu RO), 0 blocate de ecran de verificare.
 - **Surse nerezolvate (fără destinație și fără excepție): 0**
 - **Limbi neactivate** (`site.published_locales`, decizia 20): adresele lor nu servesc pagini; răspund **302** către aceeași entitate în română (sau către prima pagină dacă echivalentul nu e publicat). Coloana „URL nou” arată destinația din limba sursei, valabilă din clipa activării limbii; adresele vechi mutate (ex. modele EN de la rădăcină) ajung acolo prin 301.
 
-#### Excepții explicite (47)
+#### Excepții explicite (63)
 
 | URL vechi | Tip | Motiv |
 |---|---|---|
+| `/404-page/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
 | `/author/vitim/` | rule | Arhivă de autor WordPress — fără echivalent; 410 sau redirect decis la lansare. |
 | `/contact` | redirect | Redirect 301 → https://podreg.ro/contact/ (HTTP final 200) |
-| `/contact-us/` | http_error | HTTP 404 pe site-ul vechi (link rupt / pagină inexistentă). |
+| `/contact-us/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
 | `/despre-noi` | redirect | Redirect 301 → https://podreg.ro/despre-noi/ (HTTP final 200) |
-| `/get-a-quote/` | http_error | HTTP 404 pe site-ul vechi (link rupt / pagină inexistentă). |
-| `/our-process/` | http_error | HTTP 404 pe site-ul vechi (link rupt / pagină inexistentă). |
+| `/get-a-quote/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/layouts/footer-main-style-1/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/layouts/header-default-single/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/layouts/header-default/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/layouts/header-main-sticky/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/layouts/header-main-style-1/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/layouts/header-main-style-2/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/layouts/header-main-style-3/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/layouts/header-main-style-4/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/layouts/header-shop-single/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/layouts/panel-bar-1/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/our-clients/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/our-process/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
 | `/politica-de-confidentialitate` | redirect | Redirect 301 → https://podreg.ro/politica-de-confidentialitate/ (HTTP final 200) |
+| `/privacy-policy/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/service-plus/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
 | `/shop/` | rule | Pagină funcțională WooCommerce/wishlist — înlocuită de fluxul nou (magazin/checkout), nu se migrează ca text. |
-| `/termeni-si-conditii` | redirect | Redirect 301 → https://podreg.ro/termeni-si-conditii/ (HTTP final 200) |
-| `/termeni-si-conditii/` | withheld | Importat, dar NEPUBLICAT (decizia 15): textul conține tariful generic pe m², interzis în HTML de mandatul §5. Răspunde 404 până la decizia proprietarului; conținutul literal este păstrat ca ciornă. |
-| `/en/404-page/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
+| `/termeni-si-conditii` | replaced | Înlocuită cu text nou la cererea proprietarului — conținutul vechi nu se preia; adresa se păstrează. |
+| `/termeni-si-conditii/` | replaced | Înlocuită cu text nou la cererea proprietarului — conținutul vechi nu se preia; adresa se păstrează. |
+| `/en/404-page/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
 | `/en/cabana-comandau/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
 | `/en/cabane-case-lemn/cabana-apuseni-zakopane/` | untranslated | Pagina /en/ are text 98% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
 | `/en/cabane-case-lemn/cabana-enchastrayes/` | untranslated | Pagina /en/ are text 99% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
@@ -233,27 +263,29 @@ anonim (`database/fixtures/import/crm_v031_sample.sql`); nu folosesc rețeaua (`
 | `/en/casute-de-lemn/cabana-din-lemn-masiv-model-cassine/` | untranslated | Pagina /en/ are text 98% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
 | `/en/casute-de-lemn/cabana-disney/` | untranslated | Pagina /en/ are text 98% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
 | `/en/configurator-cabane-lemn/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
-| `/en/contact-us/` | http_error | HTTP 404 pe site-ul vechi (link rupt / pagină inexistentă). |
+| `/en/contact-us/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
 | `/en/despre-noi/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
-| `/en/get-a-quote/` | http_error | HTTP 404 pe site-ul vechi (link rupt / pagină inexistentă). |
-| `/en/layouts/header-default-single/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
-| `/en/layouts/header-default/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
-| `/en/layouts/header-main-sticky/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
-| `/en/layouts/header-main-style-2/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
-| `/en/layouts/header-main-style-3/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
-| `/en/layouts/header-main-style-4/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
-| `/en/layouts/header-shop-single/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
-| `/en/layouts/panel-bar-1/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
-| `/en/our-clients/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
-| `/en/our-process/` | http_error | HTTP 404 pe site-ul vechi (link rupt / pagină inexistentă). |
+| `/en/get-a-quote/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/en/layouts/footer-main-style-1/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/en/layouts/header-default-single/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/en/layouts/header-default/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/en/layouts/header-main-sticky/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/en/layouts/header-main-style-1/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/en/layouts/header-main-style-2/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/en/layouts/header-main-style-3/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/en/layouts/header-main-style-4/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/en/layouts/header-shop-single/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/en/layouts/panel-bar-1/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/en/our-clients/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
+| `/en/our-process/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
 | `/en/politica-de-confidentialitate/` | untranslated | Pagina /en/ are text 99% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
 | `/en/politica-de-cookie/` | untranslated | Pagina /en/ are text 98% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
-| `/en/privacy-policy/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
+| `/en/privacy-policy/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
 | `/en/scara-gornesti/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
 | `/en/scara-si-riflaje-cluj/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
-| `/en/service-plus/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
+| `/en/service-plus/` | removed | Eliminat la cererea proprietarului (pagină demo a temei) — adresa răspunde 410 Gone. |
 | `/en/shop/` | rule | Pagină funcțională WooCommerce/wishlist — înlocuită de fluxul nou (magazin/checkout), nu se migrează ca text. |
-| `/en/termeni-si-conditii/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
+| `/en/termeni-si-conditii/` | replaced | Înlocuită cu text nou la cererea proprietarului — conținutul vechi nu se preia; adresa se păstrează. |
 | `/en/tiny-house-23/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
 | `/en/tiny-house-caransebes/` | untranslated | Pagina /en/ are text 100% identic cu româna (netradusă de TranslatePress) — nu se importă ca traducere; de tradus în CMS. |
 
@@ -262,73 +294,47 @@ anonim (`database/fixtures/import/crm_v031_sample.sql`); nu folosesc rețeaua (`
 | Pagină | Semnal CSV | În pagină | TVA | Asterisc | Verdict |
 |---|---|---|---|---|---|
 | `/` | — | 10.970 € | excluded | nu | preț în pagină, CSV fără semnal |
-| `/cabana-comandau/` | 23.856 EUR | 23.856 euro | excluded | nu | coincide cu CSV (ca text); valoarea rămâne de confirmat |
-| `/cabane-case-lemn/cabana-apuseni-zakopane/` | 38.375 EUR | 38.375 Euro* | excluded | da | coincide cu CSV (ca text); valoarea rămâne de confirmat |
-| `/cabane-case-lemn/cabana-enchastrayes/` | 19.525 EUR | 19.525 EUR | excluded | nu | coincide cu CSV (ca text); valoarea rămâne de confirmat |
+| `/cabana-comandau/` | 23.856 EUR | 23.856 euro | excluded | nu | coincide cu CSV (ca text) |
+| `/cabane-case-lemn/cabana-apuseni-zakopane/` | 38.375 EUR | 38.375 Euro* | excluded | da | coincide cu CSV (ca text) |
+| `/cabane-case-lemn/cabana-enchastrayes/` | 19.525 EUR | 19.525 EUR | excluded | nu | coincide cu CSV (ca text) |
 | `/cabane-case-lemn/cabana-ibanesti/` | — | 28.950 EUR | excluded | nu | preț în pagină, CSV fără semnal |
 | `/cabane-case-lemn/cabana-les-thuiles/` | — | 87.281 EUR | excluded | nu | preț în pagină, CSV fără semnal |
 | `/cabane-case-lemn/cabana-pont-de-fosse/` | — | 40.931 EUR | excluded | nu | preț în pagină, CSV fără semnal |
-| `/cabane-case-lemn/cabana-posaga/` | 34.970 EUR | 34.970 Euro* | excluded | da | coincide cu CSV (ca text); valoarea rămâne de confirmat |
-| `/cabane-case-lemn/cabana-saint-denis/` | 44,875 EUR | 44,875 Euro* | excluded | da | coincide cu CSV (ca text); valoarea rămâne de confirmat |
-| `/cabane-case-lemn/cabana-valea-doftanei/` | 58.970 EUR | 58.970 Euro | excluded | nu | coincide cu CSV (ca text); valoarea rămâne de confirmat |
+| `/cabane-case-lemn/cabana-posaga/` | 34.970 EUR | 34.970 Euro* | excluded | da | coincide cu CSV (ca text) |
+| `/cabane-case-lemn/cabana-saint-denis/` | 44,875 EUR | 44,875 Euro* | excluded | da | coincide cu CSV (ca text) |
+| `/cabane-case-lemn/cabana-valea-doftanei/` | 58.970 EUR | 58.970 Euro | excluded | nu | coincide cu CSV (ca text) |
 | `/cabane-case-lemn/casa-carcassonne/` | — | 41,293 Euro** | excluded | da | preț în pagină, CSV fără semnal |
-| `/cabane-case-lemn/casa-din-lemn-saissac/` | 47,017 EUR | 47,017 Euro* | excluded | da | coincide cu CSV (ca text); valoarea rămâne de confirmat |
-| `/cabane-case-lemn/poiana-marului/` | 56.960 EUR | 56.960 EUR | excluded | nu | coincide cu CSV (ca text); valoarea rămâne de confirmat |
-| `/casute-de-lemn/cabana-din-lemn-masiv-model-cahute/` | 14,245 EUR | 14,245 Euro* | excluded | da | coincide cu CSV (ca text); valoarea rămâne de confirmat |
+| `/cabane-case-lemn/casa-din-lemn-saissac/` | 47,017 EUR | 47,017 Euro* | excluded | da | coincide cu CSV (ca text) |
+| `/cabane-case-lemn/poiana-marului/` | 56.960 EUR | 56.960 EUR | excluded | nu | coincide cu CSV (ca text) |
+| `/casute-de-lemn/cabana-din-lemn-masiv-model-cahute/` | 14,245 EUR | 14,245 Euro* | excluded | da | coincide cu CSV (ca text) |
 | `/casute-de-lemn/cabana-din-lemn-masiv-model-cassine/` | — | 14.970 Euro | excluded | nu | preț în pagină, CSV fără semnal |
-| `/casute-de-lemn/cabana-din-lemn-masiv-model-fuste/` | 10,058 EUR | 10,058 Euro* | excluded | da | coincide cu CSV (ca text); valoarea rămâne de confirmat |
+| `/casute-de-lemn/cabana-din-lemn-masiv-model-fuste/` | 10,058 EUR | 10,058 Euro* | excluded | da | coincide cu CSV (ca text) |
 | `/casute-de-lemn/cabana-din-lemn-masiv-model-la-chaup/` | — | 13,158 Euro* | excluded | da | preț în pagină, CSV fără semnal |
-| `/casute-de-lemn/cabana-disney/` | 11.970 EUR | 11.970 Euro | excluded | nu | coincide cu CSV (ca text); valoarea rămâne de confirmat |
-| `/casute-de-lemn/casuta-de-gradina-din-lemn-profilat/` | 4.100 EUR | 4.100 Euro | excluded | nu | coincide cu CSV (ca text); valoarea rămâne de confirmat |
+| `/casute-de-lemn/cabana-disney/` | 11.970 EUR | 11.970 Euro | excluded | nu | coincide cu CSV (ca text) |
+| `/casute-de-lemn/casuta-de-gradina-din-lemn-profilat/` | 4.100 EUR | 4.100 Euro | excluded | nu | coincide cu CSV (ca text) |
 | `/casute-de-lemn/observator-vanatoare-fancel/` | — | 3,199 €* | excluded | da | preț în pagină, CSV fără semnal |
-| `/foisor-gradina-medias/` | 11,737 RON | 11,737 lei* | excluded | da | coincide cu CSV (ca text); valoarea rămâne de confirmat |
-| `/foisor-gratar-poiana-marului/` | 5,339 EUR | 5,339 € | excluded | nu | coincide cu CSV (ca text); valoarea rămâne de confirmat |
-| `/foisor-podreg-model-salard/` | 7,468 RON | 7,468 lei* | excluded | da | coincide cu CSV (ca text); valoarea rămâne de confirmat |
-| `/foisor-podreg-solovastru/` | 7,789 RON | 7,789 lei* | excluded | da | coincide cu CSV (ca text); valoarea rămâne de confirmat |
+| `/foisor-gradina-medias/` | 11,737 RON | 11,737 lei* | excluded | da | coincide cu CSV (ca text) |
+| `/foisor-gratar-poiana-marului/` | 5,339 EUR | 5,339 € | excluded | nu | coincide cu CSV (ca text) |
+| `/foisor-podreg-model-salard/` | 7,468 RON | 7,468 lei* | excluded | da | coincide cu CSV (ca text) |
+| `/foisor-podreg-solovastru/` | 7,789 RON | 7,789 lei* | excluded | da | coincide cu CSV (ca text) |
 | `/proces/` | — | 1000 RON | unknown | nu | preț în pagină, CSV fără semnal |
-| `/terasa-budiu/` | 6,719 RON | 6,719 lei* | excluded | da | coincide cu CSV (ca text); valoarea rămâne de confirmat |
-| `/tiny-house-23/` | 11.700 EUR | 11.700 Euro* | excluded | da | coincide cu CSV (ca text); valoarea rămâne de confirmat |
-| `/tiny-house-caransebes/` | 10.970 EUR | 10.970 € | excluded | nu | coincide cu CSV (ca text); valoarea rămâne de confirmat |
+| `/terasa-budiu/` | 6,719 RON | 6,719 lei* | excluded | da | coincide cu CSV (ca text) |
+| `/tiny-house-23/` | 11.700 EUR | 11.700 Euro* | excluded | da | coincide cu CSV (ca text) |
+| `/tiny-house-caransebes/` | 10.970 EUR | 10.970 € | excluded | nu | coincide cu CSV (ca text) |
 
 Monede întâlnite pe paginile de model: EUR = 23 pagini, RON = 5 pagini. Nicio valoare nu a fost convertită sau aprobată automat.
 
 #### Anomalii editoriale
 
-`alt_missing` × 78, `h1_missing` × 74, `english_in_ro_ui` × 53, `price_ambiguous` × 27, `embed_external` × 24, `text_coverage_low` × 20, `h1_multiple` × 16, `price_asterisk_note` × 12, `price_not_in_csv` × 7, `meta_description_url` × 4, `price_in_lei` × 4, `footer_demo_social` × 4, `meta_description_duplicate` × 3, `price_asterisk_without_note` × 2, `meta_description_missing` × 2, `english_content_in_ro` × 2, `shortcode_leftover` × 2, `generic_rate_public` × 2, `poiana_sarata` × 2, `footer_link_no_trailing_slash` × 2, `footer_cookie_link_wrong` × 1, `label_mismatch` × 1
+`alt_missing` × 78, `h1_missing` × 74, `english_in_ro_ui` × 53, `embed_external` × 24, `text_coverage_low` × 20, `h1_multiple` × 16, `price_asterisk_note` × 12, `price_not_in_csv` × 7, `meta_description_url` × 4, `price_in_lei` × 4, `footer_demo_social` × 4, `price_asterisk_without_note` × 2, `meta_description_missing` × 2, `english_content_in_ro` × 2, `shortcode_leftover` × 2, `generic_rate_public` × 2, `poiana_sarata` × 2, `footer_link_no_trailing_slash` × 2, `footer_cookie_link_wrong` × 1, `label_mismatch` × 1
 
 **Severitate mare:**
 
-- `/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „10.970 €”. _(Separator ambiguu „.” în „10.970”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
-- `/cabana-comandau/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „23.856 euro”. _(Separator ambiguu „.” în „23.856”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
-- `/cabane-case-lemn/cabana-apuseni-zakopane/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „38.375 Euro*”. _(Separator ambiguu „.” în „38.375”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
-- `/cabane-case-lemn/cabana-enchastrayes/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „19.525 EUR”. _(Separator ambiguu „.” în „19.525”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
-- `/cabane-case-lemn/cabana-ibanesti/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „28.950 EUR”. _(Separator ambiguu „.” în „28.950”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
-- `/cabane-case-lemn/cabana-les-thuiles/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „87.281 EUR”. _(Separator ambiguu „.” în „87.281”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
-- `/cabane-case-lemn/cabana-pont-de-fosse/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „40.931 EUR”. _(Separator ambiguu „.” în „40.931”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
-- `/cabane-case-lemn/cabana-posaga/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „34.970 Euro*”. _(Separator ambiguu „.” în „34.970”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
 - `/cabane-case-lemn/cabana-posaga/` — **price_asterisk_without_note**: Preț cu asterisc, dar pagina nu conține nicio notă care începe cu „*”. _(34.970 Euro*)_
-- `/cabane-case-lemn/cabana-saint-denis/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „44,875 Euro*”. _(Separator ambiguu „,” în „44,875”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
-- `/cabane-case-lemn/cabana-valea-doftanei/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „58.970 Euro”. _(Separator ambiguu „.” în „58.970”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
-- `/cabane-case-lemn/casa-carcassonne/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „41,293 Euro**”. _(Separator ambiguu „,” în „41,293”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
-- `/cabane-case-lemn/casa-din-lemn-saissac/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „47,017 Euro*”. _(Separator ambiguu „,” în „47,017”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
-- `/cabane-case-lemn/poiana-marului/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „56.960 EUR”. _(Separator ambiguu „.” în „56.960”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
-- `/casute-de-lemn/cabana-din-lemn-masiv-model-cahute/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „14,245 Euro*”. _(Separator ambiguu „,” în „14,245”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
-- `/casute-de-lemn/cabana-din-lemn-masiv-model-cassine/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „14.970 Euro”. _(Separator ambiguu „.” în „14.970”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
-- `/casute-de-lemn/cabana-din-lemn-masiv-model-fuste/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „10,058 Euro*”. _(Separator ambiguu „,” în „10,058”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
-- `/casute-de-lemn/cabana-din-lemn-masiv-model-la-chaup/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „13,158 Euro*”. _(Separator ambiguu „,” în „13,158”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
-- `/casute-de-lemn/cabana-disney/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „11.970 Euro”. _(Separator ambiguu „.” în „11.970”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
-- `/casute-de-lemn/casuta-de-gradina-din-lemn-profilat/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „4.100 Euro”. _(Separator ambiguu „.” în „4.100”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
-- `/casute-de-lemn/observator-vanatoare-fancel/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „3,199 €*”. _(Separator ambiguu „,” în „3,199”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
-- `/foisor-gradina-medias/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „11,737 lei*”. _(Separator ambiguu „,” în „11,737”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
-- `/foisor-gratar-poiana-marului/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „5,339 €”. _(Separator ambiguu „,” în „5,339”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
-- `/foisor-podreg-model-salard/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „7,468 lei*”. _(Separator ambiguu „,” în „7,468”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
-- `/foisor-podreg-solovastru/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „7,789 lei*”. _(Separator ambiguu „,” în „7,789”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
 - `/privacy-policy/` — **english_content_in_ro**: Conținutul paginii românești este predominant în engleză (probabil pagină demo a temei). _(1. Introduction ThemeRex (website url address: https://themerex.net) appreciates your business and trust. We are Cyprus based company, creating products to enha)_
 - `/service-plus/` — **english_content_in_ro**: Conținutul paginii românești este predominant în engleză (probabil pagină demo a temei). _(Dear Customers, Our primary goal is developing a secure and customizable theme framework that meets the needs of the end user. Therefore, our customers are able)_
-- `/terasa-budiu/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „6,719 lei*”. _(Separator ambiguu „,” în „6,719”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
 - `/termeni-si-conditii/` — **generic_rate_public**: Un tarif generic pe m² apare într-o pagină publică — conform mandatului nu trebuie expus; de eliminat înainte de publicarea ciornei. _(zări a prezentelor condiții, pentru anumite estimări website-ul poate utiliza un preț orientativ de [valoare omisă] EUR/m², fără TVA, cu manoperă inclusă în condițiile indicate de configurator)_
 - `/tiny-house-23/` — **poiana_sarata**: 10 referințe la „Poiana Sărată” în pagina Tiny House 23 — de verificat dacă descriu același produs (NU se presupune). _(Cabana Poiana Sarata 23 mp ‖ Cabana Poiana Sărată — o căsuță cochetă, cu farmecul lemnului masiv ‖ Cabana Poiana Sărată aduce aceste momente într-o construcție artizanală de 23 m² suprafață construită, cu prop)_
-- `/tiny-house-23/` — **price_ambiguous**: Preț cu format ambiguu sau neconfirmat: „11.700 Euro*”. _(Separator ambiguu „.” în „11.700”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.)_
 - `/tiny-house-23/` — **price_asterisk_without_note**: Preț cu asterisc, dar pagina nu conține nicio notă care începe cu „*”. _(11.700 Euro*)_
 - `/ (subsol / meniu, pe toate paginile)` — **footer_demo_social**: Link social din subsol către contul demo al temei, nu către PODREG. _(facebook-1 → https://www.facebook.com/ThemeRexStudio)_
 - `/ (subsol / meniu, pe toate paginile)` — **footer_demo_social**: Link social din subsol către contul demo al temei, nu către PODREG. _(twitter-x → https://x.com/ThemerexThemes)_
@@ -359,7 +365,7 @@ Gazde externe legate din pagini: www.facebook.com (2), x.com (1), dribbble.com (
 | URL vechi | HTTP | Rezolvare | Entitate | URL nou | Traduceri |
 |---|---|---|---|---|---|
 | `/` | 200 | importat | Page#1 (home) | `/` | ro(publicat) en(publicat) |
-| `/404-page/` | 200 | importat | Page#6 (404-page) | `/404-page/` | ro(publicat) |
+| `/404-page/` | 200 | excepție |  | — |  |
 | `/author/vitim/` |  | excepție |  | — |  |
 | `/cabana-comandau/` | 200 | importat | CatalogItem#6 (cabana-comandau) | `/cabana-comandau/` | ro(publicat) |
 | `/cabane-case-lemn/` | 200 | importat | Category#1 (cabane-case) | `/cabane-case-lemn/` | ro(publicat) en(publicat) |
@@ -394,22 +400,22 @@ Gazde externe legate din pagini: www.facebook.com (2), x.com (1), dribbble.com (
 | `/foisor-podreg-model-salard/` | 200 | importat | CatalogItem#13 (foisor-podreg-model-salard) | `/foisor-podreg-model-salard/` | ro(publicat) en(publicat) |
 | `/foisor-podreg-solovastru/` | 200 | importat | CatalogItem#12 (foisor-podreg-solovastru) | `/foisor-podreg-solovastru/` | ro(publicat) en(publicat) |
 | `/get-a-quote/` | 404 | excepție |  | — |  |
-| `/layouts/footer-main-style-1/` | 200 | importat | Page#17 (layouts--footer-main-style-1) | `/layouts/footer-main-style-1/` | ro(publicat) en(publicat) |
-| `/layouts/header-default-single/` | 200 | importat | Page#23 (layouts--header-default-single) | `/layouts/header-default-single/` | ro(publicat) |
-| `/layouts/header-default/` | 200 | importat | Page#14 (layouts--header-default) | `/layouts/header-default/` | ro(publicat) |
-| `/layouts/header-main-sticky/` | 200 | importat | Page#16 (layouts--header-main-sticky) | `/layouts/header-main-sticky/` | ro(publicat) |
-| `/layouts/header-main-style-1/` | 200 | importat | Page#18 (layouts--header-main-style-1) | `/layouts/header-main-style-1/` | ro(publicat) en(publicat) |
-| `/layouts/header-main-style-2/` | 200 | importat | Page#19 (layouts--header-main-style-2) | `/layouts/header-main-style-2/` | ro(publicat) |
-| `/layouts/header-main-style-3/` | 200 | importat | Page#20 (layouts--header-main-style-3) | `/layouts/header-main-style-3/` | ro(publicat) |
-| `/layouts/header-main-style-4/` | 200 | importat | Page#21 (layouts--header-main-style-4) | `/layouts/header-main-style-4/` | ro(publicat) |
-| `/layouts/header-shop-single/` | 200 | importat | Page#15 (layouts--header-shop-single) | `/layouts/header-shop-single/` | ro(publicat) |
-| `/layouts/panel-bar-1/` | 200 | importat | Page#13 (layouts--panel-bar-1) | `/layouts/panel-bar-1/` | ro(publicat) |
-| `/our-clients/` | 200 | importat | Page#8 (our-clients) | `/our-clients/` | ro(publicat) |
+| `/layouts/footer-main-style-1/` | 200 | excepție |  | — |  |
+| `/layouts/header-default-single/` | 200 | excepție |  | — |  |
+| `/layouts/header-default/` | 200 | excepție |  | — |  |
+| `/layouts/header-main-sticky/` | 200 | excepție |  | — |  |
+| `/layouts/header-main-style-1/` | 200 | excepție |  | — |  |
+| `/layouts/header-main-style-2/` | 200 | excepție |  | — |  |
+| `/layouts/header-main-style-3/` | 200 | excepție |  | — |  |
+| `/layouts/header-main-style-4/` | 200 | excepție |  | — |  |
+| `/layouts/header-shop-single/` | 200 | excepție |  | — |  |
+| `/layouts/panel-bar-1/` | 200 | excepție |  | — |  |
+| `/our-clients/` | 200 | excepție |  | — |  |
 | `/our-process/` | 404 | excepție |  | — |  |
 | `/politica-de-confidentialitate` | 301 | excepție |  | — |  |
 | `/politica-de-confidentialitate/` | 200 | importat | Page#22 (politica-de-confidentialitate) | `/politica-de-confidentialitate/` | ro(publicat) |
 | `/politica-de-cookie/` | 200 | importat | Page#11 (politica-de-cookie) | `/politica-de-cookie/` | ro(publicat) |
-| `/privacy-policy/` | 200 | importat | Page#10 (privacy-policy) | `/privacy-policy/` | ro(publicat) |
+| `/privacy-policy/` | 200 | excepție |  | — |  |
 | `/proces/` | 200 | importat | Page#2 (proces) | `/proces/` | ro(publicat) en(publicat) |
 | `/scara-gornesti/` | 200 | importat | CatalogItem#5 (scara-gornesti) | `/scara-gornesti/` | ro(publicat) |
 | `/scara-si-riflaje-cluj/` | 200 | importat | CatalogItem#9 (scara-si-riflaje-cluj) | `/scara-si-riflaje-cluj/` | ro(publicat) |
@@ -417,18 +423,18 @@ Gazde externe legate din pagini: www.facebook.com (2), x.com (1), dribbble.com (
 | `/scari-interioare-de-lemn-model-reghin-barnutiu/` | 200 | importat | CatalogItem#29 (scari-interioare-de-lemn-model-reghin-barnutiu) | `/scari-interioare-de-lemn-model-reghin-barnutiu/` | ro(publicat) en(publicat) |
 | `/scari-interioare-de-lemn-model-reghin/` | 200 | importat | CatalogItem#23 (scari-interioare-de-lemn-model-reghin) | `/scari-interioare-de-lemn-model-reghin/` | ro(publicat) en(publicat) |
 | `/scari-interioare-lemn/` | 200 | importat | Category#3 (scari) | `/scari-interioare-lemn/` | ro(publicat) en(publicat) |
-| `/service-plus/` | 200 | importat | Page#9 (service-plus) | `/service-plus/` | ro(publicat) |
+| `/service-plus/` | 200 | excepție |  | — |  |
 | `/servicii/` | 200 | importat | Page#5 (servicii) | `/servicii/` | ro(publicat) en(publicat) |
 | `/shop/` |  | excepție |  | — |  |
 | `/terasa-budiu/` | 200 | importat | CatalogItem#4 (terasa-budiu) | `/terasa-budiu/` | ro(publicat) en(publicat) |
 | `/terasa-zefirului/` | 200 | importat | CatalogItem#7 (terasa-zefirului) | `/terasa-zefirului/` | ro(publicat) en(publicat) |
 | `/terase-foisoare/` | 200 | importat | Category#4 (terase-foisoare) | `/terase-foisoare/` | ro(publicat) en(publicat) |
 | `/termeni-si-conditii` | 301 | excepție |  | — |  |
-| `/termeni-si-conditii/` | 200 | importat, nepublicat (excepție) | Page#12 (termeni-si-conditii) | `/termeni-si-conditii/` | ro(draft) |
+| `/termeni-si-conditii/` | 200 | excepție |  | — |  |
 | `/tiny-house-23/` | 200 | importat | CatalogItem#1 (tiny-house-23) | `/tiny-house-23/` | ro(publicat) |
 | `/tiny-house-caransebes/` | 200 | importat | CatalogItem#8 (tiny-house-caransebes) | `/tiny-house-caransebes/` | ro(publicat) |
 | `/en/` | 200 | importat | Page#1 (home) | `/en/` | ro(publicat) en(publicat) |
-| `/en/404-page/` | 200 | excepție | Page#6 (404-page) | — | ro(publicat) |
+| `/en/404-page/` | 200 | excepție |  | — |  |
 | `/en/cabana-comandau/` | 200 | excepție | CatalogItem#6 (cabana-comandau) | — | ro(publicat) |
 | `/en/cabane-case-lemn/` | 200 | importat | Category#1 (cabane-case) | `/en/cabane-case-lemn/` | ro(publicat) en(publicat) |
 | `/en/cabane-case-lemn/cabana-apuseni-zakopane/` | 200 | excepție | CatalogItem#26 (cabana-apuseni-zakopane) | — | ro(publicat) |
@@ -460,21 +466,21 @@ Gazde externe legate din pagini: www.facebook.com (2), x.com (1), dribbble.com (
 | `/en/foisor-podreg-model-salard/` | 200 | importat | CatalogItem#13 (foisor-podreg-model-salard) | `/en/terase-foisoare/foisor-podreg-model-salard/` | ro(publicat) en(publicat) |
 | `/en/foisor-podreg-solovastru/` | 200 | importat | CatalogItem#12 (foisor-podreg-solovastru) | `/en/terase-foisoare/foisor-podreg-solovastru/` | ro(publicat) en(publicat) |
 | `/en/get-a-quote/` | 404 | excepție |  | — |  |
-| `/en/layouts/footer-main-style-1/` | 200 | importat | Page#17 (layouts--footer-main-style-1) | `/en/footer-main-style-1/` | ro(publicat) en(publicat) |
-| `/en/layouts/header-default-single/` | 200 | excepție | Page#23 (layouts--header-default-single) | — | ro(publicat) |
-| `/en/layouts/header-default/` | 200 | excepție | Page#14 (layouts--header-default) | — | ro(publicat) |
-| `/en/layouts/header-main-sticky/` | 200 | excepție | Page#16 (layouts--header-main-sticky) | — | ro(publicat) |
-| `/en/layouts/header-main-style-1/` | 200 | importat | Page#18 (layouts--header-main-style-1) | `/en/header-main-style-1/` | ro(publicat) en(publicat) |
-| `/en/layouts/header-main-style-2/` | 200 | excepție | Page#19 (layouts--header-main-style-2) | — | ro(publicat) |
-| `/en/layouts/header-main-style-3/` | 200 | excepție | Page#20 (layouts--header-main-style-3) | — | ro(publicat) |
-| `/en/layouts/header-main-style-4/` | 200 | excepție | Page#21 (layouts--header-main-style-4) | — | ro(publicat) |
-| `/en/layouts/header-shop-single/` | 200 | excepție | Page#15 (layouts--header-shop-single) | — | ro(publicat) |
-| `/en/layouts/panel-bar-1/` | 200 | excepție | Page#13 (layouts--panel-bar-1) | — | ro(publicat) |
-| `/en/our-clients/` | 200 | excepție | Page#8 (our-clients) | — | ro(publicat) |
+| `/en/layouts/footer-main-style-1/` | 200 | excepție |  | — |  |
+| `/en/layouts/header-default-single/` | 200 | excepție |  | — |  |
+| `/en/layouts/header-default/` | 200 | excepție |  | — |  |
+| `/en/layouts/header-main-sticky/` | 200 | excepție |  | — |  |
+| `/en/layouts/header-main-style-1/` | 200 | excepție |  | — |  |
+| `/en/layouts/header-main-style-2/` | 200 | excepție |  | — |  |
+| `/en/layouts/header-main-style-3/` | 200 | excepție |  | — |  |
+| `/en/layouts/header-main-style-4/` | 200 | excepție |  | — |  |
+| `/en/layouts/header-shop-single/` | 200 | excepție |  | — |  |
+| `/en/layouts/panel-bar-1/` | 200 | excepție |  | — |  |
+| `/en/our-clients/` | 200 | excepție |  | — |  |
 | `/en/our-process/` | 404 | excepție |  | — |  |
 | `/en/politica-de-confidentialitate/` | 200 | excepție | Page#22 (politica-de-confidentialitate) | — | ro(publicat) |
 | `/en/politica-de-cookie/` | 200 | excepție | Page#11 (politica-de-cookie) | — | ro(publicat) |
-| `/en/privacy-policy/` | 200 | excepție | Page#10 (privacy-policy) | — | ro(publicat) |
+| `/en/privacy-policy/` | 200 | excepție |  | — |  |
 | `/en/proces/` | 200 | importat | Page#2 (proces) | `/en/proces/` | ro(publicat) en(publicat) |
 | `/en/scara-gornesti/` | 200 | excepție | CatalogItem#5 (scara-gornesti) | — | ro(publicat) |
 | `/en/scara-si-riflaje-cluj/` | 200 | excepție | CatalogItem#9 (scara-si-riflaje-cluj) | — | ro(publicat) |
@@ -482,13 +488,13 @@ Gazde externe legate din pagini: www.facebook.com (2), x.com (1), dribbble.com (
 | `/en/scari-interioare-de-lemn-model-reghin-barnutiu/` | 200 | importat | CatalogItem#29 (scari-interioare-de-lemn-model-reghin-barnutiu) | `/en/scari-interioare-lemn/scari-interioare-de-lemn-model-reghin-barnutiu/` | ro(publicat) en(publicat) |
 | `/en/scari-interioare-de-lemn-model-reghin/` | 200 | importat | CatalogItem#23 (scari-interioare-de-lemn-model-reghin) | `/en/scari-interioare-lemn/scari-interioare-de-lemn-model-reghin/` | ro(publicat) en(publicat) |
 | `/en/scari-interioare-lemn/` | 200 | importat | Category#3 (scari) | `/en/scari-interioare-lemn/` | ro(publicat) en(publicat) |
-| `/en/service-plus/` | 200 | excepție | Page#9 (service-plus) | — | ro(publicat) |
+| `/en/service-plus/` | 200 | excepție |  | — |  |
 | `/en/servicii/` | 200 | importat | Page#5 (servicii) | `/en/servicii/` | ro(publicat) en(publicat) |
 | `/en/shop/` |  | excepție |  | — |  |
 | `/en/terasa-budiu/` | 200 | importat | CatalogItem#4 (terasa-budiu) | `/en/terase-foisoare/terasa-budiu/` | ro(publicat) en(publicat) |
 | `/en/terasa-zefirului/` | 200 | importat | CatalogItem#7 (terasa-zefirului) | `/en/terase-foisoare/terasa-zefirului/` | ro(publicat) en(publicat) |
 | `/en/terase-foisoare/` | 200 | importat | Category#4 (terase-foisoare) | `/en/terase-foisoare/` | ro(publicat) en(publicat) |
-| `/en/termeni-si-conditii/` | 200 | excepție | Page#12 (termeni-si-conditii) | — | ro(draft) |
+| `/en/termeni-si-conditii/` | 200 | excepție |  | — |  |
 | `/en/tiny-house-23/` | 200 | excepție | CatalogItem#1 (tiny-house-23) | — | ro(publicat) |
 | `/en/tiny-house-caransebes/` | 200 | excepție | CatalogItem#8 (tiny-house-caransebes) | — | ro(publicat) |
 

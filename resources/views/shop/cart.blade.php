@@ -21,7 +21,7 @@
                             <p>{{ __('Comanda online nu este deschisă încă.') }}</p>
                             <a class="btn btn--block" href="{{ lpath('tiny-house-22/') }}#informare">{{ __('Cere informații') }}</a>
                         @elseif($totals->isComplete)
-                            <p class="shop-eyebrow">{{ __('Total la destinație') }}</p>
+                            <p class="shop-eyebrow">{{ $totals->deliverySeparate ? __('Total casă, fără transport') : __('Total la destinație') }}</p>
                             <p class="shop-total">{{ $totals->gross->format(app()->getLocale()) }} <span class="small">{{ __('TVA inclus') }}</span></p>
                             <a class="btn btn--block" href="{{ lpath('finalizare-comanda/') }}">{{ __('Continuă spre comandă') }}</a>
                             <p class="small muted">{{ __('Fără cont. Plata se face prin transfer bancar.') }}</p>

@@ -21,6 +21,7 @@
         <div class="crm-cards" style="margin-bottom:1.25rem">
             <div class="crm-card"><div class="crm-kpi">{{ $newCount }}</div><div class="crm-kpi-label">Cereri noi</div></div>
             <div class="crm-card"><div class="crm-kpi {{ $tasks->count() ? 'crm-amber' : '' }}">{{ $tasks->count() + $nextActions->count() }}</div><div class="crm-kpi-label">Apeluri și sarcini scadente</div></div>
+            <div class="crm-card"><div class="crm-kpi {{ $toApprove->count() ? 'crm-amber' : '' }}">{{ $toApprove->count() }}</div><div class="crm-kpi-label">Devize de aprobat</div></div>
             <div class="crm-card"><div class="crm-kpi">{{ $silentOffers->count() }}</div><div class="crm-kpi-label">Oferte fără răspuns de peste {{ $followDays }} zile</div></div>
             <div class="crm-card"><div class="crm-kpi">{{ $expiring->count() }}</div><div class="crm-kpi-label">Oferte care expiră în 7 zile</div></div>
             <div class="crm-card"><div class="crm-kpi {{ $errors ? 'crm-red' : '' }}">{{ $errors }}</div><div class="crm-kpi-label">Erori de rezolvat</div></div>
@@ -29,6 +30,18 @@
 
         <div class="crm-grid">
             <div class="crm-col">
+                @if($toApprove->isNotEmpty())
+                <section class="crm-card" style="border-color:rgb(252 211 77)">
+                    <h3>Devize de aprobat <span class="crm-count">{{ $toApprove->count() }} — cele mai vechi primele</span></h3>
+                    <p class="crm-mut" style="margin-bottom:.5rem">Clienții au cerut devizul pe e-mail. Devizele sunt pregătite, dar nu pleacă până nu le aprobă cineva.</p>
+                    <ul class="crm-list">@foreach($toApprove as $o)
+                        <li wire:key="ap-{{ $o->id }}"><div><a class="crm-link" href="{{ OfferResource::getUrl('view', ['record' => $o]) }}">{{ $o->number }}</a> — {{ $o->lead?->name }} · <span class="crm-strong">{{ $o->money('total')->format('ro', true) }}</span>
+                            <div class="crm-mut">{{ $o->lead?->item?->t('title', 'ro') ?? $o->title }} · {{ $o->lead?->email }} · <span class="{{ $o->approval_requested_at?->lt(now()->subDay()) ? 'crm-red' : 'crm-amber' }}">așteaptă de {{ $o->approval_requested_at?->diffForHumans(null, true) }}</span></div></div>
+                            <a class="crm-btn" href="{{ OfferResource::getUrl('view', ['record' => $o]) }}">{{ $canSend ? 'Verifică și aprobă' : 'Deschide' }}</a></li>
+                    @endforeach</ul>
+                </section>
+                @endif
+
                 <section class="crm-card">
                     <h3>Cereri noi <span class="crm-count">{{ $newCount }}</span></h3>
                     @if($newLeads->isEmpty())<p class="crm-mut">Nicio cerere nouă. Bravo — totul e preluat.</p>@else

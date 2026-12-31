@@ -3,6 +3,7 @@
 namespace App\Domain\Import\Reports;
 
 use App\Domain\Import\Support\UrlTool;
+use App\Support\LegacyPriceParser;
 
 /**
  * Anomalii editoriale cerute de mandat §3.4, calculate din extragerile arhivate (fără rețea):
@@ -87,7 +88,8 @@ final class AnomalyScanner
             $add('price_in_lei', 'medium', 'Preț exprimat în lei, în timp ce majoritatea modelelor sunt în EUR — de confirmat moneda.', implode(' | ', array_column(array_filter($prices, fn ($p) => $p['currency'] === 'RON'), 'raw')));
         }
         foreach ($prices as $p) {
-            if ($p['ambiguity'] ?? null) {
+            // separatorul de mii a fost confirmat de proprietar (2026-12-31): rămân semnalate doar valorile care nici așa nu se pot citi
+            if (($p['ambiguity'] ?? null) && LegacyPriceParser::parse((string) $p['raw'], true)['amount_minor'] === null) {
                 $add('price_ambiguous', 'high', 'Preț cu format ambiguu sau neconfirmat: „'.$p['raw'].'”.', $p['ambiguity']);
             }
             if ($p['has_asterisk'] ?? false) {

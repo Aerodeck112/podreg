@@ -31,6 +31,9 @@ final class ShopTotals
         public readonly ?int $priceId = null,
         public readonly ?int $priceVersion = null,
         public readonly ?string $validUntil = null,
+        public readonly bool $deliverySeparate = false, // transportul se calculează separat și NU intră în acest total
+        public readonly ?string $supply = null,         // stock | made_to_order
+        public readonly bool $launchPrice = false,
     ) {}
 
     /** Totalul de plată (brut). NULL dacă nu e complet sau TVA nu e determinabil. */
@@ -60,6 +63,7 @@ final class ShopTotals
             'vat_mode' => $this->vatMode, 'vat_rate_bp' => $this->vatRateBp,
             'net_minor' => $m($this->net), 'vat_minor' => $m($this->vat), 'gross_minor' => $m($this->gross),
             'is_complete' => $this->isComplete, 'missing' => $this->missing,
+            'delivery_separate' => $this->deliverySeparate, 'supply' => $this->supply, 'launch_price' => $this->launchPrice,
             'price_id' => $this->priceId, 'price_version' => $this->priceVersion, 'valid_until' => $this->validUntil,
             'price_hash' => $this->priceHash, 'calculated_at' => now()->toIso8601String(),
         ];

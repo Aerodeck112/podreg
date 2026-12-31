@@ -20,7 +20,7 @@ return [
         'Nous ne promettons pas une occupation immédiate : elle dépend des raccordements et des autorisations locales.',
         'Nous ne livrons pas partout sans vérification : l’accès et la zone sont confirmés pour chaque emplacement.',
         'Nous ne pouvons pas garantir que l’implantation ne nécessite pas d’autorisation : les règles diffèrent d’une commune à l’autre.',
-        'Les raccordements ne sont pas inclus s’ils ne figurent pas explicitement dans « Livré avec la maison ».',
+        'Les raccordements aux réseaux ne sont pas inclus s’ils ne figurent pas explicitement dans la liste de ce que le prix comprend.',
     ],
     'guide_photos' => [
         'La voie d’accès, de la route principale jusqu’au terrain (passages étroits, virages, pentes).',

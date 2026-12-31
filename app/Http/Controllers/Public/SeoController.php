@@ -3,11 +3,14 @@
 namespace App\Http\Controllers\Public;
 
 use App\Domain\Seo\Urls;
+use App\Domain\Shop\SkuReadiness;
 use App\Http\Controllers\Controller;
 use App\Models\CatalogItem;
 use App\Models\Category;
 use App\Models\Page;
+use App\Models\Shop\Sku;
 use App\View\Img;
+use Illuminate\Support\Facades\Route;
 
 /** robots.txt (dynamic) + sitemap index + one sitemap per locale (with images). Only entities published in that locale. */
 class SeoController extends Controller
@@ -98,6 +101,14 @@ class SeoController extends Controller
             if ($i->isPublishedIn($locale) && ($u = Urls::url($i, $locale, true)) && empty(((array) $i->t('seo', $locale, false))['noindex'])) {
                 $out[] = ['loc' => $u, 'lastmod' => $i->updated_at?->toDateString(), 'alternates' => Urls::alternates($i),
                     'images' => Img::gallery($i)->take(10)->map(fn (Img $g) => $g->full && str_starts_with($g->full, 'http') ? $g->full : Urls::base().($g->full ?? $g->src))->all()];
+            }
+        }
+        // Pagina produsului din magazin (Tiny House 22 m²): apare doar cât timp are pagină publică în această limbă.
+        if (class_exists(Sku::class) && Route::has($locale.'.shop.campaign')) {
+            $readiness = app(SkuReadiness::class);
+            $sku = Sku::query()->get()->first(fn ($k) => $readiness->pageVisible($k, $locale));
+            if ($sku) {
+                $out[] = ['loc' => Urls::base().'/'.trim(route($locale.'.shop.campaign', [], false), '/').'/', 'lastmod' => $sku->updated_at?->toDateString(), 'alternates' => [], 'images' => []];
             }
         }
         $system = array_values(Urls::SYSTEM_PAGE_CODES);

@@ -10,5 +10,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call(BaselineSeeder::class);
+        $this->call(CompanySeeder::class);
+        $this->call(LegalPagesSeeder::class);
     }
 }

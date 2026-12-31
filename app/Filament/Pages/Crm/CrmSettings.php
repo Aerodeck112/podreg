@@ -52,6 +52,7 @@ class CrmSettings extends Page
         $this->form->fill([
             'default_assignee_id' => Settings::get('crm.default_assignee_id'),
             'notification_emails' => array_values((array) Settings::get('crm.notification_emails', [])),
+            'auto_quote_enabled' => (bool) Settings::get('crm.auto_quote_enabled', true),
             'offer_followup_days' => (int) Settings::get('crm.offer_followup_days', 5),
             'offer_valid_days' => (int) Settings::get('crm.offer_valid_days', 30),
             'offer_link_days' => (int) Settings::get('crm.offer_link_days', 30),
@@ -84,6 +85,8 @@ class CrmSettings extends Page
                     ->helperText('Cererile noi îi sunt alocate automat. Fără responsabil implicit, ecranul „Astăzi” le semnalează ca eroare.'),
                 TagsInput::make('notification_emails')->label('E-mailuri pentru notificări interne')->placeholder('adresa@firma.ro, apoi Enter')
                     ->nestedRecursiveRules(['email'])->helperText('Primesc anunțul pentru fiecare cerere nouă.'),
+                Toggle::make('auto_quote_enabled')->label('Pregătește automat devizul când clientul alege „Trimite-mi devizul”')->columnSpanFull()
+                    ->helperText('Devizul se pregătește ca ciornă și apare la „Astăzi → Devize de aprobat”. Nu pleacă niciodată fără „Aprob trimiterea”. Oprit = cererea intră normal, iar oferta se face manual.'),
             ]),
             Section::make('Praguri și valori implicite pentru oferte')->columns(3)->schema([
                 TextInput::make('offer_followup_days')->label('Ofertă fără răspuns după (zile)')->numeric()->integer()->minValue(1)->maxValue(90)->required()->helperText('Apare în „Astăzi” după acest număr de zile de la trimitere.'),
@@ -133,6 +136,7 @@ class CrmSettings extends Page
         $values = [
             'crm.default_assignee_id' => [filled($s['default_assignee_id'] ?? null) ? (int) $s['default_assignee_id'] : null, 'crm'],
             'crm.notification_emails' => [array_values(array_unique(array_map(fn ($e) => strtolower(trim($e)), (array) ($s['notification_emails'] ?? [])))), 'crm'],
+            'crm.auto_quote_enabled' => [(bool) ($s['auto_quote_enabled'] ?? false), 'crm'],
             'crm.offer_followup_days' => [(int) $s['offer_followup_days'], 'crm'],
             'crm.offer_valid_days' => [(int) $s['offer_valid_days'], 'crm'],
             'crm.offer_link_days' => [(int) $s['offer_link_days'], 'crm'],

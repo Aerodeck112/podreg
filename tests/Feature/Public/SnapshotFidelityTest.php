@@ -5,9 +5,7 @@ namespace Tests\Feature\Public;
 use App\Domain\Cms\BlockRegistry;
 use App\Http\Controllers\Cms\PreviewController;
 use App\Models\Category;
-use App\Models\Lead;
 use App\Models\Page;
-use App\Models\Quote;
 use App\Support\Settings;
 use App\View\Content;
 use App\View\ItemPresenter;
@@ -166,24 +164,19 @@ class SnapshotFidelityTest extends PublicTestCase
         $this->assertStringNotContainsString('podreg.ro/wp-content', $html, 'nicio imagine sau fișier servit de pe site-ul vechi');
     }
 
-    public function test_unapproved_imported_price_is_display_only(): void
+    public function test_imported_price_confirmed_by_the_owner_is_shown_as_an_approved_price(): void
     {
-        $e = $this->entity('catalog_items', 'tiny-house-caransebes');
+        // decizia proprietarului (2026-12-31): prețurile rămân cum sunt pe site, cu separatorul de mii ⇒ aprobate și calculabile
         $html = $this->get('/tiny-house-caransebes/')->assertOk()->getContent();
-        $this->assertMatchesRegularExpression('/data-price-raw>10\.970 €</', $html);
-        $this->assertStringContainsString('preț afișat ca pe site; devizul calculat necesită confirmare', $html);
-        $this->assertStringContainsString('Necesită ofertă', $html);
-        $this->assertStringNotContainsString('data-price-amount', $html);
-        foreach (['1097000', '10970.00', '"Offer"', 'lowPrice', 'priceCurrency'] as $forbidden) {
-            $this->assertStringNotContainsString($forbidden, $html);
-        }
-        foreach ($this->jsonLd($html) as $node) {
-            $this->assertNotSame('Product', $node['@type'] ?? null);
-        }
-        $this->assertSame(0, Quote::count());
-        // cererea pornește fără nicio sumă calculată
-        $this->postJson('/api/leads', $this->leadPayload(['form' => 'model', 'intent' => 'modify', 'item_id' => $this->item('tiny-house-caransebes')->id, 'message' => 'Vreau detalii.']))->assertCreated();
-        $this->assertNull(Lead::first()->quote?->total_minor);
+        $this->assertMatchesRegularExpression('/data-price-amount>10\.970 EUR</', $html);
+        $this->assertDoesNotMatchRegularExpression('/data-price-raw>/', $html);
+        $this->assertStringNotContainsString('preț afișat ca pe site; devizul calculat necesită confirmare', $html);
+        $product = collect($this->jsonLd($html))->firstWhere('@type', 'Product');
+        $this->assertSame('10970.00', $product['offers']['lowPrice']);
+        $this->assertSame('EUR', $product['offers']['priceCurrency']);
+        $this->assertSame(1097000, $this->postJson('/api/quote', ['item_id' => $this->item('tiny-house-caransebes')->id])->assertOk()->json('known_minor'));
+        // formularea originală rămâne în conținutul paginii
+        $this->assertStringContainsString('Preț de pornire: 10.970 € + TVA', $this->pageText($html));
     }
 
     public function test_approved_pilot_prices_keep_their_behaviour_next_to_imported_content(): void
@@ -293,17 +286,16 @@ class SnapshotFidelityTest extends PublicTestCase
                 $checked++;
             }
         }
-        $this->assertGreaterThanOrEqual(55, $checked);
-        $this->get('/termeni-si-conditii/')->assertNotFound(); // rămâne ciornă: conține un tarif pe m²
+        $this->assertGreaterThanOrEqual(40, $checked); // fără paginile demo ale temei, eliminate la cererea proprietarului
     }
 
-    public function test_theme_demo_pages_are_served_but_never_indexed_or_listed(): void
+    public function test_theme_demo_pages_are_gone_and_never_listed(): void
     {
+        // decizia proprietarului (2026-12-31): paginile demo ale temei se elimină ⇒ 410 Gone
         $sitemap = $this->get('/sitemap-ro.xml')->assertOk()->getContent();
         $home = $this->get('/')->getContent();
         foreach (['/our-clients/', '/service-plus/', '/privacy-policy/', '/404-page/', '/layouts/header-default/'] as $path) {
-            $html = $this->get($path)->assertOk()->getContent();
-            $this->assertStringContainsString('<meta name="robots" content="noindex, nofollow">', $html, $path);
+            $this->get($path)->assertStatus(410);
             $this->assertStringNotContainsString('<loc>'.config('app.url').$path.'</loc>', $sitemap);
             $this->assertStringNotContainsString('href="'.$path.'"', $home);
         }

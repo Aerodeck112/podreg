@@ -23,9 +23,9 @@ class OfferBuilder
 
     public function __construct(private OfferTotals $totals) {}
 
-    public function createFromLead(Lead $lead, ?OfferTemplate $template = null, string $type = 'offer', ?int $userId = null): Offer
+    public function createFromLead(Lead $lead, ?OfferTemplate $template = null, string $type = 'offer', ?int $userId = null, bool $syncLead = true): Offer
     {
-        return DB::transaction(function () use ($lead, $template, $type, $userId) {
+        return DB::transaction(function () use ($lead, $template, $type, $userId, $syncLead) {
             $locale = in_array($lead->locale, array_keys(config('podreg.locales')), true) ? $lead->locale : 'ro';
             $template ??= $this->templateFor($lead, $type, $locale);
             $quote = $lead->quote;
@@ -76,7 +76,9 @@ class OfferBuilder
             }
 
             $this->totals->recalculate($offer);
-            $this->syncLeadDraft($lead, $offer, $userId);
+            if ($syncLead) {
+                $this->syncLeadDraft($lead, $offer, $userId);
+            }
 
             return $offer->fresh(['items', 'sections']);
         });

@@ -30,7 +30,7 @@
     <div class="t22-backdrop" data-t22-backdrop hidden></div>
     <div class="t22-dialog {{ $t22['image'] ? 't22-dialog--has-media' : 't22-dialog--no-media' }}" data-t22-dialog hidden tabindex="-1" aria-labelledby="t22-title" @if($t22['benefit']) aria-describedby="t22-benefit" @endif>
         @if($t22['image'])
-        <div class="t22-dialog__media"><img src="{{ $t22['image'] }}" alt="{{ $t22['image_alt'] ?? '' }}" loading="lazy" decoding="async" @if($t22['image_w']) width="{{ $t22['image_w'] }}" height="{{ $t22['image_h'] }}" @endif></div>
+        <div class="t22-dialog__media"><img src="{{ $t22['image'] }}" alt="{{ $t22['image_alt'] ?? '' }}" @if($t22['image_pos'] ?? null) style="object-position: {{ $t22['image_pos'] }}" @endif loading="lazy" decoding="async" @if($t22['image_w']) width="{{ $t22['image_w'] }}" height="{{ $t22['image_h'] }}" @endif></div>
         @endif
         <div class="t22-dialog__body">
             <p class="t22-dialog__title" id="t22-title">{{ $t22['title'] }}</p>

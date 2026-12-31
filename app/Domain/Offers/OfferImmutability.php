@@ -24,6 +24,8 @@ final class OfferImmutability
 
     public static function register(): void
     {
+        QuoteApproval::register(); // same boot hook (AppServiceProvider): quotes prepared for approval
+
         $dispatcher = Offer::getEventDispatcher();
         if ($dispatcher === null || self::$dispatcherId === spl_object_id($dispatcher)) {
             return;

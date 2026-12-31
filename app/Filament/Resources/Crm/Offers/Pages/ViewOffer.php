@@ -12,10 +12,12 @@ use App\Domain\Offers\OfferLockedException;
 use App\Domain\Offers\OfferSender;
 use App\Domain\Offers\OfferTotals;
 use App\Domain\Offers\OfferVersions;
+use App\Domain\Offers\QuoteApproval;
 use App\Domain\Offers\StudyFeeException;
 use App\Domain\Offers\StudyFeeService;
 use App\Filament\Resources\Crm\Leads\LeadResource;
 use App\Filament\Resources\Crm\Offers\OfferResource;
+use App\Filament\Resources\Crm\Support\QuoteApprovalActions;
 use App\Models\Contract;
 use App\Models\ContractTemplate;
 use App\Models\Offer;
@@ -86,11 +88,13 @@ class ViewOffer extends Page
         $o = fn (): Offer => $this->record;
 
         return [
+            ...QuoteApprovalActions::all($o, fn () => $this->record->refresh()),
+
             Action::make('edit')->label('Editează')->icon('heroicon-o-pencil')->color('gray')
-                ->visible(fn () => OfferResource::canEdit($o()))->url(fn () => OfferResource::getUrl('edit', ['record' => $o()])),
+                ->visible(fn () => OfferResource::canEdit($o()) && ! QuoteApproval::isPending($o()))->url(fn () => OfferResource::getUrl('edit', ['record' => $o()])),
 
             Action::make('send')->label('Trimite clientului')->icon('heroicon-o-paper-airplane')->color('primary')
-                ->visible(fn () => Gate::allows('offers.send') && ! $o()->isLocked())
+                ->visible(fn () => Gate::allows('offers.send') && ! $o()->isLocked() && ! QuoteApproval::isPending($o()))
                 ->modalHeading('Trimite oferta')
                 ->modalDescription('Versiunea se blochează (nu mai poate fi modificată), PDF-ul se salvează privat, iar e-mailul cu link privat intră în coadă. Dacă serverul de e-mail e indisponibil, oferta rămâne salvată și mesajul apare la „Netrimise”.')
                 ->modalSubmitActionLabel('Trimite')

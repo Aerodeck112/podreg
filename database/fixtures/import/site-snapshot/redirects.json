@@ -1,1 +1,240 @@
-[]
+[
+    {
+        "from_path": "/404-page/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/contact-us/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/en/404-page/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/en/contact-us/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/en/get-a-quote/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/en/layouts/footer-main-style-1/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/en/layouts/header-default-single/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/en/layouts/header-default/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/en/layouts/header-main-sticky/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/en/layouts/header-main-style-1/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/en/layouts/header-main-style-2/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/en/layouts/header-main-style-3/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/en/layouts/header-main-style-4/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/en/layouts/header-shop-single/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/en/layouts/panel-bar-1/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/en/our-clients/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/en/our-process/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/en/privacy-policy/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/en/service-plus/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/get-a-quote/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/layouts/footer-main-style-1/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/layouts/header-default-single/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/layouts/header-default/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/layouts/header-main-sticky/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/layouts/header-main-style-1/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/layouts/header-main-style-2/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/layouts/header-main-style-3/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/layouts/header-main-style-4/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/layouts/header-shop-single/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/layouts/panel-bar-1/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/our-clients/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/our-process/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/privacy-policy/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    },
+    {
+        "from_path": "/service-plus/",
+        "to_path": null,
+        "status": 410,
+        "note": "Pagină demo a temei, eliminată la cererea proprietarului (import).",
+        "is_active": 1
+    }
+]

@@ -4,6 +4,7 @@ namespace Tests\Feature\Public;
 
 use App\Models\Lead;
 use App\Models\Quote;
+use App\Support\Settings;
 
 class GenericConfiguratorTest extends PublicTestCase
 {
@@ -94,6 +95,7 @@ class GenericConfiguratorTest extends PublicTestCase
     public function test_unconfirmed_commercial_rate_still_records_the_request_without_a_total(): void
     {
         config(['podreg.pricing.generic_test_mode' => false]);
+        Settings::set('pricing.generic_confirmed', false);
         $this->postJson('/api/leads', $this->payload('60'))->assertCreated();
         $this->assertNull(Quote::first()->total_minor);
         $this->assertTrue((bool) Quote::first()->requires_offer);

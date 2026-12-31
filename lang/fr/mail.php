@@ -33,9 +33,9 @@ return [
         'generic_scope' => 'L’estimation comprend les matériaux et la main-d’œuvre de prémontage dans les locaux du fabricant. Le transport et le montage sur le site ne sont pas inclus.',
         'estimate' => 'Valeur estimative',
         'vat_excluded' => 'HT',
-        'vat_included' => 'TVA incluse',
+        'vat_included' => 'TTC',
         'vat_unknown' => 'régime de TVA à confirmer dans l’offre',
-        'requires_offer' => 'La configuration choisie nécessite une offre. Un conseiller PODREG reviendra vers vous avec les détails.',
+        'requires_offer' => 'La configuration choisie nécessite un devis. Un conseiller PODREG reviendra vers vous avec les détails.',
         'from' => 'à partir de',
     ],
 ];

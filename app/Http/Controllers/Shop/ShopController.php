@@ -32,6 +32,11 @@ abstract class ShopController extends Controller
         return $mode;
     }
 
+    protected function displayName(Sku $sku): string
+    {
+        return $sku->c('name') ?: __('Casa de 22 m²');
+    }
+
     protected function campaignUrl(string $anchor = ''): string
     {
         return lpath('tiny-house-22/').$anchor;

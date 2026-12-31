@@ -6,6 +6,8 @@ use App\Domain\Import\Models\ImportLog;
 use App\Domain\Import\Models\ImportRun;
 use App\Domain\Import\Models\ImportSource;
 use App\Domain\Import\Reports\Reconciler;
+use App\Domain\Import\Wp\Discoverer;
+use App\Domain\Import\Wp\OwnerDecisions;
 use App\Models\CatalogItem;
 use App\Models\Category;
 use App\Models\LegacyIdMap;
@@ -16,6 +18,7 @@ use App\Models\Redirect;
 use App\Models\Revision;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
@@ -202,11 +205,18 @@ class WpImportTest extends TestCase
         $this->assertTrue($price->is_from);
         $this->assertSame('excluded', $price->vat_mode);
         $this->assertNotNull($price->blockReason());
-        // valoare neambiguă: tot draft și nepublică
+        $this->assertSame('none', $item->price_display);
+        // valoarea de pe site fără alte semne de întrebare: separatorul e tratat ca separator de mii și prețul e aprobat (decizia proprietarului)
         $rootPrice = Price::where('priceable_id', $root->id)->firstOrFail();
+        $this->assertSame('23 856 euro', $rootPrice->raw_source_value);
         $this->assertSame(2385600, $rootPrice->amount_minor);
-        $this->assertSame('draft', $rootPrice->approval_status);
-        $this->assertFalse($rootPrice->is_public);
+        $this->assertNull($rootPrice->ambiguity);
+        $this->assertSame('approved', $rootPrice->approval_status);
+        $this->assertTrue($rootPrice->is_public);
+        $this->assertNull($rootPrice->blockReason());
+        $this->assertSame(OwnerDecisions::PRICE_CONFIRMATION, $rootPrice->conditions['approval']['note']);
+        $this->assertSame(['public', true], [$root->fresh()->price_display, $root->fresh()->configurator_enabled]);
+        $this->assertFalse($item->configurator_enabled, 'Fără preț aprobat nu se activează devizul rapid.');
 
         // originalul rămâne recuperabil
         $rev = Revision::where(['revisable_type' => $item->getMorphClass(), 'revisable_id' => $item->id, 'kind' => 'original'])->firstOrFail();
@@ -329,7 +339,7 @@ class WpImportTest extends TestCase
         $this->assertSame(4, $summary['csv_total']);
         $this->assertSame(3, $summary['csv_imported']);
         $codes = $summary['anomaly_counts'];
-        foreach (['footer_cookie_link_wrong', 'footer_demo_social', 'english_in_ro_ui', 'price_ambiguous', 'price_asterisk_note', 'price_differs_from_csv', 'h1_multiple', 'shortcode_leftover', 'meta_description_url', 'alt_missing', 'footer_link_no_trailing_slash'] as $code) {
+        foreach (['footer_cookie_link_wrong', 'footer_demo_social', 'english_in_ro_ui', 'price_asterisk_note', 'price_differs_from_csv', 'h1_multiple', 'shortcode_leftover', 'meta_description_url', 'alt_missing', 'footer_link_no_trailing_slash'] as $code) {
             $this->assertArrayHasKey($code, $codes, "Anomalia $code nu a fost semnalată");
         }
         $this->assertNotEmpty(array_filter($summary['broken_links'], fn ($b) => str_contains($b['link'], '/pagina-disparuta/') && $b['http'] === 404));
@@ -492,8 +502,51 @@ class WpImportTest extends TestCase
         $this->assertSame($manifest['counts']['catalog_items'], CatalogItem::count());
         $this->assertSame($manifest['counts']['pages'], Page::count());
         $this->assertSame($manifest['counts']['media'], Media::count());
-        $this->assertSame(0, Price::where('is_public', true)->count() + Price::where('approval_status', 'approved')->count());
+        // prețurile de pe site: aprobate cu separatorul de mii, șirul original păstrat, nimic ambiguu
+        $this->assertSame(26, Price::where('approval_status', 'approved')->where('is_public', true)->whereNotNull('amount_minor')->whereNull('ambiguity')->count());
         $this->assertSame(0, Price::whereNotNull('ambiguity')->whereNotNull('amount_minor')->count());
+        $saintDenis = Price::where('source', 'https://podreg.ro/cabane-case-lemn/cabana-saint-denis/')->firstOrFail();
+        $this->assertSame(['44,875 Euro*', 4487500, 'EUR', 'excluded', true], [$saintDenis->raw_source_value, $saintDenis->amount_minor, $saintDenis->currency, $saintDenis->vat_mode, $saintDenis->is_from]);
+        $this->assertSame(1173700, Price::where('source', 'https://podreg.ro/foisor-gradina-medias/')->value('amount_minor'));
+        $this->assertSame('RON', Price::where('source', 'https://podreg.ro/foisor-gradina-medias/')->value('currency'));
+        // tariful generic pe m² nu apare în niciun fișier comis al importului
+        foreach (File::allFiles(database_path('fixtures/import')) as $file) {
+            $this->assertDoesNotMatchRegularExpression('/\d+\s*(?:EUR|euro|€)\s*\/\s*m(?:²|2|p)\b/iu', $file->getContents(), $file->getRelativePathname());
+        }
+        // paginile demo ale temei și vechii termeni nu mai sunt în snapshot; adresele demo răspund 410
+        foreach (['our-clients', 'service-plus', 'privacy-policy', '404-page', 'termeni-si-conditii'] as $code) {
+            $this->assertNull(Page::where('source_key', "wp:/$code/")->first(), $code);
+        }
+        $this->assertSame(0, Page::where('source_key', 'like', 'wp:/layouts/%')->count());
+        $this->assertSame(410, (int) Redirect::where('from_path', '/our-clients/')->value('status'));
+        $this->assertSame('removed', ImportSource::where('source_key', 'wp:/layouts/header-default/')->firstOrFail()->meta['exception_kind']);
+        $this->assertStringContainsString('Înlocuită cu text nou', ImportSource::where('source_key', 'wp:/termeni-si-conditii/')->value('exception_reason'));
+    }
+
+    public function test_theme_demo_pages_are_removed_with_410_and_old_terms_are_not_imported(): void
+    {
+        $this->discover();
+        foreach (['/our-clients/', '/layouts/header-default/', '/en/service-plus/', '/termeni-si-conditii/'] as $path) {
+            $this->siteOverrides[$path] = [200, $this->simplePage('Demo', 'https://legacy.test'.$path, 'Dear Customers, text demo al temei cu un preț orientativ de 123 EUR/m², fără TVA.')];
+            ImportSource::create(['source_key' => 'wp:'.$path, 'url' => 'https://legacy.test'.$path, 'type' => 'page', 'locale' => str_starts_with($path, '/en/') ? 'en' : 'ro', 'state' => 'discovered', 'discovered_via' => ['sitemap']]);
+        }
+        $pages = Page::count();
+        $this->importAll(['--publish-as-is' => true]);
+        $this->importAll(['--refetch' => true]);
+
+        foreach (['/our-clients/', '/layouts/header-default/', '/en/service-plus/'] as $path) {
+            $src = ImportSource::where('source_key', 'wp:'.$path)->firstOrFail();
+            $this->assertSame(['exception', 'removed', OwnerDecisions::REMOVED_REASON, null], [$src->state, $src->meta['exception_kind'], $src->exception_reason, $src->entity_id], $path);
+            $this->assertSame([410, null], [(int) Redirect::where('from_path', $path)->value('status'), Redirect::where('from_path', $path)->value('to_path')], $path);
+        }
+        $terms = ImportSource::where('source_key', 'wp:/termeni-si-conditii/')->firstOrFail();
+        $this->assertSame(['exception', 'replaced', OwnerDecisions::REPLACED_REASON], [$terms->state, $terms->meta['exception_kind'], $terms->exception_reason]);
+        $this->assertNull(Redirect::where('from_path', '/termeni-si-conditii/')->first(), 'Adresa termenilor se păstrează pentru pagina nouă.');
+        $this->assertSame(0, Page::whereIn('code', ['our-clients', 'service-plus', 'termeni-si-conditii', 'header-default'])->count());
+        $this->assertStringNotContainsString('123 EUR', json_encode(Page::all()->toArray()).json_encode(Revision::all()->toArray()));
+        $this->assertSame([], app(Reconciler::class)->run(false)['unresolved']);
+        $this->assertNull(Discoverer::exceptionFor('https://legacy.test/contact/'));
+        $this->assertSame(OwnerDecisions::REMOVED_REASON, Discoverer::exceptionFor('https://legacy.test/en/layouts/panel-bar-1/'));
     }
 
     private function withoutMediaIds(mixed $node): mixed

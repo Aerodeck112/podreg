@@ -77,3 +77,27 @@ Dacă se închide pagina din greșeală: modificările nesalvate se păstrează 
 - **Nu pot salva un bloc** → blocul activ are un câmp gol; completează-l sau dezactivează blocul („Afișat pe site” oprit — conținutul rămâne salvat).
 - **Am stricat textul** → „Istoric” → „Restaurează”.
 - **Nu văd butonul „Aprobă”** → contul tău nu are drept de aprobare a prețurilor; cere unui administrator.
+
+## Vânzări (meniul „Vânzări”)
+
+### Cum aprob trimiterea unui deviz
+
+Când un vizitator alege pe pagina unui model **„Trimite-mi devizul”**, iar modelul are un preț aprobat, sistemul pregătește singur devizul
+(cu exact cifrele pe care le-a văzut clientul pe site), dar **nu îl trimite**. Clientul primește pe loc doar confirmarea cererii, în care scrie
+că devizul sosește după ce îl verifică echipa.
+
+1. Deschizi **Vânzări → Astăzi**. Secțiunea **„Devize de aprobat”** arată devizele care așteaptă, cele mai vechi primele, cu timpul de așteptare.
+2. Apeși **„Verifică și aprobă”**. În fișa devizului vezi liniile, totalul și PDF-ul exact care va fi atașat.
+3. Alegi una dintre cele trei variante:
+   - **„Aprob trimiterea”** — vezi e-mailul și PDF-ul, confirmi adresa clientului și apeși „Aprob și trimite”. Clientul primește **un singur e-mail**,
+     cu PDF-ul atașat și un link privat. Devizul se blochează (nu mai poate fi modificat), iar cererea trece la „Ofertă trimisă”. Dacă apeși de două ori din greșeală, nu pleacă două e-mailuri.
+   - **„Modifică înainte de trimitere”** — schimbi linii, prețuri sau texte, salvezi, apoi aprobi. Pleacă varianta modificată.
+   - **„Nu trimite”** — scrii motivul (de exemplu „clientul a sunat și vrea alt model”). Clientul nu primește nimic, iar motivul rămâne în cronologia cererii.
+
+Aceleași trei butoane apar și în fișa cererii. Le văd doar conturile care au dreptul de a trimite oferte (vânzări, administrator).
+
+De știut:
+- Dacă modelul nu are preț aprobat sau prețul nu poate fi calculat automat, **nu se pregătește niciun deviz**: cererea apare normal în listă, cu eticheta „Cere devizul pe e-mail”, și faci oferta cu „Creează deviz”.
+- Dacă serverul de e-mail are o problemă, devizul aprobat nu se pierde: mesajul apare la **Vânzări → Netrimise**, de unde îl retrimiți.
+- Pregătirea automată se poate opri din **Setări → Setări CRM** („Pregătește automat devizul…”). Oprită, toate devizele se fac manual.
+- Devizul este orientativ și nu este contract; în PDF și în e-mail nu apar niciodată tariful pe m², costul intern sau marja.

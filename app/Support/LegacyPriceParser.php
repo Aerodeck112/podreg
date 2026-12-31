@@ -7,11 +7,15 @@ namespace App\Support;
  * (1–3 digits, one separator, exactly 3 digits) is AMBIGUOUS: it can be a thousands
  * separator or a 3-decimal number. Ambiguous values are never auto-converted — they
  * block automatic calculation for that item until a human confirms.
+ *
+ * $thousandsConfirmed = true is the explicit mode for values a human has already confirmed as
+ * "separator = thousands" (owner decision 2026-12-31 for the prices shown on the legacy site; used
+ * only by the import). New or unknown data must keep the strict default.
  */
 final class LegacyPriceParser
 {
     /** @return array{raw:string, currency:?string, amount_minor:?int, ambiguity:?string, has_asterisk:bool, candidates:array<int,int>} */
-    public static function parse(string $raw): array
+    public static function parse(string $raw, bool $thousandsConfirmed = false): array
     {
         $rawTrim = trim($raw);
         $hasAsterisk = str_contains($rawTrim, '*');
@@ -34,7 +38,10 @@ final class LegacyPriceParser
         } elseif (preg_match('/^(\d{1,3})([.,])(\d{3})$/', $num, $p)) {
             // one separator followed by exactly three digits
             $candidates = [(int) ($p[1].$p[3]) * 100, (int) round(((float) ($p[1].'.'.$p[3])) * 100)];
-            $ambiguity = "Separator ambiguu „{$p[2]}” în „{$num}”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.";
+            if ($thousandsConfirmed) {
+                $amount = $candidates[0];
+            }
+            $ambiguity = $thousandsConfirmed ? null : "Separator ambiguu „{$p[2]}” în „{$num}”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.";
         } elseif (preg_match('/^\d{1,3}([.,]\d{3})+$/', $num) && count(array_unique(str_split(preg_replace('/\d/', '', $num)))) === 1) {
             // 1.234.567 — repeated same separator => thousands
             $amount = (int) preg_replace('/\D/', '', $num) * 100;
@@ -50,7 +57,7 @@ final class LegacyPriceParser
             $ambiguity = trim(($ambiguity ? $ambiguity.' ' : '').'Moneda lipsește.');
             $amount = null;
         }
-        if ($hasAsterisk && $ambiguity === null) {
+        if ($hasAsterisk && $ambiguity === null && ! $thousandsConfirmed) {
             $ambiguity = 'Valoare cu asterisc: verifică nota asociată înainte de aprobare.';
             $candidates = $amount !== null ? [$amount] : $candidates;
             $amount = null;

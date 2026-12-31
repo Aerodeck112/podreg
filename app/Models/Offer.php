@@ -17,6 +17,8 @@ class Offer extends Model
             'valid_until' => 'date',
             'sent_at' => 'datetime',
             'locked_at' => 'datetime',
+            'approval_requested_at' => 'datetime',
+            'approval_decided_at' => 'datetime',
             'public_token_expires_at' => 'datetime',
             'public_token_revoked_at' => 'datetime',
             'client_responded_at' => 'datetime',
