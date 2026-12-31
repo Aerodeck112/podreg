@@ -3,6 +3,7 @@
 namespace App\Domain\Chat;
 
 use App\Domain\Chat\Knowledge\Search;
+use App\Domain\Chat\Knowledge\Tokenizer;
 use App\Domain\Chat\Providers\AnthropicProvider;
 use App\Domain\Chat\Providers\LocalFaqProvider;
 use App\Domain\Chat\Providers\ProviderException;
@@ -72,6 +73,9 @@ class ChatEngine
         $found = $text !== '' ? ContactExtractor::extract($text) : [];
         $this->remember($c, $found);
         $detected = Intent::detect($text);
+        if ($detected['intent'] === null && $this->escalationPhrase($text)) {
+            $detected['intent'] = 'human'; // regulă de escaladare definită din panou
+        }
         $stage = $c->stateGet('handoff.stage');
         $user = null;
         if ($text !== '') {
@@ -139,7 +143,7 @@ class ChatEngine
             }
         }
 
-        $found = $this->search->find($text, $locale, $item?->id, (int) config('chat.limits.chunks', 4), ['exclude_title' => $excludeTitle]);
+        $found = $this->search->find(ContactExtractor::strip($text), $locale, $item?->id, (int) config('chat.limits.chunks', 4), ['exclude_title' => $excludeTitle]);
         $good = array_values(array_filter($found['hits'], fn ($h) => $h['score'] >= (float) config('chat.search.min_score') && $h['coverage'] >= (float) config('chat.search.min_coverage')));
         $chunks = array_map(fn ($h) => $h['chunk'], $good);
 
@@ -160,7 +164,9 @@ class ChatEngine
             array_unshift($facts['needs'], $this->t($locale, 'needs.tiny22'));
         }
 
-        if ($chunks === [] && $facts['lines'] === []) {
+        // faptele despre modelul din context nu răspund la o întrebare despre altceva (subiect absent din tot conținutul)
+        $unknown = array_diff($found['unknown'], ContactExtractor::countryTerms($locale));
+        if ($chunks === [] && ($facts['lines'] === [] || $unknown !== [])) {
             return $this->noAnswer($c, $text, $facts['needs'] ?: [$this->t($locale, 'needs.'.($factTopics[0] ?? 'generic'))], $hidden ? 'unpublished' : 'no_source');
         }
 
@@ -180,7 +186,7 @@ class ChatEngine
         }
         $c->unanswered = 0;
         $out = ['text' => $reply->text, 'sources' => array_slice($sources, 0, 3), 'answered' => true, 'provider' => $reply->provider, 'flags' => $flags, 'tokens' => $tokens];
-        if ($facts['needs'] || $reply->suggestHandoff) {
+        if (($facts['needs'] || $reply->suggestHandoff) && ChatSettings::get('escalation.offer_on_partial', true)) {
             // informație parțială: spunem ce rămâne de verificat și propunem transferul
             $c->statePut('handoff.needs', $facts['needs']);
             $offer = $this->offer($c, 'needs_check', '');
@@ -257,6 +263,20 @@ class ChatEngine
     // ---- transfer la echipă ---------------------------------------------------------------------
 
     /** Propune transferul (fără a crea nimic). Dacă cererea există deja, o amintește. */
+    /** Expresii din „Reguli de escaladare”: dacă apar în mesaj, asistentul propune direct transferul către echipă. */
+    private function escalationPhrase(string $text): bool
+    {
+        $haystack = ' '.Tokenizer::normalize($text).' ';
+        foreach (ChatSettings::list('escalation.phrases') as $phrase) {
+            $needle = Tokenizer::normalize($phrase);
+            if ($needle !== '' && str_contains($haystack, ' '.$needle.' ')) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     private function offer(Conversation $c, string $reason, string $lead, array $sources = [], bool $answered = true): array
     {
         $locale = $c->locale;

@@ -24,7 +24,7 @@ class Conversation extends Model
 
     public function messages()
     {
-        return $this->hasMany(Message::class, 'conversation_id')->orderBy('id');
+        return $this->hasMany(Message::class, 'conversation_id');
     }
 
     public function item()

@@ -29,7 +29,16 @@
     $alternates = array_intersect_key(($seo?->alternates ?? []) ?: (array) $alternates, $locales);
     $image = $seo?->image ?? $image;
     $fullTitle = $title ? (str_contains($title, 'PODREG') ? $title : $title.' | PODREG') : 'PODREG';
-    $company = config('podreg.company');
+    // Datele firmei vin din setări (CMS); config-ul e doar rezervă pentru telefon și localitate, cât timp setările sunt goale.
+    $cfgCompany = config('podreg.company');
+    $phone = (string) (setting('company.phone') ?: $cfgCompany['phone']);
+    $company = [
+        'phone' => preg_replace('/[^0-9+]/', '', $phone),
+        'phone_display' => setting('company.phone') ?: $cfgCompany['phone_display'],
+        'locality' => setting('company.locality') ?: $cfgCompany['locality'],
+        'county' => setting('company.county') ?: $cfgCompany['county'],
+    ];
+    $siteText = fn (string $key) => is_array($v = setting('site.'.$key)) ? ($v[app()->getLocale()] ?? null) : (is_string($v) ? $v : null);
     $nav = Nav::main();
     $here = '/'.trim(request()->getPathInfo(), '/').'/';
     $here = $here === '//' ? '/' : $here;
@@ -165,6 +174,9 @@
         </nav>
     @endif
 
+    @if($pv = \Illuminate\Support\Facades\View::shared('cmsPreview') ?? null)
+        <div class="preview-bar" role="status"><strong>PREVIZUALIZARE</strong> {{ strtoupper($pv['locale']) }} · {{ $pv['published'] ? 'publicat' : 'ciornă — vizibil doar ție' }}@if($pv['untitled']) · Această limbă nu are încă titlu. Pagina nu poate fi publicată în {{ strtoupper($pv['locale']) }} până nu este tradusă complet.@endif</div>
+    @endif
     <main id="continut" tabindex="-1">{{ $slot }}</main>
 
     <footer class="site-footer on-dark">
@@ -172,7 +184,7 @@
             <div class="footer-grid">
                 <div class="stack">
                     <p style="font-weight:800;letter-spacing:.04em;font-size:1.25rem">PODREG</p>
-                    <p>{{ __('Afacere de familie. Case și construcții din lemn masiv, făcute în atelierul din :locality, județul :county.', ['locality' => $company['locality'], 'county' => $company['county']]) }}</p>
+                    <p>{{ $siteText('footer_text') ?: __('Afacere de familie. Case și construcții din lemn masiv, făcute în atelierul din :locality, județul :county.', ['locality' => $company['locality'], 'county' => $company['county']]) }}</p>
                     <p><a href="tel:{{ $company['phone'] }}" data-track="phone_click" data-track-params='{"place":"footer"}'>{{ $company['phone_display'] }}</a>@if($email = setting('company.email'))<br><a href="mailto:{{ $email }}">{{ $email }}</a>@endif</p>
                 </div>
                 <div>

@@ -61,14 +61,11 @@ class LeadController extends Controller
 
         [$bMin, $bMax, $bCur] = $request->budget();
         $message = trim((string) $request->input('message'));
-        if ($form === 'model' && $request->input('intent')) {
-            $tag = $request->input('intent') === 'modify' ? '[Vrea să modifice proiectul]' : '[Cere devizul rapid pe e-mail]';
-            $message = trim($tag."\n".$message);
-        }
 
         $lead = $intake->submit(new LeadSubmission(
             source: ['model' => 'model_form', 'contact' => 'contact', 'configurator' => 'configurator'][$form],
             name: trim((string) $request->input('name')),
+            intent: $form === 'model' && in_array($request->input('intent'), ['send_quote', 'modify'], true) ? $request->input('intent') : null,
             email: $request->input('email') ?: null,
             phone: $request->input('phone') ?: null,
             preferredChannel: $request->input('preferred_channel'),

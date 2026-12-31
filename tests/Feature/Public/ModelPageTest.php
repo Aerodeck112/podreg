@@ -19,7 +19,7 @@ class ModelPageTest extends PublicTestCase
         $this->assertStringContainsString('EXW Răstolița', $html);
         $this->assertStringContainsString('114 m²', $html);
         foreach (['42.750', '42750', '4275000', '375'] as $forbidden) {
-            $this->assertStringNotContainsString($forbidden, $html, "„{$forbidden}” nu are voie să apară");
+            $this->assertStringNotContainsString($forbidden, (string) preg_replace('#<style\b[^>]*>.*?</style>#si', '', $html), "„{$forbidden}” nu are voie să apară");
         }
         $this->assertSame(1, preg_match_all('/<h1[\s>]/', $html));
         $this->assertStringContainsString('Vezi devizul rapid', $html);

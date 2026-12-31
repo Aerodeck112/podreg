@@ -2,7 +2,16 @@
 
 namespace Tests\Feature\Public;
 
+use App\Domain\Cms\BlockRegistry;
+use App\Http\Controllers\Cms\PreviewController;
+use App\Models\Category;
+use App\Models\Lead;
+use App\Models\Page;
+use App\Models\Quote;
 use App\View\Content;
+use App\View\ItemPresenter;
+use App\View\Nav;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * „Datele identic cum sunt pe site” (decizia #13): conținutul importat din snapshot apare literal și în aceeași ordine.
@@ -19,8 +28,8 @@ class SnapshotFidelityTest extends PublicTestCase
         parent::setUp();
         $this->artisan('podreg:import:load-snapshot')->assertExitCode(0);
         Content::flush();
-        \App\View\ItemPresenter::flush();
-        \App\View\Nav::flush();
+        ItemPresenter::flush();
+        Nav::flush();
     }
 
     private function snap(string $file): array
@@ -140,7 +149,7 @@ class SnapshotFidelityTest extends PublicTestCase
     }
 
     /** @dataProvider models */
-    #[\PHPUnit\Framework\Attributes\DataProvider('models')]
+    #[DataProvider('models')]
     public function test_model_page_matches_the_old_site(string $code): void
     {
         $e = $this->entity('catalog_items', $code);
@@ -170,10 +179,10 @@ class SnapshotFidelityTest extends PublicTestCase
         foreach ($this->jsonLd($html) as $node) {
             $this->assertNotSame('Product', $node['@type'] ?? null);
         }
-        $this->assertSame(0, \App\Models\Quote::count());
+        $this->assertSame(0, Quote::count());
         // cererea pornește fără nicio sumă calculată
         $this->postJson('/api/leads', $this->leadPayload(['form' => 'model', 'intent' => 'modify', 'item_id' => $this->item('tiny-house-caransebes')->id, 'message' => 'Vreau detalii.']))->assertCreated();
-        $this->assertNull(\App\Models\Lead::first()->quote?->total_minor);
+        $this->assertNull(Lead::first()->quote?->total_minor);
     }
 
     public function test_approved_pilot_prices_keep_their_behaviour_next_to_imported_content(): void
@@ -181,7 +190,7 @@ class SnapshotFidelityTest extends PublicTestCase
         // Snapshotul aduce modelul cu prețul neafișat (ca orice import); un editor îl publică din nou după aprobare.
         $this->assertMatchesRegularExpression('/data-price-raw>56\.960 EUR</', $this->get('/cabane-case-lemn/poiana-marului/')->getContent());
         $this->item('poiana-marului')->update(['price_display' => 'public', 'configurator_enabled' => true]);
-        \App\View\ItemPresenter::flush();
+        ItemPresenter::flush();
 
         $html = $this->get('/cabane-case-lemn/poiana-marului/')->assertOk()->getContent();
         $this->assertMatchesRegularExpression('/de la\s*(<[^>]+>\s*)*56\.960 EUR/u', $html);
@@ -250,7 +259,7 @@ class SnapshotFidelityTest extends PublicTestCase
         return [['servicii'], ['despre-noi'], ['proces'], ['contact'], ['configurator-cabane-lemn'], ['politica-de-cookie']];
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('pages')]
+    #[DataProvider('pages')]
     public function test_page_matches_the_old_site(string $code): void
     {
         $e = $this->entity('pages', $code);
@@ -313,5 +322,49 @@ class SnapshotFidelityTest extends PublicTestCase
         $this->assertStringContainsString('hreflang="ro"', $html);
         $this->get('/en/cabane-case-lemn/poiana-marului/')->assertNotFound(); // doar RO pe site
         $this->assertStringNotContainsString('hreflang="en"', $this->get('/cabane-case-lemn/poiana-marului/')->getContent());
+    }
+
+    public function test_blocks_saved_by_the_cms_in_contract_shape_render_the_same_content(): void
+    {
+        $e = $this->entity('catalog_items', 'tiny-house-caransebes');
+        $before = $this->get('/tiny-house-caransebes/')->getContent();
+        $item = $this->item('tiny-house-caransebes');
+        $item->update(['blocks' => ['ro' => BlockRegistry::normalize($item->blocks['ro'])]]); // ce face CMS-ul la salvare
+        $this->assertArrayHasKey('data', $item->fresh()->blocks['ro'][0]);
+
+        $after = $this->get('/tiny-house-caransebes/')->assertOk()->getContent();
+        $this->assertMatchesSnapshot($e, $after, 'contract');
+        $this->assertSame($this->renderedImages($before), $this->renderedImages($after));
+
+        // un bloc editat în CMS se citește din `data`; unul dezactivat dispare
+        $blocks = $item->fresh()->blocks['ro'];
+        $idx = collect($blocks)->search(fn ($b) => $b['type'] === 'rich_text' && str_contains($b['data']['html'], '<p>'));
+        $blocks[$idx]['data']['html'] = '<h2>Titlu editat în CMS</h2><p>Paragraf editat în CMS.</p>';
+        $gallery = collect($blocks)->search(fn ($b) => $b['type'] === 'gallery');
+        $blocks[$gallery]['enabled'] = false;
+        $item->update(['blocks' => ['ro' => $blocks]]);
+        $html = $this->get('/tiny-house-caransebes/')->getContent();
+        $this->assertStringContainsString('Titlu editat în CMS</h2>', $html);
+        $this->assertStringContainsString('Paragraf editat în CMS.', $html);
+        $this->assertLessThan(count($this->renderedImages($before)), count($this->renderedImages($html)));
+    }
+
+    public function test_cms_preview_uses_the_public_template_for_a_draft_and_is_never_indexable(): void
+    {
+        $item = $this->item('tiny-house-caransebes');
+        $item->update(['status' => 'draft']);
+        $this->get('/tiny-house-caransebes/')->assertNotFound();
+
+        $res = $this->get(PreviewController::url($item, 'ro'))->assertOk();
+        $res->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+        $html = $res->getContent();
+        $this->assertStringContainsString('<meta name="robots" content="noindex, nofollow">', $html);
+        $this->assertSame($this->expectedH1($this->entity('catalog_items', 'tiny-house-caransebes')), $this->h1($html));
+        $this->assertStringContainsString('class="site-header', $html); // șablonul public real
+
+        $page = Page::where('code', 'servicii')->firstOrFail();
+        $this->get(PreviewController::url($page, 'ro'))->assertOk()->assertSee('Servicii PODREG');
+        $cat = Category::where('code', 'casute')->firstOrFail();
+        $this->get(PreviewController::url($cat, 'ro'))->assertOk();
     }
 }

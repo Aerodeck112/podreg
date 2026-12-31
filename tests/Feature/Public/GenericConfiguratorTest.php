@@ -21,7 +21,8 @@ class GenericConfiguratorTest extends PublicTestCase
     private function assertNoRateLeak(string $body, string $where): void
     {
         foreach (['375', '37500', '22.500', '22500', '2250000', '22,500', 'rate_minor', 'estimate_total', 'total_minor'] as $needle) {
-            $this->assertStringNotContainsString($needle, $body, "„{$needle}” a scăpat în {$where}");
+            $this->assertStringNotContainsString($needle, (string) preg_replace('#<style\b[^>]*>.*?</style>#si', '', $body), // CSS-ul inline al altor module (ex. „.9375rem”) nu e conținut
+                "„{$needle}” a scăpat în {$where}");
         }
     }
 

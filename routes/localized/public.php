@@ -25,7 +25,7 @@ Route::middleware([LegacyRedirects::class, EnsureTrailingSlash::class])->group(f
         Route::get($slug('projects'), [PageController::class, 'projects'])->name('projects');
         Route::get('compara', [PageController::class, 'compare'])->name('compare');
         // classic (no-JS) form POST: same handler as /api/leads, answers with redirect + flash
-        Route::post('cerere', [LeadController::class, 'store'])->middleware('throttle:12,1')->name('lead.submit');
+        Route::post('cerere', [LeadController::class, 'store'])->middleware('throttle:public-forms')->name('lead.submit');
     });
     // built-in content pages; a published CMS page with the same code takes over (also in other locales)
     Route::get($slug('process'), [PageController::class, 'process'])->name('process');

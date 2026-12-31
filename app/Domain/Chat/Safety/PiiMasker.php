@@ -7,7 +7,7 @@ final class PiiMasker
 {
     public const EMAIL = '/[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.\p{L}{2,}/u';
 
-    public const PHONE = '/(?<![\p{L}\p{N}])(?:\+|00)?\d(?:[\s().\/-]?\d){8,14}(?![\p{L}\p{N}])/u';
+    public const PHONE = '/(?<![\p{L}\p{N}])(?:\+|00)?\d(?:[\s().\/-]{0,3}\d){8,14}(?![\p{L}\p{N}])/u';
 
     public static function mask(string $text): string
     {

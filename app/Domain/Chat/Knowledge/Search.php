@@ -19,12 +19,12 @@ class Search
 
     /**
      * @param  array{exclude_title?:?string}  $opts
-     * @return array{hits: array<int,array{chunk:KnowledgeChunk,score:float}>, coverage: float, terms: string[]}
+     * @return array{hits: array<int,array{chunk:KnowledgeChunk,score:float}>, coverage: float, terms: string[], unknown: string[]}
      */
     public function find(string $query, string $locale, ?int $itemId = null, int $limit = 4, array $opts = []): array
     {
         $terms = array_values(array_unique(Tokenizer::tokens($query, $locale)));
-        $empty = ['hits' => [], 'coverage' => 0.0, 'terms' => $terms];
+        $empty = ['hits' => [], 'coverage' => 0.0, 'terms' => $terms, 'unknown' => $terms];
         if ($terms === []) {
             return $empty;
         }
@@ -46,6 +46,8 @@ class Search
         if ($postings->isEmpty()) {
             return $empty;
         }
+        // termeni care nu apar nicăieri în conținutul publicat (subiecte despre care site-ul nu spune nimic)
+        $unknown = array_values(array_filter($terms, fn ($t) => ! isset($df[$t]) && ! ctype_digit($t)));
 
         $chunks = KnowledgeChunk::whereIn('id', $postings->pluck('chunk_id')->unique()->all())->get()->keyBy('id');
         $scores = [];
@@ -88,6 +90,6 @@ class Search
             }
         }
 
-        return ['hits' => $hits, 'coverage' => $hits ? (float) $hits[0]['coverage'] : 0.0, 'terms' => $terms];
+        return ['hits' => $hits, 'coverage' => $hits ? (float) $hits[0]['coverage'] : 0.0, 'terms' => $terms, 'unknown' => $unknown];
     }
 }

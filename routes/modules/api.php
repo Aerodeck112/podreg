@@ -10,8 +10,8 @@ use Illuminate\Support\Facades\Route;
  |   POST /api/quote  ids → PricingService → QuoteResult::toPublicArray()  (nothing stored)
  |   POST /api/leads  validated → LeadSubmission → LeadIntake::submit      (idempotent, quote snapshot recorded here)
  */
-Route::post('api/quote', [QuoteController::class, 'store'])->middleware('throttle:60,1')->name('api.quote');
-Route::post('api/leads', [LeadController::class, 'store'])->middleware('throttle:12,1')->name('api.leads');
+Route::post('api/quote', [QuoteController::class, 'store'])->middleware('throttle:api-quote')->name('api.quote');
+Route::post('api/leads', [LeadController::class, 'store'])->middleware('throttle:public-forms')->name('api.leads');
 
 Route::get('robots.txt', [SeoController::class, 'robots'])->name('robots');
 Route::get('sitemap.xml', [SeoController::class, 'index'])->name('sitemap');

@@ -66,3 +66,20 @@ Include: `@stack('head')`, `@stack('scripts')`, `@includeIf('shop.partials.campa
 
 ## 10. Buget de performanță (build curent)
 CSS 11,1 KB gzip; JS inițial 4,3 KB gzip (app + runtime), module la cerere 0,3–1,9 KB; Leaflet (43 KB gzip) se încarcă doar la click pe hartă.
+
+## 11. Conținut importat „ca pe site” (decizia #13)
+- `App\View\Content::sections()` transformă lista de blocuri în secțiuni, **în ordinea originală**. Acceptă ambele forme: forma plată a
+  importului și contractul CMS (`{type, enabled, data, source}`); un bloc importat needitat se citește din `source`, unul editat din `data`.
+- Randare: `resources/views/public/partials/content.blade.php`. O fotografie + text = rând pe două coloane; mai multe fotografii = galerie
+  cu lightbox (`partials/gallery.blade.php`), în ordinea de pe site, cu `alt`/legendă.
+- Titluri: primul titlu de nivel 1 al paginii vechi este H1-ul paginii noi (o singură dată); restul titlurilor de nivel 1 devin H2.
+- Nu se afișează: contoarele de slider ale builder-ului (`{{total_slide_count}}`), butoanele către pagini care nu există aici
+  (ex. `/our-process/`), scripturile externe necunoscute (widgetul vechi de chat). Linkurile absolute `podreg.ro` devin căi locale.
+- Conținut extern (tur virtual CloudPano) și filmul propriu: fațadă cu buton; scriptul / playerul pornește doar la click.
+- Preț neaprobat cu `raw_source_value`: șirul exact, cu mențiunea „preț afișat ca pe site; devizul calculat necesită confirmare”
+  (`[data-price-raw]`); fără `Product/Offer`, fără calcul; devizul rapid arată „Necesită ofertă”. Preț aprobat: comportamentul obișnuit.
+- Structura nouă rămâne strat peste original: primul ecran cu cele două decizii (homepage), panoul de preț + formularul contextual
+  (model), formularele noi (contact, configurator), tipul construcției lângă fiecare model din lista categoriei.
+- Stadiul livrării apare doar când a fost confirmat (importul pune o valoare implicită, marcată în `spec_sources._import`).
+- Imagini: `Media` importată (`srcset` 480/960/1600 + WebP, dimensiuni rezervate, `loading="lazy"`). În `public/img/site/` au rămas doar
+  logo-ul și trei fotografii folosite de primul ecran de rezervă și de scena de atelier.

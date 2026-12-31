@@ -34,6 +34,8 @@ class LeadFormTest extends PublicTestCase
         $this->assertSame(1, Quote::count());
         $lead = Lead::first();
         $this->assertSame('model_form', $lead->source);
+        $this->assertSame('send_quote', $lead->intent);
+        $this->assertStringNotContainsString('[', (string) $lead->message);
         $this->assertSame($this->item('poiana-marului')->id, $lead->catalog_item_id);
         $this->assertSame(5696000, $lead->quote->total_minor);
         $this->assertSame('ro', $lead->locale);

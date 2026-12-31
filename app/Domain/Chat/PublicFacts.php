@@ -56,11 +56,10 @@ class PublicFacts
             } elseif ($q && $q['visibility'] === 'email_only' && $q['blocked_reason'] === null) {
                 $out['lines'][] = $t('facts.price_email', ['title' => $title]);
             } else {
-                $out['lines'][] = $t('facts.price_quote', ['title' => $title]);
                 $raw = $this->rawSiteValue($item, $q);
-                if ($raw !== null) {
-                    $out['lines'][] = $t('facts.price_raw', ['value' => $raw]);
-                }
+                $out['lines'][] = $raw !== null
+                    ? $t('facts.price_raw', ['title' => $title, 'value' => $raw])
+                    : $t('facts.price_quote', ['title' => $title]);
                 $out['needs'][] = $t('needs.price');
             }
         }
@@ -114,15 +113,28 @@ class PublicFacts
         }
     }
 
-    /** „Pe site apare: …” — numai dacă este activat din setări și prețul nu poate fi calculat. Valoarea se citează exact, fără interpretare. */
+    /**
+     * „Pe site apare: …” — exact șirul pe care pagina publică a modelului îl afișează deja pentru un preț neaprobat
+     * (aceeași regulă ca pagina: App\View\ItemPresenter::rawPrice). Se citează literal, ca valoare neconfirmată,
+     * fără interpretare și fără calcule. Se poate opri din setări (chat.cite_raw_price).
+     */
     private function rawSiteValue(CatalogItem $item, ?array $q): ?string
     {
-        if (! ChatSettings::get('cite_raw_price', false) || $item->price_display !== 'public') {
+        if (! ChatSettings::get('cite_raw_price', true)) {
             return null;
         }
-        $raw = $this->pricing->basePrice($item)?->raw_source_value;
+        $presenter = 'App\View\ItemPresenter';
+        try {
+            if (is_callable([$presenter, 'rawPrice'])) {
+                $raw = $presenter::rawPrice($item);
+            } else {
+                $raw = $item->price_display === 'public' ? $this->pricing->basePrice($item)?->raw_source_value : null;
+            }
+        } catch (\Throwable) {
+            return null;
+        }
 
-        return filled($raw) ? (string) $raw : null;
+        return filled($raw) ? trim((string) $raw) : null;
     }
 
     private function sku(CatalogItem $item): ?object

@@ -2,6 +2,8 @@
 
 namespace App\View;
 
+use App\Domain\Cms\BlockRegistry;
+use App\Domain\Cms\HtmlSanitizer;
 use App\Domain\Seo\Resolver;
 use App\Domain\Seo\Urls;
 use App\Models\Media;
@@ -28,7 +30,7 @@ final class Content
      */
     public static function sections(array $blocks, array $opt = []): array
     {
-        $blocks = array_values(array_filter($blocks, fn ($b) => is_array($b) && isset($b['type']) && ($b['enabled'] ?? true)));
+        $blocks = self::flatten($blocks);
         $media = self::media($blocks);
         $h1 = self::key($opt['h1'] ?? '');
         $h1Used = false;
@@ -140,6 +142,67 @@ final class Content
         $flush();
 
         return self::layout($sections);
+    }
+
+    /**
+     * Enabled blocks in one working shape. Imported blocks are flat; the CMS wraps them as {type, enabled, data, source}.
+     * An imported block the editors have not touched is read from its original (`source`, nothing lost: heading level, alt,
+     * tour attributes); an edited one is read from `data`. Blocks with no flat equivalent stay in the contract shape.
+     *
+     * @return array<int,array<string,mixed>>
+     */
+    public static function flatten(array $blocks): array
+    {
+        $registry = BlockRegistry::class;
+        $out = [];
+        foreach ($blocks as $b) {
+            if (! is_array($b) || ! isset($b['type']) || ! ($b['enabled'] ?? true)) {
+                continue;
+            }
+            if (! is_array($b['data'] ?? null)) {
+                $out[] = $b; // flat (import)
+
+                continue;
+            }
+            $d = $b['data'];
+            $src = is_array($b['source'] ?? null) ? $b['source'] : null;
+            if ($src && isset($src['type']) && class_exists($registry) && $registry::fromImport($src)['data'] == $registry::normalize([$b])[0]['data']) {
+                $out[] = $src;
+
+                continue;
+            }
+            switch ($b['type']) {
+                case 'rich_text':
+                    $html = (string) ($d['html'] ?? '');
+                    $flat = ['type' => 'rich_text', 'html' => $html];
+                    if (preg_match('#^\s*<h([2-4])>(.*?)</h\1>#su', $html, $m)) {
+                        $flat = ['type' => 'rich_text', 'heading' => ['level' => (int) $m[1], 'text' => html_entity_decode(strip_tags($m[2]))], 'html' => substr($html, strlen($m[0]))];
+                    }
+                    $out[] = $flat;
+                    break;
+                case 'gallery':
+                    $out[] = ['type' => 'gallery', 'images' => array_map(fn ($id) => ['media_id' => $id], (array) ($d['media_ids'] ?? []))];
+                    break;
+                case 'cta':
+                    $label = trim((string) ($d['button_label'] ?? ''));
+                    $plain = trim((string) ($d['text'] ?? '')) === '' && in_array(trim((string) ($d['title'] ?? '')), ['', $label], true);
+                    $out[] = $plain ? ['type' => 'cta', 'label' => $label, 'url' => (string) ($d['button_url'] ?? '')] : $b;
+                    break;
+                case 'form':
+                    $out[] = ($d['form'] ?? 'contact') === 'contact' ? ['type' => 'cta', 'form' => true] : $b;
+                    break;
+                case 'price_note':
+                    $out[] = ['type' => 'price_note', 'raw' => (string) ($d['text'] ?? '')];
+                    break;
+                case 'video':
+                    $out[] = ! empty($d['media_id']) && empty($d['embed_url']) ? ['type' => 'video', 'media_id' => $d['media_id']] : $b;
+                    break;
+                default:
+                    $out[] = $b;
+            }
+        }
+
+        return $out;
     }
 
     /** One picture + text = a row; a lone picture before a headed section becomes that section's picture. */
@@ -289,7 +352,7 @@ final class Content
             return '';
         }
         $html = preg_replace('#<p>\s*(?:[^<]*\{\{[^<]*|0?\d{1,2})\s*</p>#u', '', $html);
-        $html = class_exists(\App\Domain\Cms\HtmlSanitizer::class) ? \App\Domain\Cms\HtmlSanitizer::clean($html) : e(strip_tags($html));
+        $html = class_exists(HtmlSanitizer::class) ? HtmlSanitizer::clean($html) : e(strip_tags($html));
         $html = preg_replace_callback('#href="(https?://(?:www\.)?podreg\.ro[^"]*)"#i', function ($m) {
             $local = self::href(html_entity_decode($m[1]));
 

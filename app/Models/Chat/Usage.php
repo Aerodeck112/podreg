@@ -10,8 +10,5 @@ class Usage extends Model
 
     protected $guarded = ['id'];
 
-    protected function casts(): array
-    {
-        return ['day' => 'date'];
-    }
+    // `day` rămâne text „Y-m-d” (fără cast), ca egalitatea să fie identică pe SQLite și MySQL
 }

@@ -53,6 +53,15 @@ final class ContactExtractor
         return $out;
     }
 
+    /** Întrebarea fără datele de contact (nume, telefon, e-mail, „lângă X”): acestea nu se caută în conținut. */
+    public static function strip(string $text): string
+    {
+        $text = PiiMasker::mask($text);
+        $text = preg_replace([self::NAME, self::PLACE, '/\[(e-mail|telefon)\]/u'], ' ', $text) ?? $text;
+
+        return trim(preg_replace('/\s+/u', ' ', $text) ?? $text);
+    }
+
     public static function country(string $text): ?string
     {
         $n = ' '.Tokenizer::normalize($text).' ';
@@ -65,6 +74,12 @@ final class ContactExtractor
         }
 
         return null;
+    }
+
+    /** @return string[] numele de țări ca termeni de căutare (nu sunt „subiecte necunoscute”) */
+    public static function countryTerms(string $locale): array
+    {
+        return Tokenizer::tokens(implode(' ', array_merge(...array_values(self::COUNTRIES))), $locale);
     }
 
     /** Un mesaj scurt, doar din litere, trimis când asistentul a cerut numele. */

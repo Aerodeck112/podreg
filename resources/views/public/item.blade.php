@@ -11,7 +11,7 @@
     $excludes = ItemPresenter::list($item->t('excludes')) ?: ItemPresenter::list($package?->t('excludes'));
     $isCase = $template === 'case_study';
     $showConfig = $item->configurator_enabled;
-    $hasContent = ! empty($sections);            // conținut original (importat): se afișează în ordinea lui, fără rescriere
+    $hasContent = ! empty($sections) && ($contentMode ?? true);            // conținut original (importat): se afișează în ordinea lui, fără rescriere
     $rawPrice = $price['state'] === 'raw';        // șirul de preț de pe site, neconfirmat: doar afișare
     $showQuote = $showConfig || $rawPrice;
     $stageOk = ItemPresenter::stageConfirmed($item);
@@ -66,8 +66,11 @@
 
                 @if($hasContent)
                     <div class="content">@include('public.partials.content', ['sections' => $sections, 'galleryTitle' => $title, 'formMode' => 'skip'])</div>
-                @elseif($item->t('description'))
+                @else
+                    @if($item->t('description'))
                     <section class="prose" aria-label="{{ __('Descriere') }}">{!! class_exists(\App\Domain\Cms\HtmlSanitizer::class) ? \App\Domain\Cms\HtmlSanitizer::clean($item->t('description')) : e(strip_tags($item->t('description'))) !!}</section>
+                @endif
+                    @if(! empty($sections))<div class="content">@include('public.partials.content', ['sections' => $sections, 'galleryTitle' => $title, 'formMode' => 'skip'])</div>@endif
                 @endif
 
                 @if($specs)

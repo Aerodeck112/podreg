@@ -40,7 +40,7 @@ class CostGuard
 
     public function spent(string $from, string $to): int
     {
-        return (int) Usage::whereDate('day', '>=', $from)->whereDate('day', '<=', $to)->sum('cost_micro');
+        return (int) Usage::where('day', '>=', $from)->where('day', '<=', $to)->sum('cost_micro');
     }
 
     /** Cost în milionimi de USD: tokeni × (USD la un milion de tokeni). */

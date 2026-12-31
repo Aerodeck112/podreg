@@ -2246,3 +2246,24 @@
         margin-left: var(--s-4);
     }
 }
+
+@layer components {
+    .csec__figure {
+        align-self: center;
+    }
+    .csec__figure .pic {
+        display: block;
+        height: auto;
+        aspect-ratio: auto;
+        background: none;
+    }
+}
+
+@layer components {
+    .preview-bar {
+        padding: 0.5rem 1rem;
+        background: #1c1c1a;
+        color: #fff;
+        font-size: 0.8125rem;
+    }
+}

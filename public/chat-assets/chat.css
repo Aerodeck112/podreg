@@ -1,0 +1,296 @@
+/* Asistent PODREG — panoul de conversație. Se încarcă doar la primul click pe buton. Folosește tokenii site-ului. */
+.pchat__panel {
+    position: fixed;
+    right: var(--gutter, 1rem);
+    bottom: calc(var(--surface-bottom, 0px) + 0.75rem + env(safe-area-inset-bottom, 0px));
+    z-index: var(--z-floating, 60);
+    display: flex;
+    flex-direction: column;
+    width: min(24.5rem, calc(100vw - 2 * var(--gutter, 1rem)));
+    height: min(36rem, calc(100dvh - var(--surface-bottom, 0px) - 6rem));
+    background: var(--c-paper, #fff);
+    color: var(--c-ink, #1c1f1b);
+    border: 1px solid var(--c-line-strong, #727d75);
+    border-top: 4px solid var(--c-forest, #173f2d);
+    border-radius: var(--r-2, 6px);
+    box-shadow: var(--sh-2, 0 14px 34px -16px rgb(23 63 45 / 0.35)), 0 2px 10px rgb(28 31 27 / 0.12);
+    font: 400 var(--fs-sm, 0.9375rem) / 1.5 var(--font, system-ui, sans-serif);
+    animation: pchat-in var(--dur-2, 260ms) var(--ease, ease);
+}
+.pchat__panel[hidden] {
+    display: none;
+}
+@keyframes pchat-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+.pchat__head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.5rem 0.6rem 1rem;
+    border-bottom: 1px solid var(--c-line, #d0d5d1);
+}
+.pchat__title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: var(--fs-base, 1.0625rem);
+    font-weight: 800;
+    letter-spacing: var(--track-heading, -0.02em);
+    line-height: 1.2;
+}
+.pchat__context {
+    display: block;
+    overflow: hidden;
+    font-size: var(--fs-xs, 0.8125rem);
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--c-muted, #56615a);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.pchat__close {
+    display: inline-grid;
+    place-items: center;
+    width: var(--tap, 44px);
+    height: var(--tap, 44px);
+    border: 0;
+    border-radius: var(--r-1, 3px);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+.pchat__close:hover {
+    background: var(--c-mist, #ebf0ed);
+}
+.pchat__close svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+.pchat__log {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    background: var(--c-mist, #ebf0ed);
+}
+.pchat__notice {
+    margin: 0;
+    font-size: var(--fs-xs, 0.8125rem);
+    line-height: 1.45;
+    color: var(--c-muted, #56615a);
+}
+.pchat__notice a {
+    color: inherit;
+}
+.pchat__msg {
+    max-width: 88%;
+    margin: 0;
+    padding: 0.55rem 0.75rem;
+    border-radius: var(--r-2, 6px);
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+.pchat__msg--user {
+    align-self: flex-end;
+    background: var(--c-forest, #173f2d);
+    color: var(--c-on-dark, #f4f0e7);
+    border-bottom-right-radius: 0;
+}
+.pchat__msg--bot {
+    align-self: flex-start;
+    background: var(--c-paper, #fff);
+    border: 1px solid var(--c-line, #d0d5d1);
+    border-bottom-left-radius: 0;
+}
+.pchat__msg--wait {
+    color: var(--c-muted, #56615a);
+    font-style: italic;
+}
+.pchat__sources {
+    display: block;
+    margin-top: 0.45rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--c-line, #d0d5d1);
+    font-size: var(--fs-xs, 0.8125rem);
+    color: var(--c-muted, #56615a);
+    white-space: normal;
+}
+.pchat__sources a {
+    color: var(--c-forest, #173f2d);
+    font-weight: 700;
+    text-underline-offset: 2px;
+}
+.pchat__form {
+    align-self: stretch;
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background: var(--c-paper, #fff);
+    border: 1px solid var(--c-line-strong, #727d75);
+    border-radius: var(--r-2, 6px);
+}
+.pchat__form h3 {
+    margin: 0;
+    font-size: var(--fs-sm, 0.9375rem);
+    font-weight: 800;
+}
+.pchat__form label {
+    display: grid;
+    gap: 0.2rem;
+    font-size: var(--fs-xs, 0.8125rem);
+    font-weight: 700;
+}
+.pchat__form input,
+.pchat__input textarea {
+    width: 100%;
+    min-height: var(--tap, 44px);
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--c-line-strong, #727d75);
+    border-radius: var(--r-1, 3px);
+    background: var(--c-paper, #fff);
+    color: inherit;
+    font: inherit;
+    font-size: 1rem; /* fără zoom automat pe iOS */
+}
+.pchat__form small {
+    font-size: var(--fs-xs, 0.8125rem);
+    line-height: 1.4;
+    color: var(--c-muted, #56615a);
+}
+.pchat__form [role='alert'] {
+    color: var(--c-danger, #a32a1e);
+    font-size: var(--fs-xs, 0.8125rem);
+    font-weight: 700;
+}
+.pchat__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.pchat__btn {
+    min-height: var(--tap, 44px);
+    padding: 0.5rem 0.85rem;
+    border: 2px solid var(--c-forest, #173f2d);
+    border-radius: var(--r-1, 3px);
+    background: var(--c-forest, #173f2d);
+    color: var(--c-paper, #fff);
+    font: 700 var(--fs-sm, 0.9375rem) / 1.2 var(--font, system-ui, sans-serif);
+    cursor: pointer;
+}
+.pchat__btn:hover {
+    background: var(--c-fir, #2d6548);
+    border-color: var(--c-fir, #2d6548);
+}
+.pchat__btn--ghost {
+    background: none;
+    color: var(--c-forest, #173f2d);
+}
+.pchat__btn--ghost:hover {
+    background: var(--c-mist, #ebf0ed);
+    border-color: var(--c-forest, #173f2d);
+}
+.pchat__btn[disabled] {
+    opacity: 0.55;
+    cursor: default;
+}
+.pchat__quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.55rem 1rem 0;
+}
+.pchat__quick:empty {
+    display: none;
+}
+.pchat__chip {
+    min-height: 2.25rem;
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--c-line-strong, #727d75);
+    border-radius: 999px;
+    background: var(--c-paper, #fff);
+    color: var(--c-ink, #1c1f1b);
+    font: 500 var(--fs-xs, 0.8125rem) / 1.2 var(--font, system-ui, sans-serif);
+    cursor: pointer;
+}
+.pchat__chip:hover {
+    background: var(--c-sage, #dce5dd);
+}
+.pchat__input {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+}
+.pchat__input textarea {
+    flex: 1;
+    max-height: 7rem;
+    resize: none;
+}
+.pchat__contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    padding: 0.5rem 1rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--c-line, #d0d5d1);
+    font-size: var(--fs-xs, 0.8125rem);
+}
+.pchat__contact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    color: var(--c-forest, #173f2d);
+    font-weight: 700;
+    text-underline-offset: 2px;
+}
+.pchat__panel :focus-visible {
+    outline: 3px solid var(--c-amber, #dfb45f);
+    outline-offset: 2px;
+}
+.pchat__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+@media (max-width: 39.99rem) {
+    /* pe telefon: foaie pe toată lățimea, deasupra barei de acțiune și a bannerului de cookies */
+    .pchat__panel {
+        left: 0;
+        right: 0;
+        bottom: var(--surface-bottom, 0px);
+        width: auto;
+        height: min(34rem, calc(100dvh - var(--surface-bottom, 0px) - 3.5rem));
+        border-right: 0;
+        border-left: 0;
+        border-bottom: 0;
+        border-radius: var(--r-3, 12px) var(--r-3, 12px) 0 0;
+        box-shadow: var(--sh-up, 0 -8px 24px -12px rgb(28 31 27 / 0.28));
+    }
+    .pchat__contact {
+        padding-bottom: 0.6rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pchat__panel {
+        animation: none;
+    }
+    .pchat__log {
+        scroll-behavior: auto;
+    }
+}
+@media (forced-colors: active) {
+    .pchat__msg,
+    .pchat__panel {
+        border: 1px solid CanvasText;
+    }
+}

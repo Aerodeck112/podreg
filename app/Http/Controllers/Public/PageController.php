@@ -18,6 +18,7 @@ use App\View\Contrast;
 use App\View\Img;
 use App\View\ItemPresenter;
 use App\View\Nav;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -199,6 +200,36 @@ class PageController extends Controller
         return view('public.styleguide', ['meta' => new Meta('Ghid de stil', null, null, [], true), 'pairs' => Contrast::pairs()] + $this->formState());
     }
 
+    /**
+     * CMS draft preview (signed route of the CMS, see Cms\PreviewController): the real public template for an entity in ANY
+     * state, in the requested locale, never indexable.
+     */
+    public function preview(Request $request, Model $entity, PricingService $pricing)
+    {
+        if ($entity instanceof CatalogItem) {
+            $entity->loadMissing('category');
+        }
+        $view = match (true) {
+            $entity instanceof Category => $this->category($request, $entity),
+            $entity instanceof CatalogItem => $this->item($request, $entity, $pricing),
+            $entity instanceof Page => $this->page($entity),
+            default => abort(404),
+        };
+        $meta = $view->getData()['meta'] ?? null;
+        if ($meta instanceof Meta) {
+            $meta->noindex = true;
+            $meta->alternates = [];
+        }
+        $locale = app()->getLocale();
+        view()->share('cmsPreview', [
+            'locale' => $locale,
+            'published' => $entity->status === 'published' && in_array($locale, (array) $entity->published_locales, true),
+            'untitled' => blank($entity->t('title', $locale, false)),
+        ]);
+
+        return response($view)->header('X-Robots-Tag', 'noindex, nofollow');
+    }
+
     /** Catch-all: category / model / CMS page in the current locale. Unpublished-in-locale => 404 (never the homepage). */
     public function resolve(Request $request, Resolver $resolver, PricingService $pricing, string $path = '')
     {
@@ -261,9 +292,15 @@ class PageController extends Controller
         $h1 = $this->firstH1($blocks) ?? (string) $item->t('title');
         $sections = Content::sections($blocks, ['h1' => $h1]);
         // With original content the pictures stay where the old page had them; otherwise the model's own collections.
-        $gallery = $sections ? collect() : Img::gallery($item);
+        // "Original content" mode only when the blocks ARE the page body (import: description repeats them); a model written
+        // in the CMS keeps its own gallery and description, with the blocks after them.
+        $plain = fn ($v) => preg_replace('/\s+/u', '', html_entity_decode(strip_tags((string) (is_string($v) ? $v : json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)))));
+        $descStart = mb_substr($plain($item->t('description')), 0, 60);
+        $blocksText = $plain(collect($blocks)->map(fn ($b) => ($b['html'] ?? '').' '.($b['heading']['text'] ?? ''))->implode(' '));
+        $contentMode = $sections && ($descStart === '' || str_contains($blocksText, $descStart));
+        $gallery = $contentMode ? collect() : Img::gallery($item);
         $cover = Img::cover($item) ?? Content::images($sections)->first();
-        $url = Urls::url($item, null, true);
+        $url = Urls::url($item, null, true) ?? url()->current(); // no public address yet (draft preview)
 
         $seo = (array) $item->t('seo', null, false);
         $price = ItemPresenter::price($item, $standard);
@@ -290,7 +327,7 @@ class PageController extends Controller
         return view('public.item', [
             'meta' => $meta, 'item' => $item, 'template' => $template, 'gallery' => $gallery, 'cover' => $cover, 'videos' => $videos,
             'quote' => $quote, 'standard' => $standard, 'price' => $price, 'selected' => $selected,
-            'options' => $selectable->values(), 'specs' => ItemPresenter::specs($item), 'h1' => $h1, 'sections' => $sections,
+            'options' => $selectable->values(), 'specs' => ItemPresenter::specs($item), 'h1' => $contentMode ? $h1 : (string) $item->t('title'), 'sections' => $sections, 'contentMode' => $contentMode,
             'related' => CatalogItem::query()->publishedIn()->with(self::ITEM_WITH)->where('category_id', $item->category_id)->where('id', '!=', $item->id)
                 ->where('template', '!=', 'finished_product')->limit(3)->get(),
             'quoteOpen' => $request->has('opt') || $request->has('deviz') || session()->has('lead_price_changed'),
@@ -348,12 +385,12 @@ class PageController extends Controller
         return Category::query()->publishedIn()->orderBy('position')->get();
     }
 
-    /** Enabled blocks of the current locale only (a disabled block keeps its data but is not rendered). */
+    /** Enabled blocks of the current locale only (a disabled block keeps its data but is not rendered), in one working shape. */
     private function blocks($entity): array
     {
         $blocks = $entity->t('blocks', null, false);
 
-        return array_values(array_filter(is_array($blocks) ? $blocks : [], fn ($b) => is_array($b) && isset($b['type']) && ($b['enabled'] ?? true)));
+        return Content::flatten(is_array($blocks) ? $blocks : []);
     }
 
     /** Hidden anti-spam + idempotency values. old() keeps the same key after a validation error so a retry is not a new request. */
