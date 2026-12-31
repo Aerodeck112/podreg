@@ -13,6 +13,8 @@ use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Components\Grid;
+use Illuminate\Support\HtmlString;
+use Filament\Schemas\Components\Text;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -53,7 +55,8 @@ class PricesRelationManager extends RelationManager
                 TextColumn::make('version')->label('Vers.')->prefix('v'),
                 TextColumn::make('amount_minor')->label('Sumă')->weight('medium')
                     ->state(fn (Price $r) => self::amountLabel($r))
-                    ->description(fn (Price $r) => filled($r->ambiguity) ? '⚠ '.$r->ambiguity : (PriceWorkflow::BASES[$r->basis] ?? $r->basis))
+                    ->description(fn (Price $r) => (filled($r->ambiguity) ? '⚠ '.$r->ambiguity : (PriceWorkflow::BASES[$r->basis] ?? $r->basis))
+                        .(filled($r->raw_source_value) && $r->amount_minor !== null ? ' · pe site: „'.$r->raw_source_value.'”' : ''))
                     ->color(fn (Price $r) => filled($r->ambiguity) ? 'danger' : null)->wrap(),
                 TextColumn::make('vat_mode')->label('TVA')
                     ->formatStateUsing(fn (string $state, Price $r) => ['excluded' => 'fără TVA', 'included' => 'cu TVA inclus', 'unknown' => 'necunoscut'][$state].($r->vat_rate_bp !== null ? ' ('.rtrim(rtrim(number_format($r->vat_rate_bp / 100, 2, ',', ''), '0'), ',').'%)' : '')),
@@ -95,7 +98,7 @@ class PricesRelationManager extends RelationManager
                 ->modalDescription(fn (Price $record) => $record->approval_status === 'draft' ? null
                     : 'Prețul aprobat nu se modifică direct. Salvezi o versiune nouă (ciornă); după aprobarea ei, versiunea veche se retrage automat.')
                 ->fillForm(fn (Price $record) => app(PriceWorkflow::class)->toForm($record))
-                ->schema(fn (Price $record) => self::priceForm(amountLocked: filled($record->ambiguity)))
+                ->schema(fn (Price $record) => self::priceForm(amountLocked: filled($record->ambiguity), rawSource: $record->raw_source_value))
                 ->action(function (Price $record, array $data) {
                     self::guard(fn () => app(PriceWorkflow::class)->revise($record, $data, Cms::user()),
                         $record->approval_status === 'draft' ? 'Ciornă salvată' : 'Versiune nouă creată — așteaptă aprobarea');
@@ -105,6 +108,7 @@ class PricesRelationManager extends RelationManager
                 ->modalHeading('Confirmă manual suma')
                 ->modalDescription(fn (Price $record) => 'Valoarea găsită: „'.$record->raw_source_value.'”. '.$record->ambiguity.' Verifică documentul sursă și scrie suma corectă, fără separator de mii.')
                 ->schema(fn (Price $record) => [
+                    ...self::rawSourceNote($record->raw_source_value),
                     TextInput::make('amount')->label('Suma corectă')->required()->inputMode('decimal')
                         ->rule('regex:/^\d{1,9}([.,]\d{1,2})?$/')->validationMessages(['regex' => 'Fără separator de mii (ex. 44875 sau 44,88).']),
                     Select::make('currency')->label('Monedă')->options(PriceWorkflow::CURRENCIES)->default($record->currency)->required()->selectablePlaceholder(false),
@@ -134,9 +138,21 @@ class PricesRelationManager extends RelationManager
         ];
     }
 
-    public static function priceForm(bool $amountLocked = false): array
+    /** The exact string found on the old site, shown next to the amount being confirmed. Never editable. */
+    public static function rawSourceNote(?string $raw): array
+    {
+        if (blank($raw)) {
+            return [];
+        }
+
+        return [Text::make(new HtmlString('<strong>Pe site scrie exact:</strong> „'.e($raw).'” <span style="opacity:.7">— text preluat de pe site, nu se modifică. Suma de mai jos este cea confirmată de tine.</span>'))
+            ->columnSpanFull()];
+    }
+
+    public static function priceForm(bool $amountLocked = false, ?string $rawSource = null): array
     {
         return [
+            ...self::rawSourceNote($rawSource),
             Grid::make(['default' => 1, 'sm' => 2])->schema([
                 TextInput::make('amount')->label('Sumă')->inputMode('decimal')->placeholder('ex. 56960')
                     ->rule('regex:/^\d{1,9}([.,]\d{1,2})?$/')->validationMessages(['regex' => 'Scrie suma fără separator de mii (ex. 56960 sau 56960,50).'])

@@ -114,6 +114,8 @@ class PrivacyAndStatusTest extends TestCase
             }
             $row[$col['name']] = str_contains($col['type_name'], 'int') || in_array($col['type_name'], ['numeric', 'decimal', 'tinyint', 'boolean'], true) ? 0 : 'T-'.bin2hex(random_bytes(4));
         }
+        // comanda de test nu are SKU/cont bancar reale: amânăm verificarea cheilor străine (tranzacția testului nu se comite)
+        DB::statement('PRAGMA defer_foreign_keys = ON');
         try {
             DB::table('orders')->insert($row);
         } catch (\Throwable $e) {

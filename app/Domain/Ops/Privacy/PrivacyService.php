@@ -119,13 +119,17 @@ final class PrivacyService
             if (! Schema::hasTable($table)) {
                 continue;
             }
-            $n = 0;
-            if (Schema::hasColumn($table, 'contact_id')) {
-                $n += DB::table($table)->where('contact_id', $contactId)->count();
-            }
-            if ($leadIds && Schema::hasColumn($table, 'lead_id')) {
-                $n += DB::table($table)->whereIn('lead_id', $leadIds)->count();
-            }
+            $byContact = Schema::hasColumn($table, 'contact_id');
+            $byLead = $leadIds && Schema::hasColumn($table, 'lead_id');
+            $n = ! $byContact && ! $byLead ? 0 : DB::table($table)->where(function ($q) use ($byContact, $byLead, $contactId, $leadIds): void {
+                // un rând legat și de contact, și de cerere se numără o singură dată
+                if ($byContact) {
+                    $q->orWhere('contact_id', $contactId);
+                }
+                if ($byLead) {
+                    $q->orWhereIn('lead_id', $leadIds);
+                }
+            })->count();
             if ($n > 0) {
                 $report['retained'][$table] = $n;
             }

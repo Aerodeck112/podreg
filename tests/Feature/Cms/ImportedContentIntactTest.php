@@ -172,10 +172,14 @@ class ImportedContentIntactTest extends CmsTestCase
         $rm = Livewire::test(PricesRelationManager::class, ['ownerRecord' => $item, 'pageClass' => EditCatalogItem::class]);
 
         $rm->assertSee('de la 11.700 € + TVA')->assertSee('44,875 EUR');           // list
-        $rm->mountTableAction('revise', $clear)->assertSee('Pe site scrie exact')->assertSee('de la 11.700 € + TVA')
-            ->assertTableActionDataSet(['amount' => '11700.00']);
-        $rm->unmountTableAction();
-        $rm->mountTableAction('confirmAmount', $ambiguous)->assertSee('Pe site scrie exact')->assertSee('44,875 EUR');
+        // both price forms start with the note "Pe site scrie exact: …" (plain text, not an editable field)
+        foreach ([PricesRelationManager::priceForm(rawSource: $clear->raw_source_value)[0], PricesRelationManager::rawSourceNote($ambiguous->raw_source_value)[0]] as $i => $note) {
+            $this->assertInstanceOf(\Filament\Schemas\Components\Text::class, $note);
+            $this->assertStringContainsString('Pe site scrie exact', (string) $note->getContent());
+            $this->assertStringContainsString($i === 0 ? 'de la 11.700 € + TVA' : '44,875 EUR', (string) $note->getContent());
+        }
+        $this->assertSame([], PricesRelationManager::rawSourceNote(null), 'no note for a price typed by hand');
+        $rm->mountTableAction('revise', $clear)->assertTableActionDataSet(['amount' => '11700.00']);
         $rm->unmountTableAction();
 
         // confirming / revising never rewrites the string taken from the site

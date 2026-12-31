@@ -373,7 +373,11 @@ final class BlockRegistry
         $url = fn ($v) => is_scalar($v) ? HtmlSanitizer::safeUrl((string) $v) : null;
 
         return match ($type) {
-            'rich_text' => ['html' => HtmlSanitizer::clean(is_scalar($d['html'] ?? null) ? (string) $d['html'] : '')],
+            'rich_text' => ['html' => (function (string $html): string {
+                $html = (string) HtmlSanitizer::clean($html);
+
+                return trim(strip_tags($html, '<img><table><hr>')) === '' ? '' : $html; // "<p></p>" from an empty editor is no text
+            })(is_scalar($d['html'] ?? null) ? (string) $d['html'] : '')],
             'gallery' => ['media_ids' => $ids($d['media_ids'] ?? []), 'layout' => array_key_exists((string) ($d['layout'] ?? ''), self::GALLERY_LAYOUTS) ? $d['layout'] : 'grid'],
             'specs_table' => ['rows' => array_values(array_filter(array_map(
                 fn ($r) => is_array($r) ? [$text(array_values($r)[0] ?? ''), $text(array_values($r)[1] ?? '')] : null,

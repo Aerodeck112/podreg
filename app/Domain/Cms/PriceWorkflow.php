@@ -56,6 +56,7 @@ final class PriceWorkflow
     {
         $this->authorize($author, 'cms.edit');
         $attrs = $this->attributes($input);
+        unset($attrs['raw_source_value']); // the string taken from the site is evidence: it is never rewritten
         if ($price->approval_status === 'draft') {
             $before = $this->auditable($price);
             if (array_key_exists('amount_minor', $attrs) && $price->ambiguity && $attrs['amount_minor'] !== $price->amount_minor) {

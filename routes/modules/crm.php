@@ -1,6 +1,5 @@
 <?php
 
-use App\Domain\Offers\OfferImmutability;
 use App\Http\Controllers\Crm\CrmFileController;
 use App\Http\Controllers\Crm\LegacyApiController;
 use App\Http\Controllers\Crm\OfferPublicController;
@@ -15,8 +14,6 @@ use Illuminate\Support\Facades\Route;
  |   /api/leads.php, ping.php   adaptor compatibil cu pluginurile WordPress vechi (activ doar cu PODREG_LEGACY_API_ENABLED)
  */
 
-// Versiunile trimise sunt imuabile la nivel de model (vezi OfferImmutability). Lead-ul de proiect poate muta apelul în AppServiceProvider::boot().
-OfferImmutability::register();
 
 Route::middleware('web')->group(function () {
     Route::prefix('oferta')->name('crm.offer.')->group(function () {
