@@ -108,7 +108,7 @@ Ce au acoperit (identic pe SQLite și MariaDB):
 1. **Builduri.** A = 0.1.0 complet, construit de două ori de la zero (inclusiv `composer install --no-dev` și `vite build`) →
    același SHA-256. B = 0.2.0 complet + actualizare, cu o migrare nouă (`ops_demo_markers`) și un fișier public nou.
    O a treia variantă de actualizare are migrarea stricată intenționat. Pachet complet: ~17.000 de fișiere, ~32 MB;
-   actualizare fără `vendor/`: 616 fișiere, ~6,5 MB. Verificat: fără `.env`, `_kit/`, teste, `node_modules`, chei private,
+   actualizare fără `vendor/`: ~650 de fișiere, ~6,7 MB. Verificat: fără `.env`, `_kit/`, teste, `node_modules`, chei private,
    pachete de dezvoltare; cu `vendor/autoload.php`, asseturi Vite/Filament, `lang/`, ghiduri, manifest semnat.
 2. **Instalare curată din pachetul complet**, prin wizard: 503 înainte de instalare; fără secret → 403 fără formular;
    secret greșit → 403; fără token CSRF → 419; configurare → `.env` cu `APP_KEY` generat, `APP_DEBUG=false`, permisiuni 600;

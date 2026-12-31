@@ -74,7 +74,7 @@ class MediaResource extends Resource
                 Filter::make('unused')->label('Nefolosite')->query(fn (Builder $query) => $query->whereNotIn('media.id', DB::table('mediables')->select('media_id'))),
             ])
             ->recordActions([
-                Action::make('details')->label(fn () => Cms::canEdit() ? 'Detalii' : 'Traduce')->icon('heroicon-o-pencil-square')
+                Action::make('details')->modalSubmitActionLabel('Salvează')->label(fn () => Cms::canEdit() ? 'Detalii' : 'Traduce')->icon('heroicon-o-pencil-square')
                     ->visible(fn () => Cms::canEdit() || Cms::canTranslate())
                     ->modalHeading(fn (Media $record) => $record->original_name)->slideOver()
                     ->fillForm(fn (Media $record) => MediaForm::fill($record))
@@ -108,7 +108,7 @@ class MediaResource extends Resource
     public static function headerActions(): array
     {
         return [
-            Action::make('upload')->label('Încarcă fișiere')->icon('heroicon-o-arrow-up-tray')
+            Action::make('upload')->modalSubmitActionLabel('Încarcă')->label('Încarcă fișiere')->icon('heroicon-o-arrow-up-tray')
                 ->visible(fn () => Cms::canEdit())
                 ->modalHeading('Încarcă în biblioteca media')
                 ->modalDescription('Imagini JPG/PNG/WebP, video MP4/WebM, PDF. Aici ajung doar fișiere publice: contractele și dovezile de plată se încarcă în CRM.')

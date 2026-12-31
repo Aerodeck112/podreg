@@ -5,13 +5,16 @@ export default function gallery(root) {
     const mainImg = main?.querySelector('img');
     const thumbs = [...root.querySelectorAll('[data-gallery-thumbs] a')];
     const tabs = root.querySelector('[data-gallery-tabs]');
-    if (!main || !thumbs.length) return;
+    if (!main || !mainLink) return;
     const L = root.dataset;
     let index = 0;
-    let visible = thumbs;
+    const single = !thumbs.length; // o singură fotografie: doar lightbox
+    if (single) mainLink.dataset.alt = mainImg.alt;
+    let visible = single ? [mainLink] : thumbs;
 
     function show(i, focusThumb = false) {
         index = (i + visible.length) % visible.length;
+        if (single) return;
         const a = visible[index];
         thumbs.forEach((t) => t.setAttribute('aria-current', t === a ? 'true' : 'false'));
         main.classList.add('is-swapping');
@@ -81,7 +84,8 @@ export default function gallery(root) {
             const img = stage.querySelector('img');
             img.src = a.href;
             img.alt = a.dataset.alt || '';
-            dialog.querySelector('[data-caption]').textContent = a.dataset.alt || '';
+            dialog.querySelector('[data-caption]').textContent = a.dataset.caption || a.dataset.alt || '';
+            dialog.querySelector('[data-prev]').hidden = dialog.querySelector('[data-next]').hidden = visible.length < 2;
             dialog.querySelector('[data-count]').textContent = `${index + 1} / ${visible.length}`;
             setZoom(false);
         };

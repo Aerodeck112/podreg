@@ -1,0 +1,12 @@
+<?php
+
+namespace App\Models\Chat;
+
+use Illuminate\Database\Eloquent\Model;
+
+class KnowledgeTerm extends Model
+{
+    public $timestamps = false;
+
+    protected $guarded = ['id'];
+}

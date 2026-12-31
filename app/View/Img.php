@@ -6,7 +6,7 @@ use App\Models\CatalogItem;
 use App\Models\Media;
 use Illuminate\Support\Collection;
 
-/** Uniform image descriptor for views: real Media rows first, local real-photo fallback second (never stock / AI renders). */
+/** Uniform image descriptor for views: Media rows (imported originals with srcset + WebP); a few static site photos for chrome only. */
 final class Img
 {
     public function __construct(
@@ -19,14 +19,18 @@ final class Img
         public readonly string $collection = 'gallery',
         public readonly ?string $full = null,
         public readonly ?string $position = null,
+        public readonly ?string $caption = null,
     ) {}
 
-    public static function fromMedia(Media $m, ?string $collection = null): self
+    /** $alt / $caption: the text used where the picture was placed on the old page (wins over the library's own). */
+    public static function fromMedia(Media $m, ?string $collection = null, ?string $alt = null, ?string $caption = null): self
     {
         $pos = $m->focal_x !== null && $m->focal_y !== null ? round($m->focal_x * 100).'% '.round($m->focal_y * 100).'%' : null;
+        $alt = $alt !== null && $alt !== '' ? $alt : (string) ($m->t('alt') ?? '');
+        $caption = $caption !== null && $caption !== '' ? $caption : ($m->t('caption') ?: null);
 
-        return new self($m->url(), $m->srcset() ?: null, $m->srcset(true) ?: null, $m->width, $m->height,
-            (string) ($m->t('alt') ?? ''), $collection ?? ($m->pivot->collection ?? 'gallery'), $m->url(), $pos);
+        return new self($m->url(960), $m->srcset() ?: null, $m->srcset(true) ?: null, $m->width, $m->height,
+            $alt, $collection ?? ($m->pivot->collection ?? 'gallery'), $m->url(1600), $pos, $caption);
     }
 
     private static ?array $manifest = null;
@@ -47,19 +51,6 @@ final class Img
         return new self('/img/site/'.$e['jpg'], null, implode(', ', $set), $e['w'], $e['h'], $alt, $collection, '/img/site/'.$largest);
     }
 
-    /** Local-only fallback galleries (real photos from podreg.ro) until the media import attaches the model's own files. */
-    private const LOCAL = [
-        'poiana-marului' => [
-            ['poiana-marului-exterior', 'Cabana Poiana Mărului, fațada cu terasă acoperită', 'exterior'],
-            ['poiana-marului-iarna', 'Cabana Poiana Mărului iarna, văzută din pantă', 'exterior'],
-            ['poiana-marului-terasa', 'Terasa acoperită a cabanei, cu balustradă din lemn', 'exterior'],
-            ['poiana-marului-interior', 'Livingul cu mezanin și scară din lemn', 'interior'],
-            ['poiana-marului-living', 'Zona de zi cu șemineu și mezanin', 'interior'],
-            ['poiana-marului-plan', 'Planul parterului cabanei Poiana Mărului', 'plan'],
-        ],
-        'tiny-house-23' => [['tiny-imbinari', 'Tiny House cu pereți din lemn masiv și îmbinări la colțuri', 'exterior']],
-    ];
-
     /** @return Collection<int,self> */
     public static function gallery(CatalogItem $item): Collection
     {
@@ -67,13 +58,6 @@ final class Img
         foreach ($item->media as $m) {
             if (in_array($m->kind, ['image', 'plan'], true)) {
                 $out->push(self::fromMedia($m));
-            }
-        }
-        if ($out->isEmpty() && ! app()->environment('production')) {
-            foreach (self::LOCAL[$item->code] ?? [] as [$name, $alt, $col]) {
-                if ($i = self::fromStatic($name, $alt, $col)) {
-                    $out->push($i);
-                }
             }
         }
 

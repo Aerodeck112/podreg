@@ -116,6 +116,11 @@ final class HtmlField
                     $attrs .= ' '.$name.'='.trim($child->getAttribute($name));
                 }
             }
+            if ($tag === 'p' && in_array(strtolower((string) $child->parentNode?->nodeName), ['li', 'td', 'th'], true)) {
+                $out .= $inner; // the browser editor writes <li><p>text</p></li>: same content as <li>text</li>
+
+                continue;
+            }
             $out .= "<{$tag}{$attrs}>{$inner}</{$tag}>";
         }
 

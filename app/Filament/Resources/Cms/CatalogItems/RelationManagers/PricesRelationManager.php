@@ -70,7 +70,7 @@ class PricesRelationManager extends RelationManager
                 TextColumn::make('source')->label('Sursă')->wrap()->limit(70)->toggleable(),
             ])
             ->headerActions([
-                Action::make('newPrice')->label('Preț nou')->icon('heroicon-o-plus')
+                Action::make('newPrice')->modalSubmitActionLabel('Salvează')->label('Preț nou')->icon('heroicon-o-plus')
                     ->visible(fn () => Cms::canEdit())
                     ->modalHeading('Preț nou (ciornă)')
                     ->modalDescription('Prețul rămâne ciornă până îl aprobă un administrator.')
@@ -91,7 +91,7 @@ class PricesRelationManager extends RelationManager
     public static function priceActions(): array
     {
         return [
-            Action::make('revise')->label(fn (Price $record) => $record->approval_status === 'draft' ? 'Modifică' : 'Versiune nouă')
+            Action::make('revise')->modalSubmitActionLabel('Salvează')->label(fn (Price $record) => $record->approval_status === 'draft' ? 'Modifică' : 'Versiune nouă')
                 ->icon('heroicon-o-pencil-square')->color('gray')
                 ->visible(fn () => Cms::canEdit())
                 ->modalHeading(fn (Price $record) => $record->approval_status === 'draft' ? 'Modifică ciorna' : 'Creează o versiune nouă')
@@ -103,7 +103,7 @@ class PricesRelationManager extends RelationManager
                     self::guard(fn () => app(PriceWorkflow::class)->revise($record, $data, Cms::user()),
                         $record->approval_status === 'draft' ? 'Ciornă salvată' : 'Versiune nouă creată — așteaptă aprobarea');
                 }),
-            Action::make('confirmAmount')->label('Confirmă suma')->icon('heroicon-o-exclamation-triangle')->color('danger')
+            Action::make('confirmAmount')->modalSubmitActionLabel('Confirmă suma')->label('Confirmă suma')->icon('heroicon-o-exclamation-triangle')->color('danger')
                 ->visible(fn (Price $record) => Cms::canApprovePrices() && $record->approval_status === 'draft' && filled($record->ambiguity))
                 ->modalHeading('Confirmă manual suma')
                 ->modalDescription(fn (Price $record) => 'Valoarea găsită: „'.$record->raw_source_value.'”. '.$record->ambiguity.' Verifică documentul sursă și scrie suma corectă, fără separator de mii.')

@@ -100,7 +100,7 @@ class RevisionsRelationManager extends RelationManager
                     Notification::make()->success()->title('Propunere aprobată')->send();
                     self::refreshOwner($livewire);
                 }),
-            Action::make('reject')->label('Respinge')->icon('heroicon-o-x-mark')->color('danger')
+            Action::make('reject')->modalSubmitActionLabel('Respinge')->label('Respinge')->icon('heroicon-o-x-mark')->color('danger')
                 ->visible(fn (Revision $record) => Cms::canEdit() && $record->kind === 'editorial_proposal' && $record->status === 'pending_review')
                 ->schema([TextInput::make('reason')->label('Motiv (opțional)')->maxLength(150)])
                 ->modalHeading('Respingi propunerea?')

@@ -53,7 +53,7 @@ class OptionsRelationManager extends RelationManager
                 IconColumn::make('is_active')->label('Activă')->boolean(),
             ])
             ->headerActions([
-                Action::make('addOption')->label('Adaugă opțiune')->icon('heroicon-o-plus')
+                Action::make('addOption')->modalSubmitActionLabel('Salvează')->label('Adaugă opțiune')->icon('heroicon-o-plus')
                     ->visible(fn () => Cms::canEdit())
                     ->fillForm(['kind' => 'optional', 'is_active' => true])
                     ->schema(fn () => $this->optionForm(null))
@@ -63,13 +63,13 @@ class OptionsRelationManager extends RelationManager
                     }),
             ])
             ->recordActions([
-                Action::make('editOption')->label(fn () => Cms::canEdit() ? 'Editează' : 'Traduce')->icon('heroicon-o-pencil-square')
+                Action::make('editOption')->modalSubmitActionLabel('Salvează')->label(fn () => Cms::canEdit() ? 'Editează' : 'Traduce')->icon('heroicon-o-pencil-square')
                     ->visible(fn () => Cms::canEdit() || Cms::canTranslate())
                     ->fillForm(fn (ItemOption $record) => $record->only(['title', 'description', 'kind', 'is_structural', 'group', 'incompatible_with', 'is_active']))
                     ->schema(fn (ItemOption $record) => $this->optionForm($record))
                     ->action(fn (ItemOption $record, array $data) => $this->saveOption($record, $data)),
                 ActionGroup::make([
-                    Action::make('optionPrice')->label('Preț opțiune')->icon('heroicon-o-banknotes')
+                    Action::make('optionPrice')->modalSubmitActionLabel('Salvează')->label('Preț opțiune')->icon('heroicon-o-banknotes')
                         ->visible(fn (ItemOption $record) => Cms::canEdit() && ! $record->is_structural)
                         ->modalHeading('Prețul opțiunii (ciornă)')
                         ->modalDescription('Folosește aceeași monedă și același regim de TVA ca prețul de bază. Ciorna se aprobă din butonul „Aprobă prețul opțiunii”.')

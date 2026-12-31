@@ -70,7 +70,7 @@ class MediaRelationManager extends RelationManager
                     ->placeholder('descrie ce se vede'),
             ])
             ->headerActions([
-                Action::make('attachExisting')->label('Alege din bibliotecă')->icon('heroicon-o-rectangle-stack')
+                Action::make('attachExisting')->modalSubmitActionLabel('Salvează')->label('Alege din bibliotecă')->icon('heroicon-o-rectangle-stack')
                     ->visible(fn () => Cms::canEdit())
                     ->schema([
                         Select::make('media_ids')->label('Fișiere')->multiple()->required()->searchable()
@@ -89,7 +89,7 @@ class MediaRelationManager extends RelationManager
                     }),
             ])
             ->recordActions([
-                Action::make('details')->label(fn () => Cms::canEdit() ? 'Detalii' : 'Traduce')->icon('heroicon-o-pencil-square')
+                Action::make('details')->modalSubmitActionLabel('Salvează')->label(fn () => Cms::canEdit() ? 'Detalii' : 'Traduce')->icon('heroicon-o-pencil-square')
                     ->visible(fn () => Cms::canEdit() || Cms::canTranslate())
                     ->modalHeading(fn (Media $record) => $record->original_name)
                     ->slideOver()
