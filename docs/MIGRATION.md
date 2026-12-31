@@ -53,6 +53,29 @@ trimite un singur fir, cu pauză ≥ 1,1 s, `User-Agent: PodregMigrationBot/1.0`
   snapshotul conține doar `source_url` + `path`). Conținutul din snapshot înlocuiește textele locale de rezervă ale
   entităților cu același `source_key` / `code`.
 
+### Titluri, fișă tehnică și forma blocurilor
+
+- **Titlul** unei pagini este H1-ul ei când există exact unul. Paginile cu mai multe H1 (categoriile, unde fiecare produs
+  listat are H1) primesc titlul real al paginii din `<title>` (fără sufixul „– PODREG …”), nu H1-ul primului produs; ele nu
+  primesc rezumat automat (primul paragraf aparține unui produs).
+- **Fișa tehnică structurată** (`area_built_m2`, `area_useful_m2`, `area_terrace_m2` + `terrace_is_optional`, `levels`,
+  `dimensions`, `rooms`) se completează **doar** din rânduri etichetate explicit în pagina românească (ex. „Suprafață
+  construită: 57,75 m²”). Etichetă cu calificative, valoare „aproximativ”, separator ambiguu sau valori contradictorii în
+  aceeași pagină → câmpul rămâne `NULL` (nimic dedus). `spec_sources[câmp]` reține URL-ul și textul exact
+  (`source`, `text`, `via = import`). Textul literal rămâne oricum în blocuri. Importul nu suprascrie o valoare pusă local.
+- **Forma blocurilor** scrisă de import este cea **plată**: `{"type": "rich_text", "heading": {"level", "text"}, "html"}`,
+  `gallery` (`images[]` cu `media_key`, `url`, `alt`, `caption`, `media_id`), `specs_table` (`rows`), `price_note` (`raw` =
+  șirul exact de pe site), `faq` (`items[]` cu `question`/`answer`), `cta`, `video`, `embed`. Ea este citită fără pierderi de
+  `App\Domain\Cms\BlockRegistry::normalize()` (CMS) și `App\View\Content::flatten()` (public); contractul este verificat
+  de `tests/Feature/Cms/ImportedContentIntactTest.php` și `tests/Feature/Public/SnapshotFidelityTest.php`. Importul nu
+  rescrie blocurile în altă formă, ca originalul să rămână comparabil cu arhiva.
+- **`load-snapshot` pe entități existente** (seed, pilot, CMS): se actualizează conținutul de pe site, dar **nu** se ating
+  câmpurile care nu vin de pe site — `price_display`, `configurator_enabled`, `package_id`, `sku`, `is_featured`, `position`,
+  `delivery_stage`, `construction_type`, `template`, `includes/excludes/conditions/delivery`, programarea publicării — și nici
+  prețurile aprobate sau publice (se înlocuiesc doar ciornele de preț provenite din import). O valoare tehnică existentă
+  local nu este înlocuită și nu este ștearsă cu `NULL`. Entitățile noi primesc `price_display = none`; șirul exact al
+  prețului rămâne în blocul `price_note`.
+
 ### Reguli de mapare (WordPress → aplicația nouă)
 
 - **Cheie stabilă**: `source_key = wp:/cale/` (independentă de domeniu), respectiv `wpmedia:/wp-content/uploads/…` pentru
@@ -62,7 +85,7 @@ trimite un singur fir, cu pauză ≥ 1,1 s, `User-Agent: PodregMigrationBot/1.0`
   site-ului (ex. `/cabana-comandau/`, `/tiny-house-23/`). Redirecturile se creează doar unde calea nu poate fi păstrată.
 - **Tipul construcției și stadiul livrării sunt separate.** Tipul se deduce din categorie/meniu/cale (`config/import.php`).
   Coloana `delivery_stage` este NOT NULL în schemă, deci importul pune valoarea implicită `executed_project`
-  („proiect executat”) — **de confirmat manual pe fiecare model**. Specificațiile necunoscute (suprafețe, niveluri) rămân `NULL`.
+  („proiect executat”) — **de confirmat manual pe fiecare model**. Specificațiile fără rând etichetat explicit rămân `NULL`.
 - **Blocuri**: builder-ul Elementor este recompus în `blocks` JSON (`rich_text`, `gallery`, `specs_table`, `price_note`,
   `faq`, `cta`, `video`, `embed`). Scripturile vechi, nonce-urile și handler-ele inline se elimină; embed-urile externe
   (ex. tururi virtuale) se păstrează doar ca referință (furnizor + atribute), nu ca script executabil.
@@ -170,13 +193,13 @@ anonim (`database/fixtures/import/crm_v031_sample.sql`); nu folosesc rețeaua (`
 
 <!-- IMPORT-REPORT:START (generat de `php artisan podreg:import:report --update-docs`; nu edita manual) -->
 
-### Rezultatul ultimei reconcilieri (2026-12-31T05:58 UTC)
+### Rezultatul ultimei reconcilieri (2026-12-31T06:32 UTC)
 
 - Domeniu canonic stabilit din răspunsuri reale: **https://podreg.ro**
 - Surse-pagină descoperite: **133** (din care 44 în inventarul CSV și 89 descoperite suplimentar).
 - Din inventarul CSV: 44 / 44 importate.
 - Stare pe limbă: ro:imported = 60, ro:exception = 9, en:imported = 27, en:exception = 37.
-- Entități create/actualizate (**59 publicate „ca pe site” cu --publish-as-is**, restul draft): 4 categorii, 33 modele de catalog, 23 pagini, 406 fișiere media (194.4 MB), 26 prețuri (26 cu ambiguitate, 0 publice, 0 aprobate), 0 redirecturi, 97 revizii „original”, 0 propuneri editoriale în așteptare.
+- Entități create/actualizate (**59 publicate „ca pe site” cu --publish-as-is**, restul draft): 4 categorii, 33 modele de catalog, 23 pagini, 406 fișiere media (194.4 MB), 26 prețuri (26 cu ambiguitate, 0 publice, 0 aprobate), 0 redirecturi, 110 revizii „original”, 0 propuneri editoriale în așteptare.
 - Media (surse): excepție = 1, neutilizat în pagini = 271, importat = 441.
 - Pagini /en/: 27 importate ca traducere, 33 netraduse (identice cu RO), 0 blocate de ecran de verificare.
 - **Surse nerezolvate (fără destinație și fără excepție): 0**
@@ -269,7 +292,7 @@ Monede întâlnite pe paginile de model: EUR = 23 pagini, RON = 5 pagini. Nicio 
 
 #### Anomalii editoriale
 
-`alt_missing` × 78, `h1_missing` × 74, `english_in_ro_ui` × 53, `price_ambiguous` × 27, `embed_external` × 24, `text_coverage_low` × 20, `h1_multiple` × 16, `price_asterisk_note` × 12, `price_not_in_csv` × 7, `meta_description_url` × 4, `price_in_lei` × 4, `footer_demo_social` × 4, `meta_description_duplicate` × 3, `price_asterisk_without_note` × 2, `meta_description_missing` × 2, `english_content_in_ro` × 2, `shortcode_leftover` × 2, `generic_rate_public` × 2, `poiana_sarata` × 2, `title_duplicate` × 2, `footer_link_no_trailing_slash` × 2, `footer_cookie_link_wrong` × 1, `label_mismatch` × 1
+`alt_missing` × 78, `h1_missing` × 74, `english_in_ro_ui` × 53, `price_ambiguous` × 27, `embed_external` × 24, `text_coverage_low` × 20, `h1_multiple` × 16, `price_asterisk_note` × 12, `price_not_in_csv` × 7, `meta_description_url` × 4, `price_in_lei` × 4, `footer_demo_social` × 4, `meta_description_duplicate` × 3, `price_asterisk_without_note` × 2, `meta_description_missing` × 2, `english_content_in_ro` × 2, `shortcode_leftover` × 2, `generic_rate_public` × 2, `poiana_sarata` × 2, `footer_link_no_trailing_slash` × 2, `footer_cookie_link_wrong` × 1, `label_mismatch` × 1
 
 **Severitate mare:**
 

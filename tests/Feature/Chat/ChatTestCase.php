@@ -85,4 +85,15 @@ abstract class ChatTestCase extends TestCase
         }
         $this->responder = $responder;
     }
+
+    /** Clientul de test taie bara finală; URL-urile publice sunt canonice CU ea (ca în PublicTestCase). */
+    protected function prepareUrlForRequest($uri)
+    {
+        $uri = (string) $uri;
+        if (str_starts_with($uri, 'http://') || str_starts_with($uri, 'https://')) {
+            return $uri;
+        }
+
+        return rtrim((string) config('app.url'), '/').'/'.ltrim($uri, '/');
+    }
 }

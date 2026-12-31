@@ -23,6 +23,9 @@ class MediaImporter
     /**
      * @param  array{key?:string,url:string,candidates?:string[],alt?:?string,caption?:?string,title?:?string}  $item
      */
+    /** true = nu descarcă nimic; doar regăsește media deja importată. */
+    public bool $offline = false;
+
     public function import(array $item, string $locale = 'ro', ?string $kind = null): ?Media
     {
         $key = $item['key'] ?? $item['media_key'] ?? UrlTool::mediaKey($item['url']);
@@ -39,6 +42,16 @@ class MediaImporter
             $this->journal->count('media_reused');
 
             return $this->cache[$key] = $media;
+        }
+        // aceeași imagine sub altă cheie (deduplicată după sha256 la o rulare anterioară)
+        $known = ImportSource::where(['source_key' => $key, 'type' => 'media', 'state' => 'imported'])->whereNotNull('entity_id')->value('entity_id');
+        if ($known && ($media = Media::find($known))) {
+            $this->journal->count('media_reused');
+
+            return $this->cache[$key] = $media;
+        }
+        if ($this->offline) {
+            return null; // fără descărcări (--no-media): se leagă doar media deja importată
         }
         $kind ??= UrlTool::mediaKind($item['url']);
         $candidates = array_values(array_unique(array_filter([UrlTool::stripSizeSuffix($item['url']), ...($item['candidates'] ?? []), $item['url']])));

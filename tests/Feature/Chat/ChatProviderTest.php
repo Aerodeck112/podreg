@@ -6,6 +6,7 @@ use App\Domain\Chat\ChatSettings;
 use App\Domain\Chat\CostGuard;
 use App\Models\Chat\Unanswered;
 use App\Models\Chat\Usage;
+use App\Models\Setting;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
@@ -66,7 +67,7 @@ class ChatProviderTest extends ChatTestCase
         Http::fake();
         $this->assertTrue($this->ask('Este montajul inclus?', self::PM)->json('answered'));
         Http::assertNothingSent();
-        $this->assertNull(\App\Models\Setting::where('key', 'like', '%api_key%')->first());
+        $this->assertNull(Setting::where('key', 'like', '%api_key%')->first());
     }
 
     public function test_provider_outage_falls_back_to_local_and_contact_stays_available(): void

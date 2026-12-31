@@ -7,12 +7,12 @@
             "en": ""
         },
         "title": {
-            "ro": "Cine suntem?",
-            "en": "Who are we?"
+            "ro": "PODREG | CASE DE LEMN | CABANE | FOISOARE – Cabane si case din lemn",
+            "en": "PODREG | CASE DE LEMN | CABANE | FOISOARE – Cabane si case din lemn"
         },
         "summary": {
-            "ro": "Podreg este o echipă specializată în construcții din lemn, realizând case din lemn, cabane, foișoare, terase și scări la comandă. Lucrăm cu lemn de calitate și punem accent pe execuții durabile, adaptate fiecărui proiect. Deși avem rădăcini în județul Mureș, realizăm lucrări pentru clienți din toată Europa.",
-            "en": "Podreg is a team specialized in wooden constructions, creating custom-made wooden houses, cabins, gazebos, terraces and stairs. We work with quality wood and emphasize sustainable executions, adapted to fit each project. Although we are based Mureș county, we carry out work for clients from all over Europe."
+            "ro": null,
+            "en": null
         },
         "blocks": {
             "ro": [
@@ -797,10 +797,10 @@
             "ro": "404-page"
         },
         "title": {
-            "ro": "404"
+            "ro": "404 Pagină inexistentă"
         },
         "summary": {
-            "ro": "We're sorry, but something went wrong."
+            "ro": null
         },
         "blocks": {
             "ro": [
@@ -2378,10 +2378,10 @@
             "ro": "our-clients"
         },
         "title": {
-            "ro": "Check our best clients & partners"
+            "ro": "Our Clients"
         },
         "summary": {
-            "ro": "Adipiscing elit, sed do euismod tempor incidunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitacion ullamco."
+            "ro": null
         },
         "blocks": {
             "ro": [
@@ -3421,10 +3421,10 @@
             "ro": "service-plus"
         },
         "title": {
-            "ro": "Dear Customers,"
+            "ro": "Service Plus"
         },
         "summary": {
-            "ro": "Our primary goal is developing a secure and customizable theme framework that meets the needs of the end user. Therefore, our customers are able to create websites using our templates as easy as 1-2-3! This process requires minimum knowledge of WordPress and coding, and extended documentation and our Support Team is always at your service. However, we ask you to keep in mind that sometimes issues "
+            "ro": null
         },
         "blocks": {
             "ro": [

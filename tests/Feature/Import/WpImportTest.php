@@ -119,8 +119,19 @@ class WpImportTest extends TestCase
         $this->assertSame('MODEL TEST', $item->title['ro']);
         $this->assertSame('cabin', $item->construction_type->value);
         $this->assertSame('executed_project', $item->delivery_stage->value);
-        $this->assertNull($item->area_built_m2, 'Specificațiile necunoscute rămân NULL.');
+        $this->assertNull($item->area_gross_m2, 'Specificațiile necunoscute rămân NULL.');
         $this->assertSame(Category::where('source_key', 'wp:/cabane-case-lemn/')->value('id'), $item->category_id);
+        // titlul categoriei = titlul real al paginii de categorie, nu H1-ul primului produs listat
+        $category = Category::where('source_key', 'wp:/cabane-case-lemn/')->firstOrFail();
+        $this->assertSame('Cabane și case din lemn', $category->title['ro']);
+        $this->assertNull($category->summary['ro'] ?? null, 'Primul paragraf al unui produs nu devine rezumatul categoriei.');
+        // fișa tehnică: doar valorile etichetate explicit, cu textul exact ca sursă
+        $this->assertEquals(50.0, (float) $item->area_built_m2);
+        $this->assertSame(1, $item->levels);
+        $this->assertNull($item->area_useful_m2);
+        $this->assertNull($item->dimensions, '„amprenta la sol de 7,00 × 7,00 m” nu este un rând etichetat.');
+        $this->assertSame(['source' => 'https://legacy.test/cabane-case-lemn/model-test/', 'text' => 'Suprafață construită: 50 m²', 'via' => 'import', 'checked_at' => null], $item->spec_sources['area_built_m2']);
+        $this->assertSame('none', $item->price_display);
 
         // model la rădăcina site-ului: categoria vine din meniu, calea se păstrează
         $root = CatalogItem::where('source_key', 'wp:/cabana-radacina/')->firstOrFail();
@@ -444,6 +455,21 @@ class WpImportTest extends TestCase
         $this->assertSame(0, Revision::where('kind', 'editorial_proposal')->count());
         $this->assertSame($before['items'], CatalogItem::count());
         $this->assertSame($before['media'], Media::count());
+
+        // câmpurile care nu vin de pe site (decizii comerciale, valori confirmate local, preț aprobat) supraviețuiesc reîncărcării
+        $loaded->forceFill(['price_display' => 'public', 'configurator_enabled' => true, 'sku' => 'SKU-LOCAL', 'delivery_stage' => 'kit', 'area_built_m2' => 51.5, 'area_useful_m2' => 44,
+            'spec_sources' => ['area_built_m2' => ['source' => 'măsurătoare', 'checked_at' => '2026-12-01']]])->save();
+        $approved = Price::create(['priceable_type' => $loaded->getMorphClass(), 'priceable_id' => $loaded->id, 'kind' => 'from', 'amount_minor' => 4487500, 'currency' => 'EUR', 'vat_mode' => 'excluded',
+            'is_from' => true, 'is_public' => true, 'approval_status' => 'approved', 'raw_source_value' => '44,875 Euro*', 'source' => 'https://legacy.test/cabane-case-lemn/model-test/']);
+        $this->artisan('podreg:import:load-snapshot', ['--dir' => $dir])->assertSuccessful();
+        $kept = $loaded->fresh();
+        $this->assertSame(['public', true, 'SKU-LOCAL', 'kit'], [$kept->price_display, $kept->configurator_enabled, $kept->sku, $kept->delivery_stage->value]);
+        $this->assertEquals([51.5, 44.0], [(float) $kept->area_built_m2, (float) $kept->area_useful_m2], 'Valoarea confirmată local nu e înlocuită, iar NULL din snapshot nu șterge nimic.');
+        $this->assertSame('măsurătoare', $kept->spec_sources['area_built_m2']['source']);
+        $this->assertSame(1, $kept->levels, 'Câmpul necompletat local se ia de pe site.');
+        $this->assertNotNull(Price::find($approved->id), 'Prețul aprobat nu se șterge.');
+        $this->assertSame(1, Price::where('priceable_id', $kept->id)->where('approval_status', 'draft')->count());
+        $this->assertStringContainsString('44,875 Euro*', json_encode(collect($kept->blocks['ro'])->firstWhere('type', 'price_note')), 'Blocul cu șirul exact al prețului rămâne în conținut.');
 
         $this->artisan('podreg:import:load-snapshot', ['--dir' => $dir, '--as-draft' => true])->assertSuccessful();
         $this->assertSame(0, CatalogItem::where('status', 'published')->count());

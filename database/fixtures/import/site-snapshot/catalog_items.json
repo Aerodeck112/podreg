@@ -247,12 +247,12 @@
                 }
             }
         },
-        "area_useful_m2": null,
-        "area_built_m2": null,
+        "area_useful_m2": 51.25,
+        "area_built_m2": 57.75,
         "area_gross_m2": null,
-        "area_terrace_m2": null,
-        "terrace_is_optional": null,
-        "levels": null,
+        "area_terrace_m2": 16.5,
+        "terrace_is_optional": 1,
+        "levels": 1,
         "rooms": null,
         "dimensions": null,
         "wood_species": null,
@@ -276,6 +276,36 @@
             "_import": {
                 "source": "https://podreg.ro/cabana-comandau/",
                 "note": "Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.",
+                "checked_at": null
+            },
+            "area_built_m2": {
+                "source": "https://podreg.ro/cabana-comandau/",
+                "text": "Suprafață construită: 57,75 m²",
+                "via": "import",
+                "checked_at": null
+            },
+            "area_useful_m2": {
+                "source": "https://podreg.ro/cabana-comandau/",
+                "text": "Suprafață utilă: 51,25 m²",
+                "via": "import",
+                "checked_at": null
+            },
+            "levels": {
+                "source": "https://podreg.ro/cabana-comandau/",
+                "text": "Regim de înălțime: parter, un singur nivel",
+                "via": "import",
+                "checked_at": null
+            },
+            "area_terrace_m2": {
+                "source": "https://podreg.ro/cabana-comandau/",
+                "text": "Terasă acoperită opțională: 16,50 m², neinclusă în prețul afișat",
+                "via": "import",
+                "checked_at": null
+            },
+            "terrace_is_optional": {
+                "source": "https://podreg.ro/cabana-comandau/",
+                "text": "Terasă acoperită opțională: 16,50 m², neinclusă în prețul afișat",
+                "via": "import",
                 "checked_at": null
             }
         },
@@ -503,11 +533,11 @@
             }
         },
         "area_useful_m2": null,
-        "area_built_m2": null,
+        "area_built_m2": 63.25,
         "area_gross_m2": null,
-        "area_terrace_m2": null,
-        "terrace_is_optional": null,
-        "levels": null,
+        "area_terrace_m2": 8.17,
+        "terrace_is_optional": 0,
+        "levels": 2,
         "rooms": null,
         "dimensions": null,
         "wood_species": null,
@@ -531,6 +561,30 @@
             "_import": {
                 "source": "https://podreg.ro/cabane-case-lemn/cabana-apuseni-zakopane/",
                 "note": "Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.",
+                "checked_at": null
+            },
+            "area_built_m2": {
+                "source": "https://podreg.ro/cabane-case-lemn/cabana-apuseni-zakopane/",
+                "text": "Suprafață construită: 63,25 m²",
+                "via": "import",
+                "checked_at": null
+            },
+            "levels": {
+                "source": "https://podreg.ro/cabane-case-lemn/cabana-apuseni-zakopane/",
+                "text": "Etaje: parter + etaj",
+                "via": "import",
+                "checked_at": null
+            },
+            "area_terrace_m2": {
+                "source": "https://podreg.ro/cabane-case-lemn/cabana-apuseni-zakopane/",
+                "text": "Terasă acoperită: 8,17 m²",
+                "via": "import",
+                "checked_at": null
+            },
+            "terrace_is_optional": {
+                "source": "https://podreg.ro/cabane-case-lemn/cabana-apuseni-zakopane/",
+                "text": "Terasă acoperită: 8,17 m²",
+                "via": "import",
                 "checked_at": null
             }
         },
@@ -769,11 +823,11 @@
             }
         },
         "area_useful_m2": null,
-        "area_built_m2": null,
+        "area_built_m2": 38.73,
         "area_gross_m2": null,
         "area_terrace_m2": null,
         "terrace_is_optional": null,
-        "levels": null,
+        "levels": 1,
         "rooms": null,
         "dimensions": null,
         "wood_species": null,
@@ -797,6 +851,18 @@
             "_import": {
                 "source": "https://podreg.ro/cabane-case-lemn/cabana-enchastrayes/",
                 "note": "Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.",
+                "checked_at": null
+            },
+            "area_built_m2": {
+                "source": "https://podreg.ro/cabane-case-lemn/cabana-enchastrayes/",
+                "text": "Suprafață construită: 38,73 m²",
+                "via": "import",
+                "checked_at": null
+            },
+            "levels": {
+                "source": "https://podreg.ro/cabane-case-lemn/cabana-enchastrayes/",
+                "text": "Regim de înălțime: un singur nivel",
+                "via": "import",
                 "checked_at": null
             }
         },
@@ -1451,13 +1517,13 @@
             }
         },
         "area_useful_m2": null,
-        "area_built_m2": null,
+        "area_built_m2": 58.95,
         "area_gross_m2": null,
         "area_terrace_m2": null,
         "terrace_is_optional": null,
         "levels": null,
         "rooms": null,
-        "dimensions": null,
+        "dimensions": "7,52 × 7,84 m",
         "wood_species": null,
         "wood_sections": null,
         "walls": null,
@@ -1479,6 +1545,18 @@
             "_import": {
                 "source": "https://podreg.ro/cabane-case-lemn/cabana-ibanesti/",
                 "note": "Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.",
+                "checked_at": null
+            },
+            "area_built_m2": {
+                "source": "https://podreg.ro/cabane-case-lemn/cabana-ibanesti/",
+                "text": "Suprafață construită: 58,95 m²",
+                "via": "import",
+                "checked_at": null
+            },
+            "dimensions": {
+                "source": "https://podreg.ro/cabane-case-lemn/cabana-ibanesti/",
+                "text": "Dimensiuni exterioare: 7,52 × 7,84 m",
+                "via": "import",
                 "checked_at": null
             }
         },
@@ -1819,7 +1897,7 @@
             }
         },
         "area_useful_m2": null,
-        "area_built_m2": null,
+        "area_built_m2": 173.54,
         "area_gross_m2": null,
         "area_terrace_m2": null,
         "terrace_is_optional": null,
@@ -1847,6 +1925,12 @@
             "_import": {
                 "source": "https://podreg.ro/cabane-case-lemn/cabana-les-thuiles/",
                 "note": "Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.",
+                "checked_at": null
+            },
+            "area_built_m2": {
+                "source": "https://podreg.ro/cabane-case-lemn/cabana-les-thuiles/",
+                "text": "Suprafață construită: 173,54 m²",
+                "via": "import",
                 "checked_at": null
             }
         },
@@ -2155,7 +2239,7 @@
             }
         },
         "area_useful_m2": null,
-        "area_built_m2": null,
+        "area_built_m2": 81.86,
         "area_gross_m2": null,
         "area_terrace_m2": null,
         "terrace_is_optional": null,
@@ -2183,6 +2267,12 @@
             "_import": {
                 "source": "https://podreg.ro/cabane-case-lemn/cabana-pont-de-fosse/",
                 "note": "Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.",
+                "checked_at": null
+            },
+            "area_built_m2": {
+                "source": "https://podreg.ro/cabane-case-lemn/cabana-pont-de-fosse/",
+                "text": "Suprafață construită: 81,86 m²",
+                "via": "import",
                 "checked_at": null
             }
         },
@@ -2410,7 +2500,7 @@
             }
         },
         "area_useful_m2": null,
-        "area_built_m2": null,
+        "area_built_m2": 92,
         "area_gross_m2": null,
         "area_terrace_m2": null,
         "terrace_is_optional": null,
@@ -2438,6 +2528,12 @@
             "_import": {
                 "source": "https://podreg.ro/cabane-case-lemn/cabana-posaga/",
                 "note": "Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.",
+                "checked_at": null
+            },
+            "area_built_m2": {
+                "source": "https://podreg.ro/cabane-case-lemn/cabana-posaga/",
+                "text": "Suprafață construită: 92 m²",
+                "via": "import",
                 "checked_at": null
             }
         },
@@ -2741,10 +2837,10 @@
             }
         },
         "area_useful_m2": null,
-        "area_built_m2": null,
+        "area_built_m2": 120.12,
         "area_gross_m2": null,
-        "area_terrace_m2": null,
-        "terrace_is_optional": null,
+        "area_terrace_m2": 47.32,
+        "terrace_is_optional": 0,
         "levels": null,
         "rooms": null,
         "dimensions": null,
@@ -2769,6 +2865,24 @@
             "_import": {
                 "source": "https://podreg.ro/cabane-case-lemn/cabana-saint-denis/",
                 "note": "Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.",
+                "checked_at": null
+            },
+            "area_built_m2": {
+                "source": "https://podreg.ro/cabane-case-lemn/cabana-saint-denis/",
+                "text": "Suprafata construita: 120,12 m2",
+                "via": "import",
+                "checked_at": null
+            },
+            "area_terrace_m2": {
+                "source": "https://podreg.ro/cabane-case-lemn/cabana-saint-denis/",
+                "text": "Terasa acoperita: 47,32 m2",
+                "via": "import",
+                "checked_at": null
+            },
+            "terrace_is_optional": {
+                "source": "https://podreg.ro/cabane-case-lemn/cabana-saint-denis/",
+                "text": "Terasa acoperita: 47,32 m2",
+                "via": "import",
                 "checked_at": null
             }
         },
@@ -3099,7 +3213,7 @@
             }
         },
         "area_useful_m2": null,
-        "area_built_m2": null,
+        "area_built_m2": 103.25,
         "area_gross_m2": null,
         "area_terrace_m2": null,
         "terrace_is_optional": null,
@@ -3127,6 +3241,12 @@
             "_import": {
                 "source": "https://podreg.ro/cabane-case-lemn/cabana-valea-doftanei/",
                 "note": "Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.",
+                "checked_at": null
+            },
+            "area_built_m2": {
+                "source": "https://podreg.ro/cabane-case-lemn/cabana-valea-doftanei/",
+                "text": "Suprafață construită la sol: 103,25 m²",
+                "via": "import",
                 "checked_at": null
             }
         },
@@ -3416,11 +3536,11 @@
             }
         },
         "area_useful_m2": null,
-        "area_built_m2": null,
+        "area_built_m2": 110.16,
         "area_gross_m2": null,
         "area_terrace_m2": null,
         "terrace_is_optional": null,
-        "levels": null,
+        "levels": 1,
         "rooms": null,
         "dimensions": null,
         "wood_species": null,
@@ -3444,6 +3564,18 @@
             "_import": {
                 "source": "https://podreg.ro/cabane-case-lemn/casa-carcassonne/",
                 "note": "Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.",
+                "checked_at": null
+            },
+            "area_built_m2": {
+                "source": "https://podreg.ro/cabane-case-lemn/casa-carcassonne/",
+                "text": "Suprafata construita: 110,16 m2",
+                "via": "import",
+                "checked_at": null
+            },
+            "levels": {
+                "source": "https://podreg.ro/cabane-case-lemn/casa-carcassonne/",
+                "text": "Etaje: pe un nivel",
+                "via": "import",
                 "checked_at": null
             }
         },
@@ -3864,7 +3996,7 @@
         "area_gross_m2": null,
         "area_terrace_m2": null,
         "terrace_is_optional": null,
-        "levels": null,
+        "levels": 1,
         "rooms": null,
         "dimensions": null,
         "wood_species": null,
@@ -3888,6 +4020,12 @@
             "_import": {
                 "source": "https://podreg.ro/cabane-case-lemn/casa-din-lemn-saissac/",
                 "note": "Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.",
+                "checked_at": null
+            },
+            "levels": {
+                "source": "https://podreg.ro/cabane-case-lemn/casa-din-lemn-saissac/",
+                "text": "Etaje: parter",
+                "via": "import",
                 "checked_at": null
             }
         },
@@ -4213,7 +4351,7 @@
             }
         },
         "area_useful_m2": null,
-        "area_built_m2": null,
+        "area_built_m2": 114,
         "area_gross_m2": null,
         "area_terrace_m2": null,
         "terrace_is_optional": null,
@@ -4241,6 +4379,12 @@
             "_import": {
                 "source": "https://podreg.ro/cabane-case-lemn/poiana-marului/",
                 "note": "Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.",
+                "checked_at": null
+            },
+            "area_built_m2": {
+                "source": "https://podreg.ro/cabane-case-lemn/poiana-marului/",
+                "text": "Suprafață construită: 114 m²",
+                "via": "import",
                 "checked_at": null
             }
         },
@@ -5076,11 +5220,11 @@
             }
         },
         "area_useful_m2": null,
-        "area_built_m2": null,
+        "area_built_m2": 32.1,
         "area_gross_m2": null,
         "area_terrace_m2": null,
         "terrace_is_optional": null,
-        "levels": null,
+        "levels": 1,
         "rooms": null,
         "dimensions": null,
         "wood_species": null,
@@ -5104,6 +5248,18 @@
             "_import": {
                 "source": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-cassine/",
                 "note": "Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.",
+                "checked_at": null
+            },
+            "area_built_m2": {
+                "source": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-cassine/",
+                "text": "Suprafață construită la sol: 32,10 m²",
+                "via": "import",
+                "checked_at": null
+            },
+            "levels": {
+                "source": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-cassine/",
+                "text": "Regim de înălțime: Parter",
+                "via": "import",
                 "checked_at": null
             }
         },
@@ -5687,7 +5843,7 @@
         "area_gross_m2": null,
         "area_terrace_m2": null,
         "terrace_is_optional": null,
-        "levels": null,
+        "levels": 1,
         "rooms": null,
         "dimensions": null,
         "wood_species": null,
@@ -5711,6 +5867,12 @@
             "_import": {
                 "source": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-fuste/",
                 "note": "Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.",
+                "checked_at": null
+            },
+            "levels": {
+                "source": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-fuste/",
+                "text": "Etaje: pe un nivel",
+                "via": "import",
                 "checked_at": null
             }
         },
@@ -6179,11 +6341,11 @@
             }
         },
         "area_useful_m2": null,
-        "area_built_m2": null,
+        "area_built_m2": 35.1,
         "area_gross_m2": null,
-        "area_terrace_m2": null,
-        "terrace_is_optional": null,
-        "levels": null,
+        "area_terrace_m2": 16.67,
+        "terrace_is_optional": 1,
+        "levels": 1,
         "rooms": null,
         "dimensions": null,
         "wood_species": null,
@@ -6207,6 +6369,30 @@
             "_import": {
                 "source": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-la-chaup/",
                 "note": "Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.",
+                "checked_at": null
+            },
+            "area_built_m2": {
+                "source": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-la-chaup/",
+                "text": "Suprafata construita: 35,10 m2",
+                "via": "import",
+                "checked_at": null
+            },
+            "levels": {
+                "source": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-la-chaup/",
+                "text": "Etaje: pe un nivel",
+                "via": "import",
+                "checked_at": null
+            },
+            "area_terrace_m2": {
+                "source": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-la-chaup/",
+                "text": "Terasa acoperita (optional): 16,67 m2",
+                "via": "import",
+                "checked_at": null
+            },
+            "terrace_is_optional": {
+                "source": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-la-chaup/",
+                "text": "Terasa acoperita (optional): 16,67 m2",
+                "via": "import",
                 "checked_at": null
             }
         },
@@ -6550,7 +6736,7 @@
             }
         },
         "area_useful_m2": null,
-        "area_built_m2": null,
+        "area_built_m2": 35,
         "area_gross_m2": null,
         "area_terrace_m2": null,
         "terrace_is_optional": null,
@@ -6578,6 +6764,12 @@
             "_import": {
                 "source": "https://podreg.ro/casute-de-lemn/cabana-disney/",
                 "note": "Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.",
+                "checked_at": null
+            },
+            "area_built_m2": {
+                "source": "https://podreg.ro/casute-de-lemn/cabana-disney/",
+                "text": "Suprafață construită la sol: 35 m², fără terasă",
+                "via": "import",
                 "checked_at": null
             }
         },
@@ -7251,7 +7443,7 @@
         "area_gross_m2": null,
         "area_terrace_m2": null,
         "terrace_is_optional": null,
-        "levels": null,
+        "levels": 1,
         "rooms": null,
         "dimensions": null,
         "wood_species": null,
@@ -7275,6 +7467,12 @@
             "_import": {
                 "source": "https://podreg.ro/casute-de-lemn/observator-vanatoare-fancel/",
                 "note": "Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.",
+                "checked_at": null
+            },
+            "levels": {
+                "source": "https://podreg.ro/casute-de-lemn/observator-vanatoare-fancel/",
+                "text": "Etaje: pe un nivel",
+                "via": "import",
                 "checked_at": null
             }
         },
@@ -7483,7 +7681,7 @@
             }
         },
         "area_useful_m2": null,
-        "area_built_m2": null,
+        "area_built_m2": 12,
         "area_gross_m2": null,
         "area_terrace_m2": null,
         "terrace_is_optional": null,
@@ -7511,6 +7709,12 @@
             "_import": {
                 "source": "https://podreg.ro/foisor-gradina-medias/",
                 "note": "Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.",
+                "checked_at": null
+            },
+            "area_built_m2": {
+                "source": "https://podreg.ro/foisor-gradina-medias/",
+                "text": "Suprafata construita: 12 m2",
+                "via": "import",
                 "checked_at": null
             }
         },
@@ -7969,7 +8173,7 @@
             }
         },
         "area_useful_m2": null,
-        "area_built_m2": null,
+        "area_built_m2": 12,
         "area_gross_m2": null,
         "area_terrace_m2": null,
         "terrace_is_optional": null,
@@ -7997,6 +8201,12 @@
             "_import": {
                 "source": "https://podreg.ro/foisor-podreg-model-salard/",
                 "note": "Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.",
+                "checked_at": null
+            },
+            "area_built_m2": {
+                "source": "https://podreg.ro/foisor-podreg-model-salard/",
+                "text": "Suprafata construita: 12 m2",
+                "via": "import",
                 "checked_at": null
             }
         },
@@ -8219,7 +8429,7 @@
             }
         },
         "area_useful_m2": null,
-        "area_built_m2": null,
+        "area_built_m2": 22.4,
         "area_gross_m2": null,
         "area_terrace_m2": null,
         "terrace_is_optional": null,
@@ -8247,6 +8457,12 @@
             "_import": {
                 "source": "https://podreg.ro/foisor-podreg-solovastru/",
                 "note": "Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.",
+                "checked_at": null
+            },
+            "area_built_m2": {
+                "source": "https://podreg.ro/foisor-podreg-solovastru/",
+                "text": "Suprafata construita: 22,40 m2",
+                "via": "import",
                 "checked_at": null
             }
         },
@@ -9392,7 +9608,7 @@
             }
         },
         "area_useful_m2": null,
-        "area_built_m2": null,
+        "area_built_m2": 14,
         "area_gross_m2": null,
         "area_terrace_m2": null,
         "terrace_is_optional": null,
@@ -9420,6 +9636,12 @@
             "_import": {
                 "source": "https://podreg.ro/terasa-budiu/",
                 "note": "Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.",
+                "checked_at": null
+            },
+            "area_built_m2": {
+                "source": "https://podreg.ro/terasa-budiu/",
+                "text": "Suprafata construita: 14 m2",
+                "via": "import",
                 "checked_at": null
             }
         },
@@ -9860,7 +10082,7 @@
             }
         },
         "area_useful_m2": null,
-        "area_built_m2": null,
+        "area_built_m2": 23,
         "area_gross_m2": null,
         "area_terrace_m2": null,
         "terrace_is_optional": null,
@@ -9888,6 +10110,12 @@
             "_import": {
                 "source": "https://podreg.ro/tiny-house-23/",
                 "note": "Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.",
+                "checked_at": null
+            },
+            "area_built_m2": {
+                "source": "https://podreg.ro/tiny-house-23/",
+                "text": "Suprafață construită: 23 m²; suprafața utilă se determină conform planului",
+                "via": "import",
                 "checked_at": null
             }
         },
@@ -10143,13 +10371,13 @@
             }
         },
         "area_useful_m2": null,
-        "area_built_m2": null,
+        "area_built_m2": 22.04,
         "area_gross_m2": null,
         "area_terrace_m2": null,
         "terrace_is_optional": null,
         "levels": null,
         "rooms": null,
-        "dimensions": null,
+        "dimensions": "7,60 × 2,90 m",
         "wood_species": null,
         "wood_sections": null,
         "walls": null,
@@ -10171,6 +10399,18 @@
             "_import": {
                 "source": "https://podreg.ro/tiny-house-caransebes/",
                 "note": "Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.",
+                "checked_at": null
+            },
+            "area_built_m2": {
+                "source": "https://podreg.ro/tiny-house-caransebes/",
+                "text": "Suprafață construită: 22,04 m².",
+                "via": "import",
+                "checked_at": null
+            },
+            "dimensions": {
+                "source": "https://podreg.ro/tiny-house-caransebes/",
+                "text": "Dimensiuni exterioare: 7,60 × 2,90 m.",
+                "via": "import",
                 "checked_at": null
             }
         },

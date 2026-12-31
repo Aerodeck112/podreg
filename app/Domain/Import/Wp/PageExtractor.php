@@ -159,7 +159,9 @@ class PageExtractor
             }
         }
         $plain = $this->plainText($blocks);
-        $title = $this->h1[0] ?? $this->cleanTitle($seo['og']['title'] ?? ($seo['title'] ?? ''));
+        // un singur H1 = titlul paginii; mai multe H1 (pagini de categorie cu H1 pe fiecare produs) → titlul real al paginii din <title>
+        $pageTitle = $this->cleanTitle($seo['title'] ?? '') ?: $this->cleanTitle($seo['og']['title'] ?? '');
+        $title = count($this->h1) === 1 ? $this->h1[0] : ($pageTitle !== '' ? $pageTitle : ($this->h1[0] ?? ''));
         $shortcodes = [];
         if (preg_match_all('/\[\/?[a-z][a-z0-9_-]{2,40}(?:\s[^\]\n]{0,200})?\]/i', $plain, $sm)) {
             $shortcodes = array_values(array_unique($sm[0]));

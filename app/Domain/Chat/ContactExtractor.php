@@ -57,6 +57,8 @@ final class ContactExtractor
     public static function strip(string $text): string
     {
         $text = PiiMasker::mask($text);
+        // și eticheta de lângă dată („telefon 07…”, „my email is …”): nu este un subiect de căutat
+        $text = preg_replace('/(?:\b|(?<=\s))(?:nr\.?|num[aă]rul|telefon(?:ul)?|tel\.?|mobil(?:ul)?|e-?mail(?:ul)?|adresa|phone|number|t[ée]l[ée]phone|courriel|телефон(?:ът)?|имейл(?:ът)?)(?:\s+(?:meu|mea|de\s+telefon|de\s+e-?mail|my|mon|ми)){0,3}\s*(?:e|este|is|est|е)?\s*[:\-–]?\s*(?=\[(?:e-mail|telefon)\])/iu', ' ', $text) ?? $text;
         $text = preg_replace([self::NAME, self::PLACE, '/\[(e-mail|telefon)\]/u'], ' ', $text) ?? $text;
 
         return trim(preg_replace('/\s+/u', ' ', $text) ?? $text);

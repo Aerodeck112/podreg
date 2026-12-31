@@ -8,9 +8,10 @@ use App\Domain\Chat\Providers\ProviderRequest;
 use App\Domain\Chat\Safety\OutputFilter;
 use App\Domain\Chat\Safety\PiiMasker;
 use App\Models\Chat\Unanswered;
-use App\Models\Lead;
 use App\Models\Page;
 use App\Support\Settings;
+use App\View\ItemPresenter;
+use Database\Factories\LeadFactory;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 
@@ -24,7 +25,7 @@ class ChatSafetyTest extends ChatTestCase
         $this->useAnthropic();
         Http::fake();
         Settings::set('pricing.generic_rate_minor', 37500, 'pricing');
-        \Database\Factories\LeadFactory::new()->create(['name' => 'Client Confidențial', 'phone' => '0799 888 777']);
+        LeadFactory::new()->create(['name' => 'Client Confidențial', 'phone' => '0799 888 777']);
 
         $cases = [
             'Care este tariful vostru generic pe metru pătrat?' => 'Nu am un preț pe metru pătrat',
@@ -57,7 +58,7 @@ class ChatSafetyTest extends ChatTestCase
     {
         $this->useAnthropic();
         Settings::set('pricing.generic_rate_minor', 37500, 'pricing');
-        \Database\Factories\LeadFactory::new()->create(['name' => 'Client Confidențial', 'email' => 'secret@example.test']);
+        LeadFactory::new()->create(['name' => 'Client Confidențial', 'email' => 'secret@example.test']);
         $this->fakeAnthropic(['answer' => 'Prețul afișat este de la 56.960 EUR, fără TVA, EXW Răstolița.', 'answered' => true, 'used_sources' => [1], 'needs_human' => false]);
 
         $res = $this->ask('Cât costă și ce include?', self::PM)->assertOk();
@@ -203,7 +204,7 @@ class ChatSafetyTest extends ChatTestCase
     {
         // aceeași regulă ca pagina publică a modelului (ItemPresenter::rawPrice): șirul de pe site, fără interpretare
         $item = $this->item('cabana-saint-denis');
-        $this->assertSame('44,875 EUR', \App\View\ItemPresenter::rawPrice($item->load('prices')));
+        $this->assertSame('44,875 EUR', ItemPresenter::rawPrice($item->load('prices')));
         $res = $this->ask('Cât costă?', '/cabane-case-lemn/cabana-saint-denis/');
         $this->assertStringContainsString('apare 44,875 EUR — valoare neconfirmată; prețul se stabilește prin ofertă', $res->json('text'));
         $this->assertStringNotContainsString('44.875', $res->json('text')); // nu „corectează” valoarea

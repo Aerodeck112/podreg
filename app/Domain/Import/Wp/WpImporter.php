@@ -126,12 +126,14 @@ class WpImporter
 
         if ($map && $map->source_hash === $x['extract_hash'] && $model->exists) {
             // reluare: media care a lipsit la rularea anterioară se reîncearcă, dacă entitatea nu a fost editată local
-            if (($opts['media'] ?? true) && $this->hasMissingMedia($x) && self::localHash($model, $locale) === $map->local_hash) {
+            $this->media->offline = ! ($opts['media'] ?? true);
+            if (((! $this->media->offline && $this->hasMissingMedia($x)) || $this->blocksUnlinked($model, $locale)) && self::localHash($model, $locale) === $map->local_hash) {
                 $model->setT('blocks', $locale, $this->importMedia($model, $x, $locale, $opts));
                 $model->save();
                 $map->update(['local_hash' => self::localHash($model->fresh(), $locale)]);
                 $this->journal->count('media_retried_pages');
             }
+            $this->applySpecs($model, $x, $src, $locale);
             $this->finishSource($src, $model, $class, $locale);
             $this->journal->count('unchanged');
 
@@ -163,14 +165,14 @@ class WpImporter
         }
         $model->save();
 
-        if ($opts['media'] ?? true) {
-            $blocks = $this->importMedia($model, $x, $locale, $opts);
-            $model->setT('blocks', $locale, $blocks);
-            $model->save();
-        }
+        // cu --no-media nu se descarcă nimic, dar blocurile rămân legate de media deja importată
+        $this->media->offline = ! ($opts['media'] ?? true);
+        $model->setT('blocks', $locale, $this->importMedia($model, $x, $locale, $opts));
+        $model->save();
         if ($locale === 'ro' && $model instanceof CatalogItem) {
             $this->prices($model, $x, $src);
         }
+        $this->applySpecs($model, $x, $src, $locale);
         Revision::create(['revisable_type' => $model->getMorphClass(), 'revisable_id' => $model->id, 'kind' => 'original', 'status' => 'applied', 'data' => $original,
             'note' => mb_substr(($map ? 'Reimport (delta) ' : 'Import inițial ').$src->source_key, 0, 255)]);
         $this->saveMap($map, $src, $model, $x['extract_hash'], self::localHash($model->fresh(), $locale));
@@ -180,6 +182,42 @@ class WpImporter
         $this->journal->count($event);
 
         return $event;
+    }
+
+    /**
+     * Completează câmpurile structurate ale fișei tehnice doar din rânduri etichetate explicit în pagina românească.
+     * Nu suprascrie o valoare pusă de altcineva (seed / editor): scrie doar câmpuri goale sau completate anterior tot de import.
+     */
+    private function applySpecs(Model $model, array $x, ImportSource $src, string $locale): void
+    {
+        if ($locale !== 'ro' || ! $model instanceof CatalogItem) {
+            return;
+        }
+        $specs = SpecExtractor::fromText((string) ($x['text'] ?? ''));
+        $sources = (array) $model->spec_sources;
+        $dirty = false;
+        foreach ($specs['values'] as $field => $value) {
+            $ours = ($sources[$field]['via'] ?? null) === 'import';
+            $current = $model->getAttribute($field);
+            $empty = $current === null || ($field === 'terrace_is_optional' && ! isset($sources[$field]));
+            if (! $empty && ! $ours) {
+                continue;
+            }
+            $source = ['source' => $src->url, 'text' => $specs['sources'][$field], 'via' => 'import', 'checked_at' => null];
+            if ($ours && ($sources[$field]['text'] ?? null) === $source['text']) {
+                continue; // deja completat din același rând
+            }
+            $model->setAttribute($field, $value);
+            $sources[$field] = $source;
+            $dirty = true;
+        }
+        if ($dirty) {
+            $model->spec_sources = $sources;
+            $model->timestamps = false;
+            $model->save();
+            $model->timestamps = true;
+            $this->journal->count('specs_filled');
+        }
     }
 
     private function findExisting(array $class, string $roKey, string $key): ?Model
@@ -216,7 +254,7 @@ class WpImporter
                 'price_display' => 'none',
                 'configurator_enabled' => false,
                 'position' => (int) ($src->meta['csv_id'] ?? 0) ?: (int) $src->id,
-                'spec_sources' => ['_import' => ['source' => $src->url, 'note' => 'Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice NU au fost deduse automat.', 'checked_at' => null]],
+                'spec_sources' => ['_import' => ['source' => $src->url, 'note' => 'Tipul construcției dedus din URL; stadiul livrării implicit (de confirmat); specificațiile numerice se completează doar din rânduri etichetate explicit în pagină (vezi sursa fiecărui câmp), nimic dedus.', 'checked_at' => null]],
             ]);
         }
 
@@ -228,7 +266,8 @@ class WpImporter
     {
         $title = $x['title'] ?: ($x['seo']['og']['title'] ?? $class['slug']);
         $summary = null;
-        foreach ($x['blocks'] as $b) {
+        // pagină cu mai multe H1 (listă de produse): primul paragraf aparține primului produs, nu paginii → fără rezumat
+        foreach (count($x['h1'] ?? []) > 1 ? [] : $x['blocks'] as $b) {
             if ($b['type'] === 'rich_text' && ($b['html'] ?? '') !== '') {
                 $summary = mb_substr(trim(html_entity_decode(strip_tags(preg_replace('#</p>.*#s', '', $b['html'])), ENT_QUOTES | ENT_HTML5, 'UTF-8')), 0, 400);
                 if (mb_strlen($summary) > 40) {
@@ -353,6 +392,21 @@ class WpImporter
         }
 
         return $blocks;
+    }
+
+    /** Blocurile salvate au imagini nelegate (fără media_id) deși fișierul există deja în bibliotecă? */
+    private function blocksUnlinked(Model $model, string $locale): bool
+    {
+        $keys = [];
+        foreach ((array) (($model->blocks ?? [])[$locale] ?? []) as $b) {
+            foreach (($b['type'] ?? '') === 'gallery' ? ($b['images'] ?? []) : [] as $i) {
+                if (empty($i['media_id']) && ! empty($i['media_key'])) {
+                    $keys[] = $i['media_key'];
+                }
+            }
+        }
+
+        return $keys && (Media::whereIn('source_key', $keys)->exists() || ImportSource::whereIn('source_key', $keys)->where('state', 'imported')->whereNotNull('entity_id')->exists());
     }
 
     private function hasMissingMedia(array $x): bool

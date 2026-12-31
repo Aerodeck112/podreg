@@ -4,6 +4,7 @@ namespace App\Domain\Chat\Knowledge;
 
 use App\Domain\Chat\ChatSettings;
 use App\Domain\Seo\Urls;
+use App\Domain\Shop\ShopUrl;
 use App\Models\CatalogItem;
 use App\Models\Category;
 use App\Models\Chat\KnowledgeChunk;
@@ -148,14 +149,13 @@ class Indexer
                 $subject = $m->subject_type ? $m->subject : null;
                 if ($m->subject_type && (! $subject || ! method_exists($subject, 'isPublishedIn') || ! $subject->isPublishedIn($locale))) {
                     return false; // întrebare legată de un model nepublicat: nu se folosește
-
                 }
 
-                return true;
+                return ! $this->pathExcluded($this->url($type, $m, $locale));
             case 'sku':
                 $readiness = 'App\Domain\Shop\SkuReadiness';
 
-                return class_exists($readiness) && app($readiness)->pageVisible($m, $locale);
+                return class_exists($readiness) && app($readiness)->pageVisible($m, $locale) && ! $this->pathExcluded($this->url($type, $m, $locale));
             default:
                 return $m->isPublishedIn($locale) && ! $this->pathExcluded($this->url($type, $m, $locale));
         }
@@ -166,7 +166,7 @@ class Indexer
         try {
             return match ($type) {
                 'faq' => $m->subject_type && $m->subject ? Urls::url($m->subject, $locale) : null,
-                'sku' => class_exists('App\Domain\Shop\ShopUrl') ? (parse_url((string) \App\Domain\Shop\ShopUrl::product($locale), PHP_URL_PATH) ?: null) : null,
+                'sku' => class_exists('App\Domain\Shop\ShopUrl') ? (parse_url((string) ShopUrl::product($locale), PHP_URL_PATH) ?: null) : null,
                 default => Urls::url($m, $locale),
             };
         } catch (\Throwable) {
@@ -413,7 +413,7 @@ class Indexer
         }
         $path = '/'.trim((string) parse_url($url, PHP_URL_PATH), '/').'/';
         foreach (ChatSettings::list('exclusions.paths') as $p) {
-            $p = '/'.trim($p, '/').'/';
+            $p = '/'.trim(rtrim($p, '*'), '/').'/'; // „/blog/*” și „/blog/” înseamnă același lucru: tot ce începe așa
             if ($p !== '//' && (str_starts_with($path, $p) || str_contains($path, $p))) {
                 return true;
             }

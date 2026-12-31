@@ -4812,16 +4812,6 @@
     {
         "entity_type": "App\\Models\\Page",
         "entity_key": "wp:/",
-        "media_key": "wpmedia:/wp-content/uploads/2024/09/Case-Lemn-4.png",
-        "collection": "gallery",
-        "position": 9,
-        "meta": {
-            "import": true
-        }
-    },
-    {
-        "entity_type": "App\\Models\\Page",
-        "entity_key": "wp:/",
         "media_key": "wpmedia:/wp-content/uploads/2026/04/podreg_case_Lemn_transilvania_2019-12.jpg",
         "collection": "hero",
         "position": 0,

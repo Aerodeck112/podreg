@@ -418,7 +418,7 @@ class ChatEngine
     private function unanswered(Conversation $c, string $text, string $reason): void
     {
         $q = mb_substr(PiiMasker::maskKnown($text, $this->piiLabels($c)), 0, 500);
-        $hash = sha1($c->locale.'|'.implode(' ', Knowledge\Tokenizer::tokens($q, $c->locale)));
+        $hash = sha1($c->locale.'|'.implode(' ', Tokenizer::tokens($q, $c->locale)));
         $row = Unanswered::firstOrNew(['locale' => $c->locale, 'hash' => $hash]);
         $row->fill(['question' => $q, 'catalog_item_id' => $c->catalog_item_id, 'reason' => $reason, 'times' => $row->exists ? $row->times + 1 : 1, 'last_asked_at' => now(), 'resolved_at' => null])->save();
     }

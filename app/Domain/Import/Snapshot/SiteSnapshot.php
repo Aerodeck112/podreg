@@ -17,6 +17,13 @@ final class SiteSnapshot
 
     private const ENTITY_TABLES = ['App\\Models\\Category' => 'categories', 'App\\Models\\CatalogItem' => 'catalog_items', 'App\\Models\\Page' => 'pages'];
 
+    /** Câmpuri ale unui model care nu provin de pe site: nu se suprascriu la încărcare dacă entitatea există deja. */
+    public const LOCAL_ITEM_FIELDS = ['price_display', 'configurator_enabled', 'package_id', 'sku', 'is_featured', 'position', 'delivery_stage', 'construction_type', 'template',
+        'includes', 'excludes', 'conditions', 'delivery', 'publish_at', 'unpublish_at'];
+
+    public const SPEC_FIELDS = ['area_useful_m2', 'area_built_m2', 'area_gross_m2', 'area_terrace_m2', 'terrace_is_optional', 'levels', 'rooms', 'dimensions', 'wood_species', 'wood_sections',
+        'walls', 'insulation', 'joinery', 'finishes', 'destination', 'project_year', 'project_country', 'project_location', 'location_verified', 'lat', 'lng'];
+
     private const REDIRECT_NOTE = 'Preluat din redirectul existent pe site-ul vechi (import).';
 
     public static function defaultDir(): string
@@ -168,6 +175,9 @@ final class SiteSnapshot
             unset($row['category_key'], $row['category_code']);
             $row['blocks'] = $remap($row['blocks'] ?? null);
             $existing = DB::table('catalog_items')->where('source_key', $row['source_key'])->value('id') ?? DB::table('catalog_items')->where('code', $row['code'])->value('id');
+            if ($existing) {
+                $row = $this->keepLocalItemFields($row, DB::table('catalog_items')->where('id', $existing)->first());
+            }
             $ids['App\\Models\\CatalogItem'][$row['source_key']] = $this->upsert('catalog_items', $existing, $publish($row) + ['deleted_at' => null], $now, $stats);
         }
         foreach ($read('pages') as $row) {
@@ -180,7 +190,9 @@ final class SiteSnapshot
         foreach ($ids as $type => $byKey) {
             foreach (array_chunk(array_values($byKey), 200) as $chunk) {
                 DB::table('mediables')->where('mediable_type', $type)->whereIn('mediable_id', $chunk)->where('meta', 'like', '%"import"%')->delete();
-                DB::table('prices')->where('priceable_type', $type)->whereIn('priceable_id', $chunk)->whereNotNull('raw_source_value')->where('source', 'like', 'http%')->delete();
+                // doar ciornele de preț provenite din import; un preț aprobat sau public nu se atinge niciodată
+                DB::table('prices')->where('priceable_type', $type)->whereIn('priceable_id', $chunk)->whereNotNull('raw_source_value')->where('source', 'like', 'http%')
+                    ->where('approval_status', 'draft')->where('is_public', false)->delete();
             }
         }
         foreach ($read('mediables') as $row) {
@@ -243,6 +255,27 @@ final class SiteSnapshot
         }
 
         return $stats;
+    }
+
+    /**
+     * Entitate deja existentă (seed / pilot / CMS): conținutul de pe site se actualizează, dar câmpurile care NU vin de pe site
+     * (decizii comerciale și clasificări confirmate local) rămân cum sunt; o valoare tehnică existentă nu se șterge cu NULL.
+     */
+    private function keepLocalItemFields(array $row, object $existing): array
+    {
+        foreach (self::LOCAL_ITEM_FIELDS as $field) {
+            unset($row[$field]);
+        }
+        $sources = json_decode((string) ($existing->spec_sources ?? ''), true) ?: [];
+        foreach (self::SPEC_FIELDS as $field) {
+            $localValue = ($existing->$field ?? null) !== null && ($sources[$field]['via'] ?? null) !== 'import';
+            if ($localValue || ! isset($row[$field])) {
+                unset($row[$field], $row['spec_sources'][$field]); // valoarea locală (sau lipsa uneia din snapshot) nu se suprascrie
+            }
+        }
+        $row['spec_sources'] = array_merge($sources, array_intersect_key((array) ($row['spec_sources'] ?? []), array_flip(self::SPEC_FIELDS)));
+
+        return $row;
     }
 
     private function upsert(string $table, ?int $existingId, array $row, string $now, array &$stats, bool $count = true): int

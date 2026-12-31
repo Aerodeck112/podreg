@@ -8,7 +8,7 @@
         "canonical": "https://podreg.ro/",
         "redirect_to": null,
         "content_hash": "ac4dcc63c79211653ad0041938042fb45d3a371e8ebecc596cd8beaad1d7981a",
-        "extract_hash": "5000098f5ca5acd7c9b8056e5502f5ee6de779dd66f7480e6e09c5f91df669ce",
+        "extract_hash": "47d462d6953b2f3a25cf711ef1c268e40edbf0db7d18a8e47f8d48f341854b42",
         "fetched_at": "2026-12-30 18:42:40",
         "exception_reason": null,
         "exception_kind": null,
@@ -31,8 +31,8 @@
         ],
         "entity_type": "App\\Models\\Page",
         "entity_key": "wp:/",
-        "map_source_hash": "5000098f5ca5acd7c9b8056e5502f5ee6de779dd66f7480e6e09c5f91df669ce",
-        "map_local_hash": "9052680fafcb712f772bce30fb2eacaf4dc53cadf2ce1700c207f4c8c803f340"
+        "map_source_hash": "47d462d6953b2f3a25cf711ef1c268e40edbf0db7d18a8e47f8d48f341854b42",
+        "map_local_hash": "47fd9a128f3887fb884787513367916191e6c2721652d5f2ab1e7912fb161fb1"
     },
     {
         "source_key": "wp:/404-page/",
@@ -43,7 +43,7 @@
         "canonical": "https://podreg.ro/404-page/",
         "redirect_to": null,
         "content_hash": "af0ce74dbdf63cf03f1dd4e4473f50c93e4a28a8334b834253cc0d28b62d2f1e",
-        "extract_hash": "42559f2a5000ce8da04f1a58a6ea682665ecbaf338039553270a71b2c14d82b1",
+        "extract_hash": "c2bc3676ca6619ff7a42d6c00dddcef8d9e44b4dc0ab923b7f03ea01a66c795b",
         "fetched_at": "2026-12-30 18:17:30",
         "exception_reason": null,
         "exception_kind": null,
@@ -58,8 +58,8 @@
         ],
         "entity_type": "App\\Models\\Page",
         "entity_key": "wp:/404-page/",
-        "map_source_hash": "42559f2a5000ce8da04f1a58a6ea682665ecbaf338039553270a71b2c14d82b1",
-        "map_local_hash": "db3f560afc6970fa33eeb84fc01b5223615569b8c7d94d72f1bc3c9157ad2427"
+        "map_source_hash": "c2bc3676ca6619ff7a42d6c00dddcef8d9e44b4dc0ab923b7f03ea01a66c795b",
+        "map_local_hash": "68bc1d190dbd705ac2cd01393843669df42b9211229a533fdff95f8edbc722e4"
     },
     {
         "source_key": "wp:/cabana-comandau/",
@@ -100,7 +100,7 @@
         "canonical": "https://podreg.ro/cabane-case-lemn/",
         "redirect_to": null,
         "content_hash": "b0e606ee59c00b4f9896108f68c3a6dc595281dc8b2e566b42d21c0e1676d55b",
-        "extract_hash": "5bd4fa3b725bc08c72661f69c723e399908d5a9e0dab8863ae480d17f27136ae",
+        "extract_hash": "90f282bc726fa72e340743b8aee27dd82f14344334328ada4caa4526b35cb47c",
         "fetched_at": "2026-12-30 18:42:42",
         "exception_reason": null,
         "exception_kind": null,
@@ -120,8 +120,8 @@
         ],
         "entity_type": "App\\Models\\Category",
         "entity_key": "wp:/cabane-case-lemn/",
-        "map_source_hash": "5bd4fa3b725bc08c72661f69c723e399908d5a9e0dab8863ae480d17f27136ae",
-        "map_local_hash": "d0bc715e5fe0db7b2a6e4737b0cf48bb055a619bd6ba43be407be59644504d8a"
+        "map_source_hash": "90f282bc726fa72e340743b8aee27dd82f14344334328ada4caa4526b35cb47c",
+        "map_local_hash": "ac838af3d68c7e40659529e4014dfbd563d8cee412148bdeeee63ed01564f6d2"
     },
     {
         "source_key": "wp:/cabane-case-lemn/cabana-apuseni-zakopane/",
@@ -479,7 +479,7 @@
         "canonical": "https://podreg.ro/casute-de-lemn/",
         "redirect_to": null,
         "content_hash": "27de92cdb9a11bce5fa687597de22b724b02b518d1ce7f199f75d406599a2485",
-        "extract_hash": "dc6a54fc8056ff266a2ce4b7ff383bde5117864015931afef35064d8d6bb1839",
+        "extract_hash": "1d8cce3dbca994687415bf50cda8583e7310b85d83da220d10f2a5d4d404688a",
         "fetched_at": "2026-12-30 18:16:46",
         "exception_reason": null,
         "exception_kind": null,
@@ -499,8 +499,8 @@
         ],
         "entity_type": "App\\Models\\Category",
         "entity_key": "wp:/casute-de-lemn/",
-        "map_source_hash": "dc6a54fc8056ff266a2ce4b7ff383bde5117864015931afef35064d8d6bb1839",
-        "map_local_hash": "a7dd9822a5103b1cd048e6fc6c90af68ac7aa598b60ddc7ae02e55584d5e3a03"
+        "map_source_hash": "1d8cce3dbca994687415bf50cda8583e7310b85d83da220d10f2a5d4d404688a",
+        "map_local_hash": "c2fe9ec350f0d1a789cbaa69450768f014e177cff54f7d4f806622e1fc3d9b64"
     },
     {
         "source_key": "wp:/casute-de-lemn/cabana-din-lemn-masiv-model-cahute/",
@@ -889,7 +889,7 @@
         "canonical": "https://podreg.ro/en/",
         "redirect_to": null,
         "content_hash": "8997d486e8d8eda15672f2dbc11bdcd324286ff5e715d61e6f41b81f6c60f8c5",
-        "extract_hash": "9fbf89ac08708a7a917238504f6d4635d5dd4431169863db9c32d0ae81c4bc50",
+        "extract_hash": "e62691fcb49fea1f8dd2384fbf8e59830b0b1f60bbf92f26735a3ad4bcd11b73",
         "fetched_at": "2026-12-30 18:18:00",
         "exception_reason": null,
         "exception_kind": null,
@@ -912,8 +912,8 @@
         ],
         "entity_type": "App\\Models\\Page",
         "entity_key": "wp:/",
-        "map_source_hash": "9fbf89ac08708a7a917238504f6d4635d5dd4431169863db9c32d0ae81c4bc50",
-        "map_local_hash": "3615ec6be15ffa0a13550fa46161c8d55db2b80293379aab10211fbcf337f6d9"
+        "map_source_hash": "e62691fcb49fea1f8dd2384fbf8e59830b0b1f60bbf92f26735a3ad4bcd11b73",
+        "map_local_hash": "c2e5d99ad6c0b0e5ba684c0b1e298dcdf4f5cfdb0cb5121b848573515cf08f1e"
     },
     {
         "source_key": "wp:/en/404-page/",
@@ -975,7 +975,7 @@
         "canonical": "https://podreg.ro/en/cabane-case-lemn/",
         "redirect_to": null,
         "content_hash": "fb0e984c546b135d94412f6ede00694e45575bc46fd74d0aff88e14e78b561f8",
-        "extract_hash": "01d0bd56fb99e82efdaf07ca3501c3ef722ebec6d105445abf0af8bc4adb5da1",
+        "extract_hash": "4dfa3247a7eb2b2a56780b9c63e65603718051f05ece9e91024a7422dbc79837",
         "fetched_at": "2026-12-30 18:18:02",
         "exception_reason": null,
         "exception_kind": null,
@@ -991,8 +991,8 @@
         ],
         "entity_type": "App\\Models\\Category",
         "entity_key": "wp:/cabane-case-lemn/",
-        "map_source_hash": "01d0bd56fb99e82efdaf07ca3501c3ef722ebec6d105445abf0af8bc4adb5da1",
-        "map_local_hash": "ba63bd0ebc72a8701ccd36be3fd924f83b79fe5c02fcb93ae379c79c5d02cfe6"
+        "map_source_hash": "4dfa3247a7eb2b2a56780b9c63e65603718051f05ece9e91024a7422dbc79837",
+        "map_local_hash": "99744bb003b0a0bdbb58bfbf0054e5a3abf0d3e46dec4bef3e24f72aacaecaeb"
     },
     {
         "source_key": "wp:/en/cabane-case-lemn/cabana-apuseni-zakopane/",
@@ -1314,7 +1314,7 @@
         "canonical": "https://podreg.ro/en/casute-de-lemn/",
         "redirect_to": null,
         "content_hash": "ec9bc67ee319d63ddadea8dd5a45993076913028151606489a588cc7de369a80",
-        "extract_hash": "007a6f9bb4e8b88ce3ab0874273f0c056b9ffc4064c17439b2082c8ef213beb6",
+        "extract_hash": "12377d13626d5a91e059029fde44844cbfed1111ef837eef3e7f98a46db95263",
         "fetched_at": "2026-12-30 18:18:20",
         "exception_reason": null,
         "exception_kind": null,
@@ -1330,8 +1330,8 @@
         ],
         "entity_type": "App\\Models\\Category",
         "entity_key": "wp:/casute-de-lemn/",
-        "map_source_hash": "007a6f9bb4e8b88ce3ab0874273f0c056b9ffc4064c17439b2082c8ef213beb6",
-        "map_local_hash": "3a5967714cb5c3a2d08d369dc8269021746b249de404edcf7cae599b35c8c18d"
+        "map_source_hash": "12377d13626d5a91e059029fde44844cbfed1111ef837eef3e7f98a46db95263",
+        "map_local_hash": "15b07506a4f05950aaceab72d1ed9da0d37740621575f0503041b8fef050951e"
     },
     {
         "source_key": "wp:/en/casute-de-lemn/cabana-din-lemn-masiv-model-cahute/",
@@ -2305,7 +2305,7 @@
         "canonical": "https://podreg.ro/en/scari-interioare-lemn/",
         "redirect_to": null,
         "content_hash": "de758183efd95a735c53b3f9c76022904a74b774e7615aa1360ea8c0a608121f",
-        "extract_hash": "2652a4163ab9c32ff81dc629aec9d7346a8ec35ff4742e3e0404ba6551b58804",
+        "extract_hash": "7d1779d18746001409e423e5eeb8b47eb65c7d827f0baf9483f5860d87c0cc61",
         "fetched_at": "2026-12-30 18:18:35",
         "exception_reason": null,
         "exception_kind": null,
@@ -2321,8 +2321,8 @@
         ],
         "entity_type": "App\\Models\\Category",
         "entity_key": "wp:/scari-interioare-lemn/",
-        "map_source_hash": "2652a4163ab9c32ff81dc629aec9d7346a8ec35ff4742e3e0404ba6551b58804",
-        "map_local_hash": "0c60565d72a1420e26130cac9c671e6e5a830a7a8c603e16d1f86cd8310fb58a"
+        "map_source_hash": "7d1779d18746001409e423e5eeb8b47eb65c7d827f0baf9483f5860d87c0cc61",
+        "map_local_hash": "8ebb1e519c475cabb0253897167cf24758af8a95daeecd0eb7ebd25ad3f30522"
     },
     {
         "source_key": "wp:/en/service-plus/",
@@ -2469,7 +2469,7 @@
         "canonical": "https://podreg.ro/en/terase-foisoare/",
         "redirect_to": null,
         "content_hash": "4b4abff2aa03a9a126ae7a83b5a7e0508f44cd5444172e4272587a68f9cce6d6",
-        "extract_hash": "8ae9510f9c6e87142dc069152b62716bd1f0c5ba94aedfc4370660d8e0a0ec79",
+        "extract_hash": "0020ed4cf3288eef3a37ea1e818bb2d724e9a2ecf43cd50d68b585f6e2de01bc",
         "fetched_at": "2026-12-30 18:18:43",
         "exception_reason": null,
         "exception_kind": null,
@@ -2485,8 +2485,8 @@
         ],
         "entity_type": "App\\Models\\Category",
         "entity_key": "wp:/terase-foisoare/",
-        "map_source_hash": "8ae9510f9c6e87142dc069152b62716bd1f0c5ba94aedfc4370660d8e0a0ec79",
-        "map_local_hash": "fede704bfe603fcf30540dc08b48ac67475d1c350cf5cdb3dd06daa346f61799"
+        "map_source_hash": "0020ed4cf3288eef3a37ea1e818bb2d724e9a2ecf43cd50d68b585f6e2de01bc",
+        "map_local_hash": "4e4cd050671b872d8d34b3e6924ee4e8cf86694c198af91397dff93d05800060"
     },
     {
         "source_key": "wp:/en/termeni-si-conditii/",
@@ -2987,7 +2987,7 @@
         "canonical": "https://podreg.ro/our-clients/",
         "redirect_to": null,
         "content_hash": "4bfc272a3ea5e3fb9ff17798e46b67d6bd4cec47c85d65e02e0627c2082fc7cd",
-        "extract_hash": "3147c0f07037e3a9b80be864649858cb467ac2b8df5e9e3a8a95b00b09be3c5d",
+        "extract_hash": "d28bf2be1348cb1499de150a5a724288baf646cfc1420c7a3172a66313aeea4c",
         "fetched_at": "2026-12-30 18:17:29",
         "exception_reason": null,
         "exception_kind": null,
@@ -3002,8 +3002,8 @@
         ],
         "entity_type": "App\\Models\\Page",
         "entity_key": "wp:/our-clients/",
-        "map_source_hash": "3147c0f07037e3a9b80be864649858cb467ac2b8df5e9e3a8a95b00b09be3c5d",
-        "map_local_hash": "85791e7be6883c9b7249e03c7824aa1038e32d95b0d158c362c8d0d4d8c4dc63"
+        "map_source_hash": "d28bf2be1348cb1499de150a5a724288baf646cfc1420c7a3172a66313aeea4c",
+        "map_local_hash": "98a6eb02b618b6012a57a300771e7ecb4bf916505bfd8b5ce8f1454c2a858dac"
     },
     {
         "source_key": "wp:/our-process/",
@@ -3329,7 +3329,7 @@
         "canonical": "https://podreg.ro/scari-interioare-lemn/",
         "redirect_to": null,
         "content_hash": "ae00117735c64ec3c0f33c1ef05a933ea210fec06790b9897cbd4f0deb5a9637",
-        "extract_hash": "095f8490fbde19aa6c9d773b35a5096d68f65042658430cc2a7a973be0bfa5c7",
+        "extract_hash": "4dac0f1475b73a50bc58626120bef102237caae6b21c345430ae4c74f843b4fe",
         "fetched_at": "2026-12-30 18:17:02",
         "exception_reason": null,
         "exception_kind": null,
@@ -3349,8 +3349,8 @@
         ],
         "entity_type": "App\\Models\\Category",
         "entity_key": "wp:/scari-interioare-lemn/",
-        "map_source_hash": "095f8490fbde19aa6c9d773b35a5096d68f65042658430cc2a7a973be0bfa5c7",
-        "map_local_hash": "6a0863ea916cdfca09962cb00edd01bcddad1cf032a241a590c8cfc589f2bd55"
+        "map_source_hash": "4dac0f1475b73a50bc58626120bef102237caae6b21c345430ae4c74f843b4fe",
+        "map_local_hash": "e44c7a8b896969a033a978a71ef47825ed46e6a6ad474ed135c00d74dcab0c3a"
     },
     {
         "source_key": "wp:/service-plus/",
@@ -3361,7 +3361,7 @@
         "canonical": "https://podreg.ro/service-plus/",
         "redirect_to": null,
         "content_hash": "22a59e8da3bad3efb090d5414394123e140637feb53c0392c52eb92f036716ee",
-        "extract_hash": "09a67c100a190f959b5e086ff71bf59716da3d59ae88fc891181d26528dbb5f4",
+        "extract_hash": "d6a39ab3b90c59018ea6368f50ef5056a9a351c9703b0d086a3428e0ed568e70",
         "fetched_at": "2026-12-30 18:17:28",
         "exception_reason": null,
         "exception_kind": null,
@@ -3376,8 +3376,8 @@
         ],
         "entity_type": "App\\Models\\Page",
         "entity_key": "wp:/service-plus/",
-        "map_source_hash": "09a67c100a190f959b5e086ff71bf59716da3d59ae88fc891181d26528dbb5f4",
-        "map_local_hash": "160ec6d1041fb2bbc9c475f1335ea049f2b04efbcb19bcd259a15175e1402f47"
+        "map_source_hash": "d6a39ab3b90c59018ea6368f50ef5056a9a351c9703b0d086a3428e0ed568e70",
+        "map_local_hash": "424fadd25ca4fbc1f45beb3467b53025a704b095f175a80b13591a256e98ec2e"
     },
     {
         "source_key": "wp:/servicii/",
@@ -3509,7 +3509,7 @@
         "canonical": "https://podreg.ro/terase-foisoare/",
         "redirect_to": null,
         "content_hash": "31ed65d93c6ffc5fb1e2393ad4a57b8ea8428d49cd7cb58fb6fad903aeaf187a",
-        "extract_hash": "b7218e882c4afcd4157fec9e5af42b5383056c11f269305408e6a1b263112895",
+        "extract_hash": "c7ed91ab876566f31a3d921f48be7825036f2a891b0caf5aaaa2290434e97fd2",
         "fetched_at": "2026-12-30 18:17:10",
         "exception_reason": null,
         "exception_kind": null,
@@ -3529,8 +3529,8 @@
         ],
         "entity_type": "App\\Models\\Category",
         "entity_key": "wp:/terase-foisoare/",
-        "map_source_hash": "b7218e882c4afcd4157fec9e5af42b5383056c11f269305408e6a1b263112895",
-        "map_local_hash": "60c51b01a5d98113535efe79219aefc5bd564c86ce098b7997008c4adbd5ca61"
+        "map_source_hash": "c7ed91ab876566f31a3d921f48be7825036f2a891b0caf5aaaa2290434e97fd2",
+        "map_local_hash": "866051266a88c5ce2e015781eec5e4fb0d277411aff8f5735ee76a471e25a360"
     },
     {
         "source_key": "wp:/termeni-si-conditii",

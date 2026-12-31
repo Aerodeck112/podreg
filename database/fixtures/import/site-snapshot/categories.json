@@ -6,12 +6,12 @@
             "en": "cabane-case-lemn"
         },
         "title": {
-            "ro": "Poiana Marului",
-            "en": "Mărului Meadow"
+            "ro": "Cabane si case din lemn",
+            "en": "Cabane si case din lemn"
         },
         "summary": {
-            "ro": "Cabana familiala din grinzi dublu profilate in sectiune 100/200 mm, dublaj interior in structura lemn cu izolatie vata bazaltica 100 mm, finisaj interior in lambriu grosime 21 mm, latime 150 mm, cu amprenta la sol de de 7,52×7,84 m, excelent compartimentata pentru vacanta in familie.",
-            "en": "Family cabin made of double profiled beams in 100/200 mm section, interior lining in wood structure with 100 mm basalt wool insulation, interior finish in 21 mm thick paneling, 150 mm wide, with a footprint of 7.52×7.84 m, excellently partitioned for a family vacation."
+            "ro": null,
+            "en": null
         },
         "blocks": {
             "ro": [
@@ -758,12 +758,12 @@
             "en": "casute-de-lemn"
         },
         "title": {
-            "ro": "Cabana din lemn masiv model Fuste",
-            "en": "Solid wood cabin Fuste"
+            "ro": "Cabane sub 40 m2 Casute de lemn",
+            "en": "Cabane sub 40 m2 Casute de lemn"
         },
         "summary": {
-            "ro": "Cabana model „Fuste” este gandita ca o camera autonoma pentru utilizare in scop turistic. Ea are o suprafata utila de 22,80 m2 si poate gazdui pana la 4 persoane. Compartimentarea este facuta pentru o camera cu pat king size, o camera separată cu 2 paturi supraetajate 90 x 200, baie si o terasa generoasa.",
-            "en": "The Fuste model cabin is designed as an autonomous room for tourist use. It has a usable area of ​​22.80 m2 and can accommodate up to 4 people. The partitioning is made for a room with a king size bed, a separate room with 2 bunk beds 90 x 200, a bathroom and a generous terrace."
+            "ro": null,
+            "en": null
         },
         "blocks": {
             "ro": [
@@ -1564,12 +1564,12 @@
             "en": "scari-interioare-lemn"
         },
         "title": {
-            "ro": "Scări interioare de lemn model Rastolita",
-            "en": "Interior wooden stairs model Rastolita"
+            "ro": "Scari de interioare",
+            "en": "Scari de interioare"
         },
         "summary": {
-            "ro": "La Podreg gasiti o diversitate de modele pentru scarile interioare din lemn, alegem impreuna ce se potriveste mai bine casei dvs. dupa masuratorile facute cu mare precizie de specialistii nostri.",
-            "en": "At Podreg you can find a variety of models for interior wooden stairs, together we choose what best suits your home after measurements made with great precision by our specialists."
+            "ro": null,
+            "en": null
         },
         "blocks": {
             "ro": [
@@ -1746,12 +1746,12 @@
             "en": "terase-foisoare"
         },
         "title": {
-            "ro": "Terase si foisoare",
-            "en": "Terraces and gazebos"
+            "ro": "Terase si Foisoare",
+            "en": "Terase si Foisoare"
         },
         "summary": {
-            "ro": "Realizate din lemn natural sau tratat, aceste structuri oferă un loc ideal pentru petrecerea timpului în aer liber, fie că este vorba de servit masa, relaxare sau socializare cu prietenii și familia.",
-            "en": "Made of natural or treated wood, these structures provide an ideal place for spending time outdoors, whether it's dining, relaxing, or socializing with friends and family."
+            "ro": null,
+            "en": null
         },
         "blocks": {
             "ro": [

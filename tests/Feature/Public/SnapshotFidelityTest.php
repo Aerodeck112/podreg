@@ -187,9 +187,8 @@ class SnapshotFidelityTest extends PublicTestCase
 
     public function test_approved_pilot_prices_keep_their_behaviour_next_to_imported_content(): void
     {
-        // Snapshotul aduce modelul cu prețul neafișat (ca orice import); un editor îl publică din nou după aprobare.
-        $this->assertMatchesRegularExpression('/data-price-raw>56\.960 EUR</', $this->get('/cabane-case-lemn/poiana-marului/')->getContent());
-        $this->item('poiana-marului')->update(['price_display' => 'public', 'configurator_enabled' => true]);
+        // Încărcarea snapshotului nu atinge câmpurile comerciale ale unei entități existente (prețul aprobat din pilot rămâne public).
+        $this->assertSame('public', $this->item('poiana-marului')->price_display);
         ItemPresenter::flush();
 
         $html = $this->get('/cabane-case-lemn/poiana-marului/')->assertOk()->getContent();

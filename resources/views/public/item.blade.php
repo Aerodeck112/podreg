@@ -40,7 +40,8 @@
             @if($hasContent)
                 <h1 class="h1">{{ $h1 }}</h1>
             @else
-                <h1 class="h1">{{ $title }}@if($area)<span class="muted" style="font-weight:500">, {{ $area['value'] }} {{ $area['suffix'] }}</span>@endif</h1>
+                <h1 class="h1">{{ $title }}</h1>
+                @if($area)<p class="muted" style="font-weight:500;margin-top:.25rem">{{ $area['value'] }} {{ $area['suffix'] }}</p>@endif
                 @if($item->t('summary'))<p class="lead">{{ $item->t('summary') }}</p>@endif
             @endif
         </header>

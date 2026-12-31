@@ -5,6 +5,7 @@ namespace Tests\Feature\Chat;
 use App\Domain\Chat\Handoff;
 use App\Models\Chat\Conversation;
 use App\Models\Chat\Message;
+use App\Models\Chat\Unanswered;
 use App\Models\Lead;
 use App\Models\OutboxMessage;
 use Illuminate\Support\Facades\Artisan;
@@ -151,5 +152,20 @@ class ChatHandoffTest extends ChatTestCase
         $this->assertSame(1, Conversation::count());
         $this->assertSame(0, Message::where('conversation_id', $old->id)->count());
         $this->assertNotSame($old->id, Conversation::first()->id);
+    }
+
+    public function test_contact_details_in_a_question_do_not_prevent_the_answer(): void
+    {
+        foreach ([
+            'Mă numesc Ion Exemplu, telefon 0700 000 000. Este montajul inclus?',
+            'Este montajul inclus? Numărul meu de telefon este 0700 000 000, e-mailul: ion@example.test',
+        ] as $question) {
+            $this->token = null;
+            $res = $this->ask($question, '/cabane-case-lemn/poiana-marului/');
+            $this->assertTrue($res->json('answered'), $question);
+            $this->assertStringContainsString('Nu este inclus', $res->json('text'));
+            $this->assertStringNotContainsString('0700', $res->json('text'));
+        }
+        $this->assertSame(0, Unanswered::count());
     }
 }
