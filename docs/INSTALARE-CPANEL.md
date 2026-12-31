@@ -17,6 +17,9 @@ Durată: circa 30–45 de minute, în funcție de viteza de încărcare. Pachetu
 4. **Bază de date goală**: cPanel → *MySQL® Databases* → creează baza, creează utilizatorul (parolă generată), adaugă
    utilizatorul la bază cu **ALL PRIVILEGES**. Notează numele bazei, utilizatorul și parola.
 
+> **Ai instalat deja versiunea 0.1.0 pe un subdomeniu de probă?** Conținutul se încarcă o singură dată, la instalare, deci textele
+> curățate din 0.1.1 nu apar prin actualizare. Instalează 0.1.1 de la zero, într-un director nou și cu o bază de date nouă, goală.
+
 ## 1. Urcă și dezarhivează
 
 Alege una dintre cele două variante. **Varianta A este cea recomandată.**
