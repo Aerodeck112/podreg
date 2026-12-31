@@ -8,6 +8,7 @@ use App\Domain\Seo\Resolver;
 use App\Domain\Seo\Urls;
 use App\Models\Media;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 /**
  * Turns an entity's block list into renderable sections, in the ORIGINAL order.
@@ -263,6 +264,61 @@ final class Content
         }
 
         return $out;
+    }
+
+    /**
+     * Model page: the pictures live in one gallery and the tours/films in one strip under it, so the text sections keep only
+     * text. A picture that is NOT in the model's gallery (added later in the CMS) stays where the editor put it.
+     *
+     * @param  string[]  $galleryKeys  library paths already shown in the page gallery
+     * @return array{0:array,1:array<int,array<string,mixed>>} text sections, tour/film nodes
+     */
+    public static function separateMedia(array $sections, array $galleryKeys): array
+    {
+        $text = [];
+        $tours = [];
+        foreach ($sections as $s) {
+            if ($s['figure'] && in_array($s['figure']->key, $galleryKeys, true)) {
+                $s['figure'] = null;
+                $s['figureFirst'] = false;
+            }
+            $nodes = [];
+            foreach ($s['nodes'] as $n) {
+                if (in_array($n['t'], ['video', 'script_embed'], true)) {
+                    $tours[] = $n;
+
+                    continue;
+                }
+                if ($n['t'] === 'gallery') {
+                    $n['images'] = array_values(array_filter($n['images'], fn (Img $i) => ! in_array($i->key, $galleryKeys, true)));
+                    if (! $n['images']) {
+                        continue;
+                    }
+                }
+                $nodes[] = $n;
+            }
+            $s['nodes'] = $nodes;
+            if ($s['nodes'] || $s['figure']) {
+                $text[] = $s;
+            }
+        }
+
+        return [$text, $tours];
+    }
+
+    /** Plain text of one section, shortened at a word: the line under a model's name in the category list. */
+    public static function excerpt(array $section, int $limit = 170): string
+    {
+        foreach ($section['nodes'] as $n) {
+            if ($n['t'] === 'html') {
+                $text = trim((string) preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(str_replace(['</p>', '<br>', '</li>'], ' ', $n['html'])), ENT_QUOTES | ENT_HTML5)));
+                if ($text !== '') {
+                    return Str::limit($text, $limit, '…', true);
+                }
+            }
+        }
+
+        return '';
     }
 
     /** True when the raw price string is already part of the visible text (then the price block is not repeated). */

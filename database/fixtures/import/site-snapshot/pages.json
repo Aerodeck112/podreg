@@ -7,7 +7,7 @@
             "en": ""
         },
         "title": {
-            "ro": "PODREG | CASE DE LEMN | CABANE | FOISOARE – Cabane si case din lemn",
+            "ro": "Case și cabane din lemn masiv",
             "en": "PODREG | CASE DE LEMN | CABANE | FOISOARE – Cabane si case din lemn"
         },
         "summary": {
@@ -31,11 +31,27 @@
                 },
                 {
                     "type": "rich_text",
-                    "html": "<p>PODREG</p><p>Case din lemn masiv</p><p>Construcții solide, eficiente și durabile, realizate cu grijă pentru detalii</p>"
+                    "html": "<p>Construcții solide, eficiente și durabile, realizate cu grijă pentru detalii.</p>"
+                },
+                {
+                    "type": "rich_text",
+                    "heading": {
+                        "level": 1,
+                        "text": "Produsele noastre"
+                    },
+                    "html": "<p>Respectul pentru natură, turism și ecologie nu implică neapărat renunțarea la confort. În cabanele realizate de noi, veți fi întâmpinați cu o atenție deosebită și confort pe tot parcursul anului, indiferent de anotimp.</p>"
+                },
+                {
+                    "type": "rich_text",
+                    "heading": {
+                        "level": 1,
+                        "text": "Cabane și case din lemn"
+                    },
+                    "html": "<p>Pentru a putea realiza o estimare a costurilor financiare implicate în realizarea cabanei/casei Dvs. din lemn, sunt necesare două condiții cumulative:</p><ol><li>să dețineți terenul pe care doriți să construiți (acest aspect este important pentru calcularea costurilor cu transportul materialelor și transportul echipei de montaj de la sediul firmei la șantier, a cheltuielilor cu diurna echipei de montaj)</li><li>să aveți o idee despre cum vreți să arate casa Dvs. din lemn (o schiță sumară cu suprafața construită, sistem constructiv al pereților, izolație etc.)</li></ol>"
                 },
                 {
                     "type": "cta",
-                    "label": "Descoperă mai mult",
+                    "label": "Vezi modelele",
                     "url": "https://podreg.ro/cabane-case-lemn/",
                     "raw_href": "https://podreg.ro/cabane-case-lemn/"
                 },
@@ -44,44 +60,79 @@
                     "layout": "grid",
                     "images": [
                         {
-                            "media_key": "wpmedia:/wp-content/uploads/2026/04/MG_3960.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/2026/04/MG_3960.jpg",
+                            "media_key": "wpmedia:/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-10-at-09.44.58l.jpeg",
+                            "url": "https://podreg.ro/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-10-at-09.44.58l.jpeg",
                             "alt": "",
                             "caption": null,
-                            "media_id": 2
+                            "media_id": 291
                         }
                     ]
                 },
                 {
                     "type": "rich_text",
-                    "html": "<p>PODREG</p><p>Construim oriunde</p><p>Echipă din Mureș, proiecte realizate la nivel național</p>"
+                    "heading": {
+                        "level": 1,
+                        "text": "Cabane și căsuțe sub 40 m²"
+                    },
+                    "html": "<p>Cabanele noastre sunt extraordinare nu doar prin arhitectura lor, care îmbină stilul contemporan cu o integrare perfectă în peisajul natural, ci și prin amplasarea lor spectaculoasă. Unele sunt susținute de piloni, suspendate pe pante abrupte sau pe o fundație clasică din beton, oferind o experiență unică și de neuitat. Accesul la aceste cabane este facil, fie prin pasarele, fie prin câteva trepte, fără a necesita eforturi mari sau cățărare.</p>"
                 },
                 {
                     "type": "cta",
-                    "label": "Contactează-ne",
-                    "url": "https://podreg.ro/contact/",
-                    "raw_href": "https://podreg.ro/contact/"
+                    "label": "Vezi modelele",
+                    "url": "https://podreg.ro/casute-de-lemn/",
+                    "raw_href": "https://podreg.ro/casute-de-lemn/"
                 },
                 {
                     "type": "gallery",
                     "layout": "grid",
                     "images": [
                         {
-                            "media_key": "wpmedia:/wp-content/uploads/2026/04/terasa.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/2026/04/terasa.jpg",
+                            "media_key": "wpmedia:/wp-content/uploads/2026/05/WhatsApp-Image-2025-03-06-at-11.58.52-2-1.jpeg",
+                            "url": "https://podreg.ro/wp-content/uploads/2026/05/WhatsApp-Image-2025-03-06-at-11.58.52-2-1.jpeg",
                             "alt": "",
                             "caption": null,
-                            "media_id": 3
+                            "media_id": 145
                         }
                     ]
                 },
                 {
                     "type": "rich_text",
-                    "html": "<p>PODREG</p><p>terase &amp; Foisoare</p><p>Executăm lucrări din lemn pentru curți, pensiuni și locuințe</p>"
+                    "heading": {
+                        "level": 1,
+                        "text": "Scări interioare"
+                    },
+                    "html": "<p>Scările interioare de lemn realizate de noi sunt produse integral în atelierul nostru de tâmplărie, nu achiziționăm produsele din magazinele de bricolaj.</p><p>Structura de bază este realizată din lemn masiv stratificat, esență stejar, frasin, cireș, larice sau rășinoase, pentru a oferi stabilitate și durabilitate.</p>"
                 },
                 {
                     "type": "cta",
-                    "label": "Vezi proiecte",
+                    "label": "Vezi modelele",
+                    "url": "https://podreg.ro/scari-interioare-lemn/",
+                    "raw_href": "https://podreg.ro/scari-interioare-lemn/"
+                },
+                {
+                    "type": "gallery",
+                    "layout": "grid",
+                    "images": [
+                        {
+                            "media_key": "wpmedia:/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-16-at-14.02.25-3.jpeg",
+                            "url": "https://podreg.ro/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-16-at-14.02.25-3.jpeg",
+                            "alt": "",
+                            "caption": null,
+                            "media_id": 77
+                        }
+                    ]
+                },
+                {
+                    "type": "rich_text",
+                    "heading": {
+                        "level": 1,
+                        "text": "Terase și foișoare"
+                    },
+                    "html": "<p>Terasele și foișoarele de lemn sunt realizate din lemn masiv și sunt proiectate într-o varietate de forme și dimensiuni pentru a se potrivi spațiului și nevoilor individuale.</p><p>Tot materialul lemnos este produs în cadrul firmei, respectiv corni, stâlpi, lambriu, balustradă.</p><p>Acestea pot fi construite pe niveluri, cu scări sau rampe pentru acces ușor, și pot avea o formă simplă sau complexă, cum ar fi pătrată, rectangulară, rotundă sau hexagonală.</p>"
+                },
+                {
+                    "type": "cta",
+                    "label": "Vezi modelele",
                     "url": "https://podreg.ro/terase-foisoare/",
                     "raw_href": "https://podreg.ro/terase-foisoare/"
                 },
@@ -90,62 +141,29 @@
                     "layout": "grid",
                     "images": [
                         {
-                            "media_key": "wpmedia:/wp-content/uploads/2024/09/Case-Lemn-4.png",
-                            "url": "https://podreg.ro/wp-content/uploads/2024/09/Case-Lemn-4.png",
-                            "alt": "podreg",
+                            "media_key": "wpmedia:/wp-content/uploads/2026/06/2-19-1.jpg",
+                            "url": "https://podreg.ro/wp-content/uploads/2026/06/2-19-1.jpg",
+                            "alt": "",
                             "caption": null,
-                            "media_id": 4
+                            "media_id": 136
                         }
                     ]
                 },
                 {
                     "type": "rich_text",
-                    "html": "<p>Experienta de peste 30 de ANI</p>"
+                    "html": "<p>Cel mai vizualizat produs</p>"
                 },
                 {
                     "type": "rich_text",
                     "heading": {
                         "level": 1,
-                        "text": "Cine suntem?"
+                        "text": "Tiny House Caransebeș"
                     },
-                    "html": "<p>Podreg este o echipă specializată în construcții din lemn, realizând case din lemn, cabane, foișoare, terase și scări la comandă. Lucrăm cu lemn de calitate și punem accent pe execuții durabile, adaptate fiecărui proiect. Deși avem rădăcini în județul Mureș, realizăm lucrări pentru clienți din toată Europa.</p>"
+                    "html": "<p><strong>22 m². Mai puțin spațiu. Mai multă libertate.</strong></p><p>Ai un teren într-un loc în care ți-ar plăcea să evadezi din cotidian? Poate că nu ai nevoie de o casă mare pentru a transforma acel loc în destinația ta preferată.</p><p>Tiny House Caransebeș este o cabană din lemn masiv, concepută pentru cei care apreciază simplitatea, confortul natural și apropierea de natură.</p><p>Un refugiu personal, o cabană de weekend sau începutul unei investiții turistice.</p><p>Preț de pornire: 10.970 € + TVA</p><p>Pachet constructiv pentru automontaj, cu tâmplărie exterioară și învelitoare metalică incluse.</p>"
                 },
                 {
                     "type": "cta",
-                    "label": "Despre noi",
-                    "url": "https://podreg.ro/despre-noi",
-                    "raw_href": "https://podreg.ro/despre-noi"
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>PODREG</p>"
-                },
-                {
-                    "type": "rich_text",
-                    "heading": {
-                        "level": 1,
-                        "text": "Cel mai vizualizat produs"
-                    },
-                    "html": "<p>TINY HOUSE CARANSEBEȘ – CABANĂ DIN LEMN MASIV<br> 22 m². Mai puțin spațiu. Mai multă libertate.<br> Ai un teren într-un loc în care ți-ar plăcea să evadezi din cotidian? Poate că nu ai nevoie de o casă mare pentru a transforma acel loc în destinația ta preferată.</p><p>Tiny House Caransebeș este o cabană din lemn masiv, concepută pentru cei care apreciază simplitatea, confortul natural și apropierea de natură.</p><p>Un refugiu personal, o cabană de weekend sau începutul unei investiții turistice.</p><p>Preț de pornire: 10.970 € + TVA</p><p>Pachet constructiv pentru automontaj, cu tâmplărie exterioară și învelitoare metalică incluse.</p>"
-                },
-                {
-                    "type": "price_note",
-                    "raw": "10.970 €",
-                    "currency": "EUR",
-                    "amount_minor": null,
-                    "ambiguity": "Separator ambiguu „.” în „10.970”: poate fi separator de mii sau zecimal. Necesită confirmare manuală.",
-                    "candidates": [
-                        1097000,
-                        1097
-                    ],
-                    "has_asterisk": false,
-                    "is_from": false,
-                    "vat_mode": "excluded",
-                    "context": "tură. Un refugiu personal, o cabană de weekend sau începutul unei investiții turistice. Preț de pornire: 10.970 € + TVA Pachet constructiv pentru automontaj, cu tâmplărie exterioară și învelitoare metalică incluse."
-                },
-                {
-                    "type": "cta",
-                    "label": "Tiny House Caransebes",
+                    "label": "Vezi Tiny House Caransebeș",
                     "url": "https://podreg.ro/tiny-house-caransebes/",
                     "raw_href": "https://podreg.ro/tiny-house-caransebes/"
                 },
@@ -164,187 +182,34 @@
                 },
                 {
                     "type": "rich_text",
-                    "html": "<p>Ce realizam?</p>"
+                    "html": "<p>Experiență de peste 30 de ani</p>"
                 },
                 {
                     "type": "rich_text",
                     "heading": {
                         "level": 1,
-                        "text": "Produsele noastre"
+                        "text": "Cine suntem?"
                     },
-                    "html": "<p>Respectul pentru natură, turism și ecologie nu implică neapărat renunțarea la confort. In cabanele realizate de noi, veți fi întâmpinați cu o atenție deosebită și confort pe tot parcursul anului, indiferent de anotimp.</p>"
+                    "html": "<p>Podreg este o echipă specializată în construcții din lemn, realizând case din lemn, cabane, foișoare, terase și scări la comandă. Lucrăm cu lemn de calitate și punem accent pe execuții durabile, adaptate fiecărui proiect. Deși avem rădăcini în județul Mureș, realizăm lucrări pentru clienți din toată Europa.</p><p>Echipă din Mureș, proiecte realizate la nivel național: construim oriunde.</p>"
+                },
+                {
+                    "type": "cta",
+                    "label": "Despre noi",
+                    "url": "https://podreg.ro/despre-noi",
+                    "raw_href": "https://podreg.ro/despre-noi"
                 },
                 {
                     "type": "gallery",
                     "layout": "grid",
                     "images": [
                         {
-                            "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/podreg_case_Lemn_transilvania_2019-8-rmh8clhjsgsm8kai7fi2ltjkhyd6i955tzeb32wqac.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/podreg_case_Lemn_transilvania_2019-8-rmh8clhjsgsm8kai7fi2ltjkhyd6i955tzeb32wqac.jpg",
-                            "alt": "podreg_case_Lemn_transilvania_2019-8",
+                            "media_key": "wpmedia:/wp-content/uploads/2026/04/MG_3960.jpg",
+                            "url": "https://podreg.ro/wp-content/uploads/2026/04/MG_3960.jpg",
+                            "alt": "",
                             "caption": null,
-                            "media_id": 14
+                            "media_id": 2
                         }
                     ]
-                },
-                {
-                    "type": "rich_text",
-                    "heading": {
-                        "level": 1,
-                        "text": "Cabane și case de lemn"
-                    },
-                    "html": "<p>Drept urmare, pentru a putea realiza o estimare a costurilor financiare implicate in realizarea cabanei/casei Dvs. din lemn, sunt necesare doua conditii cumulative:</p><p>1. sa detineti terenul pe care doriti sa construiti (acest aspect este important pentru calcularea costurilor cu transportul materialelor și transportul echipei de montaj de la sediul firmei la santier, a cheltuielilor cu diurna echipei de montaj)<br> <br>2. sa aveti o idee despre cum vreti sa arate casa Dvs. din lemn (o schita sumara cu suprafata construita, sistem constructiv al peretilor, izolatie etc.)</p>"
-                },
-                {
-                    "type": "cta",
-                    "label": "Vezi produsele",
-                    "url": "https://podreg.ro/cabane-case-lemn/",
-                    "raw_href": "https://podreg.ro/cabane-case-lemn/"
-                },
-                {
-                    "type": "rich_text",
-                    "heading": {
-                        "level": 1,
-                        "text": "Cabane sub 40 m2"
-                    },
-                    "html": "<p>Cabanele noastre sunt extraordinare nu doar prin arhitectura lor, care îmbină stilul contemporan cu o integrare perfectă în peisajul natural, ci și prin amplasarea lor spectaculoasă. Unele sunt susținute de piloni, suspendate pe pante abrupte sau pe o fundatie clasica din beton, oferind o experiență unică și de neuitat. Accesul la aceste cabane este facil, fie prin pasarele, fie prin câteva trepte, fără a necesita eforturi mari sau cățărare.</p>"
-                },
-                {
-                    "type": "cta",
-                    "label": "Vezi produsele",
-                    "url": "https://podreg.ro/casute-de-lemn/",
-                    "raw_href": "https://podreg.ro/casute-de-lemn/"
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/cabana_pe_piloni-scaled-1-rmhbfss6bv0trsrhuzy539bqi09g55lysdva0k105w.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/cabana_pe_piloni-scaled-1-rmhbfss6bv0trsrhuzy539bqi09g55lysdva0k105w.jpg",
-                            "alt": "cabana_pe_piloni-scaled-1",
-                            "caption": null,
-                            "media_id": 56
-                        },
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/scara_frasin_scara_interioara-scaled-1-rmhbjk4xo0647navwmgf2b641hqaxkjbazt74egb9w.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/scara_frasin_scara_interioara-scaled-1-rmhbjk4xo0647navwmgf2b641hqaxkjbazt74egb9w.jpg",
-                            "alt": "scara_frasin_scara_interioara-scaled-1",
-                            "caption": null,
-                            "media_id": 15
-                        }
-                    ]
-                },
-                {
-                    "type": "rich_text",
-                    "heading": {
-                        "level": 1,
-                        "text": "Scări Interioare"
-                    },
-                    "html": "<p>Scările interioare de lemn realizate de noi sunt produse integral în atelierul nostru de tâmplarie, nu achizitionam produsele din magazinele de bricolaj.</p><p>Structura de bază este realizată din lemn masiv stratificat, esență stejar, frasin, cireș, larice sau rasinoase, pentru a oferi stabilitate și durabilitate.</p>"
-                },
-                {
-                    "type": "cta",
-                    "label": "Vezi produsele",
-                    "url": "https://podreg.ro/scari-interioare-lemn/",
-                    "raw_href": "https://podreg.ro/scari-interioare-lemn/"
-                },
-                {
-                    "type": "rich_text",
-                    "heading": {
-                        "level": 1,
-                        "text": "Terase și foișoare"
-                    },
-                    "html": "<p>Terasele și foisoarele de lemn sunt realizate din lemn masiv și sunt proiectate într-o varietate de forme și dimensiuni pentru a se potrivi spațiului și nevoilor individuale.</p><p>Tot materialul lemnos este produs in cadrul firmei, respectiv corni, stalpi, lambriu, balustrada.</p><p>Acestea pot fi construite pe niveluri, cu scări sau rampe pentru acces ușor, și pot avea o formă simplă sau complexă, cum ar fi pătrată, rectangulară, rotundă sau hexagonală.</p>"
-                },
-                {
-                    "type": "cta",
-                    "label": "Vezi produsele",
-                    "url": "https://podreg.ro/terase-foisoare/",
-                    "raw_href": "https://podreg.ro/terase-foisoare/"
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/foisor_treasa_cabana_cabane_lemn_Romania_casa_din_lemn_ecologic-1-scaled-1-rmhbpfmmdq7mrwrolnvh5bstp6rw1gux42lg3nqqdw.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/foisor_treasa_cabana_cabane_lemn_Romania_casa_din_lemn_ecologic-1-scaled-1-rmhbpfmmdq7mrwrolnvh5bstp6rw1gux42lg3nqqdw.jpg",
-                            "alt": "foisor_treasa_cabana_cabane_lemn_Romania_casa_din_lemn_ecologic-1-scaled-1",
-                            "caption": null,
-                            "media_id": 16
-                        }
-                    ]
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>PODREG CONFIGURATOR</p>"
-                },
-                {
-                    "type": "rich_text",
-                    "heading": {
-                        "level": 1,
-                        "text": "Configureaza propria cabana"
-                    },
-                    "html": ""
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/2024/04/Case-Lemn-4.png",
-                            "url": "https://podreg.ro/wp-content/uploads/2024/04/Case-Lemn-4.png",
-                            "alt": "PODREG",
-                            "caption": null,
-                            "media_id": 4
-                        }
-                    ]
-                },
-                {
-                    "type": "cta",
-                    "label": "+40 752 675 675",
-                    "url": null,
-                    "raw_href": "tel:+40752675675"
-                },
-                {
-                    "type": "rich_text",
-                    "heading": {
-                        "level": 2,
-                        "text": "Spune-ne ce vrei să construiești"
-                    },
-                    "html": "<p>Estimarea se referă exclusiv la livrarea în regim de automontaj a pachetului de elemente constructive din lemn. Include materialele și manopera pentru premontaj la sediul producătorului. Transportul și montajul la amplasamentul beneficiarului nu sunt incluse. Prețul estimativ este transmis exclusiv prin e-mail.</p><p>Materiale și manoperă pentru premontaj incluse în estimare. Transportul și montajul la amplasament nu sunt incluse.</p>"
-                },
-                {
-                    "type": "rich_text",
-                    "heading": {
-                        "level": 3,
-                        "text": "Configurează Cabana PODREG"
-                    },
-                    "html": "<p>Completează câteva informații despre proiect. Echipa PODREG va primi solicitarea direct în CRM.</p>"
-                },
-                {
-                    "type": "cta",
-                    "form": true,
-                    "label": "Formular",
-                    "form_id": null,
-                    "note": "Formular din pagina veche — se înlocuiește cu formularul noii aplicații (LeadIntake)."
-                },
-                {
-                    "type": "rich_text",
-                    "heading": {
-                        "level": 3,
-                        "text": "Ce primești"
-                    },
-                    "html": "<ul><li>Estimare orientativă în funcție de suprafața construcției</li><li>Materiale și manoperă pentru premontaj incluse în estimare</li><li>Evaluare preliminară a informațiilor transmise</li><li>Contact direct cu un consultant PODREG</li></ul>"
-                },
-                {
-                    "type": "rich_text",
-                    "heading": {
-                        "level": 3,
-                        "text": "De ce PODREG?"
-                    },
-                    "html": "<p>Experiență vastă în construcții din lemn, proiecte reale și soluții adaptate fiecărui beneficiar.</p>"
                 },
                 {
                     "type": "rich_text",
@@ -356,23 +221,15 @@
                 },
                 {
                     "type": "rich_text",
-                    "html": "<p>Contacts</p>"
+                    "html": "<p>PODREG Configurator</p>"
                 },
                 {
                     "type": "rich_text",
                     "heading": {
                         "level": 1,
-                        "text": "Aveți întrebări? Contactați-ne!"
+                        "text": "Configurează propria cabană"
                     },
-                    "html": "<p>PODREG</p>"
-                },
-                {
-                    "type": "rich_text",
-                    "heading": {
-                        "level": 2,
-                        "text": "Hai să discutăm despre proiectul tău"
-                    },
-                    "html": "<p>Trimite-ne câteva informații, iar solicitarea ajunge direct la echipa PODREG.</p><p><a href=\"\">☎ +40 752 675 675</a></p><p><a href=\"https://wa.me/40752675675?text=Bun%C4%83+ziua%2C+doresc+informa%C8%9Bii+despre+un+proiect+PODREG.\">WhatsApp →</a></p>"
+                    "html": "<p>Estimarea se referă exclusiv la livrarea în regim de automontaj a pachetului de elemente constructive din lemn. Include materialele și manopera pentru premontaj la sediul producătorului. Transportul și montajul la amplasamentul beneficiarului nu sunt incluse. Prețul estimativ este transmis exclusiv prin e-mail.</p><p><strong>Ce primești</strong></p><ul><li>Estimare orientativă în funcție de suprafața construcției</li><li>Materiale și manoperă pentru premontaj incluse în estimare</li><li>Evaluare preliminară a informațiilor transmise</li><li>Contact direct cu un consultant PODREG</li></ul>"
                 },
                 {
                     "type": "cta",
@@ -380,6 +237,19 @@
                     "label": "Formular",
                     "form_id": null,
                     "note": "Formular din pagina veche — se înlocuiește cu formularul noii aplicații (LeadIntake)."
+                },
+                {
+                    "type": "rich_text",
+                    "heading": {
+                        "level": 2,
+                        "text": "Aveți întrebări? Contactați-ne!"
+                    },
+                    "html": "<p>Trimite-ne câteva informații, iar solicitarea ajunge direct la echipa PODREG.</p><p><a href=\"tel:+40752675675\">+40 752 675 675</a></p>"
+                },
+                {
+                    "type": "cta",
+                    "form": true,
+                    "label": "Formular"
                 }
             ],
             "en": [
@@ -548,7 +418,7 @@
                         {
                             "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/podreg_case_Lemn_transilvania_2019-8-rmh8clhjsgsm8kai7fi2ltjkhyd6i955tzeb32wqac.jpg",
                             "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/podreg_case_Lemn_transilvania_2019-8-rmh8clhjsgsm8kai7fi2ltjkhyd6i955tzeb32wqac.jpg",
-                            "alt": "podreg_case_Lemn_transilvania_2019-8",
+                            "alt": "",
                             "caption": null,
                             "media_id": 14
                         }
@@ -589,14 +459,14 @@
                         {
                             "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/cabana_pe_piloni-scaled-1-rmhbfss6bv0trsrhuzy539bqi09g55lysdva0k105w.jpg",
                             "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/cabana_pe_piloni-scaled-1-rmhbfss6bv0trsrhuzy539bqi09g55lysdva0k105w.jpg",
-                            "alt": "cabana_pe_piloni-scaled-1",
+                            "alt": "",
                             "caption": null,
                             "media_id": 56
                         },
                         {
                             "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/scara_frasin_scara_interioara-scaled-1-rmhbjk4xo0647navwmgf2b641hqaxkjbazt74egb9w.jpg",
                             "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/scara_frasin_scara_interioara-scaled-1-rmhbjk4xo0647navwmgf2b641hqaxkjbazt74egb9w.jpg",
-                            "alt": "scara_frasin_scara_interioara-scaled-1",
+                            "alt": "",
                             "caption": null,
                             "media_id": 15
                         }
@@ -637,7 +507,7 @@
                         {
                             "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/foisor_treasa_cabana_cabane_lemn_Romania_casa_din_lemn_ecologic-1-scaled-1-rmhbpfmmdq7mrwrolnvh5bstp6rw1gux42lg3nqqdw.jpg",
                             "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/foisor_treasa_cabana_cabane_lemn_Romania_casa_din_lemn_ecologic-1-scaled-1-rmhbpfmmdq7mrwrolnvh5bstp6rw1gux42lg3nqqdw.jpg",
-                            "alt": "foisor_treasa_cabana_cabane_lemn_Romania_casa_din_lemn_ecologic-1-scaled-1",
+                            "alt": "",
                             "caption": null,
                             "media_id": 16
                         }
@@ -752,12 +622,12 @@
         },
         "seo": {
             "ro": {
-                "title": "PODREG | CASE DE LEMN | CABANE | FOISOARE – Cabane si case din lemn",
-                "description": "Experienta de peste 30 de ANICine suntem? Podreg este o echipă specializată în construcții din lemn, realizând case din lemn, cabane, foișoare, terase ș…",
+                "title": "Case și cabane din lemn masiv, foișoare și terase | PODREG",
+                "description": "Podreg este o echipă specializată în construcții din lemn, realizând case din lemn, cabane, foișoare, terase și scări la comandă. Lucrăm cu lemn de…",
                 "legacy_canonical": "https://podreg.ro/",
                 "robots": "max-image-preview:large",
-                "og_title": "PODREG | CASE DE LEMN | CABANE | FOISOARE – Cabane si case din lemn",
-                "og_description": "Experienta de peste 30 de ANICine suntem? Podreg este o echipă specializată în construcții din lemn, realizând case din lemn, cabane, foișoare, terase ș…",
+                "og_title": "Case și cabane din lemn masiv, foișoare și terase | PODREG",
+                "og_description": "Podreg este o echipă specializată în construcții din lemn, realizând case din lemn, cabane, foișoare, terase și scări la comandă. Lucrăm cu lemn de…",
                 "og_image": "https://podreg.ro/wp-content/uploads/2024/09/Case-Lemn-4.png",
                 "legacy_hreflang": {
                     "ro-ro": "https://podreg.ro/",
@@ -797,7 +667,7 @@
             "ro": "configurator-cabane-lemn"
         },
         "title": {
-            "ro": "Configurator"
+            "ro": "Configurator de cabane și case din lemn"
         },
         "summary": {
             "ro": "Estimarea se referă exclusiv la livrarea în regim de automontaj a pachetului de elemente constructive din lemn. Include materialele și manopera pentru premontaj la sediul producătorului. Transportul și montajul la amplasamentul beneficiarului nu sunt incluse. Prețul estimativ este transmis exclusiv prin e-mail."
@@ -805,46 +675,12 @@
         "blocks": {
             "ro": [
                 {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/2024/04/Case-Lemn-4.png",
-                            "url": "https://podreg.ro/wp-content/uploads/2024/04/Case-Lemn-4.png",
-                            "alt": "PODREG",
-                            "caption": null,
-                            "media_id": 4
-                        }
-                    ]
-                },
-                {
-                    "type": "cta",
-                    "label": "+40 752 675 675",
-                    "url": null,
-                    "raw_href": "tel:+40752675675"
-                },
-                {
                     "type": "rich_text",
                     "heading": {
                         "level": 2,
                         "text": "Spune-ne ce vrei să construiești"
                     },
-                    "html": "<p>Estimarea se referă exclusiv la livrarea în regim de automontaj a pachetului de elemente constructive din lemn. Include materialele și manopera pentru premontaj la sediul producătorului. Transportul și montajul la amplasamentul beneficiarului nu sunt incluse. Prețul estimativ este transmis exclusiv prin e-mail.</p><p>Materiale și manoperă pentru premontaj incluse în estimare. Transportul și montajul la amplasament nu sunt incluse.</p>"
-                },
-                {
-                    "type": "rich_text",
-                    "heading": {
-                        "level": 3,
-                        "text": "Configurează Cabana PODREG"
-                    },
-                    "html": "<p>Completează câteva informații despre proiect. Echipa PODREG va primi solicitarea direct în CRM.</p>"
-                },
-                {
-                    "type": "cta",
-                    "form": true,
-                    "label": "Formular",
-                    "form_id": null,
-                    "note": "Formular din pagina veche — se înlocuiește cu formularul noii aplicații (LeadIntake)."
+                    "html": "<p>Estimarea se referă exclusiv la livrarea în regim de automontaj a pachetului de elemente constructive din lemn. Include materialele și manopera pentru premontaj la sediul producătorului. Transportul și montajul la amplasamentul beneficiarului nu sunt incluse. Prețul estimativ este transmis exclusiv prin e-mail.</p>"
                 },
                 {
                     "type": "rich_text",
@@ -866,12 +702,12 @@
         },
         "seo": {
             "ro": {
-                "title": "Configurator – PODREG | CASE DE LEMN | CABANE | FOISOARE",
-                "description": null,
+                "title": "Configurator de cabane și case din lemn | PODREG",
+                "description": "Estimarea se referă exclusiv la livrarea în regim de automontaj a pachetului de elemente constructive din lemn. Include materialele și manopera pentru…",
                 "legacy_canonical": "https://podreg.ro/configurator-cabane-lemn/",
                 "robots": "max-image-preview:large",
-                "og_title": "Configurator – PODREG | CASE DE LEMN | CABANE | FOISOARE",
-                "og_description": "",
+                "og_title": "Configurator de cabane și case din lemn | PODREG",
+                "og_description": "Estimarea se referă exclusiv la livrarea în regim de automontaj a pachetului de elemente constructive din lemn. Include materialele și manopera pentru…",
                 "og_image": "https://podreg.ro/wp-content/uploads/2024/09/Case-Lemn-4.png",
                 "legacy_hreflang": {
                     "ro-ro": "https://podreg.ro/configurator-cabane-lemn/",
@@ -896,7 +732,7 @@
             "en": "contact"
         },
         "title": {
-            "ro": "Ai vreo intrebare?",
+            "ro": "Contact",
             "en": "Have any questions?"
         },
         "summary": {
@@ -907,23 +743,40 @@
             "ro": [
                 {
                     "type": "rich_text",
-                    "html": "<p>Contact</p>"
-                },
-                {
-                    "type": "rich_text",
                     "heading": {
                         "level": 1,
-                        "text": "Ai vreo intrebare?"
+                        "text": "Ai vreo întrebare?"
                     },
-                    "html": "<p>Suna-ne acum!</p><p>Rastolita nr. 345/B jud. Mures</p><p>Telefon fix: +40 265 532 335Telefon mobil: +40 752 675 675</p><p><a href=\"\">office@podreg.ro</a></p><p>PODREG</p>"
+                    "html": "<p>Sună-ne acum sau scrie-ne câteva informații despre proiect, iar solicitarea ajunge direct la echipa PODREG.</p>"
                 },
                 {
                     "type": "rich_text",
                     "heading": {
                         "level": 2,
-                        "text": "Hai să discutăm despre proiectul tău"
+                        "text": "Telefon"
                     },
-                    "html": "<p>Trimite-ne câteva informații, iar solicitarea ajunge direct la echipa PODREG.</p><p><a href=\"\">☎ +40 752 675 675</a></p><p><a href=\"https://wa.me/40752675675?text=Bun%C4%83+ziua%2C+doresc+informa%C8%9Bii+despre+un+proiect+PODREG.\">WhatsApp →</a></p>"
+                    "html": "<p>Mobil și WhatsApp: <a href=\"tel:+40752675675\">+40 752 675 675</a><br>Fix: <a href=\"tel:+40265532335\">+40 265 532 335</a></p>"
+                },
+                {
+                    "type": "cta",
+                    "label": "Scrie-ne pe WhatsApp",
+                    "url": "https://wa.me/40752675675?text=Bun%C4%83+ziua%2C+doresc+informa%C8%9Bii+despre+un+proiect+PODREG."
+                },
+                {
+                    "type": "rich_text",
+                    "heading": {
+                        "level": 2,
+                        "text": "E-mail"
+                    },
+                    "html": "<p><a href=\"mailto:office@podreg.ro\">office@podreg.ro</a></p>"
+                },
+                {
+                    "type": "rich_text",
+                    "heading": {
+                        "level": 2,
+                        "text": "Adresă"
+                    },
+                    "html": "<p>Răstolița nr. 345/B, jud. Mureș</p>"
                 },
                 {
                     "type": "cta",
@@ -965,12 +818,12 @@
         },
         "seo": {
             "ro": {
-                "title": "Contact – PODREG | CASE DE LEMN | CABANE | FOISOARE",
-                "description": "Contact Ai vreo intrebare?Suna-ne acum! Rastolita nr. 345/B jud. Mures Telefon fix: +40 265 532 335Telefon mobil: +40 752 675 675 office@podreg.ro",
+                "title": "Contact | PODREG",
+                "description": "Contact PODREG: Răstolița nr. 345/B, jud. Mureș. Telefon mobil +40 752 675 675, fix +40 265 532 335, office@podreg.ro.",
                 "legacy_canonical": "https://podreg.ro/contact/",
                 "robots": "max-image-preview:large",
-                "og_title": "Contact – PODREG | CASE DE LEMN | CABANE | FOISOARE",
-                "og_description": "Contact Ai vreo intrebare?Suna-ne acum! Rastolita nr. 345/B jud. Mures Telefon fix: +40 265 532 335Telefon mobil: +40 752 675 675 office@podreg.ro",
+                "og_title": "Contact | PODREG",
+                "og_description": "Contact PODREG: Răstolița nr. 345/B, jud. Mureș. Telefon mobil +40 752 675 675, fix +40 265 532 335, office@podreg.ro.",
                 "og_image": "https://podreg.ro/wp-content/uploads/2024/09/Case-Lemn-4.png",
                 "legacy_hreflang": {
                     "ro-ro": "https://podreg.ro/contact/",
@@ -1010,7 +863,7 @@
             "ro": "despre-noi"
         },
         "title": {
-            "ro": "DESPRE PODREG"
+            "ro": "Despre PODREG"
         },
         "summary": {
             "ro": "Povestea PODREG nu a început cu o linie de producție, ci cu o familie, cu lemnul și cu dorința de a construi ceva care să rămână. După schimbarea de regim adusă de Revoluția din 1989, odată cu recâștigarea libertății de inițiativă și revenirea antreprenoriatului privat, familia noastră a putut relua un fir întrerupt vreme de decenii: tradiția de a întreprinde, de a crea prin propriile forțe și de "
@@ -1021,7 +874,7 @@
                     "type": "rich_text",
                     "heading": {
                         "level": 1,
-                        "text": "DESPRE PODREG"
+                        "text": "Despre PODREG"
                     },
                     "html": ""
                 },
@@ -1031,13 +884,13 @@
                         "level": 2,
                         "text": "Lemn natural. Meșteșug autentic. Tehnologie contemporană."
                     },
-                    "html": "<p>Povestea PODREG nu a început cu o linie de producție, ci cu <strong>o familie, cu lemnul și cu dorința de a construi ceva care să rămână</strong>. După schimbarea de regim adusă de Revoluția din 1989, odată cu recâștigarea libertății de inițiativă și revenirea antreprenoriatului privat, familia noastră a putut relua un fir întrerupt vreme de decenii: tradiția de a întreprinde, de a crea prin propriile forțe și de a construi ceva durabil în comunitatea din care făcea parte.</p><p>Din această libertate recâștigată s-a născut, în <strong>1994, la Răstolița, PODREG</strong> — o afacere de familie construită în jurul unui material pe care oamenii acestor locuri îl cunosc de secole: <strong>lemnul</strong>.</p><p>Suntem din <strong>Răstolița, județul Mureș, la poalele Munților Călimani, în inima Transilvaniei</strong>, într-un loc în care construcția din lemn nu este o modă, ci o tradiție. Bunicii și străbunicii noștri au trăit în case din lemn, iar șurile, porțile, casele și bisericile satelor au fost ridicate de oameni care știau să aleagă, să așeze și să îmbine lemnul astfel încât <strong>o construcție să fie făcută pentru a rămâne</strong>.</p><p>Astăzi, după mai bine de trei decenii, PODREG se află la <strong>a doua generație</strong>, iar a treia crește deja lângă noi. Pentru noi, această continuitate înseamnă mai mult decât istoria unei firme: înseamnă o meserie primită, o experiență acumulată și responsabilitatea de a transmite mai departe ceea ce timpul a dovedit că merită păstrat. <strong>Ceea ce o generație a avut libertatea să înceapă din nou, următoarea are responsabilitatea să ducă mai departe.</strong></p><p>Continuitatea acestei culturi poate fi văzută chiar aici, la Răstolița, în <strong>Biserica de lemn „Sfântul Nicolae”</strong>, documentată în jurul anului 1812 și cu origini constructive posibil mai vechi. Faptul că se păstrează și astăzi, după mai bine de două secole, spune poate mai mult despre durabilitatea lemnului și priceperea dulgherilor decât orice discurs.</p><p><strong>Noi venim din această lume. Dar construim pentru lumea de astăzi.</strong></p>"
+                    "html": "<p>Povestea PODREG nu a început cu o linie de producție, ci cu <strong>o familie, cu lemnul și cu dorința de a construi ceva care să rămână</strong>. După schimbarea de regim adusă de Revoluția din 1989, odată cu recâștigarea libertății de inițiativă și revenirea antreprenoriatului privat, familia noastră a putut relua un fir întrerupt vreme de decenii: tradiția de a întreprinde, de a crea prin propriile forțe și de a construi ceva durabil în comunitatea din care făcea parte.</p><p>Din această libertate recâștigată s-a născut, în <strong>1994, la Răstolița, PODREG</strong> — o afacere de familie construită în jurul unui material pe care oamenii acestor locuri îl cunosc de secole: <strong>lemnul</strong>.</p><p>Suntem din <strong>Răstolița, județul Mureș, la poalele Munților Călimani, în inima Transilvaniei</strong>, într-un loc în care construcția din lemn nu este o modă, ci o tradiție. Bunicii și străbunicii noștri au trăit în case din lemn, iar șurile, porțile, casele și bisericile satelor au fost ridicate de oameni care știau să aleagă, să așeze și să îmbine lemnul astfel încât <strong>o construcție să fie făcută pentru a rămâne</strong>.</p><p>Astăzi, după mai bine de trei decenii, PODREG se află la <strong>a două generație</strong>, iar a treia crește deja lângă noi. Pentru noi, această continuitate înseamnă mai mult decât istoria unei firme: înseamnă o meserie primită, o experiență acumulată și responsabilitatea de a transmite mai departe ceea ce timpul a dovedit că merită păstrat. <strong>Ceea ce o generație a avut libertatea să înceapă din nou, următoarea are responsabilitatea să ducă mai departe.</strong></p><p>Continuitatea acestei culturi poate fi văzută chiar aici, la Răstolița, în <strong>Biserica de lemn „Sfântul Nicolae”</strong>, documentată în jurul anului 1812 și cu origini constructive posibil mai vechi. Faptul că se păstrează și astăzi, după mai bine de două secole, spune poate mai mult despre durabilitatea lemnului și priceperea dulgherilor decât orice discurs.</p><p><strong>Noi venim din această lume. Dar construim pentru lumea de astăzi.</strong></p>"
                 },
                 {
                     "type": "rich_text",
                     "heading": {
                         "level": 2,
-                        "text": "DIN 1994, ACEEAȘI MESERIE. O NOUĂ GENERAȚIE."
+                        "text": "Din 1994, aceeași meserie. O nouă generație."
                     },
                     "html": "<p>Din 1994 până astăzi s-au schimbat arhitectura, utilajele, materialele, standardele de eficiență energetică și așteptările oamenilor. S-au schimbat și generațiile. Un lucru a rămas însă același: <strong>o casă bună continuă să depindă de materialele potrivite și de oamenii care știu să lucreze cu ele</strong>.</p><p>În atelierul nostru din Răstolița lucrează tâmplari și dulgheri care cunosc lemnul, îl aleg, îl prelucrează și știu să transforme o grindă într-un element de structură și o îmbinare într-un detaliu capabil să reziste generații. Nu suntem o fabrică de case de serie. Am ales să păstrăm meseria și, în același timp, să o ducem mai departe.</p>"
                 },
@@ -1045,7 +898,7 @@
                     "type": "rich_text",
                     "heading": {
                         "level": 2,
-                        "text": "DE CE O CASĂ DIN LEMN MASIV?"
+                        "text": "De ce o casă din lemn masiv?"
                     },
                     "html": "<p>Pentru noi, răspunsul începe cu materialul însuși. <strong>Lemnul masiv poate fi în același timp structură, arhitectură și parte activă a mediului interior al unei case.</strong> O grindă poate susține construcția și poate rămâne vizibilă, iar fibra, nodurile și variațiile naturale de culoare devin parte din expresia arhitecturală.</p>"
                 },
@@ -1061,7 +914,7 @@
                     "type": "rich_text",
                     "heading": {
                         "level": 2,
-                        "text": "O CASĂ TREBUIE SĂ SE SIMTĂ BINE, NU DOAR SĂ ARATE BINE"
+                        "text": "O casă trebuie să se simtă bine, nu doar să arate bine"
                     },
                     "html": "<p>Confortul nu înseamnă numai temperatura indicată de termostat. Înseamnă temperatură, umiditate, calitatea aerului, etanșeitate, acustică, lumină, textura materialelor și relația dintre interior și natură.</p><p>Experiența acumulată în Franța și pe șantierele europene ne-a învățat să privim dincolo de peretele din lemn și să tratăm <strong>casa ca pe un sistem</strong>: structură, termoizolație, etanșeitate, controlul vaporilor și reducerea punților termice trebuie să funcționeze împreună.</p>"
                 },
@@ -1069,7 +922,7 @@
                     "type": "rich_text",
                     "heading": {
                         "level": 2,
-                        "text": "NATURAL NU ÎNSEAMNĂ SIMPLIST"
+                        "text": "Natural nu înseamnă simplist"
                     },
                     "html": "<p>Lemnul nu poate compensa o construcție incorect executată, o ventilație insuficientă, infiltrațiile sau condensul. De aceea, păstrăm avantajele materialului natural și le completăm cu tehnologia contemporană acolo unde aceasta își dovedește utilitatea.</p><p><strong>Low-tech + high-tech:</strong> lemn masiv și membrane inteligente, îmbinare tradițională în coadă de rândunică și prelucrare de precizie, experiența dulgherului și tehnologia CNC, material natural și performanță energetică, tradiție transilvăneană și experiență europeană.</p><p><strong>Nu vedem o contradicție între aceste lumi. Credem că o casă contemporană din lemn apare tocmai atunci când ele sunt puse să lucreze împreună.</strong></p>"
                 },
@@ -1077,7 +930,7 @@
                     "type": "rich_text",
                     "heading": {
                         "level": 2,
-                        "text": "FRUMUSEȚEA LEMNULUI NU TREBUIE FABRICATĂ"
+                        "text": "Frumusețea lemnului nu trebuie fabricată"
                     },
                     "html": "<p>Două grinzi nu sunt identice. Fiecare are fibra, nodurile și nuanțele sale. Lemnul se usucă, lucrează, își schimbă treptat culoarea și capătă patină. Ceea ce producția industrială poate considera imperfecțiuni reprezintă, pentru noi, <strong>identitatea materialului</strong>.</p><p>Nu încercăm să facem un alt material să semene cu lemnul. <strong>Construim cu lemn adevărat.</strong> Îl înțelegem, îi anticipăm comportamentul și îl lăsăm să fie ceea ce este.</p>"
                 },
@@ -1085,7 +938,7 @@
                     "type": "rich_text",
                     "heading": {
                         "level": 2,
-                        "text": "PODREG — CONSTRUITE ÎN CARPAȚI. GÂNDITE PENTRU EUROPA."
+                        "text": "PODREG — construite în Carpați. Gândite pentru Europa."
                     },
                     "html": "<p>Am învățat lemnul acasă, în Transilvania, și am dus această meserie cu noi în Europa. Peste trei decenii de experiență și <strong>mai mult de 400 de proiecte</strong> ne-au învățat că tradiția și tehnologia nu sunt adversare, ci pot construi împreună.</p><p><strong>Lemn masiv și tehnologie contemporană. Coada de rândunică și prelucrare de precizie. Experiența dulgherului și performanță energetică. Tradiție transilvăneană și experiență europeană.</strong></p><p>Nu reconstruim trecutul. <strong>Folosim ceea ce ne-a învățat pentru a construi casele viitorului.</strong></p>"
                 },
@@ -1101,12 +954,12 @@
         },
         "seo": {
             "ro": {
-                "title": "Despre Noi – PODREG | CASE DE LEMN | CABANE | FOISOARE",
-                "description": "DESPRE PODREGLemn natural. Meșteșug autentic. Tehnologie contemporană.Povestea PODREG nu a început cu o linie de producție, ci cu o familie, cu lemnul ș…",
+                "title": "Despre noi | PODREG",
+                "description": "Povestea PODREG nu a început cu o linie de producție, ci cu o familie, cu lemnul și cu dorința de a construi ceva care să rămână . După schimbarea de…",
                 "legacy_canonical": "https://podreg.ro/despre-noi/",
                 "robots": "max-image-preview:large",
-                "og_title": "Despre Noi – PODREG | CASE DE LEMN | CABANE | FOISOARE",
-                "og_description": "DESPRE PODREGLemn natural. Meșteșug autentic. Tehnologie contemporană.Povestea PODREG nu a început cu o linie de producție, ci cu o familie, cu lemnul ș…",
+                "og_title": "Despre noi | PODREG",
+                "og_description": "Povestea PODREG nu a început cu o linie de producție, ci cu o familie, cu lemnul și cu dorința de a construi ceva care să rămână . După schimbarea de…",
                 "og_image": "https://podreg.ro/wp-content/uploads/2024/09/Case-Lemn-4.png",
                 "legacy_hreflang": {
                     "ro-ro": "https://podreg.ro/despre-noi/",
@@ -1638,10 +1491,6 @@
             "ro": [
                 {
                     "type": "rich_text",
-                    "html": "<p>Proces</p>"
-                },
-                {
-                    "type": "rich_text",
                     "heading": {
                         "level": 1,
                         "text": "Cum funcționează procesul de ofertare PODREG?"
@@ -1665,55 +1514,39 @@
                     "type": "rich_text",
                     "heading": {
                         "level": 2,
-                        "text": "🏗️ Cum estimăm corect costul unei construcții PODREG"
+                        "text": "Cum estimăm corect costul unei construcții PODREG"
                     },
-                    "html": "<p>Un proces clar, profesionist și transparent, gândit pentru a vă oferi <strong>o imagine realistă asupra bugetului și soluției constructive</strong>.</p><p>✨ Pasul 1</p>"
+                    "html": "<p>Un proces clar, profesionist și transparent, gândit pentru a vă oferi <strong>o imagine realistă asupra bugetului și soluției constructive</strong>.</p>"
                 },
                 {
                     "type": "rich_text",
                     "heading": {
                         "level": 3,
-                        "text": "Estimare preliminară gratuită"
+                        "text": "Pasul 1. Estimare preliminară gratuită"
                     },
                     "html": "<p>Pentru o primă orientare de buget, puteți utiliza configuratorul disponibil pe site-ul nostru.</p><p>Pe baza <strong>suprafeței construite</strong>, a <strong>numărului de niveluri</strong> și a <strong>tipului de structură dorit</strong>, veți primi rapid <strong>o estimare orientativă</strong>, fără costuri și fără obligații.</p><p>Această etapă are rolul de a verifica dacă <strong>direcția proiectului</strong> și <strong>nivelul investiției</strong> sunt compatibile cu soluțiile constructive realizate de PODREG.</p>"
                 },
                 {
                     "type": "cta",
-                    "label": "🚀 Accesează configuratorul PODREG",
+                    "label": "Accesează configuratorul PODREG",
                     "url": "https://podreg.ro/configurator-cabane-lemn/",
                     "raw_href": "https://podreg.ro/configurator-cabane-lemn/"
                 },
                 {
                     "type": "rich_text",
-                    "html": "<p>📐 Pasul 2</p>"
+                    "heading": {
+                        "level": 3,
+                        "text": "Pasul 2. Studiu tehnico-financiar detaliat"
+                    },
+                    "html": "<p>În baza <strong>dosarului complet de construcție</strong> — planuri arhitecturale, secțiuni, memoriu tehnic și cerințe constructive — echipa PODREG realizează <strong>o analiză tehnică și financiară aprofundată</strong> a proiectului.</p><ul><li>Analiza structurii și a soluției constructive propuse</li> <li>Verificarea compatibilității tehnice cu sistemele constructive PODREG</li> <li>Optimizarea materialelor și a detaliilor de execuție</li> <li>Evaluarea logisticii și a etapelor de producție</li> <li>Elaborarea unui deviz personalizat, realist și bine fundamentat</li></ul><p>Pentru această etapă se percepe un tarif de analiză cuprins între <strong>500 și 1000 RON</strong>, în funcție de complexitatea proiectului și volumul documentației tehnice.</p><p>În cazul semnării contractului de execuție cu PODREG, <strong>această sumă se deduce integral din avansul contractual</strong>.</p>"
                 },
                 {
                     "type": "rich_text",
                     "heading": {
                         "level": 3,
-                        "text": "Studiu tehnico-financiar detaliat"
+                        "text": "De ce lucrăm astfel?"
                     },
-                    "html": "<p>În baza <strong>dosarului complet de construcție</strong> — planuri arhitecturale, secțiuni, memoriu tehnic și cerințe constructive — echipa PODREG realizează <strong>o analiză tehnică și financiară aprofundată</strong> a proiectului.</p><ul><li>🔍Analiza structurii și a soluției constructive propuse</li> <li>🧩Verificarea compatibilității tehnice cu sistemele constructive PODREG</li> <li>⚙️Optimizarea materialelor și a detaliilor de execuție</li> <li>🚚Evaluarea logisticii și a etapelor de producție</li> <li>📊Elaborarea unui deviz personalizat, realist și bine fundamentat</li></ul><p>💼 Pentru această etapă se percepe un tarif de analiză cuprins între <strong>500 și 1000 RON</strong>, în funcție de complexitatea proiectului și volumul documentației tehnice.</p><p>✅ În cazul semnării contractului de execuție cu PODREG, <strong>această sumă se deduce integral din avansul contractual</strong>.</p>"
-                },
-                {
-                    "type": "price_note",
-                    "raw": "1000 RON",
-                    "currency": "RON",
-                    "amount_minor": 100000,
-                    "ambiguity": null,
-                    "candidates": [],
-                    "has_asterisk": false,
-                    "is_from": false,
-                    "vat_mode": "unknown",
-                    "context": "alist și bine fundamentat 💼 Pentru această etapă se percepe un tarif de analiză cuprins între 500 și 1000 RON, în funcție de complexitatea proiectului și volumul documentației tehnice. ✅ În cazul semnării contra"
-                },
-                {
-                    "type": "rich_text",
-                    "heading": {
-                        "level": 3,
-                        "text": "💡 De ce lucrăm astfel?"
-                    },
-                    "html": "<p>Construcțiile realizate de PODREG nu sunt produse standard sau proiecte „de catalog”, ci <strong>construcții configurate individual</strong>, dezvoltate pe baza fiecărui proiect în parte.</p><p>Procesul de analiză implică <strong>timp</strong>, <strong>expertiză tehnică</strong>, <strong>organizare</strong> și <strong>asumare profesională reală</strong> din partea echipei noastre.</p><p>În peste <strong>30 de ani de activitate</strong> și sute de construcții realizate, am învățat că estimările făcute superficial sau exclusiv „din metri pătrați” generează, de cele mai multe ori, diferențe între așteptări și realitatea execuției.</p><p>🎯 Din acest motiv, preferăm să oferim informații <strong>clare, argumentate și corect dimensionate tehnic și financiar</strong>, astfel încât fiecare beneficiar să înțeleagă încă din fazele inițiale ce presupune concret proiectul său.</p>"
+                    "html": "<p>Construcțiile realizate de PODREG nu sunt produse standard sau proiecte „de catalog”, ci <strong>construcții configurate individual</strong>, dezvoltate pe baza fiecărui proiect în parte.</p><p>Procesul de analiză implică <strong>timp</strong>, <strong>expertiză tehnică</strong>, <strong>organizare</strong> și <strong>asumare profesională reală</strong> din partea echipei noastre.</p><p>În peste <strong>30 de ani de activitate</strong> și sute de construcții realizate, am învățat că estimările făcute superficial sau exclusiv „din metri pătrați” generează, de cele mai multe ori, diferențe între așteptări și realitatea execuției.</p><p>Din acest motiv, preferăm să oferim informații <strong>clare, argumentate și corect dimensionate tehnic și financiar</strong>, astfel încât fiecare beneficiar să înțeleagă încă din fazele inițiale ce presupune concret proiectul său.</p>"
                 }
             ],
             "en": [
@@ -1800,12 +1633,12 @@
         },
         "seo": {
             "ro": {
-                "title": "Procesul Podreg – PODREG | CASE DE LEMN | CABANE | FOISOARE",
-                "description": "ProcesCum funcționează procesul de ofertare PODREG? 🏗️ Cum estimăm corect costul unei construcții PODREG Un proces clar, profesionist și transparent, gâ…",
+                "title": "Procesul de ofertare | PODREG",
+                "description": "Un proces clar, profesionist și transparent, gândit pentru a vă oferi o imagine realistă asupra bugetului și soluției constructive .",
                 "legacy_canonical": "https://podreg.ro/proces/",
                 "robots": "max-image-preview:large",
-                "og_title": "Procesul Podreg – PODREG | CASE DE LEMN | CABANE | FOISOARE",
-                "og_description": "ProcesCum funcționează procesul de ofertare PODREG? 🏗️ Cum estimăm corect costul unei construcții PODREG Un proces clar, profesionist și transparent, gâ…",
+                "og_title": "Procesul de ofertare | PODREG",
+                "og_description": "Un proces clar, profesionist și transparent, gândit pentru a vă oferi o imagine realistă asupra bugetului și soluției constructive .",
                 "og_image": "https://podreg.ro/wp-content/uploads/2024/09/Case-Lemn-4.png",
                 "legacy_hreflang": {
                     "ro-ro": "https://podreg.ro/proces/",
@@ -1857,7 +1690,11 @@
             "ro": [
                 {
                     "type": "rich_text",
-                    "html": "<p>🏡 Servicii PODREG</p>"
+                    "heading": {
+                        "level": 1,
+                        "text": "Servicii PODREG"
+                    },
+                    "html": ""
                 },
                 {
                     "type": "rich_text",
@@ -1865,7 +1702,7 @@
                         "level": 2,
                         "text": "Soluții complete pentru construcții din lemn, de la idee la grijă pe termen lung"
                     },
-                    "html": "<p>La PODREG, nu oferim doar execuție. Oferim un proces complet, atent coordonat, care începe cu <strong>documentarea corectă a proiectului</strong> și continuă cu <strong>ofertare, proiectare, producție, realizare și servicii de întreținere</strong>.</p><p>📋</p>"
+                    "html": "<p>La PODREG, nu oferim doar execuție. Oferim un proces complet, atent coordonat, care începe cu <strong>documentarea corectă a proiectului</strong> și continuă cu <strong>ofertare, proiectare, producție, realizare și servicii de întreținere</strong>.</p>"
                 },
                 {
                     "type": "rich_text",
@@ -1873,7 +1710,7 @@
                         "level": 3,
                         "text": "Documentare și consultanță inițială"
                     },
-                    "html": "<p>Analizăm nevoile beneficiarului, tipul construcției dorite și documentația disponibilă, pentru a contura <strong>o direcție clară, realistă și potrivită proiectului</strong>.</p><p>💬</p>"
+                    "html": "<p>Analizăm nevoile beneficiarului, tipul construcției dorite și documentația disponibilă, pentru a contura <strong>o direcție clară, realistă și potrivită proiectului</strong>.</p>"
                 },
                 {
                     "type": "rich_text",
@@ -1881,7 +1718,7 @@
                         "level": 3,
                         "text": "Ofertare personalizată"
                     },
-                    "html": "<p>Pregătim oferte adaptate fiecărui proiect, cu atenție la <strong>soluția constructivă, buget, materiale și complexitatea execuției</strong>, astfel încât estimarea să fie cât mai bine ancorată în realitate.</p><p>📐</p>"
+                    "html": "<p>Pregătim oferte adaptate fiecărui proiect, cu atenție la <strong>soluția constructivă, buget, materiale și complexitatea execuției</strong>, astfel încât estimarea să fie cât mai bine ancorată în realitate.</p>"
                 },
                 {
                     "type": "rich_text",
@@ -1889,7 +1726,7 @@
                         "level": 3,
                         "text": "Proiectare și optimizare"
                     },
-                    "html": "<p>Dezvoltăm și ajustăm soluțiile tehnice necesare pentru construcții eficiente, bine gândite și adaptate sistemului constructiv PODREG.</p><p>🏗️</p>"
+                    "html": "<p>Dezvoltăm și ajustăm soluțiile tehnice necesare pentru construcții eficiente, bine gândite și adaptate sistemului constructiv PODREG.</p>"
                 },
                 {
                     "type": "rich_text",
@@ -1897,7 +1734,7 @@
                         "level": 3,
                         "text": "Construcții din lemn"
                     },
-                    "html": "<p>Realizăm construcții personalizate, cu atenție la <strong>structură, durabilitate, detalii de execuție și calitatea finisajelor</strong>.</p><p>🛡️</p>"
+                    "html": "<p>Realizăm construcții personalizate, cu atenție la <strong>structură, durabilitate, detalii de execuție și calitatea finisajelor</strong>.</p>"
                 },
                 {
                     "type": "rich_text",
@@ -1905,7 +1742,7 @@
                         "level": 3,
                         "text": "Întreținere și protecție"
                     },
-                    "html": "<p>Avem grijă și după finalizare. Oferim, contra cost, <strong>servicii de tratare și protejare a lemnului</strong>, pentru menținerea aspectului și durabilității construcției.</p><p>🪵</p>"
+                    "html": "<p>Avem grijă și după finalizare. Oferim, contra cost, <strong>servicii de tratare și protejare a lemnului</strong>, pentru menținerea aspectului și durabilității construcției.</p>"
                 },
                 {
                     "type": "rich_text",
@@ -1913,7 +1750,7 @@
                         "level": 3,
                         "text": "Producție de lambriuri"
                     },
-                    "html": "<p>Producem lambriuri din lemn pentru proiecte rezidențiale și decorative, cu accent pe <strong>aspect natural, calitate și integrare armonioasă</strong>.</p><p>🪜</p>"
+                    "html": "<p>Producem lambriuri din lemn pentru proiecte rezidențiale și decorative, cu accent pe <strong>aspect natural, calitate și integrare armonioasă</strong>.</p>"
                 },
                 {
                     "type": "rich_text",
@@ -1921,7 +1758,7 @@
                         "level": 3,
                         "text": "Scări interioare din lemn"
                     },
-                    "html": "<p>Realizăm scări interioare care îmbină <strong>funcționalitatea, rezistența și estetica lemnului</strong>, adaptate stilului fiecărei construcții.</p><p>🌿</p>"
+                    "html": "<p>Realizăm scări interioare care îmbină <strong>funcționalitatea, rezistența și estetica lemnului</strong>, adaptate stilului fiecărei construcții.</p>"
                 },
                 {
                     "type": "rich_text",
@@ -1935,9 +1772,9 @@
                     "type": "rich_text",
                     "heading": {
                         "level": 3,
-                        "text": "✨ Mai mult decât construcții. Un parteneriat complet."
+                        "text": "Mai mult decât construcții. Un parteneriat complet."
                     },
-                    "html": "<p>Experiența PODREG înseamnă <strong>sprijin în fiecare etapă</strong>: de la primele discuții și alegerea soluției potrivite, până la execuție, completări din lemn și servicii ulterioare de întreținere. Ne dorim ca fiecare proiect să fie <strong>bine gândit, bine realizat și bine păstrat în timp</strong>.</p><p>✅ Consultanță ✅ Ofertare ✅ Proiectare ✅ Execuție ✅ Întreținere ✅ Produse din lemn</p>"
+                    "html": "<p>Experiența PODREG înseamnă <strong>sprijin în fiecare etapă</strong>: de la primele discuții și alegerea soluției potrivite, până la execuție, completări din lemn și servicii ulterioare de întreținere. Ne dorim ca fiecare proiect să fie <strong>bine gândit, bine realizat și bine păstrat în timp</strong>.</p>"
                 }
             ],
             "en": [
@@ -2029,12 +1866,12 @@
         },
         "seo": {
             "ro": {
-                "title": "Servicii PODREG – PODREG | CASE DE LEMN | CABANE | FOISOARE",
-                "description": "🏡 Servicii PODREG Soluții complete pentru construcții din lemn, de la idee la grijă pe termen lung La PODREG, nu oferim doar execuție. Oferim un proces…",
+                "title": "Servicii | PODREG",
+                "description": "La PODREG, nu oferim doar execuție. Oferim un proces complet, atent coordonat, care începe cu documentarea corectă a proiectului și continuă cu ofertare…",
                 "legacy_canonical": "https://podreg.ro/servicii/",
                 "robots": "max-image-preview:large",
-                "og_title": "Servicii PODREG – PODREG | CASE DE LEMN | CABANE | FOISOARE",
-                "og_description": "🏡 Servicii PODREG Soluții complete pentru construcții din lemn, de la idee la grijă pe termen lung La PODREG, nu oferim doar execuție. Oferim un proces…",
+                "og_title": "Servicii | PODREG",
+                "og_description": "La PODREG, nu oferim doar execuție. Oferim un proces complet, atent coordonat, care începe cu documentarea corectă a proiectului și continuă cu ofertare…",
                 "og_image": "https://podreg.ro/wp-content/uploads/2024/09/Case-Lemn-4.png",
                 "legacy_hreflang": {
                     "ro-ro": "https://podreg.ro/servicii/",

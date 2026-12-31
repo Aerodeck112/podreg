@@ -55,7 +55,7 @@
 
     @if($sections)
         {{-- Conținutul original al paginii de pornire, în ordinea de pe site. --}}
-        <div class="wrap section content content--home">@include('public.partials.content', ['sections' => $sections, 'galleryTitle' => 'PODREG', 'formMode' => 'home'])</div>
+        <div class="wrap section content content--home">@include('public.partials.content', ['alternate' => true, 'sections' => $sections, 'galleryTitle' => 'PODREG', 'formMode' => 'home'])</div>
     @elseif($featured->isNotEmpty())
         <section class="section wrap" aria-labelledby="modele-title">
             <div class="stack" style="margin-bottom:var(--s-6)">
@@ -72,8 +72,8 @@
         <div class="wrap">
             <div class="scene__head">
                 <div class="stack">
-                    <h2 class="h2" id="scena-title">{{ __('De la buștean la casă') }}</h2>
-                    <p class="lead" style="color:var(--c-on-dark-muted)">{{ __('Același lemn, urmărit din curtea atelierului până pe șantier.') }}</p>
+                    <h2 class="h2" id="scena-title">{{ __('Din atelier până la casa montată') }}</h2>
+                    <p class="lead" style="color:var(--c-on-dark-muted)">{{ __('Același lemn, urmărit de la îmbinările din atelier până pe șantier.') }}</p>
                 </div>
                 <div class="scene__controls" role="group" aria-label="{{ __('Controlul prezentării') }}">
                     <span class="small nums" data-scene-count aria-live="polite"></span>
@@ -110,6 +110,10 @@
             </div>
             <p style="margin-top:var(--s-6)"><a class="btn btn--ghost" href="{{ Urls::system('projects') }}">{{ __('Vezi toate proiectele, cu filtre') }}</a></p>
         </section>
+    @endif
+
+    @if($closing)
+        <div class="wrap section content content--home">@include('public.partials.content', ['sections' => $closing, 'galleryTitle' => 'PODREG', 'formMode' => 'home'])</div>
     @endif
 
     @unless($sections)

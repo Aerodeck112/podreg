@@ -258,7 +258,7 @@ class SeoTest extends PublicTestCase
         $this->assertStringContainsString('Vreau o casă pe proiectul meu', $html);
         $this->assertStringContainsString('Am teren și caut o casă gata de livrare', $html);
         $this->assertStringContainsString('Explorează casele', $html);
-        $this->assertStringContainsString('De la buștean la casă', $html);
+        $this->assertStringContainsString('Din atelier până la casa montată', $html);
         $this->assertStringNotContainsString('22 m²', $html);
         $this->assertStringNotContainsString('Tiny House 22', $html);
         $this->assertStringNotContainsString('fonts.googleapis.com', $html);

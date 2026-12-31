@@ -939,7 +939,7 @@
         box-shadow: none;
     }
 
-    /* ---------- scena „De la buștean la casă” ---------- */
+    /* ---------- scena „Din atelier până la casa montată” ---------- */
     .scene {
         background: var(--c-night);
         color: var(--c-on-dark);
@@ -1005,6 +1005,11 @@
     }
     .frame .pic--missing {
         background: repeating-linear-gradient(135deg, #2a2d2b 0 14px, #232625 14px 28px);
+    }
+    @media (min-width: 48rem) {
+        .scene:not(.is-live) .scene__frames {
+            grid-template-columns: 1fr 1fr;
+        }
     }
     /* mod sincronizat la derulare: activ doar cu JS, ecran lat și fără „reduce motion” */
     @media (min-width: 60rem) {
@@ -2194,22 +2199,83 @@
             gap: var(--s-7);
             align-items: center;
         }
-        .content--listing .csec--row,
-        .model--content .csec--row {
-            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-            gap: var(--s-6);
+        .csec--flip > .csec__figure {
+            order: -1;
         }
-        .model--content .csec--row.csec--figure-first,
-        .content--listing .csec--row.csec--figure-first {
-            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        /* secțiune doar cu text: titlul în stânga, textul în dreapta, pe toată lățimea paginii */
+        .content--page > .csec--text > .csec__body,
+        .content--home > .csec--text > .csec__body {
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            gap: var(--s-7);
+            max-width: none;
         }
     }
-    .content--listing .csec {
-        padding-bottom: var(--s-7);
-        border-bottom: 1px solid var(--c-line);
+    .csec__head,
+    .csec__main {
+        display: grid;
+        gap: var(--s-3);
+        align-content: start;
+        min-width: 0;
     }
-    .content--listing .csec:last-child {
-        border-bottom: 0;
+    .content--page > .csec--text + .csec--text {
+        padding-top: var(--s-6);
+        border-top: 1px solid var(--c-line);
+    }
+    .content--page {
+        gap: var(--s-6);
+    }
+    .content--side {
+        gap: var(--s-5);
+    }
+    .content--side .csec__title {
+        font-size: var(--fs-md);
+    }
+    .model__details .csec__title {
+        font-size: var(--fs-lg);
+    }
+    .model__details h3.csec__title {
+        font-size: var(--fs-md);
+    }
+    .model__details .content {
+        gap: var(--s-6);
+    }
+    .tours .video__play {
+        white-space: nowrap;
+        font-size: var(--fs-sm);
+    }
+    .tours .embed__note {
+        top: auto;
+        bottom: var(--s-2);
+        opacity: 1;
+        font-size: var(--fs-xs);
+        text-shadow: 0 1px 3px rgb(0 0 0 / 0.9);
+    }
+    .tours {
+        display: grid;
+        gap: var(--s-4);
+    }
+    @media (min-width: 40rem) {
+        .tours--pair {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+    .card__lead {
+        margin: 0;
+        font-size: var(--fs-sm);
+        color: var(--c-muted);
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 4;
+        overflow: hidden;
+    }
+    /* telefon: fotografiile, apoi prețul și cererea, apoi textul */
+    @media (max-width: 63.99rem) {
+        .model__gallery {
+            order: -2;
+        }
+        .model__aside {
+            order: -1;
+        }
     }
     .item-meta {
         display: flex;
@@ -2242,18 +2308,6 @@
         padding-inline: var(--s-4);
         text-align: center;
         opacity: 0.85;
-    }
-    .model--content .model__aside {
-        order: -1;
-    }
-    @media (min-width: 64rem) {
-        .model--content {
-            grid-template-areas: 'details aside';
-            grid-template-rows: auto;
-        }
-        .model--content .model__aside {
-            order: 0;
-        }
     }
 }
 

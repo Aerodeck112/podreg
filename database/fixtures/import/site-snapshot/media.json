@@ -319,7 +319,7 @@
         "disk": "public",
         "path": "media/import/2026/04/10-4.jpg",
         "original_name": "10-4.jpg",
-        "kind": "image",
+        "kind": "plan",
         "mime": "image/jpeg",
         "size": 465797,
         "width": 1810,
@@ -429,7 +429,7 @@
         "disk": "public",
         "path": "media/import/2026/04/11-3.jpg",
         "original_name": "11-3.jpg",
-        "kind": "image",
+        "kind": "plan",
         "mime": "image/jpeg",
         "size": 183742,
         "width": 1086,
@@ -456,7 +456,7 @@
         "disk": "public",
         "path": "media/import/2026/04/11ed.png",
         "original_name": "11ed.png",
-        "kind": "image",
+        "kind": "plan",
         "mime": "image/png",
         "size": 498737,
         "width": 887,
@@ -508,7 +508,7 @@
         "disk": "public",
         "path": "media/import/2026/04/12-1.jpg",
         "original_name": "12-1.jpg",
-        "kind": "image",
+        "kind": "plan",
         "mime": "image/jpeg",
         "size": 173198,
         "width": 1536,
@@ -697,7 +697,7 @@
         "disk": "public",
         "path": "media/import/2026/04/14-1-1.jpg",
         "original_name": "14-1-1.jpg",
-        "kind": "image",
+        "kind": "plan",
         "mime": "image/jpeg",
         "size": 118100,
         "width": 1536,
@@ -938,7 +938,7 @@
         "disk": "public",
         "path": "media/import/2026/04/16-2.jpg",
         "original_name": "16-2.jpg",
-        "kind": "image",
+        "kind": "plan",
         "mime": "image/jpeg",
         "size": 174118,
         "width": 1536,
@@ -1096,7 +1096,7 @@
         "disk": "public",
         "path": "media/import/2026/04/18.jpg",
         "original_name": "18.jpg",
-        "kind": "image",
+        "kind": "plan",
         "mime": "image/jpeg",
         "size": 163073,
         "width": 1536,
@@ -1123,7 +1123,7 @@
         "disk": "public",
         "path": "media/import/2026/04/19.jpg",
         "original_name": "19.jpg",
-        "kind": "image",
+        "kind": "plan",
         "mime": "image/jpeg",
         "size": 163296,
         "width": 1536,
@@ -3233,7 +3233,7 @@
         "disk": "public",
         "path": "media/import/2026/04/WhatsApp-Image-2025-12-18-at-08.17.42.jpeg",
         "original_name": "WhatsApp-Image-2025-12-18-at-08.17.42.jpeg",
-        "kind": "image",
+        "kind": "plan",
         "mime": "image/jpeg",
         "size": 233018,
         "width": 1024,
@@ -3260,7 +3260,7 @@
         "disk": "public",
         "path": "media/import/2026/04/WhatsApp-Image-2025-12-18-at-08.17.43.jpeg",
         "original_name": "WhatsApp-Image-2025-12-18-at-08.17.43.jpeg",
-        "kind": "image",
+        "kind": "plan",
         "mime": "image/jpeg",
         "size": 210399,
         "width": 1024,
@@ -3287,7 +3287,7 @@
         "disk": "public",
         "path": "media/import/2026/04/WhatsApp-Image-2026-01-28-at-11.10.49.jpeg",
         "original_name": "WhatsApp-Image-2026-01-28-at-11.10.49.jpeg",
-        "kind": "image",
+        "kind": "plan",
         "mime": "image/jpeg",
         "size": 166358,
         "width": 1024,
@@ -3509,7 +3509,7 @@
         "disk": "public",
         "path": "media/import/2026/04/podreg_cabana_cabane_lemn_romania_mures_casa_ecologic_artizan_rustic-1448x2048-1.png",
         "original_name": "podreg_cabana_cabane_lemn_romania_mures_casa_ecologic_artizan_rustic-1448x2048-1.png",
-        "kind": "image",
+        "kind": "plan",
         "mime": "image/png",
         "size": 266567,
         "width": 1448,
@@ -4369,7 +4369,7 @@
         "disk": "public",
         "path": "media/import/2026/05/16-4.jpg",
         "original_name": "16-4.jpg",
-        "kind": "image",
+        "kind": "plan",
         "mime": "image/jpeg",
         "size": 186689,
         "width": 1080,
@@ -4423,7 +4423,7 @@
         "disk": "public",
         "path": "media/import/2026/05/16-6.jpg",
         "original_name": "16-6.jpg",
-        "kind": "image",
+        "kind": "plan",
         "mime": "image/jpeg",
         "size": 97339,
         "width": 1078,
@@ -4867,7 +4867,7 @@
         "disk": "public",
         "path": "media/import/2026/05/22-scaled-1-2048x1451.jpg",
         "original_name": "22-scaled-1-2048x1451.jpg",
-        "kind": "image",
+        "kind": "plan",
         "mime": "image/jpeg",
         "size": 167724,
         "width": 2048,
@@ -5426,7 +5426,7 @@
         "disk": "public",
         "path": "media/import/2026/05/7-7.jpg",
         "original_name": "7-7.jpg",
-        "kind": "image",
+        "kind": "plan",
         "mime": "image/jpeg",
         "size": 211566,
         "width": 1536,
@@ -5536,7 +5536,7 @@
         "disk": "public",
         "path": "media/import/2026/05/8-6.jpg",
         "original_name": "8-6.jpg",
-        "kind": "image",
+        "kind": "plan",
         "mime": "image/jpeg",
         "size": 97466,
         "width": 1536,
@@ -8457,7 +8457,7 @@
         "disk": "public",
         "path": "media/import/2026/10/Plan-Tiny-House-Poiana-Sarata-23.png",
         "original_name": "Plan-Tiny-House-Poiana-Sarata-23.png",
-        "kind": "image",
+        "kind": "plan",
         "mime": "image/png",
         "size": 2386792,
         "width": 1312,
@@ -8486,7 +8486,7 @@
         "disk": "public",
         "path": "media/import/2026/10/Plan-tehnic-al-unei-tiny-house-pe-remorca.png",
         "original_name": "Plan-tehnic-al-unei-tiny-house-pe-remorca.png",
-        "kind": "image",
+        "kind": "plan",
         "mime": "image/png",
         "size": 1422062,
         "width": 1086,
@@ -8513,7 +8513,7 @@
         "disk": "public",
         "path": "media/import/2026/10/Screenshot-2026-10-13-100557.png",
         "original_name": "Screenshot-2026-10-13-100557.png",
-        "kind": "image",
+        "kind": "plan",
         "mime": "image/png",
         "size": 2080283,
         "width": 1304,
@@ -8924,7 +8924,7 @@
         "disk": "public",
         "path": "media/import/2026/10/WhatsApp-Image-2026-10-10-at-10.29.50m.jpeg",
         "original_name": "WhatsApp-Image-2026-10-10-at-10.29.50m.jpeg",
-        "kind": "image",
+        "kind": "plan",
         "mime": "image/jpeg",
         "size": 643961,
         "width": 1536,
@@ -10477,7 +10477,7 @@
         "disk": "public",
         "path": "media/import/2026/12/podreg_cabana_cabane_lemn_romania_mures_casa_ecologic_artizan_rustic_Plan_Parter.jpg",
         "original_name": "podreg_cabana_cabane_lemn_romania_mures_casa_ecologic_artizan_rustic_Plan_Parter.jpg",
-        "kind": "image",
+        "kind": "plan",
         "mime": "image/jpeg",
         "size": 84106,
         "width": 1754,
@@ -10506,7 +10506,7 @@
         "disk": "public",
         "path": "media/import/2026/12/podreg_cabana_cabane_lemn_romania_mures_casa_ecologic_artizan_rustic_Plan_ParterPoza.jpg",
         "original_name": "podreg_cabana_cabane_lemn_romania_mures_casa_ecologic_artizan_rustic_Plan_ParterPoza.jpg",
-        "kind": "image",
+        "kind": "plan",
         "mime": "image/jpeg",
         "size": 79797,
         "width": 1754,
@@ -10542,8 +10542,8 @@
         "height": 1540,
         "sha256": "ca95737dc7634ad28391fe44308ddc5e1a552b1046dba80d4998b768b88ea702",
         "alt": {
-            "ro": "1-18",
-            "en": "1-18"
+            "ro": "",
+            "en": ""
         },
         "caption": null,
         "focal_x": null,
@@ -10570,8 +10570,8 @@
         "height": 1540,
         "sha256": "a2e24beeec3860217dfa5b5bab96cf027293efe45cb088949a647e8f438027ad",
         "alt": {
-            "ro": "1-19",
-            "en": "1-19"
+            "ro": "",
+            "en": ""
         },
         "caption": null,
         "focal_x": null,
@@ -10598,8 +10598,8 @@
         "height": 920,
         "sha256": "fabae6984f90cb1918dcd812a25107bb6e6a74b134fe22813b811297673fe81a",
         "alt": {
-            "ro": "14",
-            "en": "14"
+            "ro": "",
+            "en": ""
         },
         "caption": null,
         "focal_x": null,
@@ -10626,8 +10626,8 @@
         "height": 920,
         "sha256": "ce029461ad031ba56815a2f4c60d784d1a9f763859aca92a46cd4ba002187601",
         "alt": {
-            "ro": "15-5",
-            "en": "15-5"
+            "ro": "",
+            "en": ""
         },
         "caption": null,
         "focal_x": null,
@@ -10654,8 +10654,8 @@
         "height": 920,
         "sha256": "0572853f99ff9981a296301b6ebc84eb9d017897d15b612ae6db2ef223468634",
         "alt": {
-            "ro": "2-10",
-            "en": "2-10"
+            "ro": "",
+            "en": ""
         },
         "caption": null,
         "focal_x": null,
@@ -10682,8 +10682,8 @@
         "height": 920,
         "sha256": "7f2fa78dfd5d0b96275d34d62ff156fd077a30d635297286c067b4f7e5afdc48",
         "alt": {
-            "ro": "2-13",
-            "en": "2-13"
+            "ro": "",
+            "en": ""
         },
         "caption": null,
         "focal_x": null,
@@ -10710,8 +10710,8 @@
         "height": 1540,
         "sha256": "c07f8aba8bd74f157d7d106277b23b34f36773cd36ca0bef0bcff7c0c3bc1525",
         "alt": {
-            "ro": "2-21",
-            "en": "2-21"
+            "ro": "",
+            "en": ""
         },
         "caption": null,
         "focal_x": null,
@@ -10738,8 +10738,8 @@
         "height": 1540,
         "sha256": "bc0597810e162c84cf6b05d0c63c725dab23369ae3b4d8ac51a3327f84cdcb5d",
         "alt": {
-            "ro": "3-19",
-            "en": "3-19"
+            "ro": "",
+            "en": ""
         },
         "caption": null,
         "focal_x": null,
@@ -10766,8 +10766,8 @@
         "height": 920,
         "sha256": "1fdf9d034465f5b265e807acfa1126c5d4a3f55703f224bcf3ae6201d5fef391",
         "alt": {
-            "ro": "79231128-a7ee-47ab-888a-f527558dd270 (1)",
-            "en": "79231128-a7ee-47ab-888a-f527558dd270 (1)"
+            "ro": "",
+            "en": ""
         },
         "caption": null,
         "focal_x": null,
@@ -10794,8 +10794,8 @@
         "height": 920,
         "sha256": "27cc6db815f5d91d3c74ca72366ce9df3c98525c6efacd8e385204656b9ed2b9",
         "alt": {
-            "ro": "IMG-20241122-WA0013",
-            "en": "IMG-20241122-WA0013"
+            "ro": "",
+            "en": ""
         },
         "caption": null,
         "focal_x": null,
@@ -10822,8 +10822,8 @@
         "height": 920,
         "sha256": "83f2822f436b6aeaf44452168774f26f7dae40b949a000ec6bfac4baae27da84",
         "alt": {
-            "ro": "WhatsApp-Image-2025-03-06-at-11.58.53",
-            "en": "WhatsApp-Image-2025-03-06-at-11.58.53"
+            "ro": "",
+            "en": ""
         },
         "caption": null,
         "focal_x": null,
@@ -10850,8 +10850,8 @@
         "height": 920,
         "sha256": "402a3deed92c4ff190097d2e36da5d7b2a53c5c07eebc2f08e943fa4d97a5d7b",
         "alt": {
-            "ro": "WhatsApp Image 2026-06-16 at 14.06.22",
-            "en": "WhatsApp Image 2026-06-16 at 14.06.22"
+            "ro": "",
+            "en": ""
         },
         "caption": null,
         "focal_x": null,
@@ -10878,8 +10878,8 @@
         "height": 920,
         "sha256": "59ba5f546840dbbbe9389a100910f945c0d2f6c09d0468266d4cb5983607309f",
         "alt": {
-            "ro": "WhatsApp Image 2026-06-16 at 14.18.20 (3)",
-            "en": "WhatsApp Image 2026-06-16 at 14.18.20 (3)"
+            "ro": "",
+            "en": ""
         },
         "caption": null,
         "focal_x": null,
@@ -10906,8 +10906,8 @@
         "height": 1540,
         "sha256": "2d8fce5c9ce15dc50cc8fd475f3e6a50b41829ea06d8fc9379713e4ece318a1d",
         "alt": {
-            "ro": "WhatsApp Image 2026-06-16 at 14.21.22 (3)",
-            "en": "WhatsApp Image 2026-06-16 at 14.21.22 (3)"
+            "ro": "",
+            "en": ""
         },
         "caption": null,
         "focal_x": null,
@@ -10934,8 +10934,8 @@
         "height": 642,
         "sha256": "59cae559f74d5b55d2f429a86623ff18a289fad854f1c36d637adcb69f5f1dec",
         "alt": {
-            "ro": "cabana_pe_piloni-scaled-1",
-            "en": "cabana_pe_piloni-scaled-1"
+            "ro": "",
+            "en": ""
         },
         "caption": null,
         "focal_x": null,
@@ -10990,8 +10990,8 @@
         "height": 642,
         "sha256": "37e9c1e1fd0f1b57ff5bf91d22323b42e539cf8de20295004f54008955c5d0eb",
         "alt": {
-            "ro": "foisor_treasa_cabana_cabane_lemn_Romania_casa_din_lemn_ecologic-1-scaled-1",
-            "en": "foisor_treasa_cabana_cabane_lemn_Romania_casa_din_lemn_ecologic-1-scaled-1"
+            "ro": "",
+            "en": ""
         },
         "caption": null,
         "focal_x": null,
@@ -11018,8 +11018,8 @@
         "height": 642,
         "sha256": "7f0a36b1bc4586ca0e0832b5076e386d955b7e0ffd320f4730eabbd8725ab2ae",
         "alt": {
-            "ro": "podreg_case_Lemn_transilvania_2019-8",
-            "en": "podreg_case_Lemn_transilvania_2019-8"
+            "ro": "",
+            "en": ""
         },
         "caption": null,
         "focal_x": null,
@@ -11046,8 +11046,8 @@
         "height": 642,
         "sha256": "9b71ed7150b4176bff7ba8ae1db7d856d8164ad7e8bde09c54e7c42bd32a0f41",
         "alt": {
-            "ro": "scara_frasin_scara_interioara-scaled-1",
-            "en": "scara_frasin_scara_interioara-scaled-1"
+            "ro": "",
+            "en": ""
         },
         "caption": null,
         "focal_x": null,

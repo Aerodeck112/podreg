@@ -13,7 +13,8 @@ use App\View\Nav;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
- * „Datele identic cum sunt pe site” (decizia #13): conținutul importat din snapshot apare literal și în aceeași ordine.
+ * Conținutul din snapshot apare literal și în aceeași ordine (decizia #13, cu textele curățate și rearanjate la cererea
+ * proprietarului: o singură galerie pe model, cu fotografia bună prima și planurile la final, și textul o singură dată).
  * Baza de test are ȘI datele pilot (aceleași coduri), ca regresiile de preț să fie verificate împreună cu importul.
  */
 class SnapshotFidelityTest extends PublicTestCase
@@ -98,9 +99,14 @@ class SnapshotFidelityTest extends PublicTestCase
         return $out;
     }
 
-    /** @return string[] library paths of the gallery pictures, in the order of the old page */
+    /** @return string[] library paths of the pictures of a page, in order; for a model: its own gallery (photos first, plans last) */
     private function expectedImages(array $e): array
     {
+        if (isset($e['construction_type'])) {
+            return collect($this->snap('mediables'))->where('entity_key', $e['source_key'])->sortBy('position')
+                ->map(fn ($m) => collect($this->snap('media'))->firstWhere('source_key', $m['media_key']))
+                ->whereIn('kind', ['image', 'plan'])->pluck('path')->values()->all();
+        }
         $paths = collect($this->snap('media'))->whereIn('kind', ['image', 'plan'])->pluck('path', 'source_key');
         $out = [];
         foreach ($e['blocks']['ro'] as $b) {
@@ -117,8 +123,8 @@ class SnapshotFidelityTest extends PublicTestCase
     /** @return string[] */
     private function renderedImages(string $html): array
     {
-        preg_match_all('#<!--content-->(.*?)<!--/content-->#s', $html, $parts);
-        preg_match_all('#data-m="([^"]+)"#', implode(' ', $parts[1]), $m);
+        preg_match_all('#<!--content-->.*?<!--/content-->|<section class="gallery".*?</section>#s', $html, $parts);
+        preg_match_all('#data-m="([^"]+)"#', implode(' ', $parts[0]), $m);
 
         return array_map('html_entity_decode', $m[1]);
     }
@@ -158,8 +164,7 @@ class SnapshotFidelityTest extends PublicTestCase
 
         $price = collect($this->snap('prices'))->firstWhere('entity_key', $e['source_key']);
         if ($price) {
-            // șirul exact de pe site apare în textul paginii
-            $this->assertStringContainsString(rtrim($price['raw_source_value'], '*'), $this->pageText($html), "{$code}: șirul de preț");
+            $this->assertStringContainsString(number_format($price['amount_minor'] / 100, 0, ',', '.'), $this->pageText($html), "{$code}: prețul");
         }
         $this->assertStringNotContainsString('podreg.ro/wp-content', $html, 'nicio imagine sau fișier servit de pe site-ul vechi');
     }
@@ -206,23 +211,23 @@ class SnapshotFidelityTest extends PublicTestCase
         $this->assertStringNotContainsString('<video', $html);
     }
 
-    public function test_category_page_matches_the_old_site(): void
+    public function test_category_page_is_one_uniform_grid_in_the_order_of_the_old_list(): void
     {
         foreach (['casute', 'cabane-case'] as $code) {
             $e = $this->entity('categories', $code);
             $html = $this->get($this->pathOf($e))->assertOk()->getContent();
-            $this->h1($html);
-            $this->assertInOrder($this->paragraphs($e), $this->pageText($html), $code);
-            $this->assertSame($this->expectedImages($e), $this->renderedImages($html), "{$code}: imagini");
+            $this->assertSame($e['title']['ro'], $this->h1($html));
             $this->assertStringContainsString('<title>'.e($e['seo']['ro']['title']).'</title>', $html);
-            // numele modelelor din lista originală, în ordine
-            $names = [];
+            $order = [];
             foreach ($e['blocks']['ro'] as $b) {
-                if ($b['type'] === 'rich_text' && ($b['heading']['level'] ?? 0) === 1) {
-                    $names[] = $this->text($b['heading']['text']);
+                if ($b['type'] === 'cta' && ($path = parse_url((string) $b['url'], PHP_URL_PATH))) {
+                    $order[] = 'card__title"><a href="'.$path;
                 }
             }
-            $this->assertInOrder($names, $this->pageText($html), $code);
+            $this->assertGreaterThan(5, count($order));
+            $cards = preg_replace('#href="https?://[^/"]+#', 'href="', $html);
+            $this->assertInOrder($order, $cards, $code);
+            $this->assertStringContainsString('card__lead', $html);
             $this->assertStringContainsString('Tip construcție', $html);
             $this->assertStringNotContainsString('{{', $html);
         }
@@ -237,14 +242,44 @@ class SnapshotFidelityTest extends PublicTestCase
         $this->assertStringContainsString('Am teren și caut o casă gata de livrare', $html);
         $text = $this->pageText($html);
         $this->assertInOrder($this->paragraphs($e, 6), $text, 'home');
-        $this->assertInOrder(['Construcții solide, eficiente și durabile', 'Construim oriunde', 'Cine suntem?', 'Cel mai vizualizat produs', 'Produsele noastre', 'Scări Interioare', 'Terase și foișoare', 'Hai să discutăm despre proiectul tău'], $text, 'home');
-        // prima imagine din sliderul vechi este imaginea primului ecran; restul rămân în ordine
-        $images = $this->expectedImages($e);
-        $this->assertStringContainsString(pathinfo($images[0], PATHINFO_FILENAME), $html);
-        $this->assertSame(array_slice($images, 1), $this->renderedImages($html));
+        $this->assertInOrder(['Construcții solide, eficiente și durabile', 'Produsele noastre', 'Cabane și case din lemn', 'Scări interioare', 'Terase și foișoare', 'Cel mai vizualizat produs', 'Cine suntem?', 'Din atelier până la casa montată', 'Aveți întrebări? Contactați-ne!'], $text, 'home');
+        // prima imagine este cea a primului ecran
+        $this->assertStringContainsString(pathinfo($this->expectedImages($e)[0], PATHINFO_FILENAME), $html);
         $this->assertStringContainsString('<title>'.e($e['seo']['ro']['title']).'</title>', $html);
         $this->assertStringNotContainsString('Kitul nu este costul complet al casei', $html); // textele proprii au fost înlocuite
-        $this->assertStringContainsString('name="idempotency_key"', $html);
+        $this->assertStringNotContainsString('pic--missing', $html);
+        $this->assertSame(1, substr_count($html, 'name="idempotency_key"'), 'un singur formular');
+    }
+
+    /** Cererea proprietarului (31.12.2026): fără resturi ale temei vechi, fără text sau fotografii dublate, fără schițe pe copertă. */
+    public function test_pages_have_no_leftovers_duplicates_or_sketch_covers(): void
+    {
+        $plans = collect($this->snap('media'))->where('kind', 'plan')->pluck('path')->flip();
+        $this->assertGreaterThan(15, $plans->count());
+        foreach (['categories', 'catalog_items', 'pages'] as $file) {
+            foreach ($this->snap($file) as $e) {
+                if ($e['status'] !== 'published' || ! in_array('ro', $e['published_locales'] ?? [], true)) {
+                    continue;
+                }
+                $path = $this->pathOf($e);
+                $html = $this->get($path)->assertOk()->getContent();
+                $text = $this->pageText($html);
+                foreach (['Scroll Down', 'Informații utile', 'în curs de import', 'direct în CRM', 'necesită confirmare', 'Contacts'] as $bad) {
+                    $this->assertStringNotContainsString($bad, $text, $path);
+                }
+                $this->assertDoesNotMatchRegularExpression('/\d,\d{3} ?(Euro|EUR|€|lei)|\d ?m2\b|\b(si|cabana din lemn masiv cu destinatie|suprafata|fara)\b/u', $text, $path);
+                if ($file !== 'catalog_items') {
+                    continue;
+                }
+                preg_match_all('#<p>(.*?)</p>#su', $html, $m);
+                $long = array_filter(array_map($this->text(...), $m[1]), fn ($p) => mb_strlen($p) > 80);
+                $this->assertSame(array_values(array_unique($long)), array_values($long), "{$path}: paragraf dublat");
+                $images = $this->renderedImages($html);
+                $this->assertSame(array_unique($images), $images, "{$path}: fotografie dublată");
+                $this->assertNotEmpty($images, $path);
+                $this->assertFalse($plans->has($images[0]), "{$path}: prima imagine este o schiță");
+            }
+        }
     }
 
     public static function pages(): array
@@ -336,13 +371,11 @@ class SnapshotFidelityTest extends PublicTestCase
         $blocks = $item->fresh()->blocks['ro'];
         $idx = collect($blocks)->search(fn ($b) => $b['type'] === 'rich_text' && str_contains($b['data']['html'], '<p>'));
         $blocks[$idx]['data']['html'] = '<h2>Titlu editat în CMS</h2><p>Paragraf editat în CMS.</p>';
-        $gallery = collect($blocks)->search(fn ($b) => $b['type'] === 'gallery');
-        $blocks[$gallery]['enabled'] = false;
         $item->update(['blocks' => ['ro' => $blocks]]);
         $html = $this->get('/tiny-house-caransebes/')->getContent();
         $this->assertStringContainsString('Titlu editat în CMS</h2>', $html);
         $this->assertStringContainsString('Paragraf editat în CMS.', $html);
-        $this->assertLessThan(count($this->renderedImages($before)), count($this->renderedImages($html)));
+        $this->assertSame($this->renderedImages($before), $this->renderedImages($html)); // galeria este a modelului, nu a textului
     }
 
     public function test_cms_preview_uses_the_public_template_for_a_draft_and_is_never_indexable(): void

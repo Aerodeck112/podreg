@@ -1,5 +1,5 @@
 {{-- Card comparabil: tipul construcției ȘI stadiul livrării apar separat. O fotografie de portofoliu nu înseamnă stoc. --}}
-@props(['item', 'heading' => 'h3'])
+@props(['item', 'heading' => 'h3', 'lead' => null])
 @use('App\View\Img')
 @use('App\View\ItemPresenter')
 @use('App\Domain\Seo\Urls')
@@ -17,6 +17,7 @@
             @if($item->construction_type)<span class="chip"><span class="sr-only">{{ __('Tip construcție') }}: </span>{{ __($item->construction_type->label()) }}</span>@endif
             @if(ItemPresenter::stageConfirmed($item))<span class="chip chip--stage"><span class="sr-only">{{ __('Stadiu livrare') }}: </span>{{ __($item->delivery_stage->label()) }}</span>@endif
         </div>
+        @if($lead)<p class="card__lead">{{ $lead }}</p>@endif
         <dl class="card__facts">
             @if($area)<dt>{{ __('Suprafață') }}</dt><dd>{{ $area['value'] }} {{ $area['suffix'] }}</dd>@endif
             @if($item->levels)<dt>{{ __('Niveluri') }}</dt><dd>{{ $item->levels }}</dd>@endif

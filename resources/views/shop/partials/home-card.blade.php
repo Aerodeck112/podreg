@@ -22,7 +22,7 @@
         @endif
         <div class="stack">
             <p class="chip">{{ __('Produs finit') }}</p>
-            <h2 class="h2" id="t22-home-title">{{ $t22home['title'] }}</h2>
+            <h2 class="h2" id="t22-home-title">{{ str_replace(' m²', "\u{00A0}m²", $t22home['title']) }}</h2>
             @if($t22home['benefit'])<p class="lead">{{ $t22home['benefit'] }}</p>@endif
             @if($t22home['price'])<p><strong class="nums">@if($t22home['price']['from']){{ __('de la') }} @endif{{ $t22home['price']['amount'] }}</strong> {{ $t22home['price']['vat'] }}. {{ $t22home['delivery_separate'] ? __('Transportul și descărcarea se calculează separat, în funcție de locație.') : __('Transportul și amplasarea se calculează separat, după adresa ta.') }}</p>@endif
             <p><a class="btn" href="{{ $t22home['url'] }}" data-track="campaign_click" data-track-params='{"campaign":"tiny22","surface":"home_card"}'>{{ $t22home['cta'] }}</a></p>

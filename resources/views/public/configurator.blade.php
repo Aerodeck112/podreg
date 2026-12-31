@@ -5,7 +5,7 @@
             @if($sections)
                 <div class="stack-lg">
                     <header><h1 class="h1">{{ $h1 }}</h1></header>
-                    <div class="content">@include('public.partials.content', ['sections' => $sections, 'galleryTitle' => $h1, 'formMode' => 'skip'])</div>
+                    <div class="content content--side">@include('public.partials.content', ['sections' => $sections, 'galleryTitle' => $h1, 'formMode' => 'skip'])</div>
                 </div>
             @else
             <div class="stack-lg">

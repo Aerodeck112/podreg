@@ -6,7 +6,7 @@
             "en": "cabane-case-lemn"
         },
         "title": {
-            "ro": "Cabane si case din lemn",
+            "ro": "Cabane și case din lemn",
             "en": "Cabane si case din lemn"
         },
         "summary": {
@@ -16,80 +16,18 @@
         "blocks": {
             "ro": [
                 {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/2026/04/cabana-147-1-scaled-1.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/2026/04/cabana-147-1-scaled-1.jpg",
-                            "alt": "",
-                            "caption": null,
-                            "media_id": 7
-                        }
-                    ]
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>Scroll DowncabanaPoiana Marului</p>"
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/2026/04/2-13.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/2026/04/2-13.jpg",
-                            "alt": "",
-                            "caption": null,
-                            "media_id": 12
-                        }
-                    ]
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>Scroll DownCABANAEnchastrayes</p>"
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>Cabana</p>"
-                },
-                {
                     "type": "rich_text",
                     "heading": {
                         "level": 1,
-                        "text": "Poiana Marului"
+                        "text": "Poiana Mărului"
                     },
-                    "html": "<p>Cabana familiala din grinzi dublu profilate in sectiune 100/200 mm, dublaj interior in structura lemn cu izolatie vata bazaltica 100 mm, finisaj interior in lambriu grosime 21 mm, latime 150 mm, cu amprenta la sol de de 7,52×7,84 m, excelent compartimentata pentru vacanta in familie.</p>"
+                    "html": "<p>Cabana familială din grinzi dublu profilate în secțiune 100/200 mm, dublaj interior în structură lemn cu izolație vată bazaltică 100 mm, finisaj interior în lambriu grosime 21 mm, lățime 150 mm, cu amprenta la sol de 7,52×7,84 m, excelent compartimentată pentru vacanță în familie.</p>"
                 },
                 {
                     "type": "cta",
-                    "label": "Vezi Produsul",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/cabane-case-lemn/poiana-marului/",
                     "raw_href": "https://podreg.ro/cabane-case-lemn/poiana-marului/"
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/2026/04/cabana-147-1-scaled-1.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/2026/04/cabana-147-1-scaled-1.jpg",
-                            "alt": "",
-                            "caption": null,
-                            "media_id": 7
-                        },
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/2026/04/qw.jpeg",
-                            "url": "https://podreg.ro/wp-content/uploads/2026/04/qw.jpeg",
-                            "alt": "",
-                            "caption": null,
-                            "media_id": 28
-                        }
-                    ]
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>Cabana</p>"
                 },
                 {
                     "type": "rich_text",
@@ -101,13 +39,9 @@
                 },
                 {
                     "type": "cta",
-                    "label": "Vezi Produsul",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/cabane-case-lemn/cabana-apuseni-zakopane/",
                     "raw_href": "https://podreg.ro/cabane-case-lemn/cabana-apuseni-zakopane/"
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>Cabana</p>"
                 },
                 {
                     "type": "rich_text",
@@ -115,37 +49,13 @@
                         "level": 1,
                         "text": "Cabana Enchastrayes"
                     },
-                    "html": "<p>Cabană din lemn masiv esenta rasinoase, construita in mod traditional, creata in stil minimalist pentru a fi fi utilizata de o familie. Ea dispune de un spatiu de locuit organizat eficient, cu 2 dormitoare, baie si WC, zonă de bucătărie și un living integrat. Proiectul gandit de arhitect si pus in opera de beneficiar a avut la baza realizarea unui complex de 4 cabane in Alpii Francezi (Hautes Alpes).</p>"
+                    "html": "<p>Cabană din lemn masiv esență rășinoase, construită în mod tradițional, creată în stil minimalist pentru a fi utilizată de o familie. Ea dispune de un spațiu de locuit organizat eficient, cu 2 dormitoare, baie și WC, zonă de bucătărie și un living integrat. Proiectul gândit de arhitect și pus în operă de beneficiar a avut la bază realizarea unui complex de 4 cabane în Alpii Francezi (Hautes Alpes).</p>"
                 },
                 {
                     "type": "cta",
-                    "label": "Vezi Produsul",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/cabane-case-lemn/cabana-enchastrayes/",
                     "raw_href": "https://podreg.ro/cabane-case-lemn/cabana-enchastrayes/"
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/2026/04/6-3.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/2026/04/6-3.jpg",
-                            "alt": "",
-                            "caption": null,
-                            "media_id": 29
-                        },
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/2026/04/cabana-ibanesti-scaled-1.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/2026/04/cabana-ibanesti-scaled-1-2048x1365.jpg",
-                            "alt": "",
-                            "caption": null,
-                            "media_id": 30
-                        }
-                    ]
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>Cabana</p>"
                 },
                 {
                     "type": "rich_text",
@@ -153,17 +63,13 @@
                         "level": 1,
                         "text": "Cabană Ibănești"
                     },
-                    "html": "<p>Cabana de vacanta din grinzi lemn masiv, dublu profilate, in sectiune 100/200 mm, , cu amprenta la sol de de 7,52×7,84 m, excelent compartimentata pentru o familie.</p><p>Constructia compusa din 2 dormitoare, baie si WC, bucătărie integrata cu sufrageria mare (open space) si o terasa acoperita generoasa. Se poate realiza si in varianta cu mezanin, in care se creeaza inca 2 camere. Proiect de succes, au fost construite mai multe variante ale acestei cabane atat in Romania cat si in Franta.</p>"
+                    "html": "<p>Cabana de vacanță din grinzi lemn masiv, dublu profilate, în secțiune 100/200 mm, cu amprenta la sol de 7,52×7,84 m, excelent compartimentată pentru o familie.</p><p>Construcția compusă din 2 dormitoare, baie și WC, bucătărie integrată cu sufrageria mare (open space) și o terasă acoperită generoasă. Se poate realiza și în varianta cu mezanin, în care se creează încă 2 camere. Proiect de succes, au fost construite mai multe variante ale acestei cabane atât în România cât și în Franța.</p>"
                 },
                 {
                     "type": "cta",
-                    "label": "Vezi Produsul",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/cabane-case-lemn/cabana-ibanesti/",
                     "raw_href": "https://podreg.ro/cabane-case-lemn/cabana-ibanesti/"
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>Cabana</p>"
                 },
                 {
                     "type": "rich_text",
@@ -171,37 +77,13 @@
                         "level": 1,
                         "text": "Cabană Les Thuiles"
                     },
-                    "html": "<p>Cabana alpina cu suprafata de 173 m2, construita pe doua nivele, compusa din 3 camere, 2 bai, spatiu de lucru (birou), atelier de creatie, bucatarie si un living spatios cu vide-sejour. Spatii generoase, puse in valoare de frumusetea lemnului, ideala pentru vacante in resedinta de la munte. Terasa exterioara este descoperita si este realizata in planse deck exterior model Podreg, profilate antiderapant, grosime 40 mm. după intrare, intrăm în spatiul de zi care se află în prelungirea bucătăriei deschise. In partea de sud este creat un spatiu cu suprafete mari vitrate cu destinatie de zona de relaxare.</p>"
+                    "html": "<p>Cabana alpină cu suprafață de 173 m², construită pe două nivele, compusă din 3 camere, 2 băi, spațiu de lucru (birou), atelier de creație, bucătărie și un living spațios cu vide-sejour. Spații generoase, puse în valoare de frumusețea lemnului, ideală pentru vacanțe în reședință de la munte. Terasa exterioară este descoperită și este realizată în planșe deck exterior model Podreg, profilate antiderapant, grosime 40 mm. După intrare, intrăm în spațiul de zi care se află în prelungirea bucătăriei deschise. În partea de sud este creat un spațiu cu suprafețe mari vitrate cu destinație de zonă de relaxare.</p>"
                 },
                 {
                     "type": "cta",
-                    "label": "Vezi Produsul",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/cabane-case-lemn/cabana-les-thuiles/",
                     "raw_href": "https://podreg.ro/cabane-case-lemn/cabana-les-thuiles/"
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/2026/04/7-3.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/2026/04/7-3.jpg",
-                            "alt": "",
-                            "caption": null,
-                            "media_id": 31
-                        },
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/2026/04/1-7.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/2026/04/1-7.jpg",
-                            "alt": "",
-                            "caption": null,
-                            "media_id": 32
-                        }
-                    ]
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>Cabana</p>"
                 },
                 {
                     "type": "rich_text",
@@ -209,17 +91,13 @@
                         "level": 1,
                         "text": "Cabană Pont de Fosse"
                     },
-                    "html": "<p>Cabana din lemn masiv, in grinzi dublu profilate de 100/200 mm, cu o suprafata de 81 m2, imbinare la colțuri în tehnica tradițională în „coadă de rândunică&quot;.</p><p>Conceputa pentru utilizarea in familie in Hautes Alpes-Franta, compusa dintr-un dormitor, camera de zi cu bucatarie in stil american integrata, baie si wc, antreu.</p>"
+                    "html": "<p>Cabana din lemn masiv, în grinzi dublu profilate de 100/200 mm, cu o suprafață de 81 m², îmbinare la colțuri în tehnica tradițională în „coadă de rândunică&quot;.</p><p>Concepută pentru utilizarea în familie în Hautes Alpes-Franța, compusă dintr-un dormitor, cameră de zi cu bucătărie în stil american integrată, baie și WC, antreu.</p>"
                 },
                 {
                     "type": "cta",
-                    "label": "Vezi Produsul",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/cabane-case-lemn/cabana-pont-de-fosse/",
                     "raw_href": "https://podreg.ro/cabane-case-lemn/cabana-pont-de-fosse/"
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>Cabana</p>"
                 },
                 {
                     "type": "rich_text",
@@ -227,37 +105,13 @@
                         "level": 1,
                         "text": "Cabana Poșaga"
                     },
-                    "html": "<p>Această cabană din lemn masiv, are o suprafață construită de 92 mp, dispusă pe parter, etaj și un mezanin compact. Structura este realizată din grinzi dublu profilate de esență rășinoase, cu secțiunea 150×200 mm, asigurând rezistență structurală și durabilitate pe termen lung.<br> Proiectul reinterpretează arhitectura tradițională a caselor moțești din Apuseni, integrând elemente caracteristice în cheie modernă:</p>"
+                    "html": "<p>Această cabană din lemn masiv, are o suprafață construită de 92 m², dispusă pe parter, etaj și un mezanin compact. Structura este realizată din grinzi dublu profilate de esență rășinoase, cu secțiunea 150×200 mm, asigurând rezistență structurală și durabilitate pe termen lung.<br> Proiectul reinterpretează arhitectura tradițională a caselor moțești din Apuseni, integrând elemente caracteristice în cheie modernă.</p>"
                 },
                 {
                     "type": "cta",
-                    "label": "Vezi Produsul",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/cabane-case-lemn/cabana-posaga/",
                     "raw_href": "https://podreg.ro/cabane-case-lemn/cabana-posaga/"
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/2026/04/A7401875-scaled-1.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/2026/04/A7401875-scaled-1-2048x1626.jpg",
-                            "alt": "",
-                            "caption": null,
-                            "media_id": 33
-                        },
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/2026/04/2-8.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/2026/04/2-8.jpg",
-                            "alt": "",
-                            "caption": null,
-                            "media_id": 34
-                        }
-                    ]
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>Cabana</p>"
                 },
                 {
                     "type": "rich_text",
@@ -265,17 +119,13 @@
                         "level": 1,
                         "text": "Cabană Saint Denis"
                     },
-                    "html": "<p>Cabana rustica din lemn masiv, desfasurata pe 2 niveluri, cu o sufragerie inalta (vide sejour) si bucatarie integrate, cu 3 camere, 1 baie si 2 WC, este ideala pentru vacanta in familie.</p><p>Subliniem faptul că realizările nostre înseamnă cabane din lemn masiv, construite de dulgheri in mod traditional, a nu se confunda cu o structură ușoară în lemn (tip timber frame, framing, osatura lemn, panouri sandwich, sistem american etc), în care doar stâlpii și montanții sunt din lemn, în rest e material de acoperire a peretilor gen lambriu, rigips sau OSB, între care se monteaza izolația.</p>"
+                    "html": "<p>Cabana rustică din lemn masiv, desfășurată pe 2 niveluri, cu o sufragerie înaltă (vide sejour) și bucătărie integrate, cu 3 camere, 1 baie și 2 WC, este ideală pentru vacanță în familie.</p><p>Subliniem faptul că realizările nostre înseamnă cabane din lemn masiv, construite de dulgheri în mod tradițional, a nu se confunda cu o structură ușoară în lemn (tip timber frame, framing, osatură lemn, panouri sandwich, sistem american etc), în care doar stâlpii și montanții sunt din lemn, în rest e material de acoperire a pereților gen lambriu, rigips sau OSB, între care se montează izolația.</p>"
                 },
                 {
                     "type": "cta",
-                    "label": "Vezi Produsul",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/cabane-case-lemn/cabana-saint-denis/",
                     "raw_href": "https://podreg.ro/cabane-case-lemn/cabana-saint-denis/"
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>Cabana</p>"
                 },
                 {
                     "type": "rich_text",
@@ -283,37 +133,13 @@
                         "level": 1,
                         "text": "Casă Carcassonne"
                     },
-                    "html": "<p>Casa din lemn masiv cu destinatie de locuinta permanenta, realizata in grinzi dublu profilate de 100/200 mm, cu o structura tradițională și fațade în mare parte vitrate, are trei dormitoare, o cameră de zi spațioasă, cu bucătărie și baie integrate. Planul este organizat în conformitate cu simplitatea unei case din lemn: după intrare, intrăm în spatiul de zi care se află în prelungirea bucătăriei deschise. In partea de sud este creat un spatiu cu suprafete mari vitrate cu destinatie de zona de relaxare.</p>"
+                    "html": "<p>Casa din lemn masiv cu destinație de locuință permanentă, realizată în grinzi dublu profilate de 100/200 mm, cu o structură tradițională și fațade în mare parte vitrate, are trei dormitoare, o cameră de zi spațioasă, cu bucătărie și baie integrate. Planul este organizat în conformitate cu simplitatea unei case din lemn: după intrare, intrăm în spațiul de zi care se află în prelungirea bucătăriei deschise. În partea de sud este creat un spațiu cu suprafețe mari vitrate cu destinație de zonă de relaxare.</p>"
                 },
                 {
                     "type": "cta",
-                    "label": "Vezi Produsul",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/cabane-case-lemn/casa-carcassonne/",
                     "raw_href": "https://podreg.ro/cabane-case-lemn/casa-carcassonne/"
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/2026/04/6-5.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/2026/04/6-5.jpg",
-                            "alt": "",
-                            "caption": null,
-                            "media_id": 35
-                        },
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/2026/04/10-5.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/2026/04/10-5.jpg",
-                            "alt": "",
-                            "caption": null,
-                            "media_id": 36
-                        }
-                    ]
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>Cabana</p>"
                 },
                 {
                     "type": "rich_text",
@@ -321,17 +147,13 @@
                         "level": 1,
                         "text": "Casă din lemn Saissac"
                     },
-                    "html": "<p>Această casă pe un singur nivel, cu o structura tradițională și fațade în mare parte vitrate, este disponibilă în versiunea cu trei dormitoare, o cameră de zi spațioasă, cu bucătărie, spatiu de relaxare (veranda) și baie integrate. Planul este organizat în conformitate cu simplitatea unei case din lemn: după intrare, intrăm în spatiul de zi care se află în prelungirea bucătăriei deschise. In partea de sud este creat un spatiu cu suprafete mari vitrate cu destinatie de zona de relaxare.</p>"
+                    "html": "<p>Această casă pe un singur nivel, cu o structură tradițională și fațade în mare parte vitrate, este disponibilă în versiunea cu trei dormitoare, o cameră de zi spațioasă, cu bucătărie, spațiu de relaxare (veranda) și baie integrate. Planul este organizat în conformitate cu simplitatea unei case din lemn: după intrare, intrăm în spațiul de zi care se află în prelungirea bucătăriei deschise. În partea de sud este creat un spațiu cu suprafețe mari vitrate cu destinație de zonă de relaxare.</p>"
                 },
                 {
                     "type": "cta",
-                    "label": "Vezi Produsul",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/cabane-case-lemn/casa-din-lemn-saissac/",
                     "raw_href": "https://podreg.ro/cabane-case-lemn/casa-din-lemn-saissac/"
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>Cabana</p>"
                 },
                 {
                     "type": "rich_text",
@@ -343,22 +165,9 @@
                 },
                 {
                     "type": "cta",
-                    "label": "Vezi Produsul",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/cabana-comandau/",
                     "raw_href": "https://podreg.ro/cabana-comandau/"
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-16-at-14.26.12.jpeg",
-                            "url": "https://podreg.ro/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-16-at-14.26.12.jpeg",
-                            "alt": "",
-                            "caption": null,
-                            "media_id": 37
-                        }
-                    ]
                 }
             ],
             "en": [
@@ -711,12 +520,10 @@
         },
         "seo": {
             "ro": {
-                "title": "Cabane si case din lemn – PODREG | CASE DE LEMN | CABANE | FOISOARE",
-                "description": "CabanaPoiana MaruluiCabana familiala din grinzi dublu profilate in sectiune 100/200 mm, dublaj interior in structura lemn cu izolatie vata bazaltica 100…",
+                "title": "Cabane și case din lemn | PODREG",
                 "legacy_canonical": "https://podreg.ro/cabane-case-lemn/",
                 "robots": "max-image-preview:large",
-                "og_title": "Cabane si case din lemn – PODREG | CASE DE LEMN | CABANE | FOISOARE",
-                "og_description": "CabanaPoiana MaruluiCabana familiala din grinzi dublu profilate in sectiune 100/200 mm, dublaj interior in structura lemn cu izolatie vata bazaltica 100…",
+                "og_title": "Cabane și case din lemn | PODREG",
                 "og_image": "https://podreg.ro/wp-content/uploads/2024/09/Case-Lemn-4.png",
                 "legacy_hreflang": {
                     "ro-ro": "https://podreg.ro/cabane-case-lemn/",
@@ -758,7 +565,7 @@
             "en": "casute-de-lemn"
         },
         "title": {
-            "ro": "Cabane sub 40 m2 Casute de lemn",
+            "ro": "Cabane și căsuțe sub 40 m²",
             "en": "Cabane sub 40 m2 Casute de lemn"
         },
         "summary": {
@@ -767,91 +574,6 @@
         },
         "blocks": {
             "ro": [
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/2026/04/14.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/2026/04/14.jpg",
-                            "alt": "",
-                            "caption": null,
-                            "media_id": 63
-                        }
-                    ]
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>Cabana din lemn masiv model Fuste</p>"
-                },
-                {
-                    "type": "cta",
-                    "label": "Vezi Produsul",
-                    "url": "https://podreg.ro/our-process/",
-                    "raw_href": "/our-process/"
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>01</p><p>0{{total_slide_count}}</p>"
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/2026/04/WhatsApp-Image-2025-03-06-at-11.58.53.jpeg",
-                            "url": "https://podreg.ro/wp-content/uploads/2026/04/WhatsApp-Image-2025-03-06-at-11.58.53.jpeg",
-                            "alt": "",
-                            "caption": null,
-                            "media_id": 64
-                        }
-                    ]
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>Cabana pe piloni Disney</p>"
-                },
-                {
-                    "type": "cta",
-                    "label": "Vezi produsul",
-                    "url": "https://podreg.ro/our-process/",
-                    "raw_href": "/our-process/"
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>02</p><p>0{{total_slide_count}}</p>"
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/2026/04/12-6.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/2026/04/12-6.jpg",
-                            "alt": "",
-                            "caption": null,
-                            "media_id": 65
-                        }
-                    ]
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>Cabana din lemn masiv model la Choup</p>"
-                },
-                {
-                    "type": "cta",
-                    "label": "Vezi produsul",
-                    "url": "https://podreg.ro/our-process/",
-                    "raw_href": "/our-process/"
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>03</p><p>0{{total_slide_count}}</p>"
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>PODREG</p>"
-                },
                 {
                     "type": "rich_text",
                     "heading": {
@@ -862,37 +584,13 @@
                 },
                 {
                     "type": "cta",
-                    "label": "Citeste mai mult",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-fuste/",
                     "raw_href": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-fuste/"
                 },
                 {
                     "type": "rich_text",
-                    "html": "<p>Cabana model „Fuste” este gandita ca o camera autonoma pentru utilizare in scop turistic. Ea are o suprafata utila de 22,80 m2 si poate gazdui pana la 4 persoane. Compartimentarea este facuta pentru o camera cu pat king size, o camera separată cu 2 paturi supraetajate 90 x 200, baie si o terasa generoasa.</p>"
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/14-rmhdcc6mznjesxtikos9xo6smqzlrmoyhwm2uhz6i8.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/14-rmhdcc6mznjesxtikos9xo6smqzlrmoyhwm2uhz6i8.jpg",
-                            "alt": "14",
-                            "caption": null,
-                            "media_id": 66
-                        },
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2025-03-06-at-11.58.53-rmhdiahu9vosc167t9f7q63w2lnaimbrbdcs9l5f3k.jpeg",
-                            "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2025-03-06-at-11.58.53-rmhdiahu9vosc167t9f7q63w2lnaimbrbdcs9l5f3k.jpeg",
-                            "alt": "WhatsApp-Image-2025-03-06-at-11.58.53",
-                            "caption": null,
-                            "media_id": 67
-                        }
-                    ]
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>PODREG</p>"
+                    "html": "<p>Cabana model „Fuste” este gândită ca o cameră autonomă pentru utilizare în scop turistic. Ea are o suprafață utilă de 22,80 m² și poate găzdui până la 4 persoane. Compartimentarea este făcută pentru o cameră cu pat king size, o cameră separată cu 2 paturi supraetajate 90 x 200, baie și o terasă generoasă.</p>"
                 },
                 {
                     "type": "rich_text",
@@ -904,7 +602,7 @@
                 },
                 {
                     "type": "cta",
-                    "label": "Citeste mai mult",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/casute-de-lemn/cabana-disney/",
                     "raw_href": "https://podreg.ro/casute-de-lemn/cabana-disney/"
                 },
@@ -914,49 +612,21 @@
                 },
                 {
                     "type": "rich_text",
-                    "html": "<p>PODREG</p>"
-                },
-                {
-                    "type": "rich_text",
                     "heading": {
                         "level": 1,
-                        "text": "Observator vanatoare Fancel"
+                        "text": "Observator vânătoare Fâncel"
                     },
                     "html": ""
                 },
                 {
                     "type": "cta",
-                    "label": "Citeste mai mult",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/casute-de-lemn/observator-vanatoare-fancel/",
                     "raw_href": "https://podreg.ro/casute-de-lemn/observator-vanatoare-fancel/"
                 },
                 {
                     "type": "rich_text",
-                    "html": "<p>Foisor de observare fauna, realizat din lemn masiv esenta rasinoase, construit in mod traditional, imbinare la colturi in tehnica „coada de randunica”.</p>"
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/IMG-20241122-WA0013-rmt6unhyan5n0d43dm3vxncnqyyu4mc7kisry3cyi8.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/IMG-20241122-WA0013-rmt6unhyan5n0d43dm3vxncnqyyu4mc7kisry3cyi8.jpg",
-                            "alt": "IMG-20241122-WA0013",
-                            "caption": null,
-                            "media_id": 68
-                        },
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/2-10-rmt6byhid9kc3k9ojj70cd6mf3411c4ebzp4bz2u9c.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/2-10-rmt6byhid9kc3k9ojj70cd6mf3411c4ebzp4bz2u9c.jpg",
-                            "alt": "2-10",
-                            "caption": null,
-                            "media_id": 69
-                        }
-                    ]
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>PODREG</p>"
+                    "html": "<p>Foișor de observare faună, realizat din lemn masiv esență rășinoase, construit în mod tradițional, îmbinare la colțuri în tehnica „coadă de rândunică”.</p>"
                 },
                 {
                     "type": "rich_text",
@@ -968,17 +638,13 @@
                 },
                 {
                     "type": "cta",
-                    "label": "Citeste mai mult",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-cahute/",
                     "raw_href": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-cahute/"
                 },
                 {
                     "type": "rich_text",
-                    "html": "<p>Concept inovator de cabana pentru inchiriat, cu mezanin, in suprafata de 38 m2, ea poate gazdui o familie de 4 persoane. Parterul este compus din baie, spatiu de zi integrat cu dormitorul avand pat matrimonial. Mezaninul este dotat cu un dormitor pentru copii, iar la exterior este o terasa generoasa.</p>"
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>PODREG</p>"
+                    "html": "<p>Concept inovator de cabană pentru închiriat, cu mezanin, în suprafață de 38 m², ea poate găzdui o familie de 4 persoane. Parterul este compus din baie, spațiu de zi integrat cu dormitorul având pat matrimonial. Mezaninul este dotat cu un dormitor pentru copii, iar la exterior este o terasă generoasă.</p>"
                 },
                 {
                     "type": "rich_text",
@@ -990,37 +656,13 @@
                 },
                 {
                     "type": "cta",
-                    "label": "Citeste mai mult",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-cassine/",
                     "raw_href": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-cassine/"
                 },
                 {
                     "type": "rich_text",
-                    "html": "<p>Cabana octogonala model „Cassine” este un proiect inedit in mijlocul padurii. Cu o arhitectura deosebita, cu colturi imbinate in tehnica „coada de randunica”, aceasta cabana de doar 32 m2 este vedeta complexului hotelier construit de noi in sudul Frantei. Compartimentarea interioara permite o camera de zi, pat king size si o baie. La exterior are o terasa cu vedere panoramica, iar accesul se realizeaza printr-o pasarela intre sol si intrarea in cabana.</p>"
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/15-5-rmt6j25m07abthyb2lpj6knzzw3v70bdz556v8jr8w.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/15-5-rmt6j25m07abthyb2lpj6knzzw3v70bdz556v8jr8w.jpg",
-                            "alt": "15-5",
-                            "caption": null,
-                            "media_id": 70
-                        },
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/2-13-rmt65j97o0rsrhlk1r8sazj8aarqfsmfg77o9wlos0.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/2-13-rmt65j97o0rsrhlk1r8sazj8aarqfsmfg77o9wlos0.jpg",
-                            "alt": "2-13",
-                            "caption": null,
-                            "media_id": 71
-                        }
-                    ]
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>PODREG</p>"
+                    "html": "<p>Cabana octogonală model „Cassine” este un proiect inedit în mijlocul pădurii. Cu o arhitectură deosebită, cu colțuri îmbinate în tehnica „coadă de rândunică”, această cabană de doar 32 m² este vedeta complexului hotelier construit de noi în sudul Franței. Compartimentarea interioară permite o cameră de zi, pat king size și o baie. La exterior are o terasă cu vedere panoramică, iar accesul se realizează printr-o pasarelă între sol și intrarea în cabană.</p>"
                 },
                 {
                     "type": "rich_text",
@@ -1032,17 +674,13 @@
                 },
                 {
                     "type": "cta",
-                    "label": "Citeste mai mult",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-la-chaup/",
                     "raw_href": "https://podreg.ro/casute-de-lemn/cabana-din-lemn-masiv-model-la-chaup/"
                 },
                 {
                     "type": "rich_text",
                     "html": "<p>Această cabană din lemn masiv este ideală pentru o familie, oferind confort și funcționalitate într-un design atractiv conceput de un arhitect francez. Cu o structură robustă, cabana este perfectă pentru 4 persoane, având toate facilitățile esențiale.</p>"
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>PODREG</p>"
                 },
                 {
                     "type": "rich_text",
@@ -1054,37 +692,13 @@
                 },
                 {
                     "type": "cta",
-                    "label": "Citeste mai mult",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/casute-de-lemn/casuta-de-gradina-din-lemn-profilat/",
                     "raw_href": "https://podreg.ro/casute-de-lemn/casuta-de-gradina-din-lemn-profilat/"
                 },
                 {
                     "type": "rich_text",
                     "html": "<p>Căsuță de grădină realizată din lemn de rășinoase, prelucrat și profilat în sistem blockhouse (tip cabană), cu pereți de 40 mm grosime și îmbinări de colț tip “clește”, pentru o montare precisă și o rigiditate sporită.<br>Modelul include terasă acoperită, cu balustradă și mână curentă, fiind ideal pentru grădini, curți, spații de relaxare sau depozitare.</p>"
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/79231128-a7ee-47ab-888a-f527558dd270-1-rmt5p5wemwd0jzdmn6hpdm97tpgldkmq7668devj5c.jpeg",
-                            "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/79231128-a7ee-47ab-888a-f527558dd270-1-rmt5p5wemwd0jzdmn6hpdm97tpgldkmq7668devj5c.jpeg",
-                            "alt": "79231128-a7ee-47ab-888a-f527558dd270 (1)",
-                            "caption": null,
-                            "media_id": 72
-                        },
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2026-06-16-at-14.06.22-rp1g9kan577chpuazuzfqc7260ztup7eibwe6nhewg.jpeg",
-                            "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2026-06-16-at-14.06.22-rp1g9kan577chpuazuzfqc7260ztup7eibwe6nhewg.jpeg",
-                            "alt": "WhatsApp Image 2026-06-16 at 14.06.22",
-                            "caption": null,
-                            "media_id": 73
-                        }
-                    ]
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>PODREG</p>"
                 },
                 {
                     "type": "rich_text",
@@ -1096,17 +710,13 @@
                 },
                 {
                     "type": "cta",
-                    "label": "Citeste mai mult",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/tiny-house-23/",
                     "raw_href": "https://podreg.ro/tiny-house-23/"
                 },
                 {
                     "type": "rich_text",
                     "html": "<p>Tiny house din lemn masiv, cu suprafața de 23 m², realizată într-un stil autentic, cald și durabil, ideală pentru relaxare, locuire permanentă sau casă de vacanță.</p>"
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>PODREG</p>"
                 },
                 {
                     "type": "rich_text",
@@ -1118,26 +728,13 @@
                 },
                 {
                     "type": "cta",
-                    "label": "Citeste mai mult",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/tiny-house-caransebes/",
                     "raw_href": "https://podreg.ro/tiny-house-caransebes/"
                 },
                 {
                     "type": "rich_text",
                     "html": "<p>Descoperă farmecul unei locuințe din lemn masiv, construită cu grijă pentru detalii și respect pentru natură. Perfectă pentru relaxare, lucru sau locuire temporară — oriunde alegi s-o amplasezi: la munte, la țară sau chiar în propria curte.</p>"
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2026-06-16-at-14.18.20-3-scaled-rp1gu6v54bfv9nvojrypg4t7gfbsrl3cof9zb8wecw.jpeg",
-                            "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2026-06-16-at-14.18.20-3-scaled-rp1gu6v54bfv9nvojrypg4t7gfbsrl3cof9zb8wecw.jpeg",
-                            "alt": "WhatsApp Image 2026-06-16 at 14.18.20 (3)",
-                            "caption": null,
-                            "media_id": 74
-                        }
-                    ]
                 }
             ],
             "en": [
@@ -1251,14 +848,14 @@
                         {
                             "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/14-rmhdcc6mznjesxtikos9xo6smqzlrmoyhwm2uhz6i8.jpg",
                             "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/14-rmhdcc6mznjesxtikos9xo6smqzlrmoyhwm2uhz6i8.jpg",
-                            "alt": "14",
+                            "alt": "",
                             "caption": null,
                             "media_id": 66
                         },
                         {
                             "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2025-03-06-at-11.58.53-rmhdiahu9vosc167t9f7q63w2lnaimbrbdcs9l5f3k.jpeg",
                             "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2025-03-06-at-11.58.53-rmhdiahu9vosc167t9f7q63w2lnaimbrbdcs9l5f3k.jpeg",
-                            "alt": "WhatsApp-Image-2025-03-06-at-11.58.53",
+                            "alt": "",
                             "caption": null,
                             "media_id": 67
                         }
@@ -1315,14 +912,14 @@
                         {
                             "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/IMG-20241122-WA0013-rmt6unhyan5n0d43dm3vxncnqyyu4mc7kisry3cyi8.jpg",
                             "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/IMG-20241122-WA0013-rmt6unhyan5n0d43dm3vxncnqyyu4mc7kisry3cyi8.jpg",
-                            "alt": "IMG-20241122-WA0013",
+                            "alt": "",
                             "caption": null,
                             "media_id": 68
                         },
                         {
                             "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/2-10-rmt6byhid9kc3k9ojj70cd6mf3411c4ebzp4bz2u9c.jpg",
                             "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/2-10-rmt6byhid9kc3k9ojj70cd6mf3411c4ebzp4bz2u9c.jpg",
-                            "alt": "2-10",
+                            "alt": "",
                             "caption": null,
                             "media_id": 69
                         }
@@ -1379,14 +976,14 @@
                         {
                             "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/15-5-rmt6j25m07abthyb2lpj6knzzw3v70bdz556v8jr8w.jpg",
                             "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/15-5-rmt6j25m07abthyb2lpj6knzzw3v70bdz556v8jr8w.jpg",
-                            "alt": "15-5",
+                            "alt": "",
                             "caption": null,
                             "media_id": 70
                         },
                         {
                             "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/2-13-rmt65j97o0rsrhlk1r8sazj8aarqfsmfg77o9wlos0.jpg",
                             "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/2-13-rmt65j97o0rsrhlk1r8sazj8aarqfsmfg77o9wlos0.jpg",
-                            "alt": "2-13",
+                            "alt": "",
                             "caption": null,
                             "media_id": 71
                         }
@@ -1443,14 +1040,14 @@
                         {
                             "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/79231128-a7ee-47ab-888a-f527558dd270-1-rmt5p5wemwd0jzdmn6hpdm97tpgldkmq7668devj5c.jpeg",
                             "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/79231128-a7ee-47ab-888a-f527558dd270-1-rmt5p5wemwd0jzdmn6hpdm97tpgldkmq7668devj5c.jpeg",
-                            "alt": "79231128-a7ee-47ab-888a-f527558dd270 (1)",
+                            "alt": "",
                             "caption": null,
                             "media_id": 72
                         },
                         {
                             "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2026-06-16-at-14.06.22-rp1g9kan577chpuazuzfqc7260ztup7eibwe6nhewg.jpeg",
                             "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2026-06-16-at-14.06.22-rp1g9kan577chpuazuzfqc7260ztup7eibwe6nhewg.jpeg",
-                            "alt": "WhatsApp Image 2026-06-16 at 14.06.22",
+                            "alt": "",
                             "caption": null,
                             "media_id": 73
                         }
@@ -1507,7 +1104,7 @@
                         {
                             "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2026-06-16-at-14.18.20-3-scaled-rp1gu6v54bfv9nvojrypg4t7gfbsrl3cof9zb8wecw.jpeg",
                             "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2026-06-16-at-14.18.20-3-scaled-rp1gu6v54bfv9nvojrypg4t7gfbsrl3cof9zb8wecw.jpeg",
-                            "alt": "WhatsApp Image 2026-06-16 at 14.18.20 (3)",
+                            "alt": "",
                             "caption": null,
                             "media_id": 74
                         }
@@ -1517,12 +1114,10 @@
         },
         "seo": {
             "ro": {
-                "title": "Cabane sub 40 m2 Casute de lemn – PODREG | CASE DE LEMN | CABANE | FOISOARE",
-                "description": "PODREGCabana din lemn masiv model FusteCiteste mai mult Cabana model „Fuste” este gandita ca o camera autonoma pentru utilizare in scop turistic. Ea are…",
+                "title": "Cabane și căsuțe sub 40 m² | PODREG",
                 "legacy_canonical": "https://podreg.ro/casute-de-lemn/",
                 "robots": "max-image-preview:large",
-                "og_title": "Cabane sub 40 m2 Casute de lemn – PODREG | CASE DE LEMN | CABANE | FOISOARE",
-                "og_description": "PODREGCabana din lemn masiv model FusteCiteste mai mult Cabana model „Fuste” este gandita ca o camera autonoma pentru utilizare in scop turistic. Ea are…",
+                "og_title": "Cabane și căsuțe sub 40 m² | PODREG",
                 "og_image": "https://podreg.ro/wp-content/uploads/2024/09/Case-Lemn-4.png",
                 "legacy_hreflang": {
                     "ro-ro": "https://podreg.ro/casute-de-lemn/",
@@ -1564,7 +1159,7 @@
             "en": "scari-interioare-lemn"
         },
         "title": {
-            "ro": "Scari de interioare",
+            "ro": "Scări interioare din lemn",
             "en": "Scari de interioare"
         },
         "summary": {
@@ -1575,19 +1170,17 @@
             "ro": [
                 {
                     "type": "rich_text",
-                    "html": "<p>Scari Lemn PODREG</p>"
-                },
-                {
-                    "type": "rich_text",
                     "heading": {
                         "level": 1,
-                        "text": "Scări interioare de lemn model Rastolita"
+                        "text": "Scări interioare de lemn model Răstolița"
                     },
-                    "html": "<p>La Podreg gasiti o diversitate de modele pentru scarile interioare din lemn, alegem impreuna ce se potriveste mai bine casei dvs. dupa masuratorile facute cu mare precizie de specialistii nostri.</p><p><a href=\"https://podreg.ro/scari-interioare-de-lemn-model-rastolita/\">Vezi Produsul</a></p>"
+                    "html": "<p>La Podreg găsiți o diversitate de modele pentru scările interioare din lemn, alegem împreună ce se potrivește mai bine casei dvs. după măsurătorile făcute cu mare precizie de specialiștii noștri.</p>"
                 },
                 {
-                    "type": "rich_text",
-                    "html": "<p>Scari Lemn PODREG</p>"
+                    "type": "cta",
+                    "label": "Vezi modelul",
+                    "url": "https://podreg.ro/scari-interioare-de-lemn-model-rastolita/",
+                    "raw_href": "https://podreg.ro/scari-interioare-de-lemn-model-rastolita/"
                 },
                 {
                     "type": "rich_text",
@@ -1595,23 +1188,27 @@
                         "level": 1,
                         "text": "Scări interioare de lemn model Reghin"
                     },
-                    "html": "<p>La Podreg gasiti o diversitate de modele pentru scarile interioare din lemn, alegem impreuna ce se potriveste mai bine casei dvs. dupa masuratorile facute cu mare precizie de specialistii nostri.</p><p><a href=\"https://podreg.ro/scari-interioare-de-lemn-model-reghin/\">Vezi Produsul</a></p>"
+                    "html": "<p>La Podreg găsiți o diversitate de modele pentru scările interioare din lemn, alegem împreună ce se potrivește mai bine casei dvs. după măsurătorile făcute cu mare precizie de specialiștii noștri.</p>"
                 },
                 {
-                    "type": "rich_text",
-                    "html": "<p>Scari Lemn PODREG</p>"
+                    "type": "cta",
+                    "label": "Vezi modelul",
+                    "url": "https://podreg.ro/scari-interioare-de-lemn-model-reghin/",
+                    "raw_href": "https://podreg.ro/scari-interioare-de-lemn-model-reghin/"
                 },
                 {
                     "type": "rich_text",
                     "heading": {
                         "level": 1,
-                        "text": "Scări interioare de lemn model Reghin-Barnutiu"
+                        "text": "Scări interioare de lemn model Reghin-Bărnuțiu"
                     },
-                    "html": "<p>La Podreg gasiti o diversitate de modele pentru scarile interioare din lemn, alegem impreuna ce se potriveste mai bine casei dvs. dupa masuratorile facute cu mare precizie de specialistii nostri.</p><p><a href=\"https://podreg.ro/scari-interioare-de-lemn-model-reghin-barnutiu/\">Vezi Produsul</a></p>"
+                    "html": "<p>La Podreg găsiți o diversitate de modele pentru scările interioare din lemn, alegem împreună ce se potrivește mai bine casei dvs. după măsurătorile făcute cu mare precizie de specialiștii noștri.</p>"
                 },
                 {
-                    "type": "rich_text",
-                    "html": "<p>Scari Lemn PODREG</p>"
+                    "type": "cta",
+                    "label": "Vezi modelul",
+                    "url": "https://podreg.ro/scari-interioare-de-lemn-model-reghin-barnutiu/",
+                    "raw_href": "https://podreg.ro/scari-interioare-de-lemn-model-reghin-barnutiu/"
                 },
                 {
                     "type": "rich_text",
@@ -1619,11 +1216,13 @@
                         "level": 1,
                         "text": "Scări interioare de lemn model Gornești"
                     },
-                    "html": "<p>Această lucrare îmbină funcționalitatea cu aspectul natural și elegant al lemnului masiv. Scara a fost realizată la comandă din lemn de stejar, cu trepte lamelare de 40 mm grosime și elemente structurale executate integral în atelierul propriu.</p><p><a href=\"https://podreg.ro/scara-gornesti/\">Vezi Produsul</a></p>"
+                    "html": "<p>Această lucrare îmbină funcționalitatea cu aspectul natural și elegant al lemnului masiv. Scara a fost realizată la comandă din lemn de stejar, cu trepte lamelare de 40 mm grosime și elemente structurale executate integral în atelierul propriu.</p>"
                 },
                 {
-                    "type": "rich_text",
-                    "html": "<p>Scari Lemn PODREG</p>"
+                    "type": "cta",
+                    "label": "Vezi modelul",
+                    "url": "https://podreg.ro/scara-gornesti/",
+                    "raw_href": "https://podreg.ro/scara-gornesti/"
                 },
                 {
                     "type": "rich_text",
@@ -1631,7 +1230,13 @@
                         "level": 1,
                         "text": "Scară și riflaje Cluj"
                     },
-                    "html": "<p>Scară interioară realizată din lemn de stejar, concepută pentru a îmbina rezistența, eleganța și naturalețea lemnului într-un design modern și echilibrat.</p><p><a href=\"https://podreg.ro/scara-si-riflaje-cluj/\">Vezi Produsul</a></p>"
+                    "html": "<p>Scară interioară realizată din lemn de stejar, concepută pentru a îmbina rezistența, eleganța și naturalețea lemnului într-un design modern și echilibrat.</p>"
+                },
+                {
+                    "type": "cta",
+                    "label": "Vezi modelul",
+                    "url": "https://podreg.ro/scara-si-riflaje-cluj/",
+                    "raw_href": "https://podreg.ro/scara-si-riflaje-cluj/"
                 }
             ],
             "en": [
@@ -1699,12 +1304,10 @@
         },
         "seo": {
             "ro": {
-                "title": "Scari de interioare – PODREG | CASE DE LEMN | CABANE | FOISOARE",
-                "description": "Scari Lemn PODREGScări interioare de lemn model Rastolita La Podreg gasiti o diversitate de modele pentru scarile interioare din lemn, alegem impreuna c…",
+                "title": "Scări interioare din lemn | PODREG",
                 "legacy_canonical": "https://podreg.ro/scari-interioare-lemn/",
                 "robots": "max-image-preview:large",
-                "og_title": "Scari de interioare – PODREG | CASE DE LEMN | CABANE | FOISOARE",
-                "og_description": "Scari Lemn PODREGScări interioare de lemn model Rastolita La Podreg gasiti o diversitate de modele pentru scarile interioare din lemn, alegem impreuna c…",
+                "og_title": "Scări interioare din lemn | PODREG",
                 "og_image": "https://podreg.ro/wp-content/uploads/2024/09/Case-Lemn-4.png",
                 "legacy_hreflang": {
                     "ro-ro": "https://podreg.ro/scari-interioare-lemn/",
@@ -1746,7 +1349,7 @@
             "en": "terase-foisoare"
         },
         "title": {
-            "ro": "Terase si Foisoare",
+            "ro": "Terase și foișoare",
             "en": "Terase si Foisoare"
         },
         "summary": {
@@ -1756,98 +1359,26 @@
         "blocks": {
             "ro": [
                 {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/2026/04/ed29e4d1-ce7b-45ee-9cdf-01ae28302e34.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/2026/04/ed29e4d1-ce7b-45ee-9cdf-01ae28302e34.jpg",
-                            "alt": "",
-                            "caption": null,
-                            "media_id": 88
-                        }
-                    ]
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>Foisor gratarPoiana mărului</p>"
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/2026/04/terasa.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/2026/04/terasa.jpg",
-                            "alt": "",
-                            "caption": null,
-                            "media_id": 3
-                        }
-                    ]
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>TerasaBudiu</p>"
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>PODREG</p>"
-                },
-                {
                     "type": "rich_text",
                     "heading": {
                         "level": 1,
-                        "text": "Terase si foisoare"
+                        "text": "Terase și foișoare"
                     },
                     "html": "<p>Realizate din lemn natural sau tratat, aceste structuri oferă un loc ideal pentru petrecerea timpului în aer liber, fie că este vorba de servit masa, relaxare sau socializare cu prietenii și familia.</p>"
                 },
                 {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/ed29e4d1-ce7b-45ee-9cdf-01ae28302e34-rmhec21vai4ri9jxis3bmpqxdm5f6r24bhahcif5ew.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/ed29e4d1-ce7b-45ee-9cdf-01ae28302e34-rmhec21vai4ri9jxis3bmpqxdm5f6r24bhahcif5ew.jpg",
-                            "alt": "ed29e4d1-ce7b-45ee-9cdf-01ae28302e34",
-                            "caption": null,
-                            "media_id": 89
-                        }
-                    ]
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>Constructor confectii din lemn PODREG</p>"
-                },
-                {
                     "type": "rich_text",
                     "heading": {
                         "level": 1,
-                        "text": "Foisor gratar Poiana Mărului"
+                        "text": "Foișor grătar Poiana Mărului"
                     },
-                    "html": "<p>Foisor de gratar de 7.7×4.20 m, cu pereți laterali realizați în lambriu gr. 21 mm, acoperis in 2 ape, finisare in lambriu gr. 21 mm, pazie decorata artizanal, balustrada cu elementi de gard vertical cu motive decorative brăduț.</p>"
+                    "html": "<p>Foișor de grătar de 7,7×4,20 m, cu pereți laterali realizați în lambriu gr. 21 mm, acoperiș în 2 ape, finisare în lambriu gr. 21 mm, pazie decorată artizanal, balustradă cu elemente de gard vertical cu motive decorative brăduț.</p>"
                 },
                 {
                     "type": "cta",
-                    "label": "Citeste mai mult",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/foisor-gratar-poiana-marului/",
                     "raw_href": "https://podreg.ro/foisor-gratar-poiana-marului/"
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/1-19-ron86t2x873ynsyxjhkurub858rvxq2fvjl85wa814.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/1-19-ron86t2x873ynsyxjhkurub858rvxq2fvjl85wa814.jpg",
-                            "alt": "1-19",
-                            "caption": null,
-                            "media_id": 90
-                        }
-                    ]
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>Constructor confectii din lemn PODREG</p>"
                 },
                 {
                     "type": "rich_text",
@@ -1855,30 +1386,13 @@
                         "level": 1,
                         "text": "Foișor Podreg model Sălard"
                     },
-                    "html": "<p>Foisor cu suprafata la sol 3×4 m, acoperis in 4 ape, stalpi 100×100 mm, finisare in lambriu model francez, pazie realizata artizanal, cu elementi gard orizontali si mana curenta gr. 40 mm.</p>"
+                    "html": "<p>Foișor cu suprafața la sol 3×4 m, acoperiș în 4 ape, stâlpi 100×100 mm, finisare în lambriu model francez, pazie realizată artizanal, cu elemente gard orizontale și mână curentă gr. 40 mm.</p>"
                 },
                 {
                     "type": "cta",
-                    "label": "Citeste mai mult",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/foisor-podreg-model-salard/",
                     "raw_href": "https://podreg.ro/foisor-podreg-model-salard/"
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/1-18-ron832o02vzyjke6cdh7da8b756ed08tp2asjbtiqw.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/1-18-ron832o02vzyjke6cdh7da8b756ed08tp2asjbtiqw.jpg",
-                            "alt": "1-18",
-                            "caption": null,
-                            "media_id": 91
-                        }
-                    ]
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>Constructor confectii din lemn PODREG</p>"
                 },
                 {
                     "type": "rich_text",
@@ -1886,30 +1400,13 @@
                         "level": 1,
                         "text": "Foișor Grădină Mediaș"
                     },
-                    "html": "<p>Foisor de gradina de 4×3 m, cu perete fundal realizat in posta gr. 40 mm, acoperis in 2 ape, finisare in lambriu gr. 21 mm, pazie decorata artizanal, balustrada cu elementi de gard orizontali.</p>"
+                    "html": "<p>Foișor de grădină de 4×3 m, cu perete fundal realizat în posta gr. 40 mm, acoperiș în 2 ape, finisare în lambriu gr. 21 mm, pazie decorată artizanal, balustradă cu elemente de gard orizontale.</p>"
                 },
                 {
                     "type": "cta",
-                    "label": "Citeste mai mult",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/foisor-gradina-medias/",
                     "raw_href": "https://podreg.ro/foisor-gradina-medias/"
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/3-19-ron8aldir6ajf9gyfmhrbdx2a443xu3iqa6mr0o4yw.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/3-19-ron8aldir6ajf9gyfmhrbdx2a443xu3iqa6mr0o4yw.jpg",
-                            "alt": "3-19",
-                            "caption": null,
-                            "media_id": 92
-                        }
-                    ]
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>Constructor confectii din lemn PODREG</p>"
                 },
                 {
                     "type": "rich_text",
@@ -1917,30 +1414,13 @@
                         "level": 1,
                         "text": "Foișor Podreg Solovăstru"
                     },
-                    "html": "<p>Acest foisor are 23 m2, stalpi de 150/150 mm, finisare in lambriu model Podreg.</p>"
+                    "html": "<p>Acest foișor are 23 m², stâlpi de 150/150 mm, finisare în lambriu model Podreg.</p>"
                 },
                 {
                     "type": "cta",
-                    "label": "Citeste mai mult",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/foisor-podreg-solovastru/",
                     "raw_href": "https://podreg.ro/foisor-podreg-solovastru/"
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/2-21-ron8fh5c96z5qcdmx8gzrnk9d61qx8hbqg6fhrfinc.jpg",
-                            "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/2-21-ron8fh5c96z5qcdmx8gzrnk9d61qx8hbqg6fhrfinc.jpg",
-                            "alt": "2-21",
-                            "caption": null,
-                            "media_id": 93
-                        }
-                    ]
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>Constructor confectii din lemn PODREG</p>"
                 },
                 {
                     "type": "rich_text",
@@ -1948,17 +1428,13 @@
                         "level": 1,
                         "text": "Terasă Budiu"
                     },
-                    "html": "<p>Terasa pentru gratar de 6,20×2,30 m cu o deschidere continua fara stalp la 6 m si cu acoperis in 2 ape proportie 2/3 si 1/3. Ea este compusa din stalpi 100×100 mm si cai 240×100 mm, iar partea interioara este finisata cu lambriu gr. 21 mm, calibrat, pe spate cu canale detensionare.</p>"
+                    "html": "<p>Terasa pentru grătar de 6,20×2,30 m cu o deschidere continuă fără stâlp la 6 m și cu acoperiș în 2 ape proporție 2/3 și 1/3. Ea este compusă din stâlpi 100×100 mm și cai 240×100 mm, iar partea interioară este finisată cu lambriu gr. 21 mm, calibrat, pe spate cu canale detensionare.</p>"
                 },
                 {
                     "type": "cta",
-                    "label": "Citeste mai mult",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/terasa-budiu/",
                     "raw_href": "https://podreg.ro/terasa-budiu/"
-                },
-                {
-                    "type": "rich_text",
-                    "html": "<p>Constructor confectii din lemn PODREG</p>"
                 },
                 {
                     "type": "rich_text",
@@ -1970,22 +1446,9 @@
                 },
                 {
                     "type": "cta",
-                    "label": "Citeste mai mult",
+                    "label": "Vezi modelul",
                     "url": "https://podreg.ro/carport-sambata-de-sus/",
                     "raw_href": "https://podreg.ro/carport-sambata-de-sus/"
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid",
-                    "images": [
-                        {
-                            "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2026-06-16-at-14.21.22-3-rp1h0z972qfin1mwfd34eh6m0d2xa2lx6t4e2o8krs.jpeg",
-                            "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2026-06-16-at-14.21.22-3-rp1h0z972qfin1mwfd34eh6m0d2xa2lx6t4e2o8krs.jpeg",
-                            "alt": "WhatsApp Image 2026-06-16 at 14.21.22 (3)",
-                            "caption": null,
-                            "media_id": 94
-                        }
-                    ]
                 }
             ],
             "en": [
@@ -2073,7 +1536,7 @@
                         {
                             "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/1-19-ron86t2x873ynsyxjhkurub858rvxq2fvjl85wa814.jpg",
                             "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/1-19-ron86t2x873ynsyxjhkurub858rvxq2fvjl85wa814.jpg",
-                            "alt": "1-19",
+                            "alt": "",
                             "caption": null,
                             "media_id": 90
                         }
@@ -2104,7 +1567,7 @@
                         {
                             "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/1-18-ron832o02vzyjke6cdh7da8b756ed08tp2asjbtiqw.jpg",
                             "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/1-18-ron832o02vzyjke6cdh7da8b756ed08tp2asjbtiqw.jpg",
-                            "alt": "1-18",
+                            "alt": "",
                             "caption": null,
                             "media_id": 91
                         }
@@ -2135,7 +1598,7 @@
                         {
                             "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/3-19-ron8aldir6ajf9gyfmhrbdx2a443xu3iqa6mr0o4yw.jpg",
                             "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/3-19-ron8aldir6ajf9gyfmhrbdx2a443xu3iqa6mr0o4yw.jpg",
-                            "alt": "3-19",
+                            "alt": "",
                             "caption": null,
                             "media_id": 92
                         }
@@ -2166,7 +1629,7 @@
                         {
                             "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/2-21-ron8fh5c96z5qcdmx8gzrnk9d61qx8hbqg6fhrfinc.jpg",
                             "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/2-21-ron8fh5c96z5qcdmx8gzrnk9d61qx8hbqg6fhrfinc.jpg",
-                            "alt": "2-21",
+                            "alt": "",
                             "caption": null,
                             "media_id": 93
                         }
@@ -2215,7 +1678,7 @@
                         {
                             "media_key": "wpmedia:/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2026-06-16-at-14.21.22-3-rp1h0z972qfin1mwfd34eh6m0d2xa2lx6t4e2o8krs.jpeg",
                             "url": "https://podreg.ro/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2026-06-16-at-14.21.22-3-rp1h0z972qfin1mwfd34eh6m0d2xa2lx6t4e2o8krs.jpeg",
-                            "alt": "WhatsApp Image 2026-06-16 at 14.21.22 (3)",
+                            "alt": "",
                             "caption": null,
                             "media_id": 94
                         }
@@ -2225,12 +1688,10 @@
         },
         "seo": {
             "ro": {
-                "title": "Terase si Foisoare – PODREG | CASE DE LEMN | CABANE | FOISOARE",
-                "description": "PODREGTerase si foisoare Realizate din lemn natural sau tratat, aceste structuri oferă un loc ideal pentru petrecerea timpului în aer liber, fie că este…",
+                "title": "Terase și foișoare | PODREG",
                 "legacy_canonical": "https://podreg.ro/terase-foisoare/",
                 "robots": "max-image-preview:large",
-                "og_title": "Terase si Foisoare – PODREG | CASE DE LEMN | CABANE | FOISOARE",
-                "og_description": "PODREGTerase si foisoare Realizate din lemn natural sau tratat, aceste structuri oferă un loc ideal pentru petrecerea timpului în aer liber, fie că este…",
+                "og_title": "Terase și foișoare | PODREG",
                 "og_image": "https://podreg.ro/wp-content/uploads/2024/09/Case-Lemn-4.png",
                 "legacy_hreflang": {
                     "ro-ro": "https://podreg.ro/terase-foisoare/",

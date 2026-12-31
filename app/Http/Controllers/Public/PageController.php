@@ -56,6 +56,9 @@ class PageController extends Controller
                 }
             }
         }
+        // The closing question with the form ends the page, after the workshop scene and the projects.
+        $last = end($sections) ?: null;
+        $closing = $last && collect($last['nodes'])->contains(fn ($n) => $n['t'] === 'form') ? [array_pop($sections)] : [];
         if ($hero) {
             $meta->image = $hero->absolute();
         }
@@ -65,9 +68,10 @@ class PageController extends Controller
             'hero' => $hero,
             'heroLines' => $heroLines,
             'sections' => $sections,
+            'closing' => $closing,
             'featured' => $items->sortByDesc('is_featured')->take(6)->values(),
             'categories' => $this->categories(),
-            'projects' => $this->projectList($items)->take(6),
+            'projects' => $this->projectList($items)->take(4),
             'tinyActive' => (bool) setting('tiny22.campaign_active', false),
             'tinyUrl' => setting('tiny22.url'),
             'scene' => $this->scene(),
@@ -264,7 +268,7 @@ class PageController extends Controller
         $seo = (array) $category->t('seo', null, false);
         // On the old site the category page lists its products one after another; the page name lives only in the <title>.
         $name = Nav::categoryName($category);
-        $sections = Content::sections($this->blocks($category));
+        $sections = Content::sections($this->blocks($category), ['h1' => $name]);
         $meta = new Meta(
             $seo['title'] ?? $name,
             $seo['description'] ?? ($category->t('summary') ?: __(':title de la PODREG, Răstolița: modele cu tipul construcției și stadiul livrării afișate separat.', ['title' => $name])),
@@ -276,13 +280,30 @@ class PageController extends Controller
             $meta->image = $img->absolute();
         }
         $byPath = $items->keyBy(fn ($i) => trim((string) Urls::path($i), '/'));
-        $linked = Content::linkedPaths($sections);
+        // One uniform grid: the models in the order of the original list, each with its own line of text; then the ones not in that list.
+        $leads = [];
+        $order = [];
+        $intro = [];
+        foreach ($sections as $s) {
+            $path = collect(Content::linkedPaths([$s]))->first(fn ($p) => isset($byPath[$p]));
+            if ($path === null) {
+                $intro[] = $s;
+
+                continue;
+            }
+            $order[] = $byPath[$path]->id;
+            $leads[$byPath[$path]->id] ??= Content::excerpt($s);
+        }
+        foreach ($items as $i) {
+            $leads[$i->id] = ($leads[$i->id] ?? '') ?: Str::limit(trim(strip_tags((string) ($i->t('summary') ?: $i->t('description')))), 170, '…', true);
+        }
+        $rank = array_flip(array_values(array_unique($order)));
+        $shown = $shown->sortBy(fn ($i) => $rank[$i->id] ?? PHP_INT_MAX)->values();
 
         return view('public.category', [
             'meta' => $meta, 'category' => $category, 'name' => $name, 'items' => $shown, 'total' => $items->count(),
             'stages' => $items->filter(fn ($i) => ItemPresenter::stageConfirmed($i))->map(fn ($i) => $i->delivery_stage)->filter()->unique(fn ($s) => $s->value)->values(), 'activeStage' => $stage,
-            'sections' => $stage === '' ? $sections : [], 'itemsByPath' => $byPath,
-            'unlisted' => $sections && $stage === '' ? $shown->reject(fn ($i) => in_array(trim((string) Urls::path($i), '/'), $linked, true))->values() : $shown,
+            'intro' => $stage === '' ? $intro : [], 'leads' => $leads,
         ]);
     }
 
@@ -302,15 +323,19 @@ class PageController extends Controller
         $blocks = $this->blocks($item);
         $h1 = $this->firstH1($blocks) ?? (string) $item->t('title');
         $sections = Content::sections($blocks, ['h1' => $h1]);
-        // With original content the pictures stay where the old page had them; otherwise the model's own collections.
         // "Original content" mode only when the blocks ARE the page body (import: description repeats them); a model written
-        // in the CMS keeps its own gallery and description, with the blocks after them.
+        // in the CMS shows its description first, with the blocks after it. Either way: one gallery, then the text once.
         $plain = fn ($v) => preg_replace('/\s+/u', '', html_entity_decode(strip_tags((string) (is_string($v) ? $v : json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)))));
-        $descStart = mb_substr($plain($item->t('description')), 0, 60);
+        $descText = $item->t('description');
+        $descStart = mb_substr($plain(is_string($descText) && preg_match('#<p>(.{40,}?)</p>#su', $descText, $m) ? $m[1] : $descText), 0, 60);
         $blocksText = $plain(collect($blocks)->map(fn ($b) => ($b['html'] ?? '').' '.($b['heading']['text'] ?? ''))->implode(' '));
         $contentMode = $sections && ($descStart === '' || str_contains($blocksText, $descStart));
-        $gallery = $contentMode ? collect() : Img::gallery($item);
-        $cover = Img::cover($item) ?? Content::images($sections)->first();
+        $gallery = Img::gallery($item);
+        if ($gallery->isEmpty()) {
+            $gallery = Content::images($sections)->unique('key')->values();
+        }
+        $cover = Img::cover($item) ?? $gallery->first();
+        [$sections, $tours] = Content::separateMedia($sections, $gallery->pluck('key')->filter()->all());
         $url = Urls::url($item, null, true) ?? url()->current(); // no public address yet (draft preview)
 
         $seo = (array) $item->t('seo', null, false);
@@ -336,11 +361,11 @@ class PageController extends Controller
         $template = in_array($item->template, ['premium_project', 'kit', 'case_study'], true) ? $item->template : 'premium_project';
 
         return view('public.item', [
-            'meta' => $meta, 'item' => $item, 'template' => $template, 'gallery' => $gallery, 'cover' => $cover, 'videos' => $videos,
+            'meta' => $meta, 'item' => $item, 'template' => $template, 'gallery' => $gallery, 'cover' => $cover, 'videos' => $videos, 'tours' => $tours,
             'quote' => $quote, 'standard' => $standard, 'price' => $price, 'selected' => $selected,
             'options' => $selectable->values(), 'specs' => ItemPresenter::specs($item), 'h1' => $contentMode ? $h1 : (string) $item->t('title'), 'sections' => $sections, 'contentMode' => $contentMode,
             'related' => CatalogItem::query()->publishedIn()->with(self::ITEM_WITH)->where('category_id', $item->category_id)->where('id', '!=', $item->id)
-                ->where('template', '!=', 'finished_product')->limit(3)->get(),
+                ->where('template', '!=', 'finished_product')->orderBy('position')->orderBy('id')->limit(4)->get(),
             'quoteOpen' => $request->has('opt') || $request->has('deviz') || session()->has('lead_price_changed'),
         ] + $this->formState());
     }
@@ -410,7 +435,7 @@ class PageController extends Controller
         return ['formToken' => LeadRequest::token(), 'formKey' => old('idempotency_key') ?: (string) Str::uuid()];
     }
 
-    /** "De la buștean la casă": frames come from settings (CMS) when present; photos are attached only when authentic ones exist. */
+    /** "Din atelier până la casa montată": frames come from settings (CMS) when present; photos are attached only when authentic ones exist. */
     private function scene(): array
     {
         $custom = setting('home.scene');
@@ -419,12 +444,10 @@ class PageController extends Controller
         }
 
         return [
-            ['title' => __('Bușteanul'), 'text' => __('Lemnul de rășinoase ajunge în curtea atelierului din Răstolița și este sortat după calitate și destinație.'), 'img' => null],
-            ['title' => __('Debitarea'), 'text' => __('Buștenii sunt debitați în grinzi. Secțiunea se alege după rolul fiecărui element în structură.'), 'img' => null],
-            ['title' => __('Profilarea'), 'text' => __('Grinzile sunt profilate, astfel încât pereții din lemn masiv să se așeze strâns, rând peste rând.'), 'img' => null],
             ['title' => __('Îmbinările'), 'text' => __('Colțurile se îmbină prin tehnici de dulgherie, cum este coada de rândunică. Aici se vede mâna meșterului.'), 'img' => 'tiny-imbinari', 'alt' => __('Colț de perete din lemn masiv cu îmbinări la o construcție PODREG')],
             ['title' => __('Premontajul'), 'text' => __('Structura este asamblată de probă în atelier, verificată și marcată, apoi pregătită pentru transport.'), 'img' => 'interior-structura', 'alt' => __('Structura acoperișului și mezaninul din lemn, văzute din interior')],
-            ['title' => __('Casa'), 'text' => __('Pe șantier, elementele se montează în ordinea marcajelor. Rezultatul: o casă din lemn masiv făcută să rămână.'), 'img' => 'cabana-iarna', 'alt' => __('Cabană din lemn masiv cu balcon, iarna, într-un sat de munte')],
+            ['title' => __('Montajul'), 'text' => __('Pe șantier, grinzile se așază în ordinea marcajelor, rând peste rând, până la cosoroabă.'), 'img' => 'montaj', 'alt' => __('Meșteri PODREG montând pereții din grinzi ai unei cabane')],
+            ['title' => __('Casa'), 'text' => __('Rezultatul: o casă din lemn masiv făcută să rămână.'), 'img' => 'cabana-iarna', 'alt' => __('Cabană din lemn masiv cu balcon, iarna, într-un sat de munte')],
         ];
     }
 }

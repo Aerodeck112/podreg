@@ -3,6 +3,6 @@
         <header class="stack" style="margin-bottom:var(--s-6)">
             <h1 class="h1">{{ $h1 }}</h1>
         </header>
-        <div class="content">@include('public.partials.content', ['sections' => $sections, 'galleryTitle' => $h1, 'formMode' => $page->code === 'contact' ? 'contact' : 'link'])</div>
+        <div class="content content--page">@include('public.partials.content', ['sections' => $sections, 'galleryTitle' => $h1, 'formMode' => $page->code === 'contact' ? 'contact' : 'link'])</div>
     </article>
 </x-layouts.public>

@@ -3,7 +3,7 @@
     <div class="wrap section--tight" style="padding-block:var(--s-5) var(--s-8)">
         <header class="stack" style="margin-bottom:var(--s-6)">
             <h1 class="h1">{{ $name }}</h1>
-            @if(! $sections && $category->t('summary'))<p class="lead muted">{{ $category->t('summary') }}</p>@endif
+            @if(! $intro && $category->t('summary'))<p class="lead muted">{{ $category->t('summary') }}</p>@endif
         </header>
 
         @if($stages->count() > 1)
@@ -15,16 +15,12 @@
             </nav>
         @endif
 
-        @if($sections)
-            {{-- Lista originală a categoriei, în ordinea de pe site; peste ea: tipul construcției și prețul fiecărui model. --}}
-            <div class="content content--listing">@include('public.partials.content', ['sections' => $sections, 'galleryTitle' => $name, 'itemsByPath' => $itemsByPath])</div>
-            @if($unlisted->isNotEmpty())
-                <h2 class="h2" style="margin:var(--s-8) 0 var(--s-5)">{{ __('Alte modele din categorie') }}</h2>
-                <div class="grid-cards">@foreach($unlisted as $item)<x-item-card :item="$item" />@endforeach</div>
-            @endif
-        @elseif($items->isNotEmpty())
+        @if($intro)
+            <div class="content" style="margin-bottom:var(--s-7)">@include('public.partials.content', ['sections' => $intro, 'galleryTitle' => $name])</div>
+        @endif
+        @if($items->isNotEmpty())
             <div class="grid-cards">
-                @foreach($items as $item)<x-item-card :item="$item" heading="h2" />@endforeach
+                @foreach($items as $item)<x-item-card :item="$item" heading="h2" :lead="$leads[$item->id] ?? null" />@endforeach
             </div>
             <p class="small muted" style="margin-top:var(--s-5)">{{ __('Tipul construcției și stadiul livrării sunt afișate separat. Un proiect executat este un exemplu de lucrare, nu un produs pe stoc.') }}</p>
         @else

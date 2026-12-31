@@ -46,7 +46,7 @@ class ConfirmedPricesTest extends PublicTestCase
         $this->assertSame('44875.00', $product['offers']['lowPrice'] ?? $product['offers']['price']);
         $this->assertSame('EUR', $product['offers']['priceCurrency']);
         // formularea de pe site („pornind de la”, asteriscul și nota lui) rămâne în conținut
-        $this->assertStringContainsString('Pret*pornind de la (fara TVA): 44,875 Euro', $html);
+        $this->assertStringContainsString('Preț* pornind de la (fără TVA): 44.875 EUR', $html);
         $this->assertStringContainsString('*Oferta se referă la o livrare în kit', $html);
 
         // model fără niciun preț pe site

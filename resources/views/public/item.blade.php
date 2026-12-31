@@ -46,15 +46,18 @@
             @endif
         </header>
 
-        <div @class(['model', 'model--content' => $hasContent])>
-            @unless($hasContent)
-                <div class="model__gallery">
-                    @include('public.partials.gallery', ['images' => $gallery, 'title' => $title, 'eager' => true])
-                </div>
-            @endunless
+        <div class="model">
+            <div class="model__gallery stack-lg">
+                @include('public.partials.gallery', ['images' => $gallery, 'title' => $title, 'eager' => true])
+                @if($tours)
+                    <div @class(['tours', 'tours--pair' => count($tours) > 1])>
+                        @foreach($tours as $t)@include('public.partials.tour', ['n' => $t, 'title' => $title, 'poster' => $loop->first ? $cover : ($gallery->get(1) ?? $cover)])@endforeach
+                    </div>
+                @endif
+            </div>
 
             <div class="model__details stack-lg">
-                @foreach($hasContent ? [] : $videos as $video)
+                @foreach($tours ? [] : $videos as $video)
                     @php $tracks = collect($video->subtitles ?? [])->map(fn ($src, $lang) => ['kind' => 'subtitles', 'srclang' => $lang, 'src' => $src])->values()->toJson(); @endphp
                     <div class="video" data-video data-src="{{ $video->url() }}" data-title="{{ $video->t('caption') ?: $title }}" data-tracks="{{ $tracks }}">
                         <button type="button" data-video-play aria-label="{{ __('Pornește filmul') }}: {{ $video->t('caption') ?: $title }}">
@@ -66,11 +69,11 @@
                 @endforeach
 
                 @if($hasContent)
-                    <div class="content">@include('public.partials.content', ['sections' => $sections, 'galleryTitle' => $title, 'formMode' => 'skip'])</div>
+                    <div class="content">@include('public.partials.content', ['sections' => $sections, 'galleryTitle' => $title, 'formMode' => 'skip', 'priceNote' => false])</div>
                 @else
                     @if($item->t('description'))
                     <section class="prose" aria-label="{{ __('Descriere') }}">{!! class_exists(\App\Domain\Cms\HtmlSanitizer::class) ? \App\Domain\Cms\HtmlSanitizer::clean($item->t('description')) : e(strip_tags($item->t('description'))) !!}</section>
-                @endif
+                    @endif
                     @if(! empty($sections))<div class="content">@include('public.partials.content', ['sections' => $sections, 'galleryTitle' => $title, 'formMode' => 'skip'])</div>@endif
                 @endif
 
@@ -188,7 +191,7 @@
         </div>
     </div>
 
-    @if($item->delivery_stage?->value !== 'finished_product')
+    @if($item->delivery_stage?->value !== 'finished_product' && in_array($price['state'], ['public', 'raw'], true))
         <section class="section section--cream" style="margin-top:var(--s-8)" aria-labelledby="kit-title">
             <div class="wrap two-col">
                 <div class="stack">
