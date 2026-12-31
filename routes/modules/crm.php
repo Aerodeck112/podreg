@@ -14,7 +14,6 @@ use Illuminate\Support\Facades\Route;
  |   /api/leads.php, ping.php   adaptor compatibil cu pluginurile WordPress vechi (activ doar cu PODREG_LEGACY_API_ENABLED)
  */
 
-
 Route::middleware('web')->group(function () {
     Route::prefix('oferta')->name('crm.offer.')->group(function () {
         Route::get('{token}', [OfferPublicController::class, 'show'])->middleware('throttle:30,1,offer-view')->name('public');

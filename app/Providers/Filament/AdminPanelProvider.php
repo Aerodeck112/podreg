@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Domain\Ops\Security\Filament\Login;
+use App\Filament\Pages\Crm\Today;
 use App\Http\Middleware\EnsureMfaForSensitiveRoles;
 use App\Http\Middleware\SessionIdleTimeout;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
@@ -43,6 +44,8 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login(Login::class)
+            // Cine lucrează în vânzări pornește direct în „Astăzi”; ceilalți rămân pe panoul general.
+            ->homeUrl(fn (): string => Today::canAccess() ? Today::getUrl() : Dashboard::getUrl())
             ->profile(isSimple: false)
             ->multiFactorAuthentication([
                 AppAuthentication::make()
