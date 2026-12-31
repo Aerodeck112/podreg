@@ -186,7 +186,7 @@ final class BackupService
         }
         config(['database.connections.ops_verify' => array_merge($base, ['database' => $verifyDatabase])]);
         try {
-            if (! $created && Schema::connection('ops_verify')->getTables() !== []) {
+            if (! $created && $dumper->tables(DB::connection('ops_verify')) !== []) {
                 throw new RuntimeException("Baza de verificare „{$verifyDatabase}” nu este goală; refuz să o suprascriu.");
             }
             $r = $dumper->restore($dbFile, 'ops_verify');

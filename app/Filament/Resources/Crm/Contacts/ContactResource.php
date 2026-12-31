@@ -81,7 +81,7 @@ class ContactResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn (Builder $q) => $q->withCount('leads'))
+            ->modifyQueryUsing(fn (Builder $query) => $query->withCount('leads'))
             ->defaultSort('id', 'desc')
             ->columns([
                 TextColumn::make('name')->label('Nume')->searchable()->sortable()->weight('bold')->description(fn (Contact $r) => $r->company_name),
@@ -98,8 +98,8 @@ class ContactResource extends Resource
                 SelectFilter::make('locale')->label('Limbă')->options(Crm::LOCALES),
                 SelectFilter::make('country')->label('Țară')->options(fn () => Contact::query()->whereNotNull('country')->distinct()->orderBy('country')->pluck('country', 'country')->all()),
                 TernaryFilter::make('marketing')->label('Acord marketing')->queries(
-                    true: fn (Builder $q) => $q->whereNotNull('marketing_consent_at')->whereNull('marketing_consent_revoked_at'),
-                    false: fn (Builder $q) => $q->where(fn ($x) => $x->whereNull('marketing_consent_at')->orWhereNotNull('marketing_consent_revoked_at')),
+                    true: fn (Builder $query) => $query->whereNotNull('marketing_consent_at')->whereNull('marketing_consent_revoked_at'),
+                    false: fn (Builder $query) => $query->where(fn ($x) => $x->whereNull('marketing_consent_at')->orWhereNotNull('marketing_consent_revoked_at')),
                 ),
             ])
             ->recordActions([

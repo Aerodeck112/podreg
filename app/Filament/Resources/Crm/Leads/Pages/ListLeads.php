@@ -37,17 +37,17 @@ class ListLeads extends ListRecords
 
     public function getTabs(): array
     {
-        $clean = fn (Builder $q) => $q->whereNull('quarantine');
+        $clean = fn (Builder $query) => $query->whereNull('quarantine');
 
         return [
-            'active' => Tab::make('Active')->modifyQueryUsing(fn (Builder $q) => $clean($q)->whereNotIn('status', ['won', 'lost'])),
-            'new' => Tab::make('Noi')->modifyQueryUsing(fn (Builder $q) => $clean($q)->where('status', 'new'))
+            'active' => Tab::make('Active')->modifyQueryUsing(fn (Builder $query) => $clean($query)->whereNotIn('status', ['won', 'lost'])),
+            'new' => Tab::make('Noi')->modifyQueryUsing(fn (Builder $query) => $clean($query)->where('status', 'new'))
                 ->badge(fn () => Lead::whereNull('quarantine')->where('status', 'new')->count() ?: null),
-            'unassigned' => Tab::make('Fără responsabil')->modifyQueryUsing(fn (Builder $q) => $clean($q)->whereNull('assigned_to')->whereNotIn('status', ['won', 'lost']))
+            'unassigned' => Tab::make('Fără responsabil')->modifyQueryUsing(fn (Builder $query) => $clean($query)->whereNull('assigned_to')->whereNotIn('status', ['won', 'lost']))
                 ->badge(fn () => Lead::whereNull('quarantine')->whereNull('assigned_to')->whereNotIn('status', ['won', 'lost'])->count() ?: null)->badgeColor('danger'),
-            'closed' => Tab::make('Închise')->modifyQueryUsing(fn (Builder $q) => $clean($q)->whereIn('status', ['won', 'lost'])),
+            'closed' => Tab::make('Închise')->modifyQueryUsing(fn (Builder $query) => $clean($query)->whereIn('status', ['won', 'lost'])),
             'all' => Tab::make('Toate')->modifyQueryUsing($clean),
-            'spam' => Tab::make('Carantină spam')->modifyQueryUsing(fn (Builder $q) => $q->whereNotNull('quarantine'))
+            'spam' => Tab::make('Carantină spam')->modifyQueryUsing(fn (Builder $query) => $query->whereNotNull('quarantine'))
                 ->badge(fn () => Lead::whereNotNull('quarantine')->count() ?: null)->badgeColor('warning'),
         ];
     }

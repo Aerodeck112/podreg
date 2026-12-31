@@ -38,7 +38,11 @@ class CrmImportTest extends TestCase
         $this->root = sys_get_temp_dir().'/podreg-crm-test-'.bin2hex(random_bytes(5));
         File::ensureDirectoryExists($this->root);
         config(['import.storage_root' => $this->root]);
-        Storage::fake('local');
+        // discuri izolate per test (nu directorul comun al Storage::fake, pe care îl golesc alte rulări paralele de teste)
+        foreach (['local'] as $disk) {
+            config(["filesystems.disks.$disk.root" => $this->root.'/disk-'.$disk]);
+            Storage::forgetDisk($disk);
+        }
         $this->dump = database_path('fixtures/import/crm_v031_sample.sql');
         $this->storage = database_path('fixtures/import/crm_storage');
     }
@@ -46,6 +50,7 @@ class CrmImportTest extends TestCase
     protected function tearDown(): void
     {
         File::deleteDirectory($this->root);
+        Storage::forgetDisk('local');
         parent::tearDown();
     }
 

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Import;
 
+use App\Domain\Import\Models\ImportLog;
 use App\Domain\Import\Models\ImportRun;
 use App\Domain\Import\Models\ImportSource;
 use App\Domain\Import\Reports\Reconciler;
@@ -43,6 +44,8 @@ class WpImportTest extends TestCase
     private function importAll(array $options = []): void
     {
         $this->artisan('podreg:import:run', $options)->assertSuccessful();
+        $errors = ImportLog::where('level', 'error')->where('event', 'import_error')->get(['source_key', 'message'])->toArray();
+        $this->assertSame([], $errors, 'Importul nu trebuie să producă erori pe site-ul de test.');
     }
 
     private function counts(): array

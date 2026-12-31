@@ -129,7 +129,7 @@ class OtherResourcesTest extends CmsTestCase
             ->set('data.company.cui', 'RO99999999')
             ->set('data.company.schedule.ro', 'Schimbat')
             ->set('data.company.schedule.fr', 'Lun–Ven 8–16')
-            ->call('save')->assertHasNoErrors()->tap(fn ($c) => dump($c->effects['html'] ?? null ? 'html' : 'nohtml', \App\Models\Setting::where('key','company.schedule')->value('value')));
+            ->call('save')->assertHasNoErrors();
         Settings::flush();
         $this->assertSame('RO00000000', setting('company.cui'));
         $this->assertSame('Luni–Vineri 8–16', setting('company.schedule')['ro']);

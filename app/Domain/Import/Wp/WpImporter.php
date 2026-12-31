@@ -433,6 +433,7 @@ class WpImporter
     {
         $prefix = config('import.locales')[$locale] ?? '';
         $src->fill(['state' => 'imported', 'imported_at' => now(), 'entity_type' => $model->getMorphClass(), 'entity_id' => $model->id, 'exception_reason' => null,
+            'meta' => array_diff_key((array) $src->meta, ['exception_kind' => 1]),
             'new_path' => '/'.trim(($prefix !== '' ? $prefix.'/' : '').$class['path'], '/').($class['path'] === '' && $prefix === '' ? '' : '/')])->save();
     }
 

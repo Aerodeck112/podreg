@@ -62,7 +62,7 @@ class OfferTemplateResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn (Builder $q) => $q->with('item'))
+            ->modifyQueryUsing(fn (Builder $query) => $query->with('item'))
             ->defaultSort('name')
             ->columns([
                 TextColumn::make('name')->label('Nume')->searchable()->sortable()->weight('bold'),

@@ -70,8 +70,8 @@ class MediaResource extends Resource
             ->filters([
                 SelectFilter::make('kind')->label('Tip')->options(self::KINDS),
                 TernaryFilter::make('is_authentic')->label('Fotografie autentică'),
-                Filter::make('no_alt')->label('Fără text alternativ')->query(fn (Builder $q) => $q->where('kind', 'image')->where(fn ($w) => $w->whereNull('alt')->orWhereNull('alt->ro'))),
-                Filter::make('unused')->label('Nefolosite')->query(fn (Builder $q) => $q->whereNotIn('media.id', DB::table('mediables')->select('media_id'))),
+                Filter::make('no_alt')->label('Fără text alternativ')->query(fn (Builder $query) => $query->where('kind', 'image')->where(fn ($w) => $w->whereNull('alt')->orWhereNull('alt->ro'))),
+                Filter::make('unused')->label('Nefolosite')->query(fn (Builder $query) => $query->whereNotIn('media.id', DB::table('mediables')->select('media_id'))),
             ])
             ->recordActions([
                 Action::make('details')->label(fn () => Cms::canEdit() ? 'Detalii' : 'Traduce')->icon('heroicon-o-pencil-square')

@@ -112,9 +112,10 @@ final class AnomalyScanner
         } elseif ($isCatalogItem && $prices && $csvSignal !== null) {
             $add('price_not_in_csv', 'medium', 'Pagina afișează un preț care lipsește din inventarul CSV.', implode(' | ', array_column($prices, 'raw')));
         }
-        // tariful generic nu trebuie să fie public
-        if (! $isCatalogItem && preg_match('/[^.\n]{0,100}\b375\s*(EUR|euro|€)[^.\n]{0,100}/iu', $text, $m)) {
-            $add('generic_rate_public', 'high', 'Tariful generic (375 EUR/m²) apare într-o pagină publică — conform mandatului nu trebuie expus.', trim($m[0]));
+        // un tarif generic pe m² nu trebuie să fie public (valoarea nu se reproduce în rapoarte)
+        if (! $isCatalogItem && preg_match('/[^.\n]{0,100}\b\d{2,4}(?:[.,]\d{1,2})?\s*(?:EUR|euro|€)\s*\/\s*m(?:²|2|p)\b[^.\n]{0,100}/iu', $text, $m)) {
+            $add('generic_rate_public', 'high', 'Un tarif generic pe m² apare într-o pagină publică — conform mandatului nu trebuie expus; de eliminat înainte de publicarea ciornei.',
+                trim((string) preg_replace('/\d{2,4}(?:[.,]\d{1,2})?(\s*(?:EUR|euro|€)\s*\/\s*m)/iu', '[valoare omisă]$1', $m[0])));
         }
         foreach ($x['shortcodes'] ?? [] as $sc) {
             $add('shortcode_leftover', 'medium', 'Shortcode / marcaj neinterpretat rămas în text.', $sc);

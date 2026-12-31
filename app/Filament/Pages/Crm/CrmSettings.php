@@ -159,9 +159,17 @@ class CrmSettings extends Page
             }
         }
         if ($after) {
-            AuditLog::record('crm.settings.updated', null, $before, $after);
+            $this->audit('crm.settings.updated', $before, $after);
         }
         Notification::make()->title($after ? 'Setările au fost salvate' : 'Nicio modificare')->success()->send();
+    }
+
+    private function audit(string $action, ?array $before, ?array $after): void
+    {
+        AuditLog::create([
+            'user_id' => auth()->id(), 'action' => $action, 'before' => $before, 'after' => $after,
+            'ip' => request()?->ip(), 'user_agent' => mb_substr((string) request()?->userAgent(), 0, 255) ?: null, 'created_at' => now(),
+        ]);
     }
 
     public function legacyApiEnabled(): bool
@@ -185,7 +193,7 @@ class CrmSettings extends Page
             ->action(function () {
                 abort_unless(Gate::allows('settings.manage'), 403);
                 $this->newToken = LegacyApiController::rotateToken();
-                AuditLog::record('crm.legacy_api.token_rotated', null, null, ['at' => now()->toIso8601String()]);
+                $this->audit('crm.legacy_api.token_rotated', null, ['rotated' => true]); // never the token itself
                 Notification::make()->title('Token generat — copiază-l acum')->warning()->send();
             });
     }

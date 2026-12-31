@@ -4,6 +4,7 @@ namespace App\Filament\Forms;
 
 use App\Filament\Support\Cms;
 use Closure;
+use Filament\Resources\Pages\CreateRecord;
 use Filament\Forms\Components\Field;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Group;
@@ -57,6 +58,8 @@ final class Translatable
                 ->badge(fn (Get $get) => $isFilled($get) ? null : ($locale === Cms::defaultLocale() ? null : 'lipsă'))
                 ->badgeColor('gray')
                 ->extraAttributes(['title' => $localeName])
+                // a new record is written in the default language first; translations come after the first save
+                ->visible(fn ($livewire): bool => $locale === Cms::defaultLocale() || ! ($livewire instanceof CreateRecord))
                 ->schema([$component]);
         }
 

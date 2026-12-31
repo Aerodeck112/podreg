@@ -19,6 +19,7 @@ class EditOffer extends EditRecord
         $offer = Offer::find($record);
         if ($offer?->isLocked()) {
             // sent versions are immutable — show them instead of an error page
+            $this->record = $offer;
             $this->redirect(OfferResource::getUrl('view', ['record' => $offer]));
 
             return;

@@ -186,7 +186,7 @@
                     @if($emails->isEmpty())<p class="crm-mut">Niciun e-mail în coadă pentru această cerere.</p>@else
                     <ul class="crm-list">@foreach($emails as $m)
                         <li><div><span class="crm-strong">{{ Crm::OUTBOX_TYPES[$m->type] ?? $m->type }}</span> <span class="crm-pill {{ $outboxPill[$m->status] ?? '' }}">{{ Crm::OUTBOX_STATUSES[$m->status] ?? $m->status }}</span>
-                            <div class="crm-mut">{{ $m->recipient }} · {{ Crm::dt($m->sent_at ?? $m->created_at) }}@if($m->attempts) · {{ $m->attempts }} încercări@endif</div>
+                            <div class="crm-mut">{{ $m->recipient }} · {{ Crm::dt($m->sent_at ?? $m->created_at) }}@if($m->attempts) · {{ $m->attempts }} încercări @endif</div>
                             @if($m->last_error && $m->status !== 'sent')<div class="crm-red" style="font-size:.78rem">{{ \Illuminate\Support\Str::limit($m->last_error, 160) }}</div>@endif</div></li>
                     @endforeach</ul>@endif
                 </section>

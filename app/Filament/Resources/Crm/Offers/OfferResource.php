@@ -170,7 +170,7 @@ class OfferResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn (Builder $q) => $q->with('lead'))
+            ->modifyQueryUsing(fn (Builder $query) => $query->with('lead'))
             ->defaultSort('id', 'desc')
             ->recordUrl(fn (Offer $record) => static::getUrl('view', ['record' => $record]))
             ->columns([

@@ -65,7 +65,7 @@ class CompanySettings extends Page
         foreach (array_keys(self::TRANSLATED) as $key) {
             data_set($state, $key, (array) Settings::get($key, []));
         }
-        $state['company']['social_urls'] = array_map(fn ($u) => ['url' => $u], array_values((array) Settings::get('company.social_urls', [])));
+        $state['company']['social_urls'] = array_values(array_filter((array) Settings::get('company.social_urls', []), 'is_string'));
         $this->form->fill($state);
     }
 

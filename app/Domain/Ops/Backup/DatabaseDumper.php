@@ -253,7 +253,9 @@ final class DatabaseDumper
     public function tables(Connection $db): array
     {
         $names = [];
-        foreach ($db->getSchemaBuilder()->getTables() as $t) {
+        // MySQL: strict baza conexiunii (un utilizator cPanel poate vedea mai multe baze de date)
+        $schema = $db->getDriverName() === 'sqlite' ? null : $db->getDatabaseName();
+        foreach ($db->getSchemaBuilder()->getTables($schema) as $t) {
             $name = $t['name'];
             if (! str_starts_with($name, 'sqlite_')) {
                 $names[] = $name;

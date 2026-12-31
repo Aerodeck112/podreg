@@ -136,11 +136,11 @@ class LeadResource extends Resource
                         ? $query->where(fn ($q) => $q->where('priority_override', $data['value'])->orWhere(fn ($q2) => $q2->whereNull('priority_override')->where('priority', $data['value'])))
                         : $query),
                 SelectFilter::make('assigned_to')->label('Responsabil')->options(fn () => Crm::staffOptions())->searchable(),
-                Filter::make('unassigned')->label('Fără responsabil')->query(fn (Builder $q) => $q->whereNull('assigned_to'))->toggle(),
+                Filter::make('unassigned')->label('Fără responsabil')->query(fn (Builder $query) => $query->whereNull('assigned_to'))->toggle(),
                 SelectFilter::make('locale')->label('Limbă')->options(Crm::LOCALES),
                 SelectFilter::make('country')->label('Țară')->options(fn () => Lead::query()->whereNotNull('country')->distinct()->orderBy('country')->pluck('country', 'country')->all()),
                 SelectFilter::make('catalog_item_id')->label('Model')->options(fn () => Crm::modelOptions())->searchable(),
-                Filter::make('needs_human')->label('Cere om (apel / comandă)')->query(fn (Builder $q) => $q->where('needs_human', true))->toggle(),
+                Filter::make('needs_human')->label('Cere om (apel / comandă)')->query(fn (Builder $query) => $query->where('needs_human', true))->toggle(),
             ])
             ->recordActions([
                 ActionGroup::make([

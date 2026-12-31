@@ -25,6 +25,8 @@ final class PackageRules
         'png', 'jpg', 'jpeg', 'gif', 'webp', 'avif', 'ico', 'woff', 'woff2', 'ttf', 'otf', 'eot', 'mp4', 'webm', 'pdf',
         // date ale bibliotecilor (dompdf, phpspreadsheet, intl, mime, certificate CA)
         'afm', 'ufm', 'ser', 'dat', 'csv', 'xsd', 'xsl', 'dtd', 'rng', 'ent', 'mo', 'po', 'pot', 'pem', 'crt', 'icc', 'pub', 'sql', 'res', 'bin', 'gitignore', 'gitkeep',
+        // fișiere-resursă citite de biblioteci (completări de consolă Symfony, imagine încorporată); nu sunt executate de server
+        'bash', 'zsh', 'fish', 'base64',
     ];
 
     /** Fișiere fără extensie acceptate (numele exact). */

@@ -40,8 +40,11 @@ trait FakesLegacySite
             'import.sitemap_candidates' => ['/wp-sitemap.xml', '/sitemap_index.xml'],
             'import.rest_types' => ['pages', 'media'],
         ]);
-        Storage::fake('public');
-        Storage::fake('local');
+        // discuri izolate per test (nu directorul comun al Storage::fake, pe care îl golesc alte rulări paralele de teste)
+        foreach (['public', 'local'] as $disk) {
+            config(["filesystems.disks.$disk.root" => $this->importRoot.'/disk-'.$disk]);
+            Storage::forgetDisk($disk);
+        }
         Classifier::reset();
         $this->app->forgetInstance(PoliteClient::class);
         $this->app->forgetInstance(ImportJournal::class);
@@ -52,6 +55,7 @@ trait FakesLegacySite
     protected function tearDownLegacySite(): void
     {
         File::deleteDirectory($this->importRoot);
+        Storage::forgetDisk(['public', 'local']);
     }
 
     protected function fixture(string $name): string

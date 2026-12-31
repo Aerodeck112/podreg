@@ -54,7 +54,7 @@ class DeltaCommand extends Command
         $rows = [];
         $blocked = 0;
         foreach ($sources as $src) {
-            $before = $src->only(['state', 'entity_type', 'entity_id', 'new_path', 'extract_hash']);
+            $before = $src->only(['state', 'entity_type', 'entity_id', 'new_path', 'extract_hash', 'http_status', 'raw_path', 'content_hash', 'canonical', 'redirect_to']);
             try {
                 $result = $importer->import($src, ['refetch' => true, 'media' => ! $this->option('no-media') && ! $dry]);
             } catch (\Throwable $e) {
@@ -64,17 +64,21 @@ class DeltaCommand extends Command
             if (in_array($result, ['exception', 'error'], true) && $before['state'] === 'imported' && ($src->meta['exception_kind'] ?? '') !== 'untranslated') {
                 // sursa a dispărut sau e blocată: entitatea locală NU se șterge; semnalăm
                 $reason = $src->exception_reason;
-                $src->forceFill(['state' => 'imported', 'entity_type' => $before['entity_type'], 'entity_id' => $before['entity_id'], 'new_path' => $before['new_path'], 'exception_reason' => null]);
-                $src->mergeMeta(['delta_issue' => $reason, 'delta_issue_at' => now()->toIso8601String()])->save();
+                // sursa își păstrează ultima stare bună (arhivă, hash, entitate); problema se notează separat
+                $meta = array_diff_key((array) $src->meta, ['exception_kind' => 1]);
+                $src->forceFill($before + ['exception_reason' => null, 'meta' => $meta + ['delta_issue' => $reason, 'delta_issue_at' => now()->toIso8601String()]])->save();
                 $journal->warn('source_unavailable', $src->source_key, 'Sursa nu mai este disponibilă: '.$reason.' — entitatea locală păstrată.');
                 $result = 'source_unavailable';
                 $blocked = str_contains((string) $reason, 'verificare') ? $blocked + 1 : 0;
             } else {
                 $blocked = 0;
+                if (isset($src->meta['delta_issue']) && in_array($result, ['unchanged', 'updated', 'proposal'], true)) {
+                    $src->forceFill(['meta' => array_diff_key((array) $src->meta, ['delta_issue' => 1, 'delta_issue_at' => 1])])->save(); // sursa a revenit
+                }
             }
             $journal->count('delta_'.$result);
             if ($result !== 'unchanged') {
-                $rows[] = [$src->source_key, $src->locale, $result, mb_substr((string) ($src->meta['delta_issue'] ?? $src->exception_reason ?? ''), 0, 80)];
+                $rows[] = [$src->source_key, $src->locale, $result, mb_substr((string) ($result === 'source_unavailable' ? $src->meta['delta_issue'] : $src->exception_reason), 0, 80)];
             }
             if ($blocked >= 3) {
                 $this->error('Trei ecrane de verificare consecutive: opresc rularea; reia mai târziu.');

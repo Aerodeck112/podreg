@@ -287,6 +287,18 @@ if (in_array($type, ['both', 'full'], true)) {
     $r = PackageBuilder::build($stage, $final, $meta + ['type' => 'full', 'compatible_from' => [], 'vendor_included' => true], $secretKey, $zip, $epoch);
     file_put_contents("{$out}/podreg-{$version}-full.manifest.json", $r['manifest_json']);
     $checker->verify($zip); // autoverificare: exact ce va face serverul
+    // probă de pornire: dezarhivăm pachetul și pornim consola aplicației DOAR din conținutul lui (prinde fișiere de bibliotecă omise)
+    $probe = $work.'/probe';
+    PackageVerifier::removeDir($probe);
+    mkdir($probe, 0755, true);
+    $za = new ZipArchive;
+    $za->open($zip);
+    $za->extractTo($probe);
+    $za->close();
+    $run(escapeshellarg(PHP_BINARY).' artisan list --raw --no-interaction 2>&1', $probe, ['APP_ENV' => 'production', 'APP_KEY' => 'base64:'.base64_encode(str_repeat('x', 32)), 'DB_CONNECTION' => 'sqlite', 'DB_DATABASE' => ':memory:', 'CACHE_STORE' => 'array', 'SESSION_DRIVER' => 'array']);
+    $run(escapeshellarg(PHP_BINARY).' artisan migrate --force --no-interaction 2>&1', $probe, ['APP_ENV' => 'production', 'APP_KEY' => 'base64:'.base64_encode(str_repeat('x', 32)), 'DB_CONNECTION' => 'sqlite', 'DB_DATABASE' => ':memory:', 'CACHE_STORE' => 'array', 'SESSION_DRIVER' => 'array']);
+    PackageVerifier::removeDir($probe);
+    $say('probă de pornire din pachet: consola pornește, migrările rulează pe o bază goală');
     $results[basename($zip)] = $r;
     $say(sprintf('%s: %d fișiere, %.1f MB dezarhivat, %.1f MB arhivă', basename($zip), $r['files'], $r['bytes'] / 1048576, filesize($zip) / 1048576));
 }
